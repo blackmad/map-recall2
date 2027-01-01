@@ -1,6 +1,6 @@
 name: Finished houses
 
-# Builds the windows and door detail of the city's houses and its far shells beforehand, for phones (`?finishedHouses=all`, a trial: nothing on the
+# Builds the city's houses, rooms, boats and far shells beforehand, for phones (`?finishedHouses=all`, a trial: nothing on the
 # live site asks for them otherwise; src/canalRecall/finishedHouses/finishedHouses.ts). After a change of the building code the live files are
 # refused and phones build their own, until this has run. A change of the data alone refuses only the houses it touches;
 # run this by hand to bring those up to date. The files have a Cloudflare Pages project of their own.

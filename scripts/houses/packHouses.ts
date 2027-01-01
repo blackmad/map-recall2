@@ -6,11 +6,11 @@ import path from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { POSITION_UNIT, UV_UNIT, packChunk, readChunk, type ChunkDecoder, type ChunkEncoder } from '../../src/canalRecall/finishedHouses/finishedChunk';
-import { FINISHED_HOUSES, type HouseIndex } from '../../src/canalRecall/finishedHouses/finishedHouses';
+import { FINISHED_HOUSES, fileOf, joinChunks, type HouseIndex } from '../../src/canalRecall/finishedHouses/finishedHouses';
 import type { Chunk } from '../../src/canalRecall/threeBuildingMesh';
 import { onlyThese, packFar, readFar, type FarOrigin } from '../../src/canalRecall/finishedHouses/farChunk';
 
-export interface Recorded { /** A far shell's: the marks of its houses, their ids and the marks of the houses round it. */ houses?: number[]; ids?: string[]; neighbours?: number[]; key: string; sign: string; ms: number; rest: string; arrays: Record<string, [type: string, base64: string]> }
+export interface Recorded { /** A far shell's: the marks of its houses, their ids and the marks of the houses round it. */ houses?: number[]; ids?: string[]; neighbours?: number[]; /** Landmark parts: FileHead. */ parts?: number[]; key: string; sign: string; ms: number; rest: string; arrays: Record<string, [type: string, base64: string]> }
 const TYPES = { Float32Array, Uint8Array, Uint32Array };
 
 /** What `back` lost of `was`, or null: places within half a unit, all else equal. */
@@ -31,20 +31,24 @@ function packShell(chunk: Chunk, { houses = [], ids = [], neighbours = [] }: Rec
   return [packed, () => { const { from: back, ...rest } = readFar(packed!); return onlyThese(rest, back!, houses)!; }];
 }
 
-/** Writes the chunks as files in `out` and adds them to `squares`; what does not come back as it was is left out and named. */
-export async function packAll(out: string, recorded: readonly Recorded[], squares: HouseIndex['squares']): Promise<{ bytes: number; left: string[] }> {
+/** Writes the chunks as files in `out` and adds them to `files`; what does not come back as it was is left out and named. */
+export async function packAll(out: string, recorded: readonly Recorded[], files: HouseIndex['files']): Promise<{ bytes: number; left: string[] }> {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
-  let bytes = 0; const left: string[] = [];
+  const left: string[] = [], together = new Map<string, Parameters<typeof joinChunks>[0][number][]>();
   for (const r of recorded) {
-    const { key, sign, rest, arrays } = r;
+    const { key, sign, rest, arrays } = r, name = fileOf(key);
     const chunk = JSON.parse(rest) as Chunk & Record<string, unknown>;
     for (const [k, [type, b64]] of Object.entries(arrays)) { const b = Buffer.from(b64, 'base64'); chunk[k] = new TYPES[type as keyof typeof TYPES](b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }
     if (chunk.thin && chunk.thin.length !== chunk.vertexCount * 2) delete (chunk as Partial<Chunk>).thin; // allotments come after it was written: the game leaves it out as well
-    const [packed, read] = r.houses ? packShell(chunk, r) : packDetail(chunk), fault = packed ? differs(chunk, read()) : 'an array the format does not know';
+    const [packed, read] = !chunk.vertexCount ? [new Uint8Array(0), () => chunk] as const : r.houses ? packShell(chunk, r) : packDetail(chunk), fault = name === null ? 'no file for it' : packed ? differs(chunk, read()) : 'an array the format does not know';
     if (!packed || fault) { left.push(`${key} (${fault})`); continue; }
-    const file = gzipSync(packed, { level: 9 }), name = `${createHash('sha1').update(file).digest('hex').slice(0, 12)}.bin`;
-    fs.writeFileSync(path.join(out, name), file);
-    squares[key] = { sign, file: name }; bytes += file.length;
+    together.set(name!, [...together.get(name!) ?? [], { key, sign, parts: r.parts, bytes: packed.length ? gzipSync(packed, { level: 9 }) : packed }]);
+  }
+  let bytes = 0;
+  for (const [name, chunks] of together) {
+    const file = joinChunks(chunks.sort((a, b) => a.key < b.key ? -1 : 1)), called = `${createHash('sha1').update(file).digest('hex').slice(0, 12)}.bin`;
+    fs.writeFileSync(path.join(out, called), file);
+    files[name] = called; bytes += file.length;
   }
   return { bytes, left };
 }
@@ -52,9 +56,9 @@ export async function packAll(out: string, recorded: readonly Recorded[], square
 export const localHouses = (root: string): string => path.join(root, 'public/data/extracts/amsterdam', FINISHED_HOUSES);
 
 export async function writeHouses(root: string, recorded: readonly Recorded[]): Promise<string> {
-  const out = localHouses(root), index: HouseIndex = { version: 1, squares: {} };
+  const out = localHouses(root), index: HouseIndex = { version: 2, files: {} };
   fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
-  const { bytes, left } = await packAll(out, recorded, index.squares), built = recorded.reduce((s, r) => s + r.ms, 0);
+  const { bytes, left } = await packAll(out, recorded, index.files), built = recorded.reduce((s, r) => s + r.ms, 0);
   fs.writeFileSync(path.join(out, 'index.json'), JSON.stringify(index));
-  return `${Object.keys(index.squares).length} house chunks in ${path.relative(root, out)}, ${(bytes / 1e6).toFixed(1)} MB; the worker built them in ${(built / 1000).toFixed(1)} s${left.length ? `; left out: ${left.join(', ')}` : ''}`;
+  return `${recorded.length - left.length} house chunks in ${Object.keys(index.files).length} files in ${path.relative(root, out)}, ${(bytes / 1e6).toFixed(1)} MB; the worker built them in ${(built / 1000).toFixed(1)} s${left.length ? `; left out: ${left.join(', ')}` : ''}`;
 }

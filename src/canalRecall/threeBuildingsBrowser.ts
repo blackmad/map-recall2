@@ -9,7 +9,8 @@ import { BuildingContextIndex } from './buildingContextIndex.js';
 import { blendAtZoom, presenceOf, transitionOn } from './overviewTransition/blend.js';
 import { footprintTone } from './overviewTransition/basemapOverview.js';
 import { ChunkBuildQueue } from './engine/worldStreamer.js';
-import { poolWorkerUrl, sharedWorkerPool, type WorkerPool } from './engine/workerPool.js';
+import { poolWorkerUrl, sharedWorkerPool, withWorkerFlags } from './engine/workerPool.js';
+import { RestingBuilder, restBuilderOn, type ChunkWorkers } from './engine/restingBuilder.js';
 import { FrameBudget } from './engine/worldStreamer.js';
 import { uploadCoordinator } from './engine/uploadCoordinator.js';
 import { farPartHidden, nearTileCells } from './engine/farHandover.js';
@@ -652,7 +653,10 @@ export class ThreeBuildings {
   private appearanceProfiles: readonly StreetAppearanceProfile[] = [];
   private appearanceStreets: SegmentGrid | null = null;
   private appearanceLoaded = false;
-  private pool: WorkerPool | null | undefined;
+  private pool: ChunkWorkers | null | undefined;
+  /** Keys that wait for the worker that can do them (restingBuilder.ts): read or build. `built`: known to have no file for these buildings. */
+  private readonly parked = new Map<string, Feature[]>();
+  private readonly built = new Map<string, Feature[]>();
   private readonly gens = new Map<string, number>();
   private readonly inflight = new Map<string, Feature[]>();
   private readonly inflightOptions = new Map<string, BuildOptions>();
@@ -2033,7 +2037,7 @@ export class ThreeBuildings {
     // Leave the shared pool (the other layers keep it); replies to builds in flight are then ignored.
     this.unsubscribePool?.();
     this.unsubscribePool = null;
-    this.busy.clear();
+    this.busy.clear(); this.parked.clear(); this.built.clear();
     this.pool = undefined;
     for (const key of [...this.chunks.keys()]) this.dropChunk(key);
     this.dropLeaving();
@@ -2459,7 +2463,8 @@ export class ThreeBuildings {
     if (isRoomKey(key) && this.holdRoom(key, source)) return;
     const far = !!this.finishedFlag?.far && isFarKey(key) && this.modeFor(key) === 'shell';
     if (far && this.finishedHouses.waits(key)) return;
-    const pool = this.chunkPool(), w = pool ? this.idleWorker(pool) : -1;
+    const pool = this.chunkPool(); let w = pool ? this.idleWorker(pool) : -1;
+    if (pool && w >= 0 && this.built.get(key) === source && this.idleWorker(pool, 'build') < 0) { this.parked.set(key, source); return; }
     if (!this.ready && !(pool && w >= 0)) { this.pending.push(key, () => this.rebuild(key, source)); return; } // inline only once the atlas is bound
     if (pool && w >= 0) {
       const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: (this.contextGroups.get(key) ?? this.contextFor(source)) as Feature[] | undefined, appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
@@ -2470,12 +2475,16 @@ export class ThreeBuildings {
         special: isKitKey(key) ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
         boats: key.startsWith(BOAT_PREFIX) ? this.boatsOf(key) : undefined, ...(key.startsWith(BOAT_PREFIX) ? { boatOptions: this.boatOptions(key) } : {}),
         layers: this.kitLayers(), tiles: this.facadeTiles, tileMin: FACADE_TILE_MIN_TRIANGLES  };
-      let finished: Uint8Array | null = null, sign: string | undefined, houses: number[] | undefined, neighbours: number[] | undefined;
+      // Its file is read by another worker than builds it: asked for once that one is free, so what comes can be handed on.
+      if (pool.builder !== undefined && (far || (this.finishedFlag?.near && finishable(key))) && this.finishedHouses.has(key) && this.built.get(key) !== source && this.idleWorker(pool, 'read') < 0) { this.parked.set(key, source); return; }
+      let finished: Uint8Array | null = null, sign: string | undefined, houses: number[] | undefined, neighbours: number[] | undefined, parts: number[] | undefined;
       const record = this.finishedFlag?.from === 'record', shared = () => [JSON.stringify(settings), String(roomKitOn()), options.look, options.appearanceRevision, options.hostOpeningRevision, options.surveyedEnvelopeRevision];
       if (this.finishedFlag?.near && finishable(key)) {
-        const signed = () => houseSign({ features: source, contextFeatures: options.contextFeatures, streets: options.streets, settings: shared() });
-        if (record) sign = signed();
-        else { const file = this.finishedHouses.ask(key, signed); if (file === 'loading') return; finished = file; }
+        // Landmark parts and boats are made without their neighbours, the streets and the doorways (threeBuildingsWorker.ts answer).
+        const signed = () => houseSign(special ? { features: [], settings: [JSON.stringify(settings), options.look] } : { features: source, contextFeatures: options.contextFeatures, streets: options.streets, settings: shared() });
+        const marked = isKitKey(key) ? () => houseMarks(source)! : undefined;
+        if (record) { sign = signed(); parts = marked?.(); }
+        else { const file = this.finishedHouses.ask(key, signed, marked); if (file === 'loading') return; finished = file; }
       } else if (far && (record || this.finishedHouses.has(key))) {
         // Its houses are compared one by one in the worker (finishedHouses/farChunk.ts); here the streets of its whole square, whichever houses are there.
         houses = houseMarks(source, record ? Infinity : performance.now() + REGROUP_SLICE_MS) ?? undefined;
@@ -2485,6 +2494,12 @@ export class ThreeBuildings {
         else { const file = this.finishedHouses.ask(key, signed); if (file === 'loading') return; finished = file; }
       }
       if (far) { if (finished) { this.farFiles.set(key, 'asked'); options.contextFeatures = undefined; } else this.farFiles.delete(key); }
+      if (pool.builder !== undefined) {
+        w = this.idleWorker(pool, finished ? 'read' : 'build');
+        if (finished) this.built.delete(key); else this.built.set(key, source);
+        if (w < 0) { this.parked.set(key, source); return; }
+        this.built.delete(key);
+      }
       const gen = (this.gens.get(key) ?? 0) + 1;
       this.gens.set(key, gen);
       // Off the main thread; a reply for an older generation (the tile changed again, or the look) is dropped.
@@ -2492,7 +2507,7 @@ export class ThreeBuildings {
       this.inflightOptions.set(key, options);
       this.busy.set(w, key);
       if (finished) pool.post(w, { key, gen, finished, houses, appearanceRevision: options.appearanceRevision, hostOpeningRevision: options.hostOpeningRevision, surveyedEnvelopeRevision: options.surveyedEnvelopeRevision, tiles: settings.tiles, tileMin: settings.tileMin }, [finished.buffer as ArrayBuffer]);
-      else pool.post(w, { key, gen, ...options, features: source, ...settings, ...(sign ? { sign, houses, neighbours } : {}) });
+      else pool.post(w, { key, gen, ...options, features: source, ...settings, ...(sign ? { sign, houses, neighbours, parts } : {}) });
       return;
     }
     this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
@@ -2508,9 +2523,9 @@ export class ThreeBuildings {
    * The page's worker pool (engine/workerPool.ts), joined on first use; null where workers are unavailable (then
    * chunks build inline). Chunk builds go to idle pool workers, one at a time each, so up to `pool.live` build at once.
    */
-  private chunkPool(): WorkerPool | null {
+  private chunkPool(): ChunkWorkers | null {
     if (this.pool !== undefined) return this.pool?.live ? this.pool : null;
-    const pool = sharedWorkerPool(WORKER_URL);
+    const shared = sharedWorkerPool(WORKER_URL), pool: ChunkWorkers | null = shared && restBuilderOn() ? new RestingBuilder(shared, withWorkerFlags(WORKER_URL)) : shared;
     this.pool = pool;
     if (!pool) return null;
     this.unsubscribePool = pool.subscribe((data, w) => {
@@ -2523,7 +2538,8 @@ export class ThreeBuildings {
     }, w => {
       // That worker's build is redone (another worker, or inline once none is left).
       const key = this.busy.get(w);
-      this.busy.delete(w);
+      this.busy.delete(w); this.unpark();
+      if (pool.builder !== undefined && !pool.alive(pool.builder)) this.pool = null;
       if (key !== undefined) { const source = this.inflight.get(key); if (source) { this.inflight.delete(key); this.inflightOptions.delete(key); this.pending.push(key, () => this.rebuild(key, source)); } }
       if (!pool.live) console.warn('three.js building workers failed; building chunks inline');
       this.pump();
@@ -2536,15 +2552,20 @@ export class ThreeBuildings {
     try { const n = Number(new URLSearchParams(typeof location !== 'undefined' ? location.search : '').get('chunkBuilds')); return Number.isInteger(n) && n >= 1 ? n : Infinity; } catch { return Infinity; }
   })();
   /** An idle live pool worker, or -1 (also while `chunkBuildCap` builds are in flight). */
-  private idleWorker(pool: WorkerPool): number {
+  private idleWorker(pool: ChunkWorkers, job?: 'read' | 'build'): number {
     if (this.busy.size >= this.chunkBuildCap) return -1;
-    for (let w = 0; w < pool.size; w++) if (pool.alive(w) && !this.busy.has(w)) return w;
+    for (let w = 0; w < pool.size; w++) if (pool.alive(w) && !this.busy.has(w) && (!job || pool.builder === undefined || (w === pool.builder) === (job === 'build'))) return w;
     return -1;
+  }
+
+  private unpark(): void {
+    for (const [key, source] of this.parked) if (this.currentSource(key, source)) this.pending.push(key, () => this.rebuild(key, source));
+    this.parked.clear();
   }
 
   /** A ready-made file the worker could not read: the chunk is built instead. */
   private unreadFile(key: string, worker: number): void {
-    this.busy.delete(worker); this.finishedHouses.drop(key);
+    this.busy.delete(worker); this.unpark(); this.finishedHouses.drop(key);
     const source = this.inflight.get(key);
     this.inflight.delete(key); this.inflightOptions.delete(key);
     if (source) this.pending.push(key, () => this.rebuild(key, source));
@@ -2554,6 +2575,7 @@ export class ThreeBuildings {
   private onChunk(reply: ChunkReply, worker: number): void {
     const { key, gen, chunk, ms } = reply, source = this.inflight.get(key);
     if (this.busy.get(worker) === key) this.busy.delete(worker);
+    this.unpark();
     if (this.gens.get(key) !== gen || !source) { this.pump(); return; }
     const options = this.inflightOptions.get(key);
     if (!options || reply.appearanceRevision !== options.appearanceRevision || options.appearanceRevision !== this.appearanceRevision || reply.surveyedEnvelopeRevision !== options.surveyedEnvelopeRevision || options.surveyedEnvelopeRevision !== this.surveyedEnvelopeTransport.revision || reply.hostOpeningRevision !== options.hostOpeningRevision || options.hostOpeningRevision !== this.openingRevision(key, source)) { this.pump(); return; }

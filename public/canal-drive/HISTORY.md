@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## The building worker rests when everything comes from files: a trial, off (2027-01-01)
+
+- With near and far houses from files, a phone's building worker still made rooms and boats all ride. Those are in the files too now: shop and living rooms, all houseboats, the landmark parts made by rule (`kit:`). On the phone test's line (25 s, 20 Mbit/s, in the cloud) the workers have 0.4 to 0.6 s of house work left in six rides, against 15.1 s without files in one ride beside them (24 s in an earlier one that recorded as well).
+- `?restBuilder=1` (with `finishedHouses=all`): the page's shared worker is a small one that only reads (`finishedHouses/houseReaderWorker.ts`, 0.2 MB of code against 4.7), and the building worker starts at the first house without a file and ends 4 s after its last (`engine/restingBuilder.ts`). In the last four rides it ran only behind the loading screen.
+- In Safari's engine (Bun, in the cloud) the building worker takes 75 to 82 MB and 0.16 s before it has built anything, the reader 14 MB and 0.014 s. Safari counts a worker's memory towards the limit above which it cleans the page's memory more often. In Chromium the whole page differs by 400 MB between two rides of the same kind, so nothing can be said there.
+- Detail was ready 162 to 243 m ahead in four rides with it, 211 and 232 m with the files alone, 223 m with neither.
+- Files: what is asked for together comes together, or the host's 20,000 files would not do (`fileOf`): a square's windows with its door detail, the rooms and boats of such a square, the other boats and landmark parts of 1.5 km. The signs stand in the files, so the index is half as long. A chunk with nothing to draw is in its file as well, or the builder would start for it. By 24 squares taken at random the whole city is some 13,500 files, fewer than the 15,800 of the detail alone; joining the shares stops above 19,500.
+- Landmark parts are asked for while some of their buildings are still loading. Their file names the buildings it was made of and fits when the page has no others. Their sign leaves out neighbours, streets and doorways, which they are made without; so does that of the boats.
+- One street view on the phone with and without all this: 785 of 1.3 million pixels differ by more than 12 of 255, one by 30.
+- "Compare ready-made houses" on the phone test rides with it. Index version 2: older files are not read, so the houses are built on the ride until the files are made again.
+
 ## The far city as light ready-made pieces for phones: a trial, off (2027-01-01)
 
 - The far shells (the plain houses beyond the detail, `coarse:` per map square and kilometre cell) are about 40 % of the phone's one building worker: 0.6 to 2.4 s each, some built two or three times because border houses arrive late. They were left out of the ready-made houses on 31 Dec for their size: 0.7 MB and more, which held everything else up.

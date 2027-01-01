@@ -82,7 +82,7 @@ export const VIEWS: readonly Variant[] = [
  */
 export const HOUSES: readonly Variant[] = [
   { id: 'houses-built', name: 'Houses built on the ride, as now', flags: { cam: 'fps', finishedHouses: '0' }, rideS: ABOVE_S },
-  { id: 'houses-ready', name: 'Ready-made houses, near and far', flags: { cam: 'fps', finishedHouses: 'all' }, rideS: ABOVE_S },
+  { id: 'houses-ready', name: 'Ready-made houses, near and far', flags: { cam: 'fps', finishedHouses: 'all', restBuilder: '1' }, rideS: ABOVE_S },
 ];
 /**
  * The canvas's own edge smoothing against ours (engine/ownMultisample.ts, 31 Dec 2026): the pictures are the same, so only the
