@@ -85,8 +85,8 @@ David (27 Dec): buildings look flatter on the iPhone than on a computer. In orde
 - **Sharpness:** one pixel a point; left alone, it was the fix for stutter.
 - **Window and door depth** is built (HISTORY "Windows and doors sit back in the wall"); left: time it on the iPhone (`?windowInset=0` against the default), and measure the real depths per period.
 - **Van Ostadestraat, the red block at 52.3528,4.8963:** the photo has a zinc top storey with dormers and wide windows beside narrow ones; we draw a flat top and equal windows.
-- **Canal rows as one wall** (HISTORY "Canal rows read as separate houses"): read the other canals with `scripts/look/row-photos.ts` (some 5,300 old houses in the two old-town tiles counted are unread and copy a neighbour's brown; the
-  Egelantiersgracht's north quay failed on 1 Jan, the city's panorama search answered 504). Then: white wooden ground floors under dark fronts (common in the photos, the game runs the brick down to the street), how many 19th-century
+- **Canal rows as one wall** (HISTORY "Canal rows read as separate houses"): some 19,600 old houses in the old town and around it are still unread and copy a neighbour's
+  brown, most of them in narrow streets where no photo shows a row; the canals are read as far as the photos listed on 1 Jan reach (not the Plantage, the eastern islands or the Haarlemmerbuurt: run `scripts/look/row-photos.ts` there once the city's panorama search answers). Then: white wooden ground floors under dark fronts (common in the photos, the game runs the brick down to the street), how many 19th-century
   houses outside the centre have courses (the game: about half), and thin grey drainpipes where two houses meet, which need David's yes (the random dark ones went on 2026-11-13).
 - **Thin gable ornaments and hoist beams** break into loose dots at one pixel a point (Van Ostadestraat, `look/thinFade.ts`).
 

@@ -30,6 +30,8 @@ if (arg('readings')) {
     const pands = row ? fs.readFileSync(`artifacts/row-photos/${row[1]}/${row[2]}.txt`, 'utf8').trim().split('\n').map(l => l.split(' ')[1]) : fs.readFileSync(`artifacts/industrial-fronts/seen-${shard}/sheets/${n}.txt`, 'utf8').trim().split('\n');
     if (codes.length !== pands.length) throw new Error(`${sheet}: ${codes.length} codes for ${pands.length} buildings`);
     codes.forEach((code, i) => {
+      // A building drawn from OpenStreetMap has no city number, and the table can't hold it.
+      if (!pands[i].startsWith('0363')) return;
       if (!isFrontCode(code) && !['L', 'X', '-'].includes(code)) throw new Error(`${sheet} photo ${i + 1}: ${code} is not a code`);
       // A row photo outranks a photo of the house alone, which on a narrow house shows little but its white shopfront, or its back.
       if (!row || code !== '-' || !readings[pands[i]]) readings[pands[i]] = code;

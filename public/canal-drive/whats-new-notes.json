@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "The canals have their real colours",
+      "text": "Some 950 more old houses along the canals have the wall colour of their street photo, from the Egelantiersgracht to the Herengracht and the Wallen. One in five of them is black or very dark, and the game had drawn most of those brown.",
+      "where": [
+        4.896103,
+        52.36425
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-canal-colours-before.jpg",
+          "alt": "The Herengracht from across the water: a row of brown houses.",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-canal-colours-after.jpg",
+          "alt": "The same row with two black houses and a cream one between the brown ones.",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Sharper shops behind the glass",
       "text": "On a computer, the shelves and goods behind shop windows are drawn twice as sharp: look along the window of the Xenos on the Kinkerstraat. Phones keep the old pictures for now.",
       "where": [

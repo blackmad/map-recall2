@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The canals have their real wall colours (2027-01-01)
+
+- David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.
+- Every photo with a front that was not plain brown was read a second time by a reader who did not know the first answer: 740 houses, 529 the same. Where the two disagreed by more than a shade, 18 were looked at again enlarged and 15 set to unknown; 13 went from very dark back to brown. 199 houses could not be told (trees, scaffolding, glare, one outline over two fronts).
+- The city's panorama search was down all day, its pictures were not: `row-photos.ts --offline` uses the panoramas that earlier searches on the machine listed, and `--near=18` takes only photos from across the water. Photos the search still lists but whose file is gone (April 2023) are passed over. It runs four times faster.
+
 ## Canal rows read as separate houses (2027-01-01)
 
 - David, 1 Jan, on the Egelantiersgracht: "they actually are this flat in real life, but somehow this still looks less like riding past one flat wall". It was colour and lines, not depth.
