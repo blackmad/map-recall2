@@ -34,7 +34,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // louvred steel doors
   'fire-station-zebra': {doors: 'open', basements: 'open', as: [{at: [12.41, -14.48], look: 'slats'}]},
   'generator-mauritskade': {doors: 'open', basements: 'open', as: [{at: [-12.39, 21.82], look: 'glass', leaves: 2}]},
-  'kinkerstraat-120-138': {doors: 'open', basements: 'open', as: [{at: [-31.23, 1.69], look: 'panels'}]},
+  'kinkerstraat-120-138': {doors: 'open', basements: 'open', as: [{at: [-31.23, 1.69], look: 'panels'}, {at: [14.12, 6.75], look: 'panels'}, {at: [12.63, 7.39], look: 'panels'}]},
   'kuipers-talmastraat': {doors: 'open', basements: 'open', as: [{at: [-81.01, 22.4], look: 'panels'}, {at: [-82.93, 13.73], look: 'panels'}]},
   // a bare black door behind a book case
   'kuipers-vaartstraat': {doors: 'open', basements: 'open', as: [{at: [76.34, -54.12], look: 'leave'}]},
