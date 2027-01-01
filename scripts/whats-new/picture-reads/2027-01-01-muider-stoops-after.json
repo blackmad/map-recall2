@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-01-muider-stoops-after",
+ "sha": "371ed90c9e36d3d0",
+ "at": "52.36371,4.91723,299",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "white-wooden-balconies (11-21 % from the left)",
+   "what": "two tall arched doorways have a flat pale blank back (photo does not show it)",
+   "answer": "not a fault: the white plastered side wall of the porch, as on the photo of June 2025; the door is out of view at this slant"
+  },
+  {
+   "kind": "detail",
+   "where": "stoop-house-left (27-35 % from the left)",
+   "what": "porch doorway has a pale blank back",
+   "answer": "not a fault: the white plastered side wall of the porch, as on the photo of June 2025; the door is out of view at this slant"
+  },
+  {
+   "kind": "detail",
+   "where": "stoop-house-middle (35-46 % from the left)",
+   "what": "porch doorway has a pale blank back",
+   "answer": "not a fault: the white plastered side wall of the porch, as on the photo of June 2025; the door is out of view at this slant"
+  },
+  {
+   "kind": "detail",
+   "where": "white-balcony-house (46-63 % from the left)",
+   "what": "tall arched porch has a pale blank back",
+   "answer": "not a fault: the white plastered side wall of the porch, as on the photo of June 2025; the door is out of view at this slant"
+  }
+ ]
+}

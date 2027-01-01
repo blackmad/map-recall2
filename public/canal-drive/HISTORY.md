@@ -16,6 +16,14 @@
 - Left as it was where dressing failed a check: Driekoningenstraat 1-17 and Singel 20-34 (openings), the tram depot in the Lekstraat (flicker), the Raadhuisstraat arcade (window stickers).
 - What is left: about 50 buildings of which no photo shows the door, 34 that wait for other open pull requests, and a dozen where the photo shows something else than the model (Het Schip has a dark band where there is brick and glass; the doors of Haarlemmermeerstation, DeLaMar, Oost-Indisch Huis and the tram depot need their own colour in the builder).
 
+
+## The Plantage Muidergracht, 26 houses (2027-01-01)
+
+- The plastered row and the tall houses beside it (west), and the row with stoops, balconies and striped brick (east), each from its street photos. 25 designs in `plantage-muidergracht.ts` and `plantage-muidergracht-2.ts`.
+- Two stand on a corner and have a second street. `Design.outline` (scripts/twins/house.ts) takes a house's own outline and draws every street wall in it, so the house on the east corner has its cut corner with two balconies and the side street's windows and front door, and the plastered corner its blind windows. Before, a house from a photo of its front had blank brick round the corner.
+- The brick front of 1885 runs over two houses in the register. The joint lies between two windows (`grow` in rows.ts); the register draws a notch in the back, so the width there is set by hand.
+- The ends of balconies had one rail and no bars, seen from the side as a rod in the air: `sideRail` now closes them on every design that uses `iron` or `white`.
+- Measured over all 1,065 houses: five more have a wall on a side street without a drawing (TODO.md).
 ## The canals have their real wall colours (2027-01-01)
 
 - David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.

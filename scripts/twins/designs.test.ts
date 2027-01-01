@@ -6,7 +6,8 @@ import test from 'node:test';
 import {rasteriseModels} from '../../src/canalRecall/glbRaster/render.ts';
 import {writeTypeGlb} from '../../src/canalRecall/buildingTypes/glb.ts';
 import type {RuntimeInstance} from '../../src/canalRecall/buildingTypes/runtime.ts';
-import {made} from './designs/index.ts';
+import {designs, made} from './designs/index.ts';
+import {House} from './house.ts';
 import {rows} from './rows.ts';
 
 const DIR = 'public/canal-drive/building-types', placed = (JSON.parse(fs.readFileSync(`${DIR}/instances.json`, 'utf8')) as RuntimeInstance[]).filter(i => i.area?.startsWith('twins-'));
@@ -49,4 +50,19 @@ test('no front can be looked through, from either side', async () => {
     }
   }
   fs.rmSync(dir, {recursive: true});
+});
+
+test('a corner house has windows in every street wall of its outline', () => {
+  const corners = designs.filter(d => d.outline);
+  assert.ok(corners.length);
+  for (const d of corners) {
+    const {ring, draw} = d.outline!, l = d.left ?? 0;
+    assert.deepEqual(ring.slice(0, 2), [[l, 0], [l + d.W, 0]], `${d.id}: the outline starts with the front`);
+    for (const k of Object.keys(draw)) {
+      const a = ring[+k], b = ring[(+k + 1) % ring.length], wall = new House({add: () => {}} as unknown as ConstructorParameters<typeof House>[0], 0, Math.hypot(b[0] - a[0], b[1] - a[1]), d.e);
+      assert.ok(+k > 0, `${d.id}: wall 0 is the front`); draw[+k](wall);
+      assert.ok(wall.holes.length >= 3, `${d.id}: wall ${k} has ${wall.holes.length} openings`);
+      for (const h of wall.holes) for (const [x] of h) assert.ok(x > 0.1 && x < wall.r - 0.1, `${d.id}: an opening runs off wall ${k}`);
+    }
+  }
 });

@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-01-muider-1885-after",
+ "sha": "f43a309fc6c6b587",
+ "at": "52.36592,4.90965,65",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "brick-with-bay (24-72 % from the left)",
+   "what": "stripe of brick shows between the two leaves of the left porch door (photo does not show it)",
+   "answer": "fixed: the leaves fill the porch and have glass"
+  },
+  {
+   "kind": "detail",
+   "where": "brick-with-bay (24-72 % from the left)",
+   "what": "blank pale board above the porch doors (photo does not show it)",
+   "answer": "fixed: the top light runs up to the lintel"
+  },
+  {
+   "kind": "wrong use",
+   "where": "tan-brick-corner (72-83 % from the left)",
+   "what": "game: none; photo: shop (\"unreadable\")",
+   "answer": "known: the next house is not drawn from a photo yet"
+  }
+ ]
+}

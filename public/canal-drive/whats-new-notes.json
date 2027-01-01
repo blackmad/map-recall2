@@ -84,6 +84,57 @@
     },
     {
       "date": "2027-01-01",
+      "title": "The Plantage Muidergracht, round the corner too",
+      "text": "Twenty-six houses on the Plantage Muidergracht now follow their street photos. Look for the cream plaster row with its garlands of iron, the brick front of 1885 with its bay window, and the corner house with balconies on its cut corner. Houses on a corner now have their windows and doors on the side street as well.",
+      "where": [
+        4.91674,
+        52.36376
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-muider-east-corner-before.jpg",
+          "alt": "The east corner of the Plantage Muidergracht: a plain dark brick block.",
+          "caption": "East corner — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-east-corner-after.jpg",
+          "alt": "The same corner: a white ground storey, red brick, white strips round the windows and balconies on the cut corner.",
+          "caption": "East corner — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-plaster-corner-before.jpg",
+          "alt": "The west corner of the Plantage Muidergracht with plain brick houses.",
+          "caption": "Plaster row — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-plaster-corner-after.jpg",
+          "alt": "The same corner: a cream plaster house with a balcony over its oak door and windows on both streets.",
+          "caption": "Plaster row — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-1885-before.jpg",
+          "alt": "A plain brick front on the Plantage Muidergracht.",
+          "caption": "The front of 1885 — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-1885-after.jpg",
+          "alt": "The same spot: a wide brick front with cream hoods, a white bay window and two deep doorways.",
+          "caption": "The front of 1885 — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-stoops-before.jpg",
+          "alt": "A row of plain brown brick houses on the Plantage Muidergracht.",
+          "caption": "The row with the stoops — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-stoops-after.jpg",
+          "alt": "The same row: white stone stripes, balconies, stone steps with iron rails, and a workshop house with green doors under wisteria.",
+          "caption": "The row with the stoops — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The canals have their real colours",
       "text": "Some 950 more old houses along the canals have the wall colour of their street photo, from the Egelantiersgracht to the Herengracht and the Wallen. One in five of them is black or very dark, and the game had drawn most of those brown.",
       "where": [
