@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import type { Chunk } from '../threeBuildingMesh.js';
 import { packChunk, readChunk, type ChunkDecoder, type ChunkEncoder } from './finishedChunk.js';
-import { FinishedHouses, HOUSES_HOST, finishedHousesFlag, houseSign, housesAt } from './finishedHouses.js';
+import { FinishedHouses, HOUSES_HOST, finishedHousesFlag, houseMarks, houseSign, housesAt } from './finishedHouses.js';
 
 const b = (id: string) => ({ properties: { id } });
 const job = { features: [b('a'), b('b')], contextFeatures: [b('c')], streets: Float32Array.of(1, 2, 3, 4), settings: ['walls'] };
@@ -45,9 +45,10 @@ test('a file is used only for the very chunk it was made of; anything else is bu
 });
 
 test('the live files are read only by a site of the same building code', async () => {
-  const live = { hostname: 'rideamsterdam.nl' }, flag = (search: string, at = {}) => finishedHousesFlag({ search, ...at });
-  assert.deepEqual([flag(''), flag('', live), flag('?finishedHouses=1'), flag('?a=1&finishedHouses=1', live), flag('?finishedHouses=site'), flag('?finishedHouses=0', live)], [null, null, 'local', 'site', 'site', null]);
-  const at = housesAt('x', 'site'), settle = () => new Promise(r => setTimeout(r, 5));
+  const live = { hostname: 'rideamsterdam.nl' }, flag = (search: string, at = {}) => { const f = finishedHousesFlag({ search, ...at }); return f && `${f.from}${f.near ? ' near' : ''}${f.far ? ' far' : ''}`; };
+  assert.deepEqual([flag(''), flag('', live), flag('?finishedHouses=1'), flag('?a=1&finishedHouses=1', live), flag('?finishedHouses=site'), flag('?finishedHouses=0', live)], [null, null, 'local near', 'site near', 'site near', null]);
+  assert.deepEqual([flag('?finishedHouses=far', live), flag('?finishedHouses=all'), flag('?finishedHouses=sitefar'), flag('?finishedHouses=record'), flag('?finishedHouses=farther')], ['site far', 'local near far', 'site far', 'record near far', null]);
+  const at = housesAt('x', { from: 'site', near: true, far: false }), settle = () => new Promise(r => setTimeout(r, 5));
   assert.deepEqual(at, { root: HOUSES_HOST, own: 'x/finished-houses.json' });
   const ask = async (own: string | null) => {
     const files: Record<string, unknown> = { [`${HOUSES_HOST}/index.json`]: { version: 1, source: 'new', squares: { 'near:1/1': { sign: 's', file: 'x.bin' } } }, ...(own ? { 'x/finished-houses.json': { source: own } } : {}) };
@@ -58,4 +59,24 @@ test('the live files are read only by a site of the same building code', async (
   assert.deepEqual(await ask('new'), ['loading', null]);
   assert.deepEqual(await ask('old'), [null, 'made by other building code']);
   assert.deepEqual(await ask(null), [null, '404']);
+});
+
+test('far shells: two files at a time, and each house by its own mark', async () => {
+  const keys = ['coarse:1/1~0_0', 'coarse:1/1~1_0', 'coarse:1/1~2_0'], came: string[] = [], got: string[] = []; let give = () => {};
+  const gate = new Promise<void>(r => { give = r; });
+  const houses = new FinishedHouses({ root: 'h' }, k => came.push(k), async u => {
+    if (u === 'h/index.json') return new TextEncoder().encode(JSON.stringify({ version: 1, squares: Object.fromEntries(keys.map((k, i) => [k, { sign: 's', file: `${i}.bin` }])) }));
+    got.push(u); await gate; return Uint8Array.of(1);
+  });
+  const settle = () => new Promise(r => setTimeout(r, 5));
+  assert.ok(houses.has(keys[0]) && !houses.waits(keys[0]), 'the index is not read yet');
+  houses.ask(keys[0], () => 's'); await settle(); came.length = 0;
+  for (const k of keys) if (!houses.waits(k)) houses.ask(k, () => 's');
+  assert.deepEqual(got, ['h/0.bin', 'h/1.bin']);
+  assert.ok(houses.waits(keys[2]) && houses.waits(keys[0]) && !houses.waits('coarse:9/9~0_0'));
+  give(); await settle();
+  assert.deepEqual([...new Set(came)].sort(), keys, 'the third is told to ask again');
+  assert.ok(!houses.waits(keys[2]) && !houses.waits(keys[0]), 'one can be fetched, the other is here');
+  assert.deepEqual(houseMarks([b('a')]), houseMarks([b('a')]));
+  assert.notDeepEqual(houseMarks([b('a')]), houseMarks([{ properties: { id: 'a', height: 3 } }]));
 });

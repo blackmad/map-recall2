@@ -106,7 +106,7 @@ import { MotionEstimate, aheadRank, speedLeadM, lookAheadEnabled } from './strea
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
 import { nearRoomTiles, nearRoomsOn, ledPoint, roomLeadOn, ROOM_LEAD_M, CELL_ROOM_LEAD_M, PANE_SUFFIX, paneIdsOf, ROOM_TILE_ZOOM, roomTileOfFeature, ROOMS_PREFIX, roomFirstOn, ROOM_RANK_M, ROOM_RANK_OLD_M } from './nearRooms.js';
 import { RoomGrouper } from './roomGroups.js';
-import { FinishedHouses, finishable, finishedHousesFlag, houseSign, housesAt } from './finishedHouses/finishedHouses.js';
+import { FinishedHouses, finishable, finishedHousesFlag, houseMarks, houseSign, housesAt, isFarKey } from './finishedHouses/finishedHouses.js';
 import { roomGateOn, roomVerdict, type RoomVerdict } from './roomGate.js';
 import { CELL_PANE_SUFFIX, CELL_ROOM_TILE_ZOOM, CELL_ROOMS_PREFIX, cellPaneIdsOf, cellRoomTileOfFeature, nearCellRoomTiles, shopCellRoomsOn, cellRoomCellsOn, cellRoomTilesOfFeature, cellPaneBase, cellPaneTileId } from './shopCellRooms.js';
 import { MODEL_FRONT_SUFFIX, modelFrontBase as boardBase } from './modelFronts.js';
@@ -463,7 +463,7 @@ const BUNDLE_SRC = typeof document !== 'undefined' ? (document.currentScript as 
 /** The texture compressor's worker, beside this bundle (look/atlasCompress.ts). */
 const COMPRESS_WORKER_URL = BUNDLE_SRC ? compressWorkerUrl(BUNDLE_SRC) : '';
 const WORKER_URL = typeof document !== 'undefined' ? poolWorkerUrl((document.currentScript as HTMLScriptElement | null)?.src ?? '') : '';
-type ChunkReply = { key: string; gen: number; chunk: Chunk; ms: number; appearanceRevision: string; hostOpeningRevision: string; surveyedEnvelopeRevision: string; boundParentIds: string[]; /** The facade tiles' x/y partition, cut in the worker (cellTiles.ts planTiles) at `tiles` per side. */ tiles?: { n: number; plan: PlannedTile[] | null } };
+type ChunkReply = { key: string; gen: number; chunk: Chunk; ms: number; appearanceRevision: string; hostOpeningRevision: string; surveyedEnvelopeRevision: string; boundParentIds: string[]; /** A far shell from a file: the marks of the houses round it. */ neighbours?: number[]; /** The facade tiles' x/y partition, cut in the worker (cellTiles.ts planTiles) at `tiles` per side. */ tiles?: { n: number; plan: PlannedTile[] | null } };
 /** Worker-cut tile plans of the chunks waiting to install (finished after the ground lift: cellTiles.ts finishTiles). */
 const plannedTiles = new WeakMap<Chunk, { n: number; plan: PlannedTile[] | null }>();
 const KIT_HIDE_SET: ReadonlySet<string> = new Set(KIT_HIDE_IDS);
@@ -1480,7 +1480,7 @@ export class ThreeBuildings {
     const flying = this.inflight.get(key);
     // Built and waiting its turn to install (`staged`) counts as built: without it every regroup in that wait built the
     // same chunk again, and the copy took the waiting one's place at the back of the queue.
-    if (same(previousContext,context) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list) || same(this.staged.find(job => job.key === key)?.source, list))) return;
+    if ((same(previousContext,context) || this.farFileKnows(key, context)) && (flying ? same(flying, list) : same(this.chunks.get(key)?.source, list) || same(this.staged.find(job => job.key === key)?.source, list))) return;
     this.pending.push(key, () => this.rebuild(key, list));
   }
   /** Changes owed by an unfinished job that a newer call replaced (its groups not yet reached must still see them). */
@@ -2260,6 +2260,14 @@ export class ThreeBuildings {
       if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y;
     }
     if (!(minX <= maxX)) return undefined;
+    return this.streetsNear(grids, minX, minY, maxX, maxY);
+  }
+  /** The same round a box in degrees [west, south, east, north]. */
+  private streetsIn([west, south, east, north]: readonly [number, number, number, number]): Float32Array | undefined {
+    const grids = [this.streets, this.appearanceStreets].filter((grid): grid is SegmentGrid => !!grid), kx = 111_320 * Math.cos(ORIGIN.lat * Math.PI / 180), ky = 110_540;
+    return grids.length ? this.streetsNear(grids, (west - ORIGIN.lng) * kx, (south - ORIGIN.lat) * ky, (east - ORIGIN.lng) * kx, (north - ORIGIN.lat) * ky) : undefined;
+  }
+  private streetsNear(grids: readonly SegmentGrid[], minX: number, minY: number, maxX: number, maxY: number): Float32Array {
     const pad = FALLBACK_REACH_M, out: number[] = [];
     for (const grid of grids) {
       const segs = grid.segs;
@@ -2408,6 +2416,13 @@ export class ThreeBuildings {
     if (source && !this.inflight.has(key)) this.pending.push(key, () => this.rebuild(key, source));
     this.pump();
   });
+  /** Far shells from a file, or asked from one: the marks of the houses that stood round them when they were made. */
+  private readonly farFiles = new Map<string, ReadonlySet<number> | 'asked'>();
+  /** Whether the far shell of `key` was made with all of `context` there: a border house that arrives changes nothing then. */
+  private farFileKnows(key: string, context: readonly Feature[]): boolean {
+    const from = this.farFiles.get(key);
+    return from === 'asked' || (!!from && houseMarks(context)!.every(mark => from.has(mark)));
+  }
   private readonly roomGate = roomGateOn();
   /** Room chunks that wait for their walls, or whose walls have no pane for them (roomGate.ts). */
   private readonly heldRooms = new Map<string, Feature[]>();
@@ -2442,10 +2457,12 @@ export class ThreeBuildings {
   private rebuild(key: string, source: Feature[]): void {
     if (!this.THREE || this.look !== this.requestedLook || !this.currentSource(key, source)) return;
     if (isRoomKey(key) && this.holdRoom(key, source)) return;
+    const far = !!this.finishedFlag?.far && isFarKey(key) && this.modeFor(key) === 'shell';
+    if (far && this.finishedHouses.waits(key)) return;
     const pool = this.chunkPool(), w = pool ? this.idleWorker(pool) : -1;
     if (!this.ready && !(pool && w >= 0)) { this.pending.push(key, () => this.rebuild(key, source)); return; } // inline only once the atlas is bound
     if (pool && w >= 0) {
-      const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: this.contextGroups.get(key) ?? this.contextFor(source), appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
+      const options = { surveyedEnvelopeData: this.surveyedEnvelopeTransport.envelopes, surveyedEnvelopeRevision: this.surveyedEnvelopeTransport.revision, look: this.look, streets: this.streetsFor(source), profiles: this.appearanceProfiles, contextFeatures: (this.contextGroups.get(key) ?? this.contextFor(source)) as Feature[] | undefined, appearanceRevision: this.appearanceRevision, hostOpenings: this.openingsFor(key, source), hostOpeningRevision: this.openingRevision(key, source) };
       const mode = this.modeFor(key), special = isKitKey(key) || key.startsWith(BOAT_PREFIX);
       // `?terraceRows=1` (terraceRows.ts): the worker cannot read the page's query, so the job carries the flag.
       const settings = { mode, shellRoofs: true, ...(mode === 'cellRooms' && cellRoomCellsOn() ? { cellTile: key.slice(CELL_ROOMS_PREFIX.length) } : {}), ...(terraceRowsOn() ? { terraceRows: true } : {}), ...(roofEdgeOn() ? { roofEdge: true } : {}), ...(stoopDoorOn() ? {} : { stoopDoor: false }), ...(dressFitOn() ? {} : { dressFit: false }), ...(kitMergeOn() ? {} : { kitMerge: false }), ...(pavilionsOn() ? {} : { pavilions: false }), ...(alignedShellRowsOn() ? {} : { alignedShellRows: false }),
@@ -2453,20 +2470,29 @@ export class ThreeBuildings {
         special: isKitKey(key) ? 'kits' : key.startsWith(BOAT_PREFIX) ? 'boats' : undefined,
         boats: key.startsWith(BOAT_PREFIX) ? this.boatsOf(key) : undefined, ...(key.startsWith(BOAT_PREFIX) ? { boatOptions: this.boatOptions(key) } : {}),
         layers: this.kitLayers(), tiles: this.facadeTiles, tileMin: FACADE_TILE_MIN_TRIANGLES  };
-      let finished: Uint8Array | null = null, sign: string | undefined;
-      if (this.finishedFlag && finishable(key)) {
-        const signed = () => houseSign({ features: source, contextFeatures: options.contextFeatures, streets: options.streets, settings: [JSON.stringify(settings), String(roomKitOn()), options.look, options.appearanceRevision, options.hostOpeningRevision, options.surveyedEnvelopeRevision] });
-        if (this.finishedFlag === 'record') sign = signed();
+      let finished: Uint8Array | null = null, sign: string | undefined, houses: number[] | undefined, neighbours: number[] | undefined;
+      const record = this.finishedFlag?.from === 'record', shared = () => [JSON.stringify(settings), String(roomKitOn()), options.look, options.appearanceRevision, options.hostOpeningRevision, options.surveyedEnvelopeRevision];
+      if (this.finishedFlag?.near && finishable(key)) {
+        const signed = () => houseSign({ features: source, contextFeatures: options.contextFeatures, streets: options.streets, settings: shared() });
+        if (record) sign = signed();
+        else { const file = this.finishedHouses.ask(key, signed); if (file === 'loading') return; finished = file; }
+      } else if (far && (record || this.finishedHouses.has(key))) {
+        // Its houses are compared one by one in the worker (finishedHouses/farChunk.ts); here the streets of its whole square, whichever houses are there.
+        houses = houseMarks(source, record ? Infinity : performance.now() + REGROUP_SLICE_MS) ?? undefined;
+        if (!houses) { setTimeout(() => { if (this.currentSource(key, source)) { this.pending.push(key, () => this.rebuild(key, source)); this.pump(); } }, 0); return; }
+        const signed = () => houseSign({ features: [], streets: this.streetsIn(coarseBoxOf(key)!), settings: shared() });
+        if (record) { sign = signed(); neighbours = houseMarks(options.contextFeatures ?? [])!; }
         else { const file = this.finishedHouses.ask(key, signed); if (file === 'loading') return; finished = file; }
       }
+      if (far) { if (finished) { this.farFiles.set(key, 'asked'); options.contextFeatures = undefined; } else this.farFiles.delete(key); }
       const gen = (this.gens.get(key) ?? 0) + 1;
       this.gens.set(key, gen);
       // Off the main thread; a reply for an older generation (the tile changed again, or the look) is dropped.
       this.inflight.set(key, source);
       this.inflightOptions.set(key, options);
       this.busy.set(w, key);
-      if (finished) pool.post(w, { key, gen, finished, appearanceRevision: options.appearanceRevision, hostOpeningRevision: options.hostOpeningRevision, surveyedEnvelopeRevision: options.surveyedEnvelopeRevision, tiles: settings.tiles, tileMin: settings.tileMin }, [finished.buffer as ArrayBuffer]);
-      else pool.post(w, { key, gen, ...options, features: source, ...settings, ...(sign ? { sign } : {}) });
+      if (finished) pool.post(w, { key, gen, finished, houses, appearanceRevision: options.appearanceRevision, hostOpeningRevision: options.hostOpeningRevision, surveyedEnvelopeRevision: options.surveyedEnvelopeRevision, tiles: settings.tiles, tileMin: settings.tileMin }, [finished.buffer as ArrayBuffer]);
+      else pool.post(w, { key, gen, ...options, features: source, ...settings, ...(sign ? { sign, houses, neighbours } : {}) });
       return;
     }
     this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
@@ -2531,6 +2557,10 @@ export class ThreeBuildings {
     if (this.gens.get(key) !== gen || !source) { this.pump(); return; }
     const options = this.inflightOptions.get(key);
     if (!options || reply.appearanceRevision !== options.appearanceRevision || options.appearanceRevision !== this.appearanceRevision || reply.surveyedEnvelopeRevision !== options.surveyedEnvelopeRevision || options.surveyedEnvelopeRevision !== this.surveyedEnvelopeTransport.revision || reply.hostOpeningRevision !== options.hostOpeningRevision || options.hostOpeningRevision !== this.openingRevision(key, source)) { this.pump(); return; }
+    if (reply.neighbours) {
+      this.farFiles.set(key, new Set(reply.neighbours));
+      if (!this.farFileKnows(key, this.contextGroups.get(key) ?? [])) { this.unreadFile(key, worker); return; }
+    }
     this.inflight.delete(key);
     this.inflightOptions.delete(key);
     if (reply.tiles) plannedTiles.set(chunk, reply.tiles);

@@ -15,17 +15,23 @@ export const HOUSES_SOURCE_FILE = 'finished-houses.json';
 export interface HouseIndex { version: 1; source?: string; squares: Record<string, { sign: string; file: string }> }
 
 const SITES = new Set(['rideamsterdam.nl', 'www.rideamsterdam.nl', 'rideamsterdam.pages.dev']);
-/** `site` reads the live files, `1` too on the site and this checkout's own elsewhere; `record` signs every job, for the builder. Off without a word. */
-export function finishedHousesFlag(at: { search?: string; hostname?: string } = (globalThis as { location?: { search?: string; hostname?: string } }).location ?? {}): 'site' | 'local' | 'record' | null {
+export interface FinishedFlag { /** The live files, this checkout's own, or (`record`) none: every job is signed, for the builder. */ from: 'site' | 'local' | 'record'; /** Windows and door detail. */ near: boolean; /** The far shells. */ far: boolean }
+/** `finishedHouses=1` reads the detail, `far` the far shells, `all` both: the live files on the site, this checkout's own elsewhere
+ * (`site`, `sitefar`, `siteall`: the live ones there too). Off without a word. */
+export function finishedHousesFlag(at: { search?: string; hostname?: string } = (globalThis as { location?: { search?: string; hostname?: string } }).location ?? {}): FinishedFlag | null {
   const asked = /[?&]finishedHouses=(\w+)/.exec(at.search ?? '')?.[1];
-  if (asked === 'record' || asked === 'site') return asked;
-  return asked === '1' ? SITES.has(at.hostname ?? '') ? 'site' : 'local' : null;
+  if (asked === 'record') return { from: 'record', near: true, far: true };
+  const m = /^(?:(site)?(1|far|all)|site)$/.exec(asked ?? '');
+  return m ? { from: m[1] || asked === 'site' || SITES.has(at.hostname ?? '') ? 'site' : 'local', near: m[2] !== 'far', far: m[2] === 'far' || m[2] === 'all' } : null;
 }
 /** Where the files are for a page with its extract at `extract`. */
 export const housesAt = (extract: string, flag = finishedHousesFlag()): { root: string; own?: string } =>
-  flag === 'site' ? { root: HOUSES_HOST, own: `${extract}/${HOUSES_SOURCE_FILE}` } : { root: `${extract}/${FINISHED_HOUSES}` };
-/** Windows and door detail. Not the far shells: a file of 0.7 MB each, it held up everything else on a phone's connection. */
+  flag?.from === 'site' ? { root: HOUSES_HOST, own: `${extract}/${HOUSES_SOURCE_FILE}` } : { root: `${extract}/${FINISHED_HOUSES}` };
+/** Windows and door detail. */
 export const finishable = (key: string): boolean => /^(near|extras):/.test(key);
+/** A far shell: up to 2,500 houses and 0.9 MB, so few at a time (FAR_AT_ONCE), or they hold up everything else on a phone's connection. */
+export const isFarKey = (key: string): boolean => key.startsWith('coarse:');
+const FAR_AT_ONCE = 2;
 
 const mix = (h: number, v: number): number => Math.imul(h ^ v, 0x01000193) >>> 0;
 const text = (h: number, s: string): number => { for (let i = 0; i < s.length; i++) h = mix(h, s.charCodeAt(i)); return mix(h, 0x1f); };
@@ -35,6 +41,12 @@ function mark(building: object): readonly [number, number] {
   let m = marks.get(building);
   if (!m) { const s = JSON.stringify(building); marks.set(building, m = [text(0x811c9dc5, s), text(0x2f0b4c47, s)]); }
   return m;
+}
+/** Marks for the houses of a far shell, and whether they are all there by `deadline` (ms): a thousand new houses are 10 ms and more. */
+export function houseMarks(buildings: readonly object[], deadline = Infinity): number[] | null {
+  const out: number[] = [];
+  for (let i = 0; i < buildings.length; i++) { if ((i & 31) === 31 && performance.now() > deadline) return null; out.push(mark(buildings[i])[0]); }
+  return out;
 }
 export interface SignedJob { features: readonly object[]; contextFeatures?: readonly object[]; streets?: Float32Array; settings: readonly string[] }
 /** What a chunk is made from, in 14 letters: its buildings and neighbours with all that is known of them, the streets, the settings.
@@ -63,14 +75,30 @@ export class FinishedHouses {
     if (!this.index) { this.load(key); return this.index ? null : 'loading'; }
     const square = this.index[key];
     if (!square) { this.stats.noFile++; return null; }
+    const far = isFarKey(key);
     if (square.sign !== sign()) { this.stats.otherSign++; this.files.delete(key); return null; }
     const held = this.files.get(key);
     if (held === 'loading') return held;
     if (held === 'failed') { this.stats.failed++; this.files.delete(key); return null; }
     if (held) { this.files.delete(key); this.stats.used++; return held; }
     this.files.set(key, 'loading');
-    this.get(`${this.at.root}/${square.file}`).then(b => this.files.set(key, b), () => this.files.set(key, 'failed')).finally(() => this.came(key));
+    if (far) this.farLoading++;
+    this.get(`${this.at.root}/${square.file}`).then(b => this.files.set(key, b), () => this.files.set(key, 'failed')).finally(() => {
+      if (far) { this.farLoading--; const next = [...this.farWaiting]; this.farWaiting.clear(); for (const k of next) this.came(k); }
+      this.came(key);
+    });
     return 'loading';
+  }
+  private farLoading = 0;
+  private readonly farWaiting = new Set<string>();
+  /** There is a file, or the index is not read yet: worth preparing for. */
+  has(key: string): boolean { return !this.index || !!this.index[key]; }
+  /** A far shell's file is on its way, or waits for others to come first: `came` says when to ask. Cheap, so asked before anything else. */
+  waits(key: string): boolean {
+    if (!this.index?.[key]) return false;
+    const held = this.files.get(key);
+    if (held || this.farLoading < FAR_AT_ONCE) return held === 'loading';
+    this.farWaiting.add(key); return true;
   }
   /** The worker could not read this one's file: built from here on. */
   drop(key: string): void { this.stats.failed++; if (this.index) delete this.index[key]; }

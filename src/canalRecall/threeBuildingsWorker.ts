@@ -17,13 +17,14 @@ import { answerOverview, isOverviewRequest, type OverviewRequest } from './ownMa
 import { SpecTileTable, packChunkRecords } from './look/facadeSpecTiles.js';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { readChunk } from './finishedHouses/finishedChunk.js';
+import { isFar, onlyThese, readFar } from './finishedHouses/farChunk.js';
 import { maybeGunzip } from './ownGround/groundStore.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
 import { gcRoomAsked, keepGcRoom } from './engine/gcRoom.js';
 
 keepGcRoom(gcRoomAsked(self.location?.search ?? '')?.worker ?? 0);
 
-type Job = { /** A ready-made chunk (finishedHouses/), gzipped: read, not built. */ finished?: Uint8Array; surveyedEnvelopeData?: SurveyedBuildingEnvelope[]; surveyedEnvelopeRevision?: string; special?: 'kits' | 'boats'; boats?: Houseboat[]; /** A boat chunk's tier and the G3-G8 parts switch (the worker cannot read the page's query). */ boatOptions?: HouseboatGeometryOptions; layers: KitLayers; key: string; gen: number; look: BuildingLook; features: Feature[]; contextFeatures?: Feature[]; mode?: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms'; streets?: Float32Array; profiles?: StreetAppearanceProfile[]; appearanceRevision?: string; hostOpenings?: ChunkHostOpeningConfig[]; hostOpeningRevision?: string; shellRoofs?: boolean; /** Facade tiles per side and the smallest chunk worth cutting: the tiles' x/y partition is cut here (cellTiles.ts planTiles). */ tiles?: number; tileMin?: number; /** F1 (#380, `?shaderFacades=1`): a record-mode chunk; `specBase` the house-specs extract (absolute URL). */ facadeRecord?: { specBase: string }; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile. */ cellTile?: string };
+type Job = { /** A ready-made chunk (finishedHouses/), gzipped: read, not built. */ finished?: Uint8Array; /** A far shell's: the marks of the houses the page has (farChunk.ts). */ houses?: number[]; surveyedEnvelopeData?: SurveyedBuildingEnvelope[]; surveyedEnvelopeRevision?: string; special?: 'kits' | 'boats'; boats?: Houseboat[]; /** A boat chunk's tier and the G3-G8 parts switch (the worker cannot read the page's query). */ boatOptions?: HouseboatGeometryOptions; layers: KitLayers; key: string; gen: number; look: BuildingLook; features: Feature[]; contextFeatures?: Feature[]; mode?: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms'; streets?: Float32Array; profiles?: StreetAppearanceProfile[]; appearanceRevision?: string; hostOpenings?: ChunkHostOpeningConfig[]; hostOpeningRevision?: string; shellRoofs?: boolean; /** Facade tiles per side and the smallest chunk worth cutting: the tiles' x/y partition is cut here (cellTiles.ts planTiles). */ tiles?: number; tileMin?: number; /** F1 (#380, `?shaderFacades=1`): a record-mode chunk; `specBase` the house-specs extract (absolute URL). */ facadeRecord?: { specBase: string }; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile. */ cellTile?: string };
 
 // world-v1 (`?world=v1`): the streamer's cell reads (fetch, inflate, decode, decoded-cell cache) run here, off the
 // main thread, and come back as batches of styled features (world/worldCells.ts).
@@ -38,7 +39,12 @@ self.onmessage = (event: MessageEvent<Job | WorldRequest | ReliefRequest | Stand
   // The engine's overview geometry (ownMap/overviewPool.ts, #129: 184 ms of the own boot on the main thread).
   if (isOverviewRequest(event.data)) { void answerOverview(event.data, (reply, transfer) => (self as unknown as Worker).postMessage(reply, transfer)); return; }
   const job = event.data;
-  if (job.finished) { const t0 = performance.now(); void Promise.all([maybeGunzip(job.finished), MeshoptDecoder.ready]).then(([bytes]) => send(job, t0, readChunk(bytes, MeshoptDecoder), [])).catch(() => (self as unknown as Worker).postMessage({ key: job.key, gen: job.gen, unread: true })); return; }
+  if (job.finished) { const t0 = performance.now(); void Promise.all([maybeGunzip(job.finished), MeshoptDecoder.ready]).then(([bytes]) => {
+    if (!isFar(bytes)) { send(job, t0, readChunk(bytes, MeshoptDecoder), []); return; }
+    const { from, ...whole } = readFar(bytes), chunk = from && onlyThese(whole, from, job.houses ?? []);
+    if (!chunk) throw new Error('a house the file does not know');
+    send(job, t0, chunk, [], from.neighbours);
+  }).catch(() => (self as unknown as Worker).postMessage({ key: job.key, gen: job.gen, unread: true })); return; }
   // `?terraceRows=1` (terraceRows.ts): the page's flag rides on the job; absent, the worker's own default (off).
   if ((job as { terraceRows?: boolean }).terraceRows === true) (globalThis as { __canalRecallTerraceRows?: boolean }).__canalRecallTerraceRows = true;
   if ((job as { roofEdge?: boolean }).roofEdge === true) (globalThis as { __canalRecallRoofEdge?: boolean }).__canalRecallRoofEdge = true;
@@ -72,7 +78,7 @@ function answer(job: Job, t0: number, specFor?: (id: string) => FacadeSpecInput 
     : buildTransportedEnvelopeChunk(features,event.data);
   send(job, t0, chunk, boundParentIds);
 }
-function send(job: Job, t0: number, chunk: ReturnType<typeof buildTransportedEnvelopeChunk>['chunk'], boundParentIds: string[]): void {
+function send(job: Job, t0: number, chunk: ReturnType<typeof buildTransportedEnvelopeChunk>['chunk'], boundParentIds: string[], neighbours?: number[]): void {
   const { key, gen, appearanceRevision, hostOpeningRevision, surveyedEnvelopeRevision } = job, event = { data: job };
   // The partition reads x/y only, which the main thread's ground lift leaves alone (threeBuildingsBrowser.ts install).
   const n = event.data.tiles ?? 0;
@@ -82,5 +88,5 @@ function send(job: Job, t0: number, chunk: ReturnType<typeof buildTransportedEnv
   const record = rc ? { walls: rc.walls, recs: rc.recs, wallKinds: rc.wallKinds, records: packChunkRecords(rc.inputs) } : null;
   const sent = record ? { ...chunk, record } : chunk;
   const buffers = [chunk.positions, chunk.uvs, chunk.layers, chunk.tints, chunk.accents, chunk.indices, ...(chunk.thin ? [chunk.thin] : []), ...(record ? [record.walls, record.recs, record.wallKinds, record.records.bytes] : [])].map(a => a.buffer as ArrayBuffer);
-  (self as unknown as Worker).postMessage({ key, gen, appearanceRevision, hostOpeningRevision, surveyedEnvelopeRevision, boundParentIds, chunk: sent, ms: performance.now() - t0, tiles }, [...buffers, ...plannedTransferables(tiles?.plan)]);
+  (self as unknown as Worker).postMessage({ key, gen, appearanceRevision, hostOpeningRevision, surveyedEnvelopeRevision, boundParentIds, chunk: sent, ms: performance.now() - t0, tiles, neighbours }, [...buffers, ...plannedTransferables(tiles?.plan)]);
 }

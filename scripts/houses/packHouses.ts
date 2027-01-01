@@ -8,8 +8,9 @@ import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { POSITION_UNIT, UV_UNIT, packChunk, readChunk, type ChunkDecoder, type ChunkEncoder } from '../../src/canalRecall/finishedHouses/finishedChunk';
 import { FINISHED_HOUSES, type HouseIndex } from '../../src/canalRecall/finishedHouses/finishedHouses';
 import type { Chunk } from '../../src/canalRecall/threeBuildingMesh';
+import { onlyThese, packFar, readFar, type FarOrigin } from '../../src/canalRecall/finishedHouses/farChunk';
 
-export interface Recorded { key: string; sign: string; ms: number; rest: string; arrays: Record<string, [type: string, base64: string]> }
+export interface Recorded { /** A far shell's: the marks of its houses, their ids and the marks of the houses round it. */ houses?: number[]; ids?: string[]; neighbours?: number[]; key: string; sign: string; ms: number; rest: string; arrays: Record<string, [type: string, base64: string]> }
 const TYPES = { Float32Array, Uint8Array, Uint32Array };
 
 /** What `back` lost of `was`, or null: places within half a unit, all else equal. */
@@ -21,14 +22,25 @@ export function differs(was: Chunk, back: Chunk): string | null {
   return JSON.stringify(was.ranges) === JSON.stringify(back.ranges) ? null : 'ranges';
 }
 
+const packDetail = (chunk: Chunk): [Uint8Array | null, () => Chunk] => { const packed = packChunk(chunk, MeshoptEncoder as ChunkEncoder); return [packed, () => readChunk(packed!, MeshoptDecoder as ChunkDecoder)]; };
+function packShell(chunk: Chunk, { houses = [], ids = [], neighbours = [] }: Recorded): [Uint8Array | null, () => Chunk] {
+  // The little houses of an allotment garden are a part of their own, `allotment-garden:<the garden>` (allotmentHouses.ts).
+  const marks = new Map(ids.map((id, i) => [id, houses[i]])), drawn = [...new Set(chunk.ranges.map(r => r.id))].map(id => id.replace(/^allotment-garden:/, '')), unknown = drawn.find(id => !marks.has(id));
+  if (unknown) throw new Error(`${unknown} is drawn and not asked for`);
+  const from: FarOrigin = { houses: drawn.map(id => marks.get(id)!), bare: ids.filter(id => !drawn.includes(id)).map(id => marks.get(id)!), neighbours }, packed = packFar({ ...chunk, from });
+  return [packed, () => { const { from: back, ...rest } = readFar(packed!); return onlyThese(rest, back!, houses)!; }];
+}
+
 /** Writes the chunks as files in `out` and adds them to `squares`; what does not come back as it was is left out and named. */
 export async function packAll(out: string, recorded: readonly Recorded[], squares: HouseIndex['squares']): Promise<{ bytes: number; left: string[] }> {
   await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
   let bytes = 0; const left: string[] = [];
-  for (const { key, sign, rest, arrays } of recorded) {
+  for (const r of recorded) {
+    const { key, sign, rest, arrays } = r;
     const chunk = JSON.parse(rest) as Chunk & Record<string, unknown>;
     for (const [k, [type, b64]] of Object.entries(arrays)) { const b = Buffer.from(b64, 'base64'); chunk[k] = new TYPES[type as keyof typeof TYPES](b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); }
-    const packed = packChunk(chunk, MeshoptEncoder as ChunkEncoder), fault = packed ? differs(chunk, readChunk(packed, MeshoptDecoder as ChunkDecoder)) : 'an array the format does not know';
+    if (chunk.thin && chunk.thin.length !== chunk.vertexCount * 2) delete (chunk as Partial<Chunk>).thin; // allotments come after it was written: the game leaves it out as well
+    const [packed, read] = r.houses ? packShell(chunk, r) : packDetail(chunk), fault = packed ? differs(chunk, read()) : 'an array the format does not know';
     if (!packed || fault) { left.push(`${key} (${fault})`); continue; }
     const file = gzipSync(packed, { level: 9 }), name = `${createHash('sha1').update(file).digest('hex').slice(0, 12)}.bin`;
     fs.writeFileSync(path.join(out, name), file);

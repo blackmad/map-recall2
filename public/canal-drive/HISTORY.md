@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## The far city as light ready-made pieces for phones: a trial, off (2027-01-01)
+
+- The far shells (the plain houses beyond the detail, `coarse:` per map square and kilometre cell) are about 40 % of the phone's one building worker: 0.6 to 2.4 s each, some built two or three times because border houses arrive late. They were left out of the ready-made houses on 31 Dec for their size: 0.7 MB and more, which held everything else up.
+- `finishedHouses/farChunk.ts` writes them in under half of that: 407 KB for 1,252 houses against 872 in the detail's format and 480 in the computers' (`world/shellMesh.ts`, which also loses the order of the corners). Each number is "the same as so many corners back" or a small step, in streams of their own. Read in 7 to 22 ms in Node. Corners come back within 0.06 mm, all else as it was; the builder compares every file with what the worker made.
+- A shell is asked for before its last border houses are on the page, so it can't be compared as a whole like a detail chunk. The file names what it was made of; each house the page has must be one it knows, houses not there yet are left out, and a neighbour that arrives later changes nothing. A house that changed since refuses the file and the worker builds the shell.
+- Two files at a time, and the houses are marked 3 ms at a time.
+- `?finishedHouses=far` reads these, `1` the detail as before, `all` both. Nothing reads them otherwise. "Compare ready-made houses" on the phone test now rides with `all`.
+- The phone test's line, 25 s at 20 Mbit/s in the cloud, three rides a side in turn: worker 18.2 -> 13.0 s (20.5, 16.0, 18.1 against 12.3, 13.0, 13.6), of it far shells 4 to 8 -> 0.6 s. Near detail is ready as far ahead as before. With `all`, one ride: 7.8 s. Building shapes 4 to 17 MB more at their largest: more of the city is there.
+- One view from above on the phone with and without: no pixel differs by more than 4 of 255. Not ridden on a phone yet.
+- About 1,550 more files for the houses' own project (15,800 now, its limit is 20,000).
+
 ## Bridge decks and water come planned with the ready-made ground (2027-01-01)
 
 - The page plans the ground round the rider itself, to know how high everything stands. Ramps, tunnels and the edges of measured decks came from the finished ground files already; the decks of bridges only the map knows, and the water opened under bridges, did not. Measured with Safari's engine (Bun, in the cloud): those two were 85 % of what preparing a square kilometre throws away, and the only reason the page still read its streets, road survey and raw water.

@@ -4,11 +4,11 @@ import type { Recorded } from './packHouses';
 
 /** Before the game's own scripts. */
 export const record = () => {
-  const w = window as any, jobs: unknown[] = w.__jobs = [], signs = new Map<string, string>(), kept: Map<string, any> = w.__kept = new Map();
+  const w = window as any, jobs: unknown[] = w.__jobs = [], signs = new Map<string, { sign: string; houses?: number[]; neighbours?: number[]; ids?: string[] }>(), kept: Map<string, any> = w.__kept = new Map();
   const keep = (d: any) => {
     const arrays: any = {}, rest: any = {};
     for (const [k, v] of Object.entries<any>(d.chunk)) if (ArrayBuffer.isView(v)) arrays[k] = [v.constructor.name, new Uint8Array(v.buffer as ArrayBuffer, v.byteOffset, v.byteLength).slice()]; else rest[k] = v;
-    kept.set(d.key, { sign: signs.get(`${d.key}#${d.gen}`), ms: d.ms, rest: JSON.stringify(rest), arrays });
+    kept.set(d.key, { ...signs.get(`${d.key}#${d.gen}`), ms: d.ms, rest: JSON.stringify(rest), arrays });
   };
   w.Worker = class extends Worker {
     constructor(...a: any[]) {
@@ -19,7 +19,7 @@ export const record = () => {
         if (signs.has(`${d?.key}#${d?.gen}`) && d.chunk) keep(d);
       });
     }
-    postMessage(m: any, ...r: any[]) { if (m?.sign) signs.set(`${m.key}#${m.gen}`, m.sign); return (super.postMessage as any)(m, ...r); }
+    postMessage(m: any, ...r: any[]) { if (m?.sign) signs.set(`${m.key}#${m.gen}`, { sign: m.sign, houses: m.houses, neighbours: m.neighbours, ids: m.houses && m.features.map((f: any) => String(f.properties.id)) }); return (super.postMessage as any)(m, ...r); }
   };
 };
 
