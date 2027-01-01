@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Doors on 67 more buildings, and what is left without a photo (2027-01-01)
+
+- Fifth batch of the black doorways (David, 1 Jan: "finish?"). Every free model that still had a dark patch was held against a street photo: schools and hotels first, then the 133 with one to three patches. 67 models changed; `check:flat-doors` went from 1,403 patches on 235 models to 927 on 172.
+- The city's panorama API was down all day. Camera positions came from the map server (WFS `amsterdam:panorama_new`), the pictures from the image server, which both stayed up.
+- New look `field`: one raised panel, for a patch that is only part of a door leaf. Large glazed ground floors (Strawinskypad 100, the Conservatorium van Amsterdam) got panes instead of a black band.
+- American Hotel: its builder drew three black bars on black in each cellar window, and a stone course ran across them. The bars come from the dresser now and the course lies above the windows. Two windows were still missed on the curved front: a long, slightly turned wall beside them counted as detail on them. `exact: true` in `DRESSED_DOORS` measures that cell by cell. Only this model uses it: on for all, the check counts 97 more patches on 23 more models, which nobody has looked at yet.
+- Left as it was where dressing failed a check: Driekoningenstraat 1-17 and Singel 20-34 (openings), the tram depot in the Lekstraat (flicker), the Raadhuisstraat arcade (window stickers).
+- What is left: about 50 buildings of which no photo shows the door, 34 that wait for other open pull requests, and a dozen where the photo shows something else than the model (Het Schip has a dark band where there is brick and glass; the doors of Haarlemmermeerstation, DeLaMar, Oost-Indisch Huis and the tram depot need their own colour in the builder).
+
 ## Doors on 157 more buildings (2027-01-01)
 
 - Fourth batch of the black doorways (David, 25 Dec: "something loks wrong with this door", then "finish?" on 1 Jan). 157 models got leaves, glass or bars from `dressFlatDoors.ts`, each after a look at the street photo where one shows the door. `check:flat-doors` went from 2,689 patches on 382 models to 1,403 on 235.

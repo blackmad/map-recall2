@@ -30333,22 +30333,22 @@
         "depthMetres": 37.44434118270874,
         "depthCoverage": 1.246482729118134
       },
-      "triangles": 16951,
-      "bytes": 299296,
+      "triangles": 17378,
+      "bytes": 301896,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b00203babf9f1e2a",
+        "sourceHash": "0a948ce0be96302b",
         "buildVersion": 2,
-        "bytes": 79416,
-        "triangles": 3924,
-        "lod1SourceHash": "312baa0509ce015b"
+        "bytes": 81044,
+        "triangles": 3938,
+        "lod1SourceHash": "8fcf97b091b82cdc"
       },
       "lod2": {
-        "sourceHash": "b00203babf9f1e2a",
+        "sourceHash": "0a948ce0be96302b",
         "buildVersion": 6,
         "bytes": 11704,
         "triangles": 377,
-        "lod1SourceHash": "312baa0509ce015b"
+        "lod1SourceHash": "8fcf97b091b82cdc"
       }
     },
     "haparandaweg-902-950": {
@@ -35611,22 +35611,22 @@
         "depthMetres": 40.91740417480469,
         "depthCoverage": 1.3169425225234852
       },
-      "triangles": 17831,
-      "bytes": 269472,
+      "triangles": 17691,
+      "bytes": 266300,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "795aca31d471441b",
+        "sourceHash": "3f7f15a64cce0dc1",
         "buildVersion": 2,
-        "bytes": 87604,
-        "triangles": 4179,
-        "lod1SourceHash": "49b1b7e8600bb5ff"
+        "bytes": 84472,
+        "triangles": 4039,
+        "lod1SourceHash": "187b9917f4fb134d"
       },
       "lod2": {
-        "sourceHash": "795aca31d471441b",
+        "sourceHash": "3f7f15a64cce0dc1",
         "buildVersion": 6,
-        "bytes": 11676,
-        "triangles": 352,
-        "lod1SourceHash": "49b1b7e8600bb5ff"
+        "bytes": 11072,
+        "triangles": 344,
+        "lod1SourceHash": "187b9917f4fb134d"
       }
     },
     "christ-church-groenburgwal": {
@@ -38372,22 +38372,22 @@
         "depthMetres": 57.29435920715332,
         "depthCoverage": 1.0051641966167248
       },
-      "triangles": 38647,
-      "bytes": 435976,
+      "triangles": 38475,
+      "bytes": 433624,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "98b3c947f4630762",
+        "sourceHash": "2aeaad510588c91f",
         "buildVersion": 2,
-        "bytes": 223712,
-        "triangles": 12623,
-        "lod1SourceHash": "a825f27c5971a859"
+        "bytes": 223680,
+        "triangles": 12628,
+        "lod1SourceHash": "1a32afa8542c7d57"
       },
       "lod2": {
-        "sourceHash": "98b3c947f4630762",
+        "sourceHash": "2aeaad510588c91f",
         "buildVersion": 6,
-        "bytes": 21632,
-        "triangles": 920,
-        "lod1SourceHash": "a825f27c5971a859"
+        "bytes": 21700,
+        "triangles": 922,
+        "lod1SourceHash": "1a32afa8542c7d57"
       }
     },
     "hotel-de-l-europe": {
@@ -88000,22 +88000,22 @@
         "depthMetres": 130.65478897094727,
         "depthCoverage": 1.0027228624017441
       },
-      "triangles": 19467,
-      "bytes": 297956,
+      "triangles": 19317,
+      "bytes": 293624,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "7c002aed312852a4",
+        "sourceHash": "50d4d2d9ea322206",
         "buildVersion": 2,
-        "bytes": 102256,
-        "triangles": 4749,
-        "lod1SourceHash": "7324a52a76cdd3f5"
+        "bytes": 98152,
+        "triangles": 4599,
+        "lod1SourceHash": "40e264961212673f"
       },
       "lod2": {
-        "sourceHash": "7c002aed312852a4",
+        "sourceHash": "50d4d2d9ea322206",
         "buildVersion": 6,
-        "bytes": 14208,
-        "triangles": 480,
-        "lod1SourceHash": "7324a52a76cdd3f5"
+        "bytes": 14272,
+        "triangles": 482,
+        "lod1SourceHash": "40e264961212673f"
       }
     },
     "gerrit-rietveld-academie": {
@@ -131864,20 +131864,20 @@
         "depthMetres": 52.28260326385498,
         "depthCoverage": 1.0191540597242688
       },
-      "triangles": 13737,
-      "bytes": 209568,
+      "triangles": 13897,
+      "bytes": 212684,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "b8994619f5ab084c",
+        "sourceHash": "aeadbc837e223944",
         "buildVersion": 2,
-        "bytes": 49932,
-        "triangles": 2297
+        "bytes": 51480,
+        "triangles": 2324
       },
       "lod2": {
-        "sourceHash": "b8994619f5ab084c",
+        "sourceHash": "aeadbc837e223944",
         "buildVersion": 6,
-        "bytes": 8724,
-        "triangles": 273
+        "bytes": 8812,
+        "triangles": 277
       }
     },
     "pakhuis-afrika": {
@@ -132031,21 +132031,21 @@
         "depthMetres": 55.95208168029785,
         "depthCoverage": 1.0045257034164785
       },
-      "triangles": 35571,
-      "bytes": 475624,
+      "triangles": 35731,
+      "bytes": 478988,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "d72070248772d897",
+        "sourceHash": "851d95076ee47e27",
         "buildVersion": 3,
-        "bytes": 297908,
-        "triangles": 20296,
+        "bytes": 299168,
+        "triangles": 20303,
         "far": true
       },
       "lod2": {
-        "sourceHash": "d72070248772d897",
+        "sourceHash": "851d95076ee47e27",
         "buildVersion": 6,
-        "bytes": 18072,
-        "triangles": 710
+        "bytes": 18108,
+        "triangles": 714
       }
     },
     "rioolgemaal-zeeburgerdijk": {

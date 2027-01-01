@@ -10,12 +10,12 @@ import {panelRects} from './street-door-kit';
  * passage, cladding); `open` for one still to be looked at, which stays in the count of flat-doors-report.ts.
  */
 type Look = 'panels' | 'field' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave' | 'open';
-export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean; /** the part the builder's bare door leaves are in (`plainLeaves`): each is found on its own, whatever dark back or bars are round it */ leaf?: string; /** the part whose colour the panels follow, where a brick is called `bronze` or `green` */ tone?: string};
+export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean; /** a curved front: see flatDarkPatches */ exact?: boolean; /** the part the builder's bare door leaves are in (`plainLeaves`): each is found on its own, whatever dark back or bars are round it */ leaf?: string; /** the part whose colour the panels follow, where a brick is called `bronze` or `green` */ tone?: string};
 export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // ---- doors cut into plain walls (`<id>-wall-windows.json`), each beside its street photo (31 December 2026); the models' other doorways are still to be looked at ----
   // a flat steel door
   'afas-live': {doors: 'open', basements: 'open', as: [{at: [34.97, 61.22], look: 'leave'}]},
-  'american-hotel': {framed: true, slim: true, doors: 'window', basements: 'bars', as: [{at: [12.55, -17.94], look: 'glass'}]},
+  'american-hotel': {framed: true, exact: true, slim: true, doors: 'window', basements: 'bars', as: [{at: [12.55, -17.94], look: 'window'}]},
   // open stairs up to the front doors are dark; the double door on the Maasstraat has two leaves
   'baanders-roosevelt-maasstraat': {doors: 'window', basements: 'open', as: [{at: [-104.43, 73.64], look: 'leave'}, {at: [-95.15, 89.50], look: 'leave'}, {at: [-96.33, 47.03], look: 'leave'}, {at: [-80.19, 37.61], look: 'leave'}, {at: [-79.68, 37.31], look: 'leave'}, {at: [-63.52, 27.89], look: 'leave'}, {at: [-83.26, 90.07], look: 'panels', leaves: 2}]},
   // open stairs up to the front doors
@@ -64,8 +64,8 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'stuyt-hilligaert-noord': {doors: 'panels', basements: 'open', as: [{at: [15.03, -3.61], look: 'panels'}]},
   'stuyt-israelskade': {doors: 'panels', basements: 'open', as: [{at: [63.39, 9.99], look: 'panels', leaves: 2, high: 1.9}, {at: [16.6, 6.42], look: 'panels', leaves: 2}, {at: [53.52, 10.62], look: 'panels'}, {at: [14.54, 6.23], look: 'panels', leaves: 2}]},
   'tweede-atjehstraat-2': {doors: 'panels', basements: 'open', as: [{at: [11.4, 13.3], look: 'window'}, {at: [-32.38, -19.18], look: 'panels', leaves: 2}, {at: [-8.30, -28.74], look: 'slats'}, {at: [-11.93, -27.31], look: 'glass', leaves: 2}]},
-  'west-india-house': {doors: 'open', basements: 'open', as: [{at: [-7.90, -20.98], look: 'window', high: 2.4}, {at: [-0.74, 1.6], look: 'panels', leaves: 2}]},
-  'west-indisch-pakhuis': {doors: 'panels', basements: 'bars', as: [{at: [-21.44, -2.77], look: 'glass'}, {at: [-17.42, -5.44], look: 'field'}, {at: [-14.00, -7.73], look: 'field'}, {at: [-10.03, -10.37], look: 'field'}, {at: [2.47, -12.96], look: 'window'}, {at: [8.92, 7.8], look: 'panels', leaves: 2}]},
+  'west-india-house': {doors: 'open', basements: 'open', as: [{at: [-7.90, -20.98], look: 'glass', high: 2.4}, {at: [-0.74, 1.6], look: 'panels', leaves: 2}]},
+  'west-indisch-pakhuis': {doors: 'panels', basements: 'grille', as: [{at: [-21.44, -2.77], look: 'glass'}, {at: [-17.42, -5.44], look: 'field'}, {at: [-14.00, -7.73], look: 'field'}, {at: [-10.03, -10.37], look: 'field'}, {at: [2.47, -12.96], look: 'window'}, {at: [8.92, 7.8], look: 'panels', leaves: 2}]},
   'westerdok-748': {doors: 'open', basements: 'open', as: [{at: [22.4, 64.85], look: 'window'}, {at: [24.92, 65.33], look: 'window'}]},
   'willem-de-zwijgerkerk': {doors: 'open', basements: 'open', as: [{at: [6.53, -10.29], look: 'panels', high: 1.9}, {at: [-13.32, -7.54], look: 'panels'}, {at: [-16.14, -6.09], look: 'panels', leaves: 2}, {at: [-1, 23.71], look: 'panels', leaves: 2}]},
   'zaandammerplein-blok-a-oost': {doors: 'open', basements: 'open', as: [{at: [32.62, 0.71], look: 'panels'}]},
@@ -124,7 +124,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // panels of a door that has them already
   'muntplein-1': {doors: 'leave', basements: 'leave'},
   // the steel garage doors; the two entrances are glass
-  'spaarbank-singel-548': {doors: 'glass', basements: 'leave', as: [{at: [21.95, -14.28], look: 'window'}, {at: [-7.29, -14.76], look: 'window'}, {at: [-24.41, 26.64], look: 'panels'}]},
+  'spaarbank-singel-548': {framed: true, doors: 'glass', basements: 'leave', as: [{at: [21.95, -14.28], look: 'window'}, {at: [-7.29, -14.76], look: 'window'}, {at: [-24.41, 26.64], look: 'panels'}]},
   // two green plank doors
   'munttoren-amsterdam': {doors: 'panels', basements: 'leave'},
   // the cellar shop windows in pairs under an arch, and the glazed way in
@@ -650,6 +650,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'epen-bernard-kochstraat': {doors: 'panels', basements: 'field'},
   'epen-bertelmanplein-west': {doors: 'panels', basements: 'field'},
   'haparandaweg-952-1002': {doors: 'panels', basements: 'open', as: [{at: [-17.52, -15.32], look: 'window'}, {at: [10.49, -12.69], look: 'slats'}]},
+  'raadhuisstraat-38-50': {doors: 'open', basements: 'open', as: [{at: [-0.40, 8.17], look: 'leave'}, {at: [-9.60, 2.29], look: 'leave'}, {at: [7.86, 15.69], look: 'leave'}, {at: [12.69, 20.22], look: 'leave'}]},
   // ---- the models with one to three patches ----
   'amsterdam-dungeon': {doors: 'open', basements: 'open', as: [{at: [3.62, 14.62], look: 'slats'}]},
   'cinecenter': {framed: true, doors: 'open', basements: 'open', as: [{at: [-12.62, -3.01], look: 'window'}, {at: [-12.62, -9.01], look: 'leave'}]},
@@ -675,13 +676,12 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'nieuwen-amstel-maasstraat': {doors: 'open', basements: 'open', as: [{at: [-132.61, -21.84], look: 'panels'}, {at: [-151.55, -23.53], look: 'panels'}]},
   'nikolaas-myrakerk': {doors: 'open', basements: 'open', as: [{at: [10.48, -18.30], look: 'grille'}]},
   'olympisch-stadion': {doors: 'open', basements: 'open', as: [{at: [80.59, -21.55], look: 'leave'}]},
-  'pakhuis-afrika': {doors: 'open', basements: 'open', as: [{at: [15.94, -18.23], look: 'window'}]},
+  'pakhuis-afrika': {framed: true, doors: 'open', basements: 'open', as: [{at: [15.94, -18.23], look: 'window'}]},
   'panamalaan-10': {doors: 'open', basements: 'open', as: [{at: [-0.56, -43.38], look: 'panels', leaves: 3}, {at: [2.10, -34.74], look: 'leave'}, {at: [1.19, -42.22], look: 'leave'}]},
   'pathe-de-munt': {framed: true, doors: 'open', basements: 'open', as: [{at: [-8.32, 8.41], look: 'window'}, {at: [-8.45, 5.51], look: 'leave'}]},
   'peters-eosstraat': {doors: 'open', basements: 'open', as: [{at: [4.56, -46.03], look: 'leave'}, {at: [-8.84, -32.77], look: 'leave'}]},
   'peters-hesperiden': {doors: 'open', basements: 'open', as: [{at: [-17.90, 1.83], look: 'panels'}]},
   'sint-josephkerk': {doors: 'open', basements: 'open', as: [{at: [-22.97, 3.69], look: 'panels', leaves: 3}]},
-  'tramremise-lekstraat': {doors: 'open', basements: 'open', as: [{at: [-63.91, -6.64], look: 'panels', leaves: 4}]},
   'zunderdorp-church': {doors: 'open', basements: 'open', as: [{at: [6.58, 13.22], look: 'window'}]},
 };
 
@@ -816,7 +816,7 @@ export function dressFlatDoors(id: string, parts: readonly DressPart[], dress = 
     primitives: parts.map((p, material) => { const positions = p.g.getAttribute('position').array, n = positions.length / 3; return {positions, indices: p.g.index?.array ?? Uint32Array.from({length: n}, (_, i) => i), material}; }),
   };
   const darkest = parts.find(p => p.name === dress.tone)?.hex ?? parts.filter(p => p.slot === 'door' || /^(dark|bronze|green)$/.test(p.name))[0]?.hex ?? '#2c2e31';
-  let patches = flatDarkPatches(scene, true);
+  let patches = flatDarkPatches(scene, true, dress.exact);
   if (dress.leaf) {
     const bare = flatDarkPatches({...scene, primitives: scene.primitives.filter((_, i) => parts[i].name !== 'dark')}, true).filter(p => p.kind === 'door');
     patches = [...bare, ...patches.filter(p => !bare.some(q => Math.hypot(q.x - p.x, q.z - p.z) < 0.4))];

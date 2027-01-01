@@ -517,6 +517,7 @@ Free for Antigravity:
 
 - 58 large ordinary buildings and 11 block faces that the triage calls doorless: same method (`<id>-doors.json`), once their installers call `addPhotoDoors`.
 - 12 landmarks whose walls do not take the photographed door; their builders need the doorway (list in HISTORY).
+- Black doorways left after the fifth batch: 927 patches on 172 models (`npm run check:flat-doors`). 34 models wait for open pull requests, about 50 have no photo of the door, and these need their builder changed first: Het Schip, Haarlemmermeerstation, DeLaMar, Oost-Indisch Huis, tram depot Lekstraat, De Bijenkorf, Petruskerk, Oude Kerk, Waldorf Astoria, Mercatorplein south tower.
 
 ## Tunnels under tracks: what is left (P1, 2026-12-22) — HISTORY "Cuyperspassage"
 
