@@ -61,6 +61,13 @@
 - Nicolaas Maesstraat: 35 houses from 23 designs in `nicolaas-maes.ts`. 119364 and 113503 share one balcony: each design ends open at the party wall. The tops of 157775, 156566, 158546 and 162777 are behind leaves and follow the same house next door or an older photo.
 - Left out in the Nicolaas Maesstraat: 107142 (boarded up in the newest photo), 070627 (a container before it), 166032 134433 129710 107670 067174 131184 126879 (trees), 079951 086273 088937 (no photo) and the corner buildings.
 
+## The Vondelpark's Picasso, measured and traced (2027-01-01)
+
+- David: "I think the lines on it are wrong". They were a loose sketch, and the 4.4 m height was a guess from photos.
+- Outline, 25 lines and two eyes are traced from a long-lens, nearly square-on Commons photo (Figure decoupee (DSCF3006), CC BY 4.0), checked against two others. Seven city panoramas give the place (bearings meet within 0.2 m), the facing (154 degrees, was 140), the height (5.92 to 6.16 m, built at 6.05) and the width (4.4 m). Published heights disagree: Wikipedia 5.03 m, the Stadscuratorium "nearly 8 m", our own card "seven-metre", now "six-metre".
+- The back really has no lines (Commons, Figure decoupee in 2019 (2)), so it stays plain.
+- The dark stone in the concrete is 1,400 small chips of one triangle each, a little larger and far fewer than the real ones. The model went from 852 to about 4,250 triangles, and has 84 far away.
+
 ## The phone test lists every hitch (2027-01-01)
 
 - David rode "Compare pauses" on 1 Jan: "#2 says smooth but I still saw some hitches". Ride 2 had two stops of 0.12 and 0.14 s and some 26 frames one refresh late. The page said `Smooth` with up to three stops of 0.1 s and did not count shorter ones.

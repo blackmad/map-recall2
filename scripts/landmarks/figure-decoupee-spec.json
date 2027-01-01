@@ -7,34 +7,34 @@
   "spatialSuppression": false,
   "footprint": {
     "centre": [
-      4.86802,
-      52.35747
+      4.868025,
+      52.357456
     ],
-    "headingDegrees": 50,
-    "lengthMetres": 3.3,
+    "headingDegrees": 64,
+    "lengthMetres": 4.4,
     "widthMetres": 0.3
   },
   "surveyed": {
     "anchor": [
-      4.86802,
-      52.35747
+      4.868025,
+      52.357456
     ],
     "northOffsetDegrees": 0,
-    "source": "OSM node 538934266 \"Figure decoupee\" (Pablo Picasso, 1965); position and orientation from Gemeente Amsterdam panoramas (2020-2025); the facing (about 140 degrees, +-20), the 4.4 m height and the 0.25 m thickness are visual estimates; outline traced from the Wikimedia Commons photo Figure decoupee in 2019 (1) by Cees (CC BY-SA 4.0)"
+    "source": "OSM node 538934266 \"Figure decoupee\" (Pablo Picasso, 1965); place (bearings meet within 0.2 m), facing (154 degrees) and size (6.05 m tall, 4.4 m wide) measured on seven Gemeente Amsterdam panoramas (2017-2025); outline and lines traced from the Wikimedia Commons photo Figure decoupee (DSCF3006) by Trougnouf (Benoit Brummer) (CC BY 4.0); plain back and thickness from Figure decoupee in 2019 (2) and (3) by Cees"
   },
   "groundAltitudeMetres": 0,
   "facingOffsetDegrees": 0,
   "assetKind": "memorial",
   "materialOverrides": {
-    "concrete": "#c9c6bb",
+    "concrete": "#c4c6ca",
     "greyBrick": "#34332f"
   },
   "attribution": {
     "title": "Figure decoupee - original low-poly reconstruction",
     "author": "Map Recall; after the 1965 sculpture by Pablo Picasso and Carl Nesjar",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Figure_d%C3%A9coup%C3%A9e_in_2019_(1).jpg",
-    "licence": "CC BY 4.0 (outline traced from a CC BY-SA 4.0 photograph by Cees)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Figure_d%C3%A9coup%C3%A9e_(DSCF3006).jpg",
+    "licence": "CC BY 4.0 (outline and lines traced from a CC BY 4.0 photograph by Trougnouf (Benoit Brummer))",
     "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
-    "modifications": "Original texture-free extruded outline with engraved line strips, hand-traced from a CC BY-SA 4.0 Commons photo and Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or third-party meshes imported."
+    "modifications": "Original texture-free extruded outline with raised line strips, hand-traced from a CC BY 4.0 Commons photo and sized on Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or third-party meshes imported."
   }
 }

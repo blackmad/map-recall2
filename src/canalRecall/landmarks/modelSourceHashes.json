@@ -1,5 +1,5 @@
 {
-  "toolchain": "92b99888d48d391c479e42fbb14a8ed0f8aed4c9f70d1c56f501af5b3e77e6dc",
+  "toolchain": "7d3b5aa6882fcb64e3b553df2be6e6f7490f3b892bf78c1c8ac188c256b99b32",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "1456b395522ef8f6f59e02883b0dcb5a9763fe09055f7ff193c9a8fedd8e658e",
@@ -470,7 +470,7 @@
     "fatih-moskee": "7dc86f00812790214530ba0784c09d73d8c1f02886b93ca9e953820746e38350",
     "felix-meritis": "9a04cb7ed67fc9a0266df388d229dfcd28e7b7dff23c517e30c9134ecd4bc7fc",
     "ferdinand-bolstraat-93": "f09a0e73e6c929164bcf2b1a0444141fb87b8bdd80407b05692c51861a5122dd",
-    "figure-decoupee": "b7dcb905e2242028b51a55b6e02ad8ef6d113b82be1644a72cee27743cb845aa",
+    "figure-decoupee": "d94e9ddbc462a986074230dee7a4b769643d20960e35664df815aedfb14c2f8e",
     "fire-station-anton": "6b53757593494cfcf08aa0f5317d30ef1ff5c4b5743d635291341b2d8c1d9baa",
     "fire-station-dirk": "197e9ef40dc031a7a6a4cd26a93aada0d5549b1d6a76945297b774c3b8e9cbfa",
     "fire-station-driemond": "b8d98b2c7ae1a2075ad73f608aa23a68cfa4742b863b6d4b2c5bdf5d638696b8",
