@@ -1,0 +1,62 @@
+{
+ "pic": "2027-01-01-maes-gables-after",
+ "sha": "01f8d35140259f37",
+ "at": "52.35473,4.88057,208",
+ "photo": "2025, 4 m away",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "red-blank-block-behind (9-22 % from the left)",
+   "what": "no window or door; the photo does not show it",
+   "answer": "known: a generated building behind the street, not one of these houses"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "red-blank-block-behind (9-22 % from the left)",
+   "what": "blank flat brick box with no windows above the low annex",
+   "answer": "known: a generated building behind the street, not one of these houses"
+  },
+  {
+   "kind": "off centre",
+   "where": "tall-block-behind (18-33 % from the left)",
+   "what": "44 % of the front is wall left of the windows, 2 % right",
+   "answer": "known: a generated building behind the street, not one of these houses"
+  },
+  {
+   "kind": "off centre",
+   "where": "narrow-block-behind (33-36 % from the left)",
+   "what": "29 % of the front is wall left of the windows, 12 % right",
+   "answer": "known: a generated building behind the street, not one of these houses"
+  },
+  {
+   "kind": "blank wall",
+   "where": "side-wall-corner-house (36-53 % from the left)",
+   "what": "no window or door; photo: unseen",
+   "answer": "known: the end wall of the corner building in the photo has two small windows; generated end walls stay plain"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "side-wall-corner-house (36-53 % from the left)",
+   "what": "stray grey rectangle patch on the wall just above the low annex, about x 43%",
+   "answer": "known: the low office between the rows is not a house and was not changed here"
+  },
+  {
+   "kind": "wrong use",
+   "where": "low-annex-left (7-41 % from the left)",
+   "what": "game: none; photo: employment agency office (\"Pro_job\")",
+   "answer": "known: the low office between the rows is not a house and was not changed here"
+  },
+  {
+   "kind": "wrong use",
+   "where": "low-annex-right (41-53 % from the left)",
+   "what": "game: living room with painting and plants; photo: office (plaques and glass door)",
+   "answer": "known: the low office between the rows is not a house and was not changed here"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "ivy clump hanging on the blank side wall with no stem to the ground, x 50 y 31",
+   "answer": "known: wall plants are placed by the plant rules, not by these houses; was there before"
+  }
+ ]
+}

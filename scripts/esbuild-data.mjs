@@ -1,4 +1,5 @@
-// `esbuild` for the ride's bundles that carry large tables: the same bundle, with the tables as data (lib/json-as-data.mjs).
+// `esbuild` for the ride's bundles that carry large tables: the same bundle, with the tables as data (lib/json-as-data.mjs)
+// and very large functions in pieces (lib/split-large-functions.mjs).
 //
 //   node scripts/esbuild-data.mjs <entry> --outfile=<path> [--global-name=Name]
 //
@@ -8,6 +9,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { jsonAsDataWith } from './lib/json-as-data.mjs';
 import { leanCatalogue } from './lib/lean-catalogue.mjs';
+import { splitLarge } from './lib/split-large-functions.mjs';
 
 const [entry, ...flags] = process.argv.slice(2);
 const flag = name => flags.find(f => f.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -19,7 +21,7 @@ if (!entry || !outfile || unknown.length) {
 }
 const result = await build({
   entryPoints: [entry], outfile, globalName: flag('global-name'),
-  bundle: true, format: 'iife', minify: true, sourcemap: 'external', plugins: [jsonAsDataWith(leanCatalogue)], logLevel: 'info',
+  bundle: true, format: 'iife', minify: true, sourcemap: 'external', plugins: [jsonAsDataWith(leanCatalogue), splitLarge()], logLevel: 'info',
   write: false,
 });
 // Only write files whose bytes actually changed so rebuilding an up-to-date bundle does not bump its mtime inside the

@@ -24,6 +24,68 @@
     },
     {
       "date": "2027-01-01",
+      "title": "All round the Sarphatipark",
+      "text": "Twenty-nine houses round the Sarphatipark in De Pijp now follow their street photos. Look for the black house with pale stone balconies, the tall gable with a wooden glass bay beside it, and the fronts with a row of tile pictures under the top windows.",
+      "where": [
+        4.89781,
+        52.35384
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-sarphati-steps-before.jpg",
+          "alt": "The Sarphatipark from the saddle: plain brown houses with the same windows.",
+          "caption": "Keystones and steps — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-sarphati-steps-after.jpg",
+          "alt": "The same spot: brown brick houses with white keystones, an iron balcony on stone brackets and steps up to a pair of dark doors; beside it a narrow house striped with white stone.",
+          "caption": "Keystones and steps — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-sarphati-stone-before.jpg",
+          "alt": "A little further: plain brick fronts with large windows.",
+          "caption": "Stone balconies — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-sarphati-stone-after.jpg",
+          "alt": "The same spot: a black house with pale stone balconies and a white grille on its doors, beside a brown house with the same balconies, and steps up to every door.",
+          "caption": "Stone balconies — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The Nicolaas Maesstraat, house by house",
+      "text": "Thirty-five houses behind the Concertgebouw now follow their street photos: brick gables with long iron balconies, glass bays under white gables, and a yellow and a red house side by side across the street.",
+      "where": [
+        4.88057,
+        52.35473
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-maes-gables-before.jpg",
+          "alt": "The Nicolaas Maesstraat from the saddle: one plain brown wall with the same window everywhere.",
+          "caption": "Brick gables — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-maes-gables-after.jpg",
+          "alt": "The same spot: a row of narrow houses with brick gables, hoist beams and iron balconies on stone brackets, and round-arched wooden doors.",
+          "caption": "Brick gables — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-maes-bays-before.jpg",
+          "alt": "Further on: two flat brick fronts with black balconies.",
+          "caption": "Glass bays — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-maes-bays-after.jpg",
+          "alt": "The same spot: brick houses with cream stone bands, bays with white windows, a long iron balcony and pairs of red doors under stone arches.",
+          "caption": "Glass bays — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Michel de Klerk's rows on the Vrijheidslaan",
       "text": "Thirty-six more houses on the Vrijheidslaan now follow their street photos. Look for the pointed windows and curved balconies near the Victorieplein, the blue stair fronts across the road, and the long row where every balcony runs on into the next house and ends in a curve round a glass bay.",
       "where": [

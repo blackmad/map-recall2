@@ -30226,10 +30226,9 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
           windowAt(p, w * cx - 38, y + 6, 76, wh - 8, { ...v, shape: "rect", shutters: false });
         }
       } else layoutWindows(p, v, w, y, wh);
-      if (v.archetype === "c19") {
+      if (v.archetype === "c19" && v.entranceAssembly === "raised-pilaster") {
         p.fill("ink", p.stone);
-        ctx.fillRect(0, h - (v.entranceAssembly === "raised-pilaster" ? 12 : v.trimDensity === "restrained" && !v.head ? 4 : 12), w, v.entranceAssembly === "raised-pilaster" ? 12 : v.trimDensity === "restrained" && !v.head ? 4 : 12);
-        if (v.trimDensity !== "restrained" || v.head) ctx.fillRect(0, y + wh + 4, w, 7);
+        ctx.fillRect(0, h - 12, w, 12);
       }
       if (v.kind === "upperTall" && v.archetype === "canal") {
         p.fill("ink", "#2b2b2b");
