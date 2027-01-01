@@ -15,7 +15,7 @@ import source from './haarlemmerdijk-90-102-footprints.json';
  *  - 98-102: a wide brown front of six windows a floor under one deep cream cornice, a gate to the court with a carved stone over it;
  *  - 96: dark brick, three windows a floor under white-blocked arches, a hoist beam over the cornice;
  *  - 94: red brick of 1905 with three balconies one over another and a loft under a wide arch;
- *  - 92: slate-black brick under a white attic, the red awning of the bookshop;
+ *  - 92: slate-black brick under a white attic, the red awning of the bookshop, rolled up (recording_2025-07-03_06-23-16_00178);
  *  - 90: red brick of 1997 over a white floor of tall lights, a white floor set back on top.
  * Rear walls are inferred (no panorama reaches the courts).
  */
@@ -71,7 +71,7 @@ export function buildHaarlemmerdijk90102(_w: number, _d: number, b: BuildingTool
     longBand(t, F, z, F.len, 3.0, 3.2, 0.07, C.white); longBand(t, F, z, F.len, 5.36, 5.52, 0.2, C.hard); for (const s of [z + 0.12, 4.74, 6.62, 8.5]) slab(t, F.f, s, 3.2, 0.2, 2.16, 0.1, C.white, 0); for (const s of [6.72, F.len - 0.1]) slab(t, F.f, s, 0.02, 0.24, 2.98, 0.09, C.white, 0); slab(t, F.f, 7.16, 0.1, 0.66, 1.16, 0.05, C.white, 0); slab(t, F.f, 7.16, 0.7, 0.56, 0.5, 0.09, C.hard, 0);
     for (const s of [5.68, 7.68]) for (const [y0, y1] of [[6.66, 7.92], [9.1, 10.32]]) { slab(t, F.f, s, y1 + 0.02, 1.36, 0.14, 0.1, C.hard, 0); slab(t, F.f, s, y0 - 0.12, 1.36, 0.1, 0.12, C.hard, 0); } longBand(t, F, z, F.len, 11.26, 11.4, 0.12, C.iron);
     slab(t, F.f, 6.35, 11.38, 4.95, 1.35, 6, C.white, -7.2); for (let k = 0; k < 5; k++) slab(t, F.f, 4.65 + k * 0.85, 12.3, 0.6, 0.22, 0.06, C.dark, -1.2); slab(t, F.f, 6.35, 12.73, 5.0, 0.14, 6.6, C.hard, -7.3);
-    stripedAwningOn(t, F.f, {head: [[0.3, 0.12], [6.55, 0.12]], yHead: 2.62, drop: 0.72, proj: 1.05, stripe: 0.62, valance: 0.22, cheeks: true, colours: [C.awning, C.awning]}); for (const s of [2.9, 3.72, 5.0]) slab(t, F.f, s, 0.5, 0.09, 2.04, 0.09, C.white, 0); slab(t, F.f, 3.55, 0.04, 5.6, 0.48, 0.08, C.hard, 0);
+    stripedAwningOn(t, F.f, {head: [[0.3, 0.12], [6.55, 0.12]], yHead: 2.7, drop: 0.12, proj: 0.3, stripe: 0.62, valance: 0.2, cheeks: true, colours: [C.awning, C.awning]}); for (const s of [2.9, 3.72, 5.0]) slab(t, F.f, s, 0.5, 0.09, 2.04, 0.09, C.white, 0); slab(t, F.f, 3.55, 0.04, 5.6, 0.48, 0.08, C.hard, 0);
   });
 
   raiseRow(b, raw, q, rings, {

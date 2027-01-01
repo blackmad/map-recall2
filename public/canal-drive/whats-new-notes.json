@@ -3,6 +3,273 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "No more daylight under buildings",
+      "text": "About 120 hand-made buildings hung a little over a lower yard, quay or side street. Their walls now run down to the ground. The library on the Bijlmerplein and the hotel block of the Andreas Ensemble hung four to five metres up, and now stand on their own street.",
+      "where": [
+        4.95362,
+        52.31483
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-bijlmerplein-library-before.jpg",
+          "alt": "A yellow and grey block that floats metres above its square",
+          "caption": "Bijlmerplein — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.34,
+              0.3,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-bijlmerplein-library-after.jpg",
+          "alt": "The same block with its shop windows standing on the square",
+          "caption": "Bijlmerplein — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-andreas-ensemble-before.jpg",
+          "alt": "A hotel that floats above a slope, with the street behind it in view",
+          "caption": "Andreas Ensemble — Before",
+          "guard": {
+            "target": [
+              0.55,
+              0.36,
+              0.25,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-andreas-ensemble-after.jpg",
+          "alt": "The same hotel with its windows and garage door at street height",
+          "caption": "Andreas Ensemble — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Awnings hang above your head, and show the shop's name",
+      "text": "Three in four shop awnings hung so low that you would walk into them. Every awning on a live shop now leaves 2.2 metres clear, and is rolled up where the shop is too low for one. Thirty shop names that were hidden behind an awning now hang on its front edge.",
+      "where": [
+        4.883606,
+        52.368886
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-awning-runstraat-before.jpg",
+          "alt": "A flower shop whose deep green awning covers the top of its window and door",
+          "caption": "Runstraat — Before",
+          "guard": {
+            "target": [
+              0.36,
+              0.28,
+              0.35,
+              0.22
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-awning-runstraat-after.jpg",
+          "alt": "The same shop with a shallow awning above a whole window and door",
+          "caption": "Runstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-25-awning-clercqstraat-before.jpg",
+          "alt": "A shop name half cut off by a white awning",
+          "caption": "De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0.44,
+              0.3,
+              0.1,
+              0.08
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-25-awning-clercqstraat-after.jpg",
+          "alt": "The name FEST, whole, on the awning's front edge",
+          "caption": "De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "One purple building on the Willem de Zwijgerlaan",
+      "text": "The blue awning of the Himalaya supermarket seemed to stick out past its house. The house beside it was drawn wrong: it is all one purple brick building, now with its round bays, round tower, roof terraces and the shops beneath it.",
+      "where": [
+        4.86289,
+        52.37087
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-25-willem-de-zwijgerlaan-before.jpg",
+          "alt": "A red-brown block beside a narrow purple house with a blue awning",
+          "caption": "Willem de Zwijgerlaan — Before"
+        },
+        {
+          "src": "whats-new/2026-12-25-willem-de-zwijgerlaan-after.jpg",
+          "alt": "One wide purple brick building with round bays above blue and green shops",
+          "caption": "Willem de Zwijgerlaan — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "About 100 hand-built buildings stand at street height",
+      "text": "Many hand-built buildings stood too deep, with doors and shop windows half under the pavement, because they followed the lower yard behind them. Others stood too high. They now follow the street in front, and their walls run down to the yard.",
+      "where": [
+        4.895225,
+        52.348454
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-gulden-helst-height-before.jpg",
+          "alt": "A brick housing block with its green doors half buried in the pavement",
+          "caption": "Gulden Helst — Before",
+          "guard": {
+            "target": [
+              0,
+              0.05,
+              0.27,
+              0.52
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-gulden-helst-height-after.jpg",
+          "alt": "The same block with whole doors, and windows above a dark brick base",
+          "caption": "Gulden Helst — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Shop signs at their real height",
+      "text": "On some hand-built blocks the shop names hung too low, up to 1.2 metres, with a blank strip of wall above them. We compared them with street photos, and the shopfronts now reach up to where the boards really are: on the Spiegelgracht, the Maasstraat, the Oudezijds Achterburgwal, the Valkenburgerstraat and parts of the Kinkerstraat.",
+      "where": [
+        4.8872,
+        52.36245
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-spiegelgracht-sign-height-before.jpg",
+          "alt": "A gallery on the Spiegelgracht with its name under an empty dark band",
+          "caption": "Spiegelgracht — Before",
+          "guard": {
+            "target": [
+              0.33,
+              0.22,
+              0.34,
+              0.35
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-spiegelgracht-sign-height-after.jpg",
+          "alt": "The same gallery with a taller front and its name on the band",
+          "caption": "Spiegelgracht — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "One shop, one shopfront",
+      "text": "A shop that fills its building now has one front from end to end: one name board, one row of windows, one room behind the glass. Until now the front stopped partway and a second, mismatched set of windows filled the rest. That was so at about 3,600 shops across the city, and nearly 3,000 of them are now whole. Bestseller on the De Clercqstraat also has its real black awnings instead of a red one.",
+      "where": [
+        4.89196,
+        52.37196
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-bershka-one-front-before.jpg",
+          "alt": "Bershka with a white board that stops short, and a different dark shopfront beside it",
+          "caption": "Bershka, Kalverstraat — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.1,
+              0.55,
+              0.65
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bershka-one-front-after.jpg",
+          "alt": "Bershka with one board and one row of windows along the whole building",
+          "caption": "Bershka, Kalverstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-captain-candy-one-front-before.jpg",
+          "alt": "Captain Candy with its yellow board over half the building",
+          "caption": "Captain Candy, Kalverstraat — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.1,
+              0.65,
+              0.8
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-captain-candy-one-front-after.jpg",
+          "alt": "Captain Candy with its yellow board and windows over the whole building",
+          "caption": "Captain Candy, Kalverstraat — After"
+        },
+        {
+          "src": "whats-new/2026-12-22-bestseller-corner-before.jpg",
+          "alt": "Bestseller with a red awning and dark windows beside it at another height",
+          "caption": "Bestseller, De Clercqstraat — Before",
+          "guard": {
+            "target": [
+              0,
+              0.35,
+              0.9,
+              0.45
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-bestseller-corner-after.jpg",
+          "alt": "Bestseller with one light board and black awnings, round the corner too",
+          "caption": "Bestseller, De Clercqstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "HEMA's letters on the right beam",
+      "text": "The red letters of the HEMA on the Kinkerstraat stood on the brick of the balcony. They are now on the concrete beam under it, on both streets, as they are on the building.",
+      "where": [
+        4.86292,
+        52.36464
+      ],
+      "images": [
+        {
+          "src": "whats-new/2026-12-22-hema-beam-letters-before.jpg",
+          "alt": "Red HEMA letters on the brick of the balcony",
+          "caption": "HEMA, Jan Pieter Heijestraat — Before",
+          "guard": {
+            "target": [
+              0.05,
+              0.2,
+              0.85,
+              0.42
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2026-12-22-hema-beam-letters-after.jpg",
+          "alt": "Red HEMA letters on the concrete beam under the balcony",
+          "caption": "HEMA, Jan Pieter Heijestraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The canals have their real colours",
       "text": "Some 950 more old houses along the canals have the wall colour of their street photo, from the Egelantiersgracht to the Herengracht and the Wallen. One in five of them is black or very dark, and the game had drawn most of those brown.",
       "where": [
@@ -623,7 +890,10 @@
       "date": "2026-12-31",
       "title": "A calmer screen on a phone",
       "text": "A ride on a phone starts with your street, the map and two arrows. Settings, help and Report a problem are behind one new pause button. The story of the street's name comes once you ride, and one place is named at a time instead of up to six.",
-      "where": [4.884, 52.37405],
+      "where": [
+        4.884,
+        52.37405
+      ],
       "images": [
         {
           "src": "whats-new/2026-12-31-calm-phone-before.jpg",

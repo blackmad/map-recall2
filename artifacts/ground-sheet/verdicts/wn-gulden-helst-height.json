@@ -1,0 +1,18 @@
+{
+ "pair": "wn-gulden-helst-height",
+ "sheet": "wn-street-height",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "in 2 the door is full height and windows sit above a dark plinth as in the photo; in 1 the door and ground floor windows are sunk into the pavement",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "5f41f5cc3591d3a0b2c3966af05b66de3d00edf4",
+   "after": "19049b4b19fa1d3d7943793c685fcb20cd02d35e"
+  }
+ ],
+ "answer": "wn-street-height/answer.txt"
+}

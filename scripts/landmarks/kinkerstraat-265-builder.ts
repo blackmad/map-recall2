@@ -55,10 +55,10 @@ function bayUnitWins(c: number): Win[] {
 }
 
 /** Protruding geometry for one bay unit: curved brick parapet at floor 1, two curved cantilevered balconies at floors 2 & 3. */
-function bayUnitExtra(b: BuildingTools, F: FR, c: number) {
+function bayUnitExtra(b: BuildingTools, F: FR, c: number, firstSlabT = 0.22) {
   const w = 5.1, t0 = c - w / 2, slotD = 1.45, proj = 0.85;
   // Curved grey-brick first-floor balustrade projecting over the canopy
-  balcony(b, F, t0, w, slotD + proj, 4.05, {o0: -slotD, rLeft: 1.5, rRight: 1.5, slabT: 0.22, railH: 0.9, slab: C.conc, parapet: C.brick});
+  balcony(b, F, t0, w, slotD + proj, 4.05, {o0: -slotD, rLeft: 1.5, rRight: 1.5, slabT: firstSlabT, railH: 0.9, slab: C.conc, parapet: C.brick});
   // Two curved cantilevered concrete balconies with dark bar railings
   for (const y of [7.35, 10.15]) {
     balcony(b, F, t0, w, slotD + proj, y, {o0: -slotD, rLeft: 1.5, rRight: 1.5, slabT: 0.22, railH: 0.98, slab: C.conc, rail: C.dark});
@@ -75,15 +75,19 @@ function bayUnitExtra(b: BuildingTools, F: FR, c: number) {
  *  - Kinkerstraat is an open arcade: the BAG outline steps back 3.5 m at both ends and at each party wall, and in the photos
  *    the shopfronts stand that far behind brick piers and round blue-grey columns, the pavement running in under the block.
  *  - A concrete beam runs over it, bellying out under each curved first-floor balustrade; HEMA's red letters stand on that
- *    belly at the corner unit, and again over its windows on the Jan Pieter Heijestraat, which are flush with the wall.
+ *    belly's concrete face at the corner unit. On the Jan Pieter Heijestraat the windows are flush with the wall, the belly is
+ *    a thin slab at the beam's top, and the letters stand on the flat beam under it (panorama 30 June 2025).
  */
-const SETBACK = 3.5, BEAM: [number, number] = [3.5, 3.95], BELLY = {w: 5.5, out: 0.95};
-/** HEMA's letters, on the brick of the balustrade just over the beam's belly. */
-const hemaLetters = (setbackM = 0): RetailBayOpts['signs'] => ({main: {...beamLetters(3.98, 4.6, 0.93, setbackM, '#848680').main!, each: true}});
+const SETBACK = 3.5, BEAM: [number, number] = [3.5, 4.06], KINKER_BEAM_TOP = 4.36, BELLY = {w: 5.5, out: 0.95}, THIN_BELLY_Y0 = 3.98;
+/** Measured against the columns' height on the panorama of 30 June 2025: on the Kinkerstraat the beam is 0.86 m high and HEMA's
+ *  capitals 0.4 m, low on it (the slot's height is the lettering's line, its capitals are 0.72 of that). */
+const KINKER_LETTERS: [number, number] = [3.55, 4.11];
+/** HEMA's letters, on the concrete `outM` off the wall: never on the brick over it (David 2026-12-22, "wrong place"). */
+const hemaLetters = ([y0, y1]: [number, number], outM: number, setbackM = 0): RetailBayOpts['signs'] => ({main: {...beamLetters(y0, y1, outM, setbackM, '#a1a09f').main!, each: true}});
 /** The concrete beam from s0 to s1 with a belly under each balustrade. */
-function shopBeam(b: BuildingTools, F: FR, s0: number, s1: number, centres: number[]) {
-  band(b, F, s0, s1, BEAM[0], BEAM[1], 0.12, C.conc);
-  for (const c of centres) curvedBeam(b, F, c - BELLY.w / 2, BELLY.w, BELLY.out, BEAM[0] - 0.01, BEAM[1] + 0.01, C.conc, {rLeft: 1.6, rRight: 1.6});
+function shopBeam(b: BuildingTools, F: FR, s0: number, s1: number, centres: number[], bellyY0 = BEAM[0] - 0.01, top = BEAM[1]) {
+  band(b, F, s0, s1, BEAM[0], top, 0.12, C.conc);
+  for (const c of centres) curvedBeam(b, F, c - BELLY.w / 2, BELLY.w, BELLY.out, bellyY0, top + 0.01, C.conc, {rLeft: 1.6, rRight: 1.6});
 }
 
 // ---- w01-339: Kinkerstraat front (98.32 m, 6 bay units) ------------------------------------------------------------
@@ -95,7 +99,7 @@ const W01: Front = {
   tag: 'w01-339', a: [42.07, -33.95], b: [-49.66, 1.44], n: [-0.3599, -0.933],
   segs: [{s: [0, 98.32], bands: [[99, C.brick]], wins: [...W01_CENTRES.flatMap(bayUnitWins), ...W01_MOUTHS.map(([p, q]) => arcadeMouth(p, q))]}],
   extra: (b, F) => {
-    shopBeam(b, F, 0.2, 98.3, W01_CENTRES);
+    shopBeam(b, F, 0.2, 98.3, W01_CENTRES, undefined, KINKER_BEAM_TOP);
     for (const c of W01_CENTRES) bayUnitExtra(b, F, c);
     const front = drawArcade(b, F, {
       s: [0.25, 98.3], setbackM: SETBACK, pierDepthM: 0.9,
@@ -110,7 +114,7 @@ const W01: Front = {
     faceRetailBay(b, front, t(0.6), t(57.0), y, {front: 'w01-339', setbackM: SETBACK});
     for (const s of [58.75, 61.55, 64.35]) opening(b, front, t(s), 0.7, 2.5, 2.6, {depth: 0.15, cols: 2, rows: 4, frame: C.dark, edge: 0.08});
     faceRetailBay(b, front, t(66.2), t(81.6), y, {front: 'w01-339', setbackM: SETBACK, signs: {}});
-    faceRetailBay(b, front, t(82.3), t(97.9), y, {front: 'w01-339', setbackM: SETBACK, signs: hemaLetters(SETBACK)});
+    faceRetailBay(b, front, t(82.3), t(97.9), y, {front: 'w01-339', setbackM: SETBACK, signs: hemaLetters(KINKER_LETTERS, BELLY.out + 0.02, SETBACK)});
     flushFaces(b);
   },
 };
@@ -131,14 +135,15 @@ const W02_BAYS = [4.75, 10.3, 15.9, 21.55, 27.2, 32.85];
 const W02_WINS: Win[] = [
   ...grid([1.4, 36.8, 39.6], 1.55, UPPER_YS, PUNCH),
   ...W02_CENTRES.flatMap(bayUnitWins),
-  ...W02_BAYS.map(s => retailBay(s, 5.0, [0.1, 3.45], W02_CENTRES.includes(s) ? {signs: hemaLetters()} : {signs: {}})),
+  ...W02_BAYS.map(s => retailBay(s, 5.0, [0.1, 3.45], W02_CENTRES.includes(s) ? {signs: hemaLetters([BEAM[0], THIN_BELLY_Y0 - 0.02], 0.14)} : {signs: {}})),
 ];
 const W02: Front = {
   tag: 'w02-249', a: [-51.67, 5.88], b: [-36.96, 44.37], n: [-0.9341, 0.357],
   segs: [{s: [0, 41.21], bands: [[99, C.brick]], wins: W02_WINS}],
   extra: (b, F) => {
-    shopBeam(b, F, 2.2, 35.5, W02_CENTRES);
-    for (const c of W02_CENTRES) bayUnitExtra(b, F, c);
+    shopBeam(b, F, 2.2, 35.5, W02_CENTRES, THIN_BELLY_Y0);
+    // the balustrade's own slab stays inside the thin belly, clear of the letters under it
+    for (const c of W02_CENTRES) bayUnitExtra(b, F, c, 0.06);
   },
 };
 

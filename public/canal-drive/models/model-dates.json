@@ -7717,13 +7717,13 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-115-121.lod1": {
-      "updatedAt": "2026-12-26T04:36:42.577Z",
-      "version": "8f2e5d22f6aa4c9c",
+      "updatedAt": "2027-01-01T15:51:29.319Z",
+      "version": "07d602f9ec5b9988",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-115-121.lod2": {
-      "updatedAt": "2026-12-26T04:36:42.577Z",
-      "version": "5881db9342aa615f",
+      "updatedAt": "2027-01-01T15:51:30.607Z",
+      "version": "0092b826bce7637d",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-120-122": {
@@ -7982,13 +7982,13 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-22-30.lod1": {
-      "updatedAt": "2026-12-26T04:36:42.593Z",
-      "version": "6fe8ac1f8f068b33",
+      "updatedAt": "2027-01-01T15:51:29.131Z",
+      "version": "8ec0816ff5c5d7a2",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-22-30.lod2": {
-      "updatedAt": "2026-12-26T04:36:42.593Z",
-      "version": "4e4f27c86283ec53",
+      "updatedAt": "2027-01-01T15:51:30.059Z",
+      "version": "e9402d4c56d767bd",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-32-36": {
@@ -8152,13 +8152,13 @@
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-90-102": {
-      "updatedAt": "2027-01-01T11:46:02.865Z",
-      "version": "1a76008f29092e6d",
+      "updatedAt": "2027-01-01T16:52:39.262Z",
+      "version": "e1ec9a4ead89dde9",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-90-102.lod1": {
-      "updatedAt": "2026-12-26T04:36:42.601Z",
-      "version": "d404783641972908",
+      "updatedAt": "2027-01-01T11:16:31.891Z",
+      "version": "dcaf0e49c39c79d8",
       "dateSource": "asset-update"
     },
     "haarlemmerdijk-90-102.lod2": {
@@ -12452,18 +12452,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-1-29": {
-      "updatedAt": "2026-12-25T19:50:27.825Z",
-      "version": "fe0d71fc4c3e76da",
+      "updatedAt": "2027-01-01T12:08:43.219Z",
+      "version": "5a68eabe14013f3b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-1-29.lod1": {
-      "updatedAt": "2026-12-25T20:30:59.053Z",
-      "version": "8eb3517e6cc89006",
+      "updatedAt": "2027-01-01T16:51:36.226Z",
+      "version": "9f8fe3c3d11f28c5",
       "dateSource": "asset-update"
     },
     "kinkerstraat-1-29.lod2": {
-      "updatedAt": "2026-12-25T20:30:59.053Z",
-      "version": "820e7df3c3facd94",
+      "updatedAt": "2027-01-01T11:16:36.515Z",
+      "version": "978020273a366ef0",
       "dateSource": "asset-update"
     },
     "kinkerstraat-109": {
@@ -12567,18 +12567,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-186-202": {
-      "updatedAt": "2026-12-22T15:03:28.065Z",
-      "version": "d7b0c54c00dd264f",
+      "updatedAt": "2026-12-25T11:03:09.888Z",
+      "version": "3bee62e7f6a70d16",
       "dateSource": "asset-update"
     },
     "kinkerstraat-186-202.lod1": {
-      "updatedAt": "2026-12-22T15:04:06.065Z",
-      "version": "d1c2e54d1bff72da",
+      "updatedAt": "2026-12-25T11:00:17.368Z",
+      "version": "c3a69b727ad05e4b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-186-202.lod2": {
-      "updatedAt": "2026-12-22T15:04:14.165Z",
-      "version": "9e461d797b00db1e",
+      "updatedAt": "2026-12-25T11:00:17.368Z",
+      "version": "415eb0ad74951356",
       "dateSource": "asset-update"
     },
     "kinkerstraat-2-30": {
@@ -12597,18 +12597,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-206-242": {
-      "updatedAt": "2026-12-26T12:23:19.934Z",
-      "version": "439fb45442e40540",
+      "updatedAt": "2027-01-01T11:11:41.671Z",
+      "version": "24772c85c65d4d0d",
       "dateSource": "asset-update"
     },
     "kinkerstraat-206-242.lod1": {
-      "updatedAt": "2026-12-26T12:24:27.662Z",
-      "version": "539a1232220bd94f",
+      "updatedAt": "2027-01-01T11:16:31.539Z",
+      "version": "6a738bc59a2a89a1",
       "dateSource": "asset-update"
     },
     "kinkerstraat-206-242.lod2": {
-      "updatedAt": "2026-12-26T12:24:43.480Z",
-      "version": "15fdbf0f8df5d070",
+      "updatedAt": "2027-01-01T11:16:37.343Z",
+      "version": "80d26276d648de38",
       "dateSource": "asset-update"
     },
     "kinkerstraat-227": {
@@ -12642,33 +12642,33 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-265": {
-      "updatedAt": "2026-12-25T17:55:35.152Z",
-      "version": "6eb6a4165904a77c",
+      "updatedAt": "2027-01-01T11:12:05.835Z",
+      "version": "2620d4c70c08b0bc",
       "dateSource": "asset-update"
     },
     "kinkerstraat-265.lod1": {
-      "updatedAt": "2026-12-25T17:57:31.684Z",
-      "version": "e8b6db467954c995",
+      "updatedAt": "2027-01-01T11:16:31.019Z",
+      "version": "04e70aec1b2683c7",
       "dateSource": "asset-update"
     },
     "kinkerstraat-265.lod2": {
-      "updatedAt": "2026-12-25T17:59:22.032Z",
-      "version": "18013f303648a79b",
+      "updatedAt": "2027-01-01T11:16:35.503Z",
+      "version": "c29021644dc5575e",
       "dateSource": "asset-update"
     },
     "kinkerstraat-288-332": {
-      "updatedAt": "2026-12-26T12:23:54.034Z",
-      "version": "434ae28267e06a80",
+      "updatedAt": "2027-01-01T11:12:27.251Z",
+      "version": "20eaeb5d16179a0c",
       "dateSource": "asset-update"
     },
     "kinkerstraat-288-332.lod1": {
-      "updatedAt": "2026-12-26T12:24:27.545Z",
-      "version": "273d68c8a81f7d2f",
+      "updatedAt": "2027-01-01T11:16:31.159Z",
+      "version": "06ad26c0adf54d76",
       "dateSource": "asset-update"
     },
     "kinkerstraat-288-332.lod2": {
-      "updatedAt": "2026-12-26T12:24:42.876Z",
-      "version": "ed45aeba3e6c3bbc",
+      "updatedAt": "2027-01-01T11:16:36.007Z",
+      "version": "554e8219f6729d16",
       "dateSource": "asset-update"
     },
     "kinkerstraat-31-49": {
@@ -12832,18 +12832,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-86-110": {
-      "updatedAt": "2026-12-25T17:55:38.188Z",
-      "version": "49e06afa08d95b8a",
+      "updatedAt": "2027-01-01T11:12:52.327Z",
+      "version": "d5abd34d28630331",
       "dateSource": "asset-update"
     },
     "kinkerstraat-86-110.lod1": {
-      "updatedAt": "2026-12-25T17:57:34.084Z",
-      "version": "e45e6b2d9642e1bb",
+      "updatedAt": "2027-01-01T11:16:31.411Z",
+      "version": "59422f144058fa5d",
       "dateSource": "asset-update"
     },
     "kinkerstraat-86-110.lod2": {
-      "updatedAt": "2026-12-25T17:59:33.928Z",
-      "version": "c25863471840c6d5",
+      "updatedAt": "2027-01-01T11:16:36.887Z",
+      "version": "45731879b4a6a902",
       "dateSource": "asset-update"
     },
     "kinkerstraat-89": {
@@ -14197,63 +14197,63 @@
       "dateSource": "asset-update"
     },
     "loogman-amstelkade": {
-      "updatedAt": "2026-12-23T06:47:35.034Z",
-      "version": "4e630c8b38d8770e",
+      "updatedAt": "2027-01-01T11:17:03.859Z",
+      "version": "205368f8e5ded048",
       "dateSource": "asset-update"
     },
     "loogman-amstelkade.lod1": {
-      "updatedAt": "2026-12-23T06:53:59.802Z",
-      "version": "09fb94e50c76590a",
+      "updatedAt": "2027-01-01T11:18:14.591Z",
+      "version": "4f81f2a9997be652",
       "dateSource": "asset-update"
     },
     "loogman-amstelkade.lod2": {
-      "updatedAt": "2026-12-23T06:54:47.790Z",
-      "version": "f510004192011bfe",
+      "updatedAt": "2027-01-01T11:18:16.267Z",
+      "version": "1c7409789ee0dbb1",
       "dateSource": "asset-update"
     },
     "loogman-churchill-laan": {
-      "updatedAt": "2026-12-09T15:00:34.524Z",
-      "version": "6fe038df40d5aaa4",
+      "updatedAt": "2027-01-01T11:17:48.651Z",
+      "version": "19cc34a039c24275",
       "dateSource": "asset-update"
     },
     "loogman-churchill-laan.lod1": {
-      "updatedAt": "2026-12-09T15:01:28.712Z",
-      "version": "65435454db296874",
+      "updatedAt": "2027-01-01T11:18:14.899Z",
+      "version": "eaa5c16c352b7645",
       "dateSource": "asset-update"
     },
     "loogman-churchill-laan.lod2": {
-      "updatedAt": "2026-12-09T15:01:30.120Z",
-      "version": "fbbf6f171d397bec",
+      "updatedAt": "2027-01-01T11:18:17.515Z",
+      "version": "f652b22e80561c15",
       "dateSource": "asset-update"
     },
     "loogman-maasstraat": {
       "updatedAt": "2027-01-01T12:01:57.693Z",
-      "version": "6113701aeb1c5581",
+      "version": "99755d1a3cd09de8",
       "dateSource": "asset-update"
     },
     "loogman-maasstraat.lod1": {
-      "updatedAt": "2026-12-18T00:42:00.161Z",
-      "version": "e0e44e67ba2347c8",
+      "updatedAt": "2027-01-01T11:29:05.311Z",
+      "version": "78d1a817bff1b5ee",
       "dateSource": "asset-update"
     },
     "loogman-maasstraat.lod2": {
-      "updatedAt": "2026-12-18T00:42:08.705Z",
-      "version": "c8261d80ecd4d1b7",
+      "updatedAt": "2027-01-01T11:29:06.795Z",
+      "version": "ccd561bed3e7c649",
       "dateSource": "asset-update"
     },
     "loogman-slingerbeekstraat": {
-      "updatedAt": "2026-12-26T12:26:06.975Z",
-      "version": "1988b39537431050",
+      "updatedAt": "2027-01-01T11:18:09.311Z",
+      "version": "349e9b15147120cc",
       "dateSource": "asset-update"
     },
     "loogman-slingerbeekstraat.lod1": {
-      "updatedAt": "2026-12-09T15:01:28.687Z",
-      "version": "d1e94705f62a7d60",
+      "updatedAt": "2027-01-01T11:18:14.771Z",
+      "version": "8b9e98c05b0820cd",
       "dateSource": "asset-update"
     },
     "loogman-slingerbeekstraat.lod2": {
-      "updatedAt": "2026-12-09T15:01:29.758Z",
-      "version": "fd1f7e48a644e125",
+      "updatedAt": "2027-01-01T11:18:16.911Z",
+      "version": "7edd270222e72843",
       "dateSource": "asset-update"
     },
     "looiersgracht-70": {
@@ -18792,18 +18792,18 @@
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82": {
-      "updatedAt": "2027-01-01T11:43:22.909Z",
-      "version": "ca14be02ad92428f",
+      "updatedAt": "2027-01-01T16:52:35.554Z",
+      "version": "6c00aad10debd506",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod1": {
-      "updatedAt": "2026-12-25T14:43:31.177Z",
-      "version": "5f1dc9f107003682",
+      "updatedAt": "2027-01-01T11:16:30.827Z",
+      "version": "fa1cd3759186acc9",
       "dateSource": "asset-update"
     },
     "oudezijds-achterburgwal-74-82.lod2": {
-      "updatedAt": "2026-12-25T14:43:31.177Z",
-      "version": "adac881049f217de",
+      "updatedAt": "2027-01-01T11:16:34.807Z",
+      "version": "ef5d8ab1cbdfdca0",
       "dateSource": "asset-update"
     },
     "oudezijds-voorburgwal-181": {
@@ -20437,13 +20437,13 @@
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-120-129": {
-      "updatedAt": "2026-12-26T04:13:18.327Z",
-      "version": "09209a31102c4992",
+      "updatedAt": "2027-01-01T11:14:03.467Z",
+      "version": "8815c10a0b310c5e",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-120-129.lod1": {
-      "updatedAt": "2026-12-26T04:36:42.753Z",
-      "version": "ed7df4f0f20de4af",
+      "updatedAt": "2027-01-01T11:16:31.747Z",
+      "version": "d1c16d828d8d7c76",
       "dateSource": "asset-update"
     },
     "prins-hendrikkade-120-129.lod2": {
@@ -24417,18 +24417,18 @@
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20": {
-      "updatedAt": "2026-12-26T12:23:50.877Z",
-      "version": "7ca4c2ae13c6d76f",
+      "updatedAt": "2027-01-01T11:14:28.195Z",
+      "version": "39ea18a360cc670d",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod1": {
-      "updatedAt": "2026-12-26T12:24:27.296Z",
-      "version": "37fd5faa999044f2",
+      "updatedAt": "2027-01-01T11:16:30.551Z",
+      "version": "22ca024d48628c0d",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod2": {
-      "updatedAt": "2026-12-26T12:24:40.964Z",
-      "version": "dce458eb70986995",
+      "updatedAt": "2027-01-01T11:16:33.227Z",
+      "version": "68ea1c2d0033425c",
       "dateSource": "asset-update"
     },
     "spiegelhof": {
@@ -26372,13 +26372,13 @@
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11": {
-      "updatedAt": "2027-01-01T11:56:04.949Z",
-      "version": "4e68a1c89566ae88",
+      "updatedAt": "2027-01-01T16:52:49.306Z",
+      "version": "b437e3fc21ccfa32",
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11.lod1": {
-      "updatedAt": "2026-12-26T04:36:42.853Z",
-      "version": "2392630d0c437c42",
+      "updatedAt": "2027-01-01T11:16:32.279Z",
+      "version": "a65bb39ca51734c9",
       "dateSource": "asset-update"
     },
     "vijzelgracht-1-11.lod2": {
@@ -27847,18 +27847,18 @@
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-17": {
-      "updatedAt": "2026-12-23T00:47:57.176Z",
-      "version": "e524f1f4f94d8e12",
+      "updatedAt": "2026-12-25T12:57:51.017Z",
+      "version": "4d3cb48029ffc0e9",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-17.lod1": {
-      "updatedAt": "2026-12-23T00:48:09.728Z",
-      "version": "7a41d71373399a3a",
+      "updatedAt": "2026-12-25T13:03:40.149Z",
+      "version": "a3a4761ef67debff",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-17.lod2": {
-      "updatedAt": "2026-12-23T00:48:10.304Z",
-      "version": "16bb634664bac3a6",
+      "updatedAt": "2026-12-25T13:03:41.197Z",
+      "version": "eca9bad0a1a79390",
       "dateSource": "asset-update"
     },
     "willem-de-zwijgerlaan-350": {

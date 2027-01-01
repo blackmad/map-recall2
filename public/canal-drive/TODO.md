@@ -332,11 +332,12 @@ Free for Antigravity:
    - Artificial-turf pitches are drawn as asphalt or pale paving: most of the 1.23 km2 drawn paved where the spring photo shows green (52.311755,4.964185; 52.318702,4.891356).
    - Park paths have their own material now (3,748 pieces). Left: about 1,450 pieces along streets where the register says asphalt or gravel; they stay grey on purpose
      (`surfaceLayer`, "why isn't the grey continuous?"). Small tile circles where gravel paths meet have no register row (Vondelpark 52.3602,4.8717).
-   **P1, buildings that stand too deep:** 103 models still have over 30 % of their walls more than 30 cm under the street, and one height does not fit them (Het Veem, note 707193ab):
-   the model needs a sloping or stepped foot. `npm run check:model-bases` lists them.
+   **P1, buildings that stand too deep:** a model follows its street now (HISTORY 2026-12-25, `streetBase.ts`). 126 fronts are still wrong at their street
+   (`scripts/own-ground/stage-model-bases.known.json`, may only shrink): most need a stepped floor. Models with under 6 samples at a street (The Curve, Hilton, IJdock housing) are not judged.
+   Ground faults found on the way: Ceramiquelaan 437, Kadijksplein 17-18, Sint Jacob, Wiborgeiland 76, Bercylaan, Mauritskade 61 (ground lane has the list).
    **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
    from a water polygon that stops at the bridge's face.
-   **P1, buildings with daylight under a wall** (`npm run check:hovering-models`, 203 models, not one a monument): re-measure with `-- --update` once PR 687 gives walls over a yard or quay a longer foot, then look at the rest.
+   **P2, buildings with daylight under a wall** (`npm run check:hovering-models`, 7 models left): the yard side of Haarlemmerstraat 165 (1.2 m) first; the others are 0.1 to 0.4 m.
    **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
    **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
    cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis
@@ -564,12 +565,6 @@ Free for Antigravity:
 - Remaining in cell `-4_0`: way `168588073` under the A10 viaduct still needs clearance.
 
 
-## Hand-built models in the ground: what is left (updated 2026-12-20)
-
-- 105 models of 908 still have over 30 % of their walls more than 0.3 m under the drawn ground (83 moved; more than the 78 of 2026-12-20 because 234 more are measured; `stage-model-bases.ts` lists why each is left).
-- Models without a catalogue footprint are measured on their own outline since 2026-12-22 (234 of them, 15 lifted). The 22 of those still low are the ones where one lift for
-  the whole building leaves another side hanging (mondriaan-tower, rembrandt-tower, the-movies, koivistokade-24, madame-tussauds): they need a floor per street side, as Het Veem has.
-- Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
 ## Paving still under a bridge's grey top (updated 2026-12-20)
 
 - 504 m² at 110 spots citywide (`npm run check:deck-tops -- --city`, down from 827 m² / 179 spots after #537; pinned 6-spot `npm run check:deck-tops` down from 10 m² / 5 spots to 1 m² / 0 spots). Previously flagged locations `BRU2373` (4.87032,52.38743), `OSM7039534` (4.99913,52.35117), `BRU0147` (4.89680,52.38136), `BRU0245` (4.94577,52.34431), and `BRU2013` (4.96699,52.35513) are all now 0.0 m².
@@ -802,10 +797,16 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"
 
-- **33 live name boards behind an awning the model draws** (`npm run check:shop-signs`, `canopy` in `scripts/shop-signs/known.json`): De Clercqstraat 8, six Overtoom rows 13,
-  Ferdinand Bolstraat 4, 8 on six other models. Put the name on the awning's front edge, or above it.
+- **Names behind a flat canopy (2026-12-25)**: `nameOnAwning.ts` moved 30 names to an awning's front edge. 14 still have a board that a canopy half covers (`npm run check:shop-signs`, `canopy` in `scripts/shop-signs/known.json`): Overtoom 460-474, Admiraal de Ruijterweg 57-63, Loogman Maasstraat, Stadhouderskade 105-114 and four more.
+- **Low awnings on models**: `scripts/awnings/census.known.json` lists 103 low or overhanging sheets, most of them arches, boats and roofs; look through the real awnings beside a photo.
 - **Cornelis Schuytstraat 8-10**: the brasserie's one red awning is drawn 0.25 m lower on no. 8 than on no. 10 (`npm run check:row-steps -- --list`, the one step left; lower `scripts/row-levels/steps.json` when it is fixed).
 - **Jan Evertsenstraat 52-56**: the stair window on the row's end wall and the french windows on the quay side are not drawn.
+- **662 shop buildings still show painted shop windows beside a front** (`node --import tsx scripts/sign-line/census.ts --list`): a second business is registered on that wall but has no front of its own. Give it one from `shop-templates.json` units, then lower `scripts/sign-line/max.json`.
+- **Bestseller, De Clercqstraat 46**: the stair-house door beside the shop is not drawn (the home-doors lane covers such doors).
+- **HEMA, Kinkerstraat 265**: the photo's lowest curved balcony has a tall brick front and a rail reaching out over the columns (the game shows a nearly flat wall); on the Jan Pieter Heijestraat side the letters are still 0.33 m tall, the balcony's slab leaves no more room.
+- **Shop signs in the street rows (block faces)**: all 92 other custom models with low store bays were laid over 131 panoramas of 2024-2025 (22 Dec). Most boards are within 0.3 m. Clearly low (0.4-1.2 m): Jan Pieter Heijestraat 97-107 (Weleda, Ekoplaza), 94-106 (My Corner, Makelaar Bert), 123-131 (Aldisco), Dapperstraat side of `swinden-383-581` (Dapper Post, Nura's, Goudexpert, Cosme, Losyana), Utrechtsestraat 4-18 (Pita Queen, Burgermeester), Leidsestraat 2-24 (12, Sophe's Kitchen), Nieuwendijk 161-179 (Cavani), Damrak 21-27 (the supermarket). The board alone cannot move up: the face draws its whole ground storey that much too low, so a board at its real height covers the first-floor windows (tried and dropped). Needs the storey heights in those faces' intents read again and the faces reinstalled. Anadolu (`staalk-orteliusstraat-west-noord`) wants its name on the white fascia over its bay (a `signs` slot), not under it.
+- **Kinkerstraat 168-184**: the boards on the canopy hang about 0.3 m lower than on the photos (3.6 m against 3.9 m); the canopy itself would have to go up.
+- **Kinkerstraat names that differ from the 2025 photos** (nos. 142, 144-150, 176, 182, 208 and others) are listed in the project file `sign-bays/kinkerstraat-signs-read-from-photos.json`; check each against newer listings first.
 - House doors baked into a row model keep the row's level, so on the high side (Jan Evertsenstraat 33, 41, 43-45) their foot is up to 0.4 m under the pavement.
 
 ## Leafy trees: what is left (P2, 2026-12-22) — HISTORY "Leafy trees, one model per kind"
