@@ -5,7 +5,7 @@
   "display": {
     "buildingsModelled": "2,200+",
     "landmarkModels": "1,800+",
-    "kitBuildings": "13,000+",
+    "kitBuildings": "14,000+",
     "buildings3d": "340,000+",
     "placesToVisit": "430+",
     "factsToDiscover": "14,000+",
@@ -36,8 +36,8 @@
       ]
     },
     "kitBuildings": {
-      "count": 13852,
-      "note": "Buildings drawn from a reusable building-type kit (507 kit designs placed on their real footprints, mostly Nieuw-West).",
+      "count": 14117,
+      "note": "Buildings drawn from a reusable building-type kit (639 kit designs placed on their real footprints, mostly Nieuw-West).",
       "sources": [
         "public/canal-drive/building-types/instances.json"
       ]

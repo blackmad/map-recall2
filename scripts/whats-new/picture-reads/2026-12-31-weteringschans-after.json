@@ -1,0 +1,36 @@
+{
+ "pic": "2026-12-31-weteringschans-after",
+ "sha": "df6ce12c50285e96",
+ "at": "52.35944,4.89470,215",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "brownBlankWall (86-91 % from the left)",
+   "what": "no window or door; photo: unreadable",
+   "answer": "not a fault: the side wall of no. 179502 above its lower neighbour; the photo shows that wall blank too"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "brownBlankWall (86-91 % from the left)",
+   "what": "long black beam with a hook sticks out along the top of the blank side wall",
+   "answer": "not a fault: the hoist beam over the dormer, seen from the side"
+  },
+  {
+   "kind": "off centre",
+   "where": "brownArched (91-96 % from the left)",
+   "what": "32 % of the front is wall left of the windows, 4 % right; the photo has them centred",
+   "answer": "not a fault: the front runs out of the picture, and its windows are where the photo has them"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": {
+    "what": "black rectangular blocks beside the vertical HOTEL sign, look broken or floating",
+    "x": 98,
+    "y": 29
+   },
+   "answer": "known: the hotel's own sign, not touched here"
+  }
+ ]
+}

@@ -16,6 +16,12 @@
 - The canvas has no depth buffer of its own while the game smooths its own edges: Safari counts it as new memory every frame. In two trial rides each way, new-memory clean-ups fell from 92 to 97 to about 78.
 - Four phone pictures are the same to the pixel.
 
+## 173 houses on 34 designs, from Zuid to Noord (2026-12-31)
+
+- The second round of David's "filling out" the city took the groups that repeat (the photo comparison of 27 December, `next-groups.json` in the project's `twins/` folder), most seen first: Parnassusweg 25, Vrijheidslaan 21, Churchill-laan 9, Olympiaweg 6,
+  Willem de Zwijgerlaan 15, Nieuwendammerdijk 26, Adelaarsweg 9; then the Agatha Dekenstraat and the corner of the Schimmelstraat 14, Valentijnkade 16, Olympiaplein 6, Olympiaweg 4 and seven smaller groups. 5 houses to a design, against 1.4 on the Vondelstraat and the Weteringschans the same day.
+- The designs are in `rows-1920-1939.ts` and `rows-1875-1934.ts` in `scripts/twins/designs/`. Look at designs in the game before the pull request: a foot drawn in a paint colour shows as plaster there, so brick feet use a brick colour. `House.bay` takes the colour below its first window (`apron`): these bays are brick, not boarded.
+- The dike houses stand up to 2.5 m above the ground their area is measured on, so the dike is three areas in `rows.ts`: a longer one passed the limit in `buildingTypes.test.ts`.
 ## Ready before they are needed: bikes, signs, plants (2026-12-31)
 
 - **Parked bikes** stopped every first ride for 66 to 81 ms in the iPhone simulator, 4 s in. Their one material has a shader for each kind of mesh, and `SharedFrame.compileAsync` looked only at the one drawn last. It now waits for all of a material's shaders, for everything that is added to the picture.
@@ -38,6 +44,14 @@
 - iPhone simulator, 25 s rides, three a side, taking turns: 11 to 13 full clean-ups against 45 to 57, frames over 33 ms 15 to 20 against 44 to 47. Pauses over 50 ms are not clearly fewer (3 to 7 against 1 to 8): they have other causes.
 - `phone-test` has "Compare pauses": the same ride with the old and the new way, each twice.
 
+## The Weteringschans and the Vondelstraat, 92 old houses (2026-12-31)
+
+- David, 31 December: go on "filling out" the city, the plain-looking buildings riders pass most first. `npm run check:building-coverage -- --rides` ranks them: 22,609 of 133,613 buildings had evidence of their own, 46.1 % of what riders see.
+  These two streets were high on the list and hold 92 houses without a shop; together they are 0.55 % of what riders see.
+- One line per design read off its street photo (`scripts/twins/designs/weteringschans.ts`, `vondelstraat.ts`), 66 designs: these streets repeat little. New shared parts in `scripts/twins/town-house.ts`: a hoist that breaks through the
+  cornice (`through`), a wide roof edge over a gable (`overhang`), lights over a door (`shrine`), scrolled dormers, lids and rings over windows, smooth plaster walls (`SMOOTH`: white brick showed as bricks).
+- `scripts/twins/line-sheet.ts` lays any design beside its photo at one scale; `design:123456m` shows a sister house, mirrored.
+- Seen in the game and changed: red and orange brick read from sunny photos came out too bright, so those designs take a browner colour. Flat stones and brick rings are single faces now, which keeps the widest front under 4,500 triangles.
 ## Hitches: three causes gone (2026-12-31)
 
 David, after two iPhone tests of ready-made houses: "still felt hitches". Eight rides had 46 pauses of 0.1 s or more, 22 with houses built on the phone and 24 with ready-made ones, and the longest was in a different piece of work nearly every time.
