@@ -1,0 +1,14 @@
+{
+ "pic": "2027-01-01-vrijheid-long-after",
+ "sha": "47f426b1006594bf",
+ "at": "52.34698,4.90891,32",
+ "photo": "2025, 4 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "middle-wall-paired-windows (36-72 % from the left)",
+   "what": "25 % of the front is wall left of the windows, 1 % right; the photo has them centred",
+   "answer": "not a fault: this stretch is part of one long wall over two houses; the windows stand where the front-on photos of both have them"
+  }
+ ]
+}

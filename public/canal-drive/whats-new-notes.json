@@ -3,6 +3,99 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Michel de Klerk's rows on the Vrijheidslaan",
+      "text": "Thirty-six more houses on the Vrijheidslaan now follow their street photos. Look for the pointed windows and curved balconies near the Victorieplein, the blue stair fronts across the road, and the long row where every balcony runs on into the next house and ends in a curve round a glass bay.",
+      "where": [
+        4.90736,
+        52.34676
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-vrijheid-curves-before.jpg",
+          "alt": "The Vrijheidslaan from the saddle: plain brick blocks with rows of the same windows.",
+          "caption": "Pointed windows — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-vrijheid-curves-after.jpg",
+          "alt": "The same spot: pointed white windows like the bow of a boat, curved balconies of dark brick and pairs of green doors.",
+          "caption": "Pointed windows — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-vrijheid-long-before.jpg",
+          "alt": "The next block: a plain wall with the same window everywhere.",
+          "caption": "The long row — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-vrijheid-long-after.jpg",
+          "alt": "The same spot: long brick balconies with white undersides run from house to house and curve around round glass bays.",
+          "caption": "The long row — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The long rows of the Churchill-laan",
+      "text": "Seventy-nine more houses along the Churchill-laan now follow their street photos. Look for the round glass lanterns over the stair porches, the corner towers with their long brick balcony, orange tiled roofs, white shutters and the yellow brick rows at the east end.",
+      "where": [
+        4.89068,
+        52.34735
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-churchill-lantern-before.jpg",
+          "alt": "The Churchill-laan from the saddle: a flat brick front with rows of the same windows.",
+          "caption": "Under the lantern — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-churchill-lantern-after.jpg",
+          "alt": "The same spot: two brick towers, a round glass lantern with a green hood above an arched stair porch, and wooden doors beside corner windows.",
+          "caption": "Under the lantern — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-churchill-towers-before.jpg",
+          "alt": "Further on along the avenue: flat brick blocks behind a tree.",
+          "caption": "Across the avenue — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-churchill-towers-after.jpg",
+          "alt": "The same spot: red brick houses with glass corner towers, one long brick balcony, red doors and a white eave.",
+          "caption": "Across the avenue — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The rest of the Cornelis Anthoniszstraat",
+      "text": "Forty-five more houses in De Pijp now follow their street photos, so nearly the whole street looks like itself. The four corner buildings are right on both their street sides, and you can spot open stair porches, blind arches, striped brick and a house with a stepped gable.",
+      "where": [
+        4.88453,
+        52.35366
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-cornelis-corner-before.jpg",
+          "alt": "A crossing in the Cornelis Anthoniszstraat from the saddle: a plain brick corner building with parked bikes before it.",
+          "caption": "A corner halfway the street — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-corner-after.jpg",
+          "alt": "The same spot: the corner building has a white ground storey with green boards round the corner, a blind brick corner above and French balconies.",
+          "caption": "A corner halfway the street — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-porch-before.jpg",
+          "alt": "Further on in the same street: plain brick houses.",
+          "caption": "Beside the crossing — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-porch-after.jpg",
+          "alt": "The same spot: two open stair porches with stone steps and dark doors, balconies above them, white bands and arches, and a white corner shop.",
+          "caption": "Beside the crossing — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The Cornelis Anthoniszstraat, house by house",
       "text": "Twenty-four houses in De Pijp now look like themselves: white glass bays with a balcony on top, a black painted front, a white one with red arches, stepped gables, old shop fronts and the big coach doors. Hoist beams stick out over the street again. Each was drawn from its own street photo.",
       "where": [

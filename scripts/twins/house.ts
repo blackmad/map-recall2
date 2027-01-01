@@ -29,14 +29,16 @@ export interface Design {
   grounds: Record<string, (h: House) => void>;
 }
 /** One house that takes a design. */
-export interface Twin {pand: string; no?: string; ground?: string; mirror?: boolean; /** another wall colour on this house */ tint?: string}
+export interface Twin {/** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** another wall colour on this house */ tint?: string}
 
 export class House {
   readonly p: Pen;
   readonly k: Look = {wall: WALL, arch: ARCH, frame: FRAME, sash: FRAME, sill: SILL, iron: IRON, trim: WHITE, roof: SLATE, glass: 'glass'};
-  private readonly holes: Pt[][] = [];
+  readonly holes: Pt[][] = [];
   /** the wall from the pavement up, in strips of one material: [top, colour] */
   zones: [number, Col][] = [];
+  /** where a porch runs on into the house next door */
+  shared: {x: number; y0: number; y1: number; depth: number}[] = [];
   constructor(b: BuildingTools, readonly l: number, readonly r: number, readonly e: number) { this.p = new Pen(b, {a: [0, 0], b: [1, 0]}); }
   get W() { return this.r - this.l; }
   /** Windows of one size at these middles. */
@@ -76,13 +78,13 @@ export class House {
     p.box(t0, t1, foot - 0.14, foot, -0.24, 0.12, SILL);
   }
   /** A dark recess with a stair up to a door. */
-  porch(t0: number, t1: number, foot: number, top: number, floor: number, o: {arch?: boolean; col?: Col; leaf?: Col} = {}) {
+  porch(t0: number, t1: number, foot: number, top: number, floor: number, o: {arch?: boolean; col?: Col; leaf?: Col; /** the stone of its stairs */ step?: Col; half?: boolean} = {}) {
     const {p} = this, w = t1 - t0, t = (t0 + t1) / 2, B = 1.5, ring: Pt[] = o.arch ? [[t0, foot], [t1, foot], ...archPoints(t, w, top - w / 2 + 0.02, top).reverse()] : rect(t0, t1, foot, top);
-    this.holes.push(ring);
+    this.holes.push(ring); if (o.half) this.share(ring, B);
     this.cheeks(ring, 0.2, B, o.col ?? WALL);
     p.face(rect(t0, t1, floor, top), [], -B, o.leaf ?? LEAF); p.face(rect(t0 + 0.1, t1 - 0.1, floor + 2.15, Math.min(top - 0.1, floor + 2.7)), [], -B + 0.02, 'glass');
     const n = Math.max(1, Math.round((floor - foot) / 0.19));
-    for (let i = 0; i < n; i++) p.box(t0, t1, foot, foot + (floor - foot) * (i + 1) / n, -B, 0.05 - (B - 0.3) * i / n, SILL);
+    for (let i = 0; i < n; i++) p.box(t0, t1, foot, foot + (floor - foot) * (i + 1) / n, -B, 0.05 - (B - 0.3) * i / n, o.step ?? SILL);
   }
   /** A shop window or any other pane in a timber front: `cols` lights under a row of upper lights from `bar` up. */
   pane(t0: number, t1: number, y0: number, y1: number, o: {cols?: number; bar?: number; tops?: number; frame?: Col; arch?: number} = {}) {
@@ -130,12 +132,14 @@ export class House {
     strip(y, o.top, o.wall ?? boards); cap(o.top, true, FLAT); cap(o.foot, false, boards);
   }
   /** An opening's sides, facing into it (building types draw one side of a triangle only). */
-  private cheeks(ring: Pt[], from: number, to: number, c: Col) {
+  private cheeks(ring: Pt[], from: number, to: number, c: Col, /** heights where the opening runs on into the next strip of wall */ cut?: number[]) {
     const turn = ring.reduce((v, q, i) => { const n = ring[(i + 1) % ring.length]; return v + q[0] * n[1] - n[0] * q[1]; }, 0) > 0;
-    ring.forEach((u, i) => { const v = ring[(i + 1) % ring.length], [q, n] = turn ? [v, u] : [u, v]; if (Math.hypot(q[0] - n[0], q[1] - n[1]) > 1e-3) this.p.quad([q[0], q[1], -from], [q[0], q[1], -to], [n[0], n[1], -to], [n[0], n[1], -from], c); });
+    ring.forEach((u, i) => { const v = ring[(i + 1) % ring.length], [q, n] = turn ? [v, u] : [u, v]; if (Math.hypot(q[0] - n[0], q[1] - n[1]) > 1e-3 && !this.shared.some(w => Math.abs(q[0] - w.x) < 0.02 && Math.abs(n[0] - w.x) < 0.02) && !(cut && [q, n].every(w => cut.includes(w[1])))) this.p.quad([q[0], q[1], -from], [q[0], q[1], -to], [n[0], n[1], -to], [n[0], n[1], -from], c); });
   }
+  /** Half a porch: the house next door has the other half, so the party wall is open there. */
+  private share(ring: Pt[], depth: number) { const right = ring.some(q => q[0] > this.r - 0.02), e = right ? this.r : this.l, ys = ring.filter(q => Math.abs(q[0] - e) < 0.02).map(q => q[1]); this.shared.push({x: e, y0: Math.min(...ys), y1: Math.max(...ys), depth}); }
   /** A deep hole with a back wall, such as an open balcony. */
-  recess(ring: Pt[], depth: number, c: Col) { this.holes.push(ring); this.cheeks(ring, 0.2, depth, c); this.p.face(ring, [], -depth, c); }
+  recess(ring: Pt[], depth: number, c: Col, half = false) { this.holes.push(ring); if (half) this.share(ring, depth); this.cheeks(ring, 0.2, depth, c); this.p.face(ring, [], -depth, c); }
   /** Something the design cuts and fills itself. */
   hole(ring: Pt[]) { this.holes.push(ring); }
   box(t0: number, t1: number, y0: number, y1: number, out: number, c: Col = WHITE, from = 0) { this.p.box(t0, t1, y0, y1, from, out, c); }
@@ -174,9 +178,9 @@ export class House {
     for (const [top, c] of [...this.zones, [this.e, WALL] as [number, Col]]) {
       if (top - y < 0.01) continue;
       // an opening may run through two strips (a porch from the pavement up): each strip gets its own part of it
-      const mine = this.holes.filter(h => Math.max(...h.map(q => q[1])) > y + 0.01 && Math.min(...h.map(q => q[1])) < top - 0.01).map(h => h.map(([t, v]): Pt => [t, Math.max(y + 0.001, Math.min(top - 0.001, v))]));
+      const mine = this.holes.filter(h => Math.max(...h.map(q => q[1])) > y + 0.01 && Math.min(...h.map(q => q[1])) < top - 0.01).map(h => h.map(([t, v]): Pt => [t, Math.max(y + 0.0004, Math.min(top - 0.0004, v))]));
       this.p.face(rect(this.l, this.r, y, top), mine, 0, c);
-      for (const h of mine) this.cheeks(h, 0, 0.24, c);
+      for (const h of mine) this.cheeks(h, 0, 0.24, c, [y + 0.0004, top - 0.0004]);
       y = top;
     }
   }
@@ -185,7 +189,7 @@ export class House {
 export {archedLight, archPoints, dormer, stripes, cornice, course, rect};
 
 /** The design as one mesh: the front at +z, its middle at x 0, the pavement at y 0. */
-export function unitOf(d: Design, ground: string, mirror = false, tint?: string): {mesh: MeshBuilder; nominal: {L0: number; W0: number; E0: number}} {
+export function unitOf(d: Design, ground: string, mirror = false, tint?: string): {mesh: MeshBuilder; nominal: {L0: number; W0: number; E0: number}; /** the side where its porch runs on into the house next door: 1 is right, seen from the street */ half?: 1 | -1} {
   const D = d.deep ?? 11, l = d.left ?? 0, r = l + d.W, base = d.base ?? 0, mesh = new MeshBuilder(), v = new T.Vector3(), s = mirror ? -1 : 1;
   const colour = (c: Col) => (c === WALL && tint) || d.tints?.[c] || TINTS[c];
   const add = (g0: T.BufferGeometry, c: Col) => {
@@ -202,7 +206,11 @@ export function unitOf(d: Design, ground: string, mirror = false, tint?: string)
   mansard(h.p, h.k, {eaves: d.e, roof: top, lean}, [[l, r]]);
   const q = (a: V3, b: V3, c: V3, e: V3, m: Col) => h.p.quad(a, b, c, e, m);
   q([r, foot, -D], [l, foot, -D], [l, top, -D], [r, top, -D], WALL);
-  for (const x of [l, r]) { const o: V3[] = [[x, foot, -D], [x, foot, 0], [x, d.e, 0], [x, top, -lean], [x, top, -D]]; for (const i of [1, 2, 3]) { if (x === l) h.p.tris([o[0], o[i], o[i + 1]], WALL); else h.p.tris([o[0], o[i + 1], o[i]], WALL); } }
+  for (const x of [l, r]) {
+    const w = h.shared.find(v => v.x === x), fan = (o: V3[]) => { for (let i = 1; i + 1 < o.length; i++) h.p.tris(x === l ? [o[0], o[i], o[i + 1]] : [o[0], o[i + 1], o[i]], WALL); };
+    fan([[x, w ? w.y1 : foot, -D], [x, w ? w.y1 : foot, 0], [x, d.e, 0], [x, top, -lean], [x, top, -D]]);
+    if (w) { fan([[x, foot, -D], [x, foot, 0], [x, w.y0, 0], [x, w.y0, -D]]); fan([[x, w.y0, -D], [x, w.y0, -w.depth], [x, w.y1, -w.depth], [x, w.y1, -D]]); }
+  }
   q([l, top, -lean], [r, top, -lean], [r, top, -D], [l, top, -D], FLAT);
-  return {mesh, nominal: {L0: d.W, W0: D, E0: +(d.e - base).toFixed(2)}};
+  return {mesh, nominal: {L0: d.W, W0: D, E0: +(d.e - base).toFixed(2)}, ...(h.shared.length ? {half: ((h.shared[0].x === r) !== mirror ? 1 : -1) as 1 | -1} : {})};
 }
