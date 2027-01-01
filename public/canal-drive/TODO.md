@@ -769,6 +769,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   Spec glass tint works but is too faint to see on near-neutral specs (`SPEC_GLASS_TINT` 0.5/0.22).
 - **Curated fits**: Utrechtsestraat 48-76 never draws (attachRetailFit skips chunk-face models); Hirschgebouw arches could
   become open bays for AH/Apple under the landmark safeguard.
+- **Name heights on the five rebuilt Kinkerstraat blocks** (2-30, 31-49, 49-63, 65-87, 112-116): their store bays now end at 2.4 to 3.75 m. On the 2025 panoramas the
+  boards reach 4.1, 4.1, 3.95, 3.75 and 4.6 m, so the live names probably hang too low. 109-161 has letters on the beam on 3 bays, was 7. Look beside the photo first; "Build live retail in custom buildings" offered to do it.
 - **Multi-bay shops on hand-built Kinkerstraat blocks** (109's arcade grid, 227, 142-178, 1-29): each pier bay is its own
   void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
   where they are only pane divisions, cut one void per business.
