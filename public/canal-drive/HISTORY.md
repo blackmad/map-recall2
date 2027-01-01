@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Sharper shop rooms on computers (2027-01-01)
+
+- Ride note 92129549 ("blurry", Haarlemmerplein): a shop room behind the glass is painted in a 2x2 grid on a 256 px atlas layer (`look/shopRoomAtlas.ts`), so a room has 128 px and its back wall 64 px across a pane of several metres.
+- On a computer every room family is now painted once more on a layer of its own after the pages (24 layers, about 12 MB of graphics memory with mips), and the shader reads it there (`shopRoomSharp` in `shopInteriorGlsl.ts`): twice the pixels each way. Meshes keep their page and sub-cell, so no compiled cell changes.
+- Off on touch screens (`(pointer: coarse)`): phones and tablets keep their memory while the iPhone's memory is under investigation (coordinator's call, 1 Jan). `?sharpRooms=0|1` decides it by hand. The page tells the atlas worker through `__canalRecallShopRoomsSharp`. An unset uniform reads 0 and keeps the pages, so other programs that share the shader text are unchanged.
+- More than 2x needs the rooms in a texture of their own at 512 px or more (one more sampler in the city look); not done.
+
 ## Very large functions are split while the site is built (2027-01-01)
 
 - David's iPhone was recorded with Instruments on a ride of the live site (1 Jan, 09:18 UTC): 34 of 37 stops of 0.1 s or more hold the end of a memory clean-up on the page, none a busy graphics chip or a shader. In the longest, 0.17 to 0.27 s, the collector was done and for 50 to 125 ms only one of Safari's compiler threads ran before the clean-up ended.
