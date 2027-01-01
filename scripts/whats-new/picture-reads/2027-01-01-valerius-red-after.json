@@ -1,0 +1,14 @@
+{
+ "pic": "2027-01-01-valerius-red-after",
+ "sha": "0e5b3f46a734be71",
+ "at": "52.35331,4.86563,119",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "red-brick-bay (27-51 % from the left)",
+   "what": "6 % of the front is wall left of the windows, 16 % right",
+   "answer": "not a fault: measured on the straight photo of 2019, where the windows stand in two groups; scaffolding hides the house in 2025"
+  }
+ ]
+}

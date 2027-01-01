@@ -9,6 +9,11 @@
 - iPhone simulator, two rides of 90 s a side: the longest single compile 485 and 477 ms -> 147 and 196 ms; compiles of 0.1 s or more 22 and 15 -> 4 and 5; compiling 279 and 231 -> 193 and 183 ms per second of ride. The worker builds houses as fast as before (68 and 65 -> 62 and 65 ms of processor per answer).
 - The simulator shows no difference in the page's own pauses (24 to 47 of 50 ms or more before, 24 to 29 after). That the phone's longest stops go away with it is an expectation until David's iPhone is recorded again.
 - The pieces are still thrown away and compiled again as often, only each is cheap now. What is left over 0.1 s are full optimisations of small functions: the piece with the contacts and recesses, `planRoof`, `dressWall`.
+## The Valeriusstraat (2027-01-01)
+
+- 31 houses from 23 designs in `scripts/twins/designs/valeriusstraat.ts`, homes of 1899 to 1905. `house()` holds what they share (two windows and a pair of doors below, three storeys, a gable or parapet); `north()` is the lower row across the street with the wooden balusters. Bays, balconies, gables, doors and brick are read off each photo.
+- A balcony door starts at the balcony's floor (`feet`), or the window shows below the slab. 061446 gave no photo and takes the design of 088358 beside it.
+- Left out: 098402 and 079314 (1922).
 
 ## The Sarphatipark and the Nicolaas Maesstraat (2027-01-01)
 
