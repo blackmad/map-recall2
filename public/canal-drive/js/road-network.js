@@ -348,7 +348,8 @@ class RoadNetwork {
     for (let i = 0; i < count; i++) {
       const c = contacts[i];
       if (c.segIdx !== this.riddenSeg && c.dist < c.width + LEVEL_REACH_PX) {
-        const key = `l:${c.segIdx}:${Math.round(c.x / 5)},${Math.round(c.y / 5)}`;
+        // One number (the cache's other keys are texts): asked for every contact, some dozens of times a frame.
+        const key = (c.segIdx * 131072 + Math.round(c.x / 5) + 65536) * 131072 + Math.round(c.y / 5) + 65536;
         let ok = this._frameCache.get(key);
         if (ok === undefined) { ok = test(c.x, c.y, !!this.segments[c.segIdx].bridge); this._frameCache.set(key, ok); }
         if (!ok) continue;

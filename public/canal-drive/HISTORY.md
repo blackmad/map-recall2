@@ -1,5 +1,17 @@
 # Canal Recall — what is built
 
+## Less thrown away in every frame (2027-01-01)
+
+- On the iPhone simulator with the two changes below, all 5 pauses of 50 ms or more in three cold rides held a full memory clean-up. Fewer live objects hardly shorten one (366,000 fewer: 25.3 to 23.7 ms). Part of them come when the memory handed out since the last one reaches a limit, so the lever is to hand out less.
+- One phone ride of 20 s in Chromium, one run a side, handed out 1,936 MB in 973 frames before and 1,706 MB in 1,031 frames after: 17 % less a frame. What changed:
+  - A dissolving house chunk or ground cell draws with a clone of its material, and every clone had its whole shader text written again in the frame it first drew, to find a program that was already there. The text is written once per source now (`writeAsSource` in `rendererShared/cloneShader.ts`).
+  - The ground planner's two hottest tests (road across track, road beside a cutting) took points apart into pairs, which makes an iterator each time. They read by index.
+  - Whether the finished relief covers a cell was worked out again several times a frame; it is remembered until a manifest changes.
+  - An arriving house chunk looked up five derived names for every hidden building of the loaded city. It now asks about its own houses only (`markedIn`).
+  - The road guard's per-frame memory has numbers for keys, not texts.
+- Four phone pictures are the same to the pixel. Not measured on an iPhone or the simulator.
+- Largest left: the ground planner on the page (about a quarter of everything handed out). It would go if the plan came with the finished ground files.
+
 ## Smaller slices of work in a frame (2027-01-01)
 
 - Asking whether the view is finished (`worldSettled`) asked the building tiles for their whole status, which styles and counts every resident building: one 20 ms step on a slow processor. The counts are now made only when they are read.

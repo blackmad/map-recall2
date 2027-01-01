@@ -470,7 +470,8 @@ export function* scanWaySteps(way: CutWay, ground: HeightFn, others: readonly Cu
   const floor: number[] = [], sides: [SideScan | null, SideScan | null][] = [];
   const scanAt = (i: number, minRise: number, spanScale = 1): [SideScan | null, SideScan | null] => {
     const [cx, cy] = st.p[i], [tx, ty] = st.t[i], nx = -ty, ny = tx, f = floor[i];
-    const local = segs.filter(([ax, ay, bx, by]) => Math.max(ax, bx) > cx - R && Math.min(ax, bx) < cx + R && Math.max(ay, by) > cy - R && Math.min(ay, by) < cy + R);
+    // By index: taking each of a few hundred segments apart at every station made an iterator and its answers each time.
+    const local = segs.filter(s => Math.max(s[0], s[2]) > cx - R && Math.min(s[0], s[2]) < cx + R && Math.max(s[1], s[3]) > cy - R && Math.min(s[1], s[3]) < cy + R);
     // Most samples lie nowhere near a segment: its box says so, and no pair of points is made to ask.
     const onNeighbour = (x: number, y: number) => {
       for (const q of local) {

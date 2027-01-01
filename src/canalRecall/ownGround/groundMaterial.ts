@@ -14,6 +14,7 @@
 import { SCAN_GLSL, SCAN_RELIEF } from '../look/scannedSurfaces.js';
 import { BAY_LINE_GLSL } from '../paving/bayLines.js';
 import { TURN_STEPS, MIX_STEPS } from '../paving/looks.js';
+import { writeAsSource } from '../rendererShared/cloneShader.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { MARKING_FADE_FRAGMENT, MARKING_FADE_FRAGMENT_PARS, MARKING_FADE_VERTEX, MARKING_FADE_VERTEX_PARS, markingFadeFlag, markingFadeUniforms } from '../look/markingFade.js';
 
@@ -195,7 +196,7 @@ export function cutClone<M extends GroundShaderMaterial>(source: M, cut: Omit<Cu
   const m = source.clone() as M;
   const maskChannel = { value: MASK_CHANNEL[channel] };
   m.onBeforeCompile = (shader: ShaderSource, renderer: unknown) => {
-    source.onBeforeCompile(shader, renderer);
+    writeAsSource(source, shader, renderer);
     Object.assign(shader.uniforms, cut, { maskChannel });
   };
   m.customProgramCacheKey = () => source.customProgramCacheKey();
@@ -209,7 +210,7 @@ export function cutClone<M extends GroundShaderMaterial>(source: M, cut: Omit<Cu
 export function fadeClone<M extends GroundShaderMaterial>(source: M, fade: Uniform<number>): M {
   const m = source.clone() as M;
   m.onBeforeCompile = (shader: ShaderSource, renderer: unknown) => {
-    source.onBeforeCompile(shader, renderer);
+    writeAsSource(source, shader, renderer);
     shader.uniforms.ownFade = fade as Uniform;
   };
   m.customProgramCacheKey = () => source.customProgramCacheKey();

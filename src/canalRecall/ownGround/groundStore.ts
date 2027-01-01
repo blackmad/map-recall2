@@ -778,10 +778,20 @@ export class GroundStore {
    * basemap no longer shows through at the streaming area's edge.
    */
   covers(key: string): boolean {
-    if (!this.osmCells.has(key)) return false;
-    const [x0, y0, x1, y1] = this.cellRect(key);
-    return this.rdTilesFor([x0 + 1, y0 + 1, x1 - 1, y1 - 1]).some(k => this.hasReliefTile(k));
+    // Asked for every cell around the rider several times a frame; the answer hangs on the two manifests alone.
+    if (this.coversOf.osm !== this.osmCells || this.coversOf.relief !== this.relief) this.coversOf = { osm: this.osmCells, relief: this.relief, cells: new Map() };
+    let covered = this.coversOf.cells.get(key);
+    if (covered === undefined) {
+      covered = false;
+      if (this.osmCells.has(key)) {
+        const [x0, y0, x1, y1] = this.cellRect(key);
+        covered = this.rdTilesFor([x0 + 1, y0 + 1, x1 - 1, y1 - 1]).some(k => this.hasReliefTile(k));
+      }
+      this.coversOf.cells.set(key, covered);
+    }
+    return covered;
   }
+  private coversOf: { osm: unknown; relief: unknown; cells: Map<string, boolean> } = { osm: null, relief: null, cells: new Map() };
 
   /** Is the cell's relief all measured (no extended tiles)? Diagnostics. */
   fullyCovered(key: string): boolean {

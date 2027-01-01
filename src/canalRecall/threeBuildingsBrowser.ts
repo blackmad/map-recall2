@@ -100,6 +100,7 @@ import { boundingSphereOf, computeBoundingSphereFast, fastBoundsFlag } from './g
 import { alignedAttribute } from './rendererShared/alignedAttribute.js';
 import { cutMesh, disposeTiles, growTileSpheres, tileDrawFlag } from './rendererShared/tiledGeometry.js';
 import { uploadPart } from './rendererShared/uploadPart.js';
+import { writeAsSource } from './rendererShared/cloneShader.js';
 import { finishTiles, type PlannedTile } from './ownGround/cellTiles.js';
 import { MotionEstimate, aheadRank, speedLeadM, lookAheadEnabled } from './streamingLookAhead.js';
 import { activeViewPriority, viewRank } from './engine/viewPriority.js';
@@ -415,7 +416,7 @@ function fadeClone(source: any, value: number, under?: { value: number }): any |
   // inside the frame of the next chunk's fade (2 of the iPhone ride's 4 in-frame links, lane D 2026-10-31).
   if (source.defines) clone.defines = source.defines;
   clone.uniforms = under ? { ...source.uniforms, cityFade: fade, cityUnder: under } : { ...source.uniforms, cityFade: fade };
-  clone.onBeforeCompile = (shader: any, renderer: any) => { source.onBeforeCompile(shader, renderer); shader.uniforms.cityFade = fade; if (under) shader.uniforms.cityUnder = under; };
+  clone.onBeforeCompile = (shader: any, renderer: any) => { writeAsSource(source, shader, renderer); shader.uniforms.cityFade = fade; if (under) shader.uniforms.cityUnder = under; };
   clone.customProgramCacheKey = () => source.customProgramCacheKey();
   if (source.defaultAttributeValues) clone.defaultAttributeValues = source.defaultAttributeValues;
   return clone;
@@ -433,7 +434,7 @@ function facadeRecordClone(source: any, texture: any, row: number, wallUnit: num
   const clone = source.clone();
   if (source.defines) clone.defines = source.defines;
   clone.uniforms = { ...source.uniforms, ...own };
-  clone.onBeforeCompile = (shader: any, renderer: any) => { source.onBeforeCompile(shader, renderer); Object.assign(shader.uniforms, own); };
+  clone.onBeforeCompile = (shader: any, renderer: any) => { writeAsSource(source, shader, renderer); Object.assign(shader.uniforms, own); };
   clone.customProgramCacheKey = () => source.customProgramCacheKey();
   if (source.defaultAttributeValues) clone.defaultAttributeValues = source.defaultAttributeValues;
   clone.userData = { ...source.userData, facadeRecordUniforms: { ...source.userData.facadeRecordUniforms, ...own } };
@@ -2870,18 +2871,31 @@ export class ThreeBuildings {
     this.refreshDetailOwnership();
     if (isNearBoatKey(key)) this.refreshNearBoatOwnership();
     if (this.highlightRecipe.desaturate && this.highlightFocus) for (const id of this.dimmedIn(entry)) this.dimmed.add(id);
-    this.applyHidden(entry, new Set([...this.hidden, ...this.ghosted, ...this.highlighted, ...this.installedDetailIds, ...this.installedNearBoatIds, ...this.dimmed, ...[...entry.ranges.keys()].flatMap(k => { const b = retailBayBase(k); return b === null ? [] : [k]; })]));
+    this.applyHidden(entry, this.markedIn(entry.ranges), true);
     this.applyPasses(entry);
     this.lastBuildMs = performance.now() - t0;
     this.map.triggerRepaint();
   }
 
-  private applyHidden(entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }, ids: ReadonlySet<string> | null): void {
+  /**
+   * The ranges of an arriving chunk that something is said about. Asked per range of the chunk (some hundreds): the
+   * hidden and installed buildings of the whole loaded city are thousands, and each used to make five names to look up.
+   */
+  private markedIn(ranges: ReadonlyMap<string, unknown>): Set<string> {
+    const sets = [this.hidden, this.ghosted, this.highlighted, this.installedDetailIds, this.installedNearBoatIds, this.dimmed], marked = new Set<string>();
+    for (const key of ranges.keys()) {
+      const base = paneBase(key) ?? modelFrontBase(key);
+      if (retailBayBase(key) !== null || sets.some(set => set.has(key) || base !== null && set.has(base))) marked.add(key);
+    }
+    return marked;
+  }
+
+  private applyHidden(entry: { mesh: any; ranges: Map<string, { start: number; count: number }> }, ids: ReadonlySet<string> | null, exact = !ids): void {
     if (!entry.mesh) return;
     const attribute = entry.mesh.geometry.getAttribute('hidden');
     let touched = false;
-    // null: every range by its own key, so the names derived from a building's id need no looking up.
-    for (const id0 of ids ?? entry.ranges.keys()) for (const id of !ids || paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX, id0 + RETAIL_BAY_SUFFIX, ...tilePanesOf(entry.ranges, id0)]) {
+    // null or `exact`: ranges by their own keys, so the names derived from a building's id need no looking up.
+    for (const id0 of ids ?? entry.ranges.keys()) for (const id of exact || paneBase(id0) !== null || modelFrontBase(id0) !== null ? [id0] : [id0, id0 + PANE_SUFFIX, id0 + CELL_PANE_SUFFIX, id0 + MODEL_FRONT_SUFFIX, id0 + RETAIL_BAY_SUFFIX, ...tilePanesOf(entry.ranges, id0)]) {
       const range = entry.ranges.get(id);
       if (!range) continue;
       // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): a bespoke model's shop board (`<id>:front`) draws only while
