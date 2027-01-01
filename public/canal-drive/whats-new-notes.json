@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "The canals have their real colours",
+      "text": "Some 950 more old houses along the canals have the wall colour of their street photo, from the Egelantiersgracht to the Herengracht and the Wallen. One in five of them is black or very dark, and the game had drawn most of those brown.",
+      "where": [
+        4.896103,
+        52.36425
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-canal-colours-before.jpg",
+          "alt": "The Herengracht from across the water: a row of brown houses.",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-canal-colours-after.jpg",
+          "alt": "The same row with two black houses and a cream one between the brown ones.",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Canal rows are made of separate houses again",
       "text": "Every old house in the city had a pale line painted under each floor, which tied a whole row into one long wall. Most of those lines are gone. Houses that are black in real life are now properly black, and 82 fronts around the Bloemgracht have the colours of their street photos.",
       "where": [
@@ -367,7 +388,10 @@
       "date": "2026-12-31",
       "title": "A calmer screen on a phone",
       "text": "A ride on a phone starts with your street, the map and two arrows. Settings, help and Report a problem are behind one new pause button. The story of the street's name comes once you ride, and one place is named at a time instead of up to six.",
-      "where": [4.884, 52.37405],
+      "where": [
+        4.884,
+        52.37405
+      ],
       "images": [
         {
           "src": "whats-new/2026-12-31-calm-phone-before.jpg",
