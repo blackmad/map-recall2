@@ -6,7 +6,7 @@
  * Sizes were read off rectified panoramas of 2019-01 to 2023-01 (Gemeente Amsterdam, CC BY 4.0).
  */
 import type {BuildingTools} from './cultural-builders';
-import {archedLight, type Pen, rect, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
+import {archedLight, archRing, type Pen, rect, type Look, type Pt, type Slope} from './amsterdam-1900/pieces';
 import {BRICK, doors, GREY, PAINT, shop, STONE, TERRA, TILE, TRIM, win, WOOD, type Bay, type Head, type Top} from './amsterdam-1910-row';
 import {all, at, balustrade, basement, cornice, course, loose, quoins, storeys, stripes, type Line, type Piece} from './amsterdam-1870-row';
 import {awnings, bay, canted, cornerBody, doorArch} from './amsterdam-1930-row';
