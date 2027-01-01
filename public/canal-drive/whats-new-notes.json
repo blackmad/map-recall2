@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
     {
+      "date": "2027-01-01",
+      "title": "72 more houses on the Admiraal de Ruijterweg and the Marnixstraat",
+      "text": "The workers' blocks of 1877 on the Marnixstraat have their cream gables, red arches and tiled roofs. On the Admiraal de Ruijterweg you now ride past round chimneys on long ribs, brick in two colours that meet in steps, open stair landings and iron balconies. All were drawn from the street photos; before, they were plain brick.",
+      "where": [
+        4.88024,
+        52.37998
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-marnix-workers-before.jpg",
+          "alt": "The Marnixstraat from the saddle: a row of pale brown houses with blue and green doors, loose dormers and a stepped roof line.",
+          "caption": "Marnixstraat — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-marnix-workers-after.jpg",
+          "alt": "The same spot: long dark brown workers' blocks with a broad cream gable, red arches over white windows, and black doors.",
+          "caption": "Marnixstraat — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-ruijter-steps-before.jpg",
+          "alt": "The Admiraal de Ruijterweg from the saddle: one long plain front of red brick with green doors.",
+          "caption": "Admiraal de Ruijterweg — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-ruijter-steps-after.jpg",
+          "alt": "The same spot: yellow-brown brick below and red brick above, the line between them stepping down like a stair on every house, pairs of black doors below.",
+          "caption": "Admiraal de Ruijterweg — After"
+        }
+      ]
+    },
+    {
       "date": "2026-12-31",
       "title": "173 more houses look like themselves, from Zuid to Noord",
       "text": "The Parnassusweg has its brick bays over one long balcony, the Vrijheidslaan its stair glass with a mast on top, and the Churchill-laan its oval windows in stone. Rows on the Olympiaweg, the Willem de Zwijgerlaan, the Agatha Dekenstraat, the Valentijnkade and the Nieuwendammerdijk have their own fronts too. All were drawn from the street photos; before, they were plain brick.",

@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## 72 houses on the Admiraal de Ruijterweg and the Marnixstraat (2027-01-01)
+
+- Third round of "filling out" the city: 44 houses on 17 designs and 28 on 12, in `scripts/twins/designs/admiraal-marnix.ts`. The groups are smaller here (2.5 houses to a design); what is left in `next-groups.json` is about 430 groups of 2 to 5, so rounds go by street now, most ridden first.
+- Every house of a group was looked at before placing. Left out: 170728 (a storey taller than its group) and 174451 (a tram hides its ground floor). Three got a ground floor of their own under the same upper floors (168356, 172601, 172788).
+
 ## 173 houses on 34 designs, from Zuid to Noord (2026-12-31)
 
 - The second round of David's "filling out" the city took the groups that repeat (the photo comparison of 27 December, `next-groups.json` in the project's `twins/` folder), most seen first: Parnassusweg 25, Vrijheidslaan 21, Churchill-laan 9, Olympiaweg 6,
