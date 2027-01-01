@@ -17,7 +17,7 @@ test('the packed overview reads back every point the file has, to the last digit
   assert.deepEqual(data.rail.map(r => r.points), file.rail!.map(r => decodeLine(r, u, 2)));
   assert.deepEqual([data.piers, data.pierLines, data.hoodRings], [file.piers, file.pierLines, file.hoodRings].map(l => l!.map(r => decodeLine(r, u))));
   assert.equal(data.streets.length, file.streets.length);
-  for (let i = 0; i < file.streets.length; i += 7) assert.deepEqual(data.streets[i].points, decodeLine(file.streets[i], u, 2));
+  for (let i = 0; i < file.streets.length; i += 7) assert.deepEqual(data.streets.at(i)!.points, decodeLine(file.streets[i], u, 2));
 });
 
 test('water answers the same from the packed polygons as from their points', () => {

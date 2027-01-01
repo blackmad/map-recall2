@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Fewer small objects kept on the page (2027-01-01)
+
+- A full memory clean-up visits every object the page keeps, and the ride stands still for 20 to 35 ms of it. On a phone ride the page kept 2.94 million arrays and objects, spread over many owners; these went:
+  - Modelled trees kept the crown they no longer draw, some 25 objects a tree: 246,000 to about 90,000.
+  - The far map had an object for each of the city's 86,000 streets, although their points were packed already. Its lists now make their items when they are read (`MadeOnRead` in `rendererShared/packedLine.ts`): 125,000 to none. Read by `.at(i)`, not `[i]`.
+  - The cycle network's lines, kept for a lost graphics context, and the outlines of viaduct pillars and of houseboats in the ground store are flat arrays (`packLine`, `packLines`): about 180,000.
+  - The route planner had a record per street segment of which only the name is read: one per name now, 73,000 less.
+- What is left, largest first: the street network's points (253,000), building outlines (187,000), the ground store (212,000), buildings' own facts (97,000). All have many readers.
+
 ## Less memory thrown away on a ride (2026-12-31)
 
 - Where it stood, in three fresh iPhone simulator rides of 25 s with the changes below this one: no pause of 0.1 s, the longest 68 to 85 ms, 12 of 50 ms or more, and 11 of those 12 held a full memory clean-up (20 to 35 ms).

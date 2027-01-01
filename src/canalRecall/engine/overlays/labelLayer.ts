@@ -343,11 +343,12 @@ export class LabelLayer {
     const streets = d.streets.length, water = d.waterLines.length;
     for (let i = 0; i < streets; i++) {
       if ((i & 255) === 255) yield;
-      if (d.streets[i].name) index(i, d.streets[i].points);
+      const s = d.streets.at(i)!;
+      if (s.name) index(i, s.points);
     }
     for (let i = 0; i < water; i++) {
       if ((i & 255) === 255) yield;
-      index(streets + i, d.waterLines[i].points);
+      index(streets + i, d.waterLines.at(i)!.points);
     }
     d.hoods.forEach((h, i) => index(streets + water + i, [h.at]));
   }
@@ -362,13 +363,13 @@ export class LabelLayer {
     const d = this.data!;
     let i = n, c: LabelCandidate, test: PolicyTest;
     if (i < d.streets.length) {
-      const s = d.streets[i], minZoom = CLASS_LABEL_MINZOOM[s.cls];
+      const s = d.streets.at(i)!, minZoom = CLASS_LABEL_MINZOOM[s.cls];
       if (keep && (minZoom ?? 0) > this.zoom) return null;
       const path = s.points, mid = path[path.length >> 1], name = s.name;
       c = { id: `s${i}`, text: name, kind: 'street', priority: (STREET_STYLE[s.cls].order + 1) * 1000 + Math.min(999, lineLength(path) / 10), path, minZoom };
       test = q => streetLabelVisible(q, name, mid[0], mid[1]);
     } else if ((i -= d.streets.length) < d.waterLines.length) {
-      const { name, points: path } = d.waterLines[i], mid = path[path.length >> 1], length = lineLength(path);
+      const { name, points: path } = d.waterLines.at(i)!, mid = path[path.length >> 1], length = lineLength(path);
       c = { id: `w${i}`, text: name, kind: 'water', priority: 8000 + Math.min(999, length / 10), path, minZoom: length > 1500 ? 12.5 : 14.5 };
       test = q => streetLabelVisible(q, name, mid[0], mid[1]);
     } else {

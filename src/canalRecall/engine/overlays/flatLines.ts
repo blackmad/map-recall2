@@ -6,6 +6,7 @@
 // buildings and the relief still hide them). The route and the question
 // street are not here: the own ground drapes those (routeRibbon).
 
+import { packLines, unpackLines, type PackedLineSet } from '../../rendererShared/packedLine';
 import * as THREE from 'three';
 import { lineGeometry, lineMaterial } from '../../ownMap/layers';
 import { forUpload } from '../../ownMap/overviewArrays';
@@ -27,7 +28,7 @@ export class FlatLines implements FrameParticipant {
   private meshes: { fill: THREE.Mesh; casing: THREE.Mesh | null; style: LineStyleSpec; spans: boolean }[] = [];
   private centreLat: number = ORIGIN.lat;
   /** The last `set`, to build the geometry again after a context loss (its CPU arrays are freed once uploaded, #130). */
-  private groups: readonly { lines: readonly LngLatLine[]; style: LineStyleSpec }[] = [];
+  private groups: readonly { lines: PackedLineSet; style: LineStyleSpec }[] = [];
 
   constructor(readonly id: string, private readonly view: { center(): { lng: number; lat: number }; zoom(): number }) { this.root.name = `engine-${id}`; }
 
@@ -35,7 +36,7 @@ export class FlatLines implements FrameParticipant {
   set(groups: readonly { lines: readonly LngLatLine[]; style: LineStyleSpec }[]): void {
     for (const m of this.meshes) { this.root.remove(m.fill); m.fill.geometry.dispose(); (m.fill.material as THREE.Material).dispose(); if (m.casing) { this.root.remove(m.casing); (m.casing.material as THREE.Material).dispose(); } }
     this.meshes = [];
-    this.groups = groups;
+    this.groups = groups.map(({ lines, style }) => ({ lines: packLines(lines), style }));
     for (const { lines, style } of groups) {
       const local: Vec2[][] = lines.filter(l => l.length > 1).map(l => l.map(([lng, lat]) => toLocal(lng, lat)));
       if (!local.length) continue;
@@ -74,7 +75,7 @@ export class FlatLines implements FrameParticipant {
   }
 
   /** A new renderer after a context loss: the freed CPU copies are built again from the last `set`. */
-  onContextRestored(): void { if (this.groups.length) this.set(this.groups); }
+  onContextRestored(): void { if (this.groups.length) this.set(this.groups.map(({ lines, style }) => ({ lines: unpackLines(lines), style }))); }
 
   get lineCount(): number { return this.meshes.length; }
   lateRoot(): THREE.Group { return this.root; }

@@ -28,10 +28,13 @@ if (!SURFACE || !GRAPH) {
 
 // A walk-the-bike link (walkBridges.ts) costs the planner walkLinkCostScale x its length: 3 for a level footbridge,
 // 6 for steps the bike is carried up or a park's bicycle=no paths (stale bundle: 3 for all).
-const routingSegmentsOf = segments => segments.map((segment, segmentIndex) => ({
+// The graph keeps `metadata` for the whole ride and only its name is read (_edgeNames): one record per name, not per segment.
+const routingNames = new Map();
+const routingName = name => routingNames.get(name) || (routingNames.set(name, { name }), routingNames.get(name));
+const routingSegmentsOf = segments => segments.map(segment => ({
   points: segment.points,
   width: segment.width || 0,
-  metadata: { segmentIndex, name: segment.name || '', wayId: segment.wayId || '' },
+  metadata: routingName(segment.name || ''),
   ...(segment.walkBike ? { costScale: SURFACE.walkLinkCostScale ? SURFACE.walkLinkCostScale(segment) : (SURFACE.WALK_LINK_COST_SCALE || 3) } : {}),
 }));
 

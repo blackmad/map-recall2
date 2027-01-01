@@ -38,10 +38,15 @@ export function placePillars(g: readonly (readonly number[])[], project: (p: Vec
     for (let i = 0; i + 1 < flat.length; i += 2) ring.push(project([flat[i], flat[i + 1]]));
     if (ring.length < 3) continue;
     if (area2(ring) < 0) ring.reverse();
-    const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]), bbox: PlacedPillar['bbox'] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
-    out.push({ ring, centre: [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2], bbox });
+    out.push(pillarOf(ring));
   }
   return out;
+}
+
+/** A pillar from its placed outline. */
+export function pillarOf(ring: Vec2[]): PlacedPillar {
+  const xs = ring.map(p => p[0]), ys = ring.map(p => p[1]), bbox: PlacedPillar['bbox'] = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+  return { ring, centre: [(bbox[0] + bbox[2]) / 2, (bbox[1] + bbox[3]) / 2], bbox };
 }
 
 const toSegment = (p: Vec2, a: Vec2, b: Vec2): number => {

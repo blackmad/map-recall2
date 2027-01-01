@@ -100,6 +100,8 @@ function barkColours(material,bothSides=false,foot=0) {
 async function growAll() {for(const shape of GROWN){grow(shape);await new Promise(done=>setTimeout(done));}}
 
 /** Stream real municipal tree positions; at most seven instanced draws for the visible canopy. */
+// What is left of a modelled tree's typology (shapeOf), one record per archetype.
+const archetypeRecords=new Map(),archetypeOnly=archetype=>archetypeRecords.get(archetype)||(archetypeRecords.set(archetype,{archetype}),archetypeRecords.get(archetype));
 export class InventoryTrees {
   constructor(map, maplibregl, onReady = () => {}, options = {}) {
     this.map=map; this.camera=options.camera||worldCameraOf(map); this.maplibregl=maplibregl; this.onReady=onReady;
@@ -376,8 +378,11 @@ export class InventoryTrees {
     const x=(point.x-this.origin.x)/this.scale,south=(point.y-this.origin.y)/this.scale;
     const native=treeTypology({...tree,position:[x,south]});const t=variant?scopeAllotmentCrown(tree,native):native;
     const crownHex=t?(realLookOn('trees')?realFoliageHex(t.foliage,tree.id??`${tree.lng},${tree.lat}`):foliageDisplayHex(t.foliage)):null;
+    const model=t&&this.style?this.modelShape(tree,t,crownHex):null;
+    // A modelled tree is drawn from its model alone: its old crown (some 25 small objects a tree) is not kept.
+    if(model)return shapes[variant]={x,south,t:archetypeOnly(t.archetype),lobeColours:null,bark:null,model};
     const lobeColours=t?t.lobes.map(l=>new THREE.Color().set(treeCalmFlag()?calmFoliage(crownHex):crownHex).multiplyScalar([1,1.10,.86][l.tone])):null;
-    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:t&&this.style?this.modelShape(tree,t,crownHex):null};
+    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:null};
   }
   // `?treeStyle`: the tree's authored model, its size (the tree's own measured height and crown width,
   // trees/treeSize.ts; without them a height inside the inventory class and the species' width) and its crown colour, or null for the old crown.
