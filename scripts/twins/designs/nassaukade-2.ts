@@ -14,7 +14,7 @@ import {boxed, rings, scrolled, SMOOTH, WHITE} from '../town-house.ts';
 type Span = [number, number];
 const DARK_SASH: Look = {...BRICK, sash: 'green'}, F3: Read['heads'] = ['flat', 'flat', 'flat'], PALE = {stone: '#cfcdc4'}, WOOD = '#8d5129';
 /** Paint on a ground storey runs round the corner into its doors and windows. */
-const cheeks = (o: Read, x: (t: number) => number, y: (h: number) => number): Piece => p => {
+export const cheeks = (o: Read, x: (t: number) => number, y: (h: number) => number): Piece => p => {
   const holes = [...(o.g ?? []).map(([t, q, a, z]) => [x(t) - q / 2, x(t) + q / 2, y(a), y(z)]), ...(o.doors ?? []).flatMap(([t, n, q]) => Array.from({length: n}, (_, i) => { const a = x(t) + i * (q + 0.08); return [a, a + q, 0, y(o.doorTop ?? 2.6)]; }))];
   for (const [a, z, l, h] of holes) { for (const t of [a, z]) p.box(t - 0.012, t + 0.012, l, h, -0.24, 0.03, o.paint!); p.box(a, z, h - 0.012, h + 0.012, -0.24, 0.03, o.paint!); }
 };
@@ -26,26 +26,26 @@ const forward = (a: number, z: number, e: number, h: number, garland: Col | null
   if (garland) { const m = (a + z) / 2, y = e - h + 0.42; for (const s of [-1, 0, 1]) { const q = [-0.27, -0.14, 0, 0.14, 0.27].map((d): Pt => [m + s * 0.55 + d, y - 0.12 * (1 - (d / 0.27) ** 2)]); p.face([...q, ...q.map(([t, v]): Pt => [t, v + 0.1]).reverse()], [], 0.215, garland); } }
 };
 /** Carved brackets under a cornice. */
-const consoles = (ts: number[], y0: number, y1: number): Piece => p => { for (const t of ts) { p.box(t - 0.1, t + 0.1, y0, y1, 0, 0.16, TRIM); p.box(t - 0.13, t + 0.13, y0 + (y1 - y0) * 0.45, y1, 0, 0.36, TRIM); } };
+export const consoles = (ts: number[], y0: number, y1: number): Piece => p => { for (const t of ts) { p.box(t - 0.1, t + 0.1, y0, y1, 0, 0.16, TRIM); p.box(t - 0.13, t + 0.13, y0 + (y1 - y0) * 0.45, y1, 0, 0.36, TRIM); } };
 /** The iron ends of the floor beams in the wall. */
-const irons = (ts: number[], ys: number[]): Piece => p => { for (const y of ys) for (const t of ts) { p.box(t - 0.03, t + 0.03, y - 0.17, y + 0.17, 0, 0.05, 'dark'); p.box(t - 0.09, t + 0.09, y + 0.02, y + 0.09, 0, 0.05, 'dark'); } };
+export const irons = (ts: number[], ys: number[]): Piece => p => { for (const y of ys) for (const t of ts) { p.box(t - 0.03, t + 0.03, y - 0.17, y + 0.17, 0, 0.05, 'dark'); p.box(t - 0.09, t + 0.09, y + 0.02, y + 0.09, 0, 0.05, 'dark'); } };
 /** The bow over a ground-floor window or a pair of doors: its light, its white frame and its brick arch. */
-const bows = (ts: number[], w: number, y: number, frame: Col = 'frame', rise = 0.24): Piece => p => { for (const t of ts) {
+export const bows = (ts: number[], w: number, y: number, frame: Col = 'frame', rise = 0.24): Piece => p => { for (const t of ts) {
   const a = archPoints(t, w, y, y + rise), i = archPoints(t, w - 0.16, y, y + rise - 0.08), o = archPoints(t, w + 0.1, y + 0.04, y + rise + 0.24); p.face([...a].concat([...o].reverse()), [], 0.016, 'greyBrick'); p.face([[t - w / 2, y - 0.09], [t + w / 2, y - 0.09], ...[...a].reverse()], [], 0.02, frame); p.face([...i].reverse(), [], 0.03, 'glass'); } };
 /** The bowed top light of a window under its brick arch, in the depth of the wall: middles, heads, width. */
-const crowns = (ts: number[], heads: number[], w: number, sash: Col = 'frame'): Piece => p => { for (const y of heads) for (const t of ts) { p.face([...archPoints(t, w, y + 0.02, y + 0.28)].reverse(), [], -0.085, sash === 'green' ? 'frame' : sash); p.face([...archPoints(t, w - 0.18, y + 0.02, y + 0.19)].reverse(), [], -0.075, 'glass'); } };
+export const crowns = (ts: number[], heads: number[], w: number, sash: Col = 'frame'): Piece => p => { for (const y of heads) for (const t of ts) { p.face([...archPoints(t, w, y + 0.02, y + 0.28)].reverse(), [], -0.085, sash === 'green' ? 'frame' : sash); p.face([...archPoints(t, w - 0.18, y + 0.02, y + 0.19)].reverse(), [], -0.075, 'glass'); } };
 /** White or stone blocks where an arch springs. */
-const springs = (ts: number[], heads: number[], w: number, c: Col = TRIM): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 1]) { const x = t + s * (w / 2 + 0.12); p.face(rect(x - 0.11, x + 0.11, y - 0.02, y + 0.24), [], 0.03, c); } };
+export const springs = (ts: number[], heads: number[], w: number, c: Col = TRIM): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 1]) { const x = t + s * (w / 2 + 0.12); p.face(rect(x - 0.11, x + 0.11, y - 0.02, y + 0.24), [], 0.03, c); } };
 /** An iron balcony with its bars wider apart, for a front with many parts. */
-const plainBalcony = (t: number, w: number, y: number): Piece => p => balcony(p, BRICK, {t, w, top: y, corbel: 'bracket', gap: 0.3});
+export const plainBalcony = (t: number, w: number, y: number): Piece => p => balcony(p, BRICK, {t, w, top: y, corbel: 'bracket', gap: 0.3});
 /** The white cornice over part of a front. */
-const corniceOver = (a: number, z: number, e: number, h: number): Piece => p => { p.box(a, z, e - h, e - 0.3, 0, 0.08, TRIM); p.box(a, z, e - h, e - h + 0.12, 0, 0.16, TRIM); p.run([[0.05, e - 0.34], [0.4, e - 0.3], [0.52, e - 0.08], [0.55, e + 0.03], [0, e + 0.03]], a, z, TRIM); };
+export const corniceOver = (a: number, z: number, e: number, h: number): Piece => p => { p.box(a, z, e - h, e - 0.3, 0, 0.08, TRIM); p.box(a, z, e - h, e - h + 0.12, 0, 0.16, TRIM); p.run([[0.05, e - 0.34], [0.4, e - 0.3], [0.52, e - 0.08], [0.55, e + 0.03], [0, e + 0.03]], a, z, TRIM); };
 /** A brick frieze on a row of little hanging piers, under a white gutter. */
-const corbels = (a: number, z: number, y: number, step = 0.42): Piece => p => { p.box(a, z, y - 0.3, y - 0.1, 0, 0.2, 'brick'); p.box(a, z, y - 0.1, y + 0.08, -0.2, 0.34, TRIM); const n = Math.max(1, Math.round((z - a) / step)), w = (z - a) / n; for (let i = 0; i < n; i++) { const m = a + w * (i + 0.5); p.face([[m - w * 0.36, y - 0.3], [m + w * 0.36, y - 0.3], [m, y - 0.62]].reverse() as Pt[], [], 0.02, 'greyBrick'); p.box(a + w * i, a + w * i + w * 0.3, y - 0.66, y - 0.3, 0, 0.16, 'brick'); } };
+export const corbels = (a: number, z: number, y: number, step = 0.42): Piece => p => { p.box(a, z, y - 0.3, y - 0.1, 0, 0.2, 'brick'); p.box(a, z, y - 0.1, y + 0.08, -0.2, 0.34, TRIM); const n = Math.max(1, Math.round((z - a) / step)), w = (z - a) / n; for (let i = 0; i < n; i++) { const m = a + w * (i + 0.5); p.face([[m - w * 0.36, y - 0.3], [m + w * 0.36, y - 0.3], [m, y - 0.62]].reverse() as Pt[], [], 0.02, 'greyBrick'); p.box(a + w * i, a + w * i + w * 0.3, y - 0.66, y - 0.3, 0, 0.16, 'brick'); } };
 /** A round-headed window in the ground storey. */
 const roundLight = (t: number, w: number, y0: number, y1: number): Piece => p => { const ring = (d: number): Pt[] => [[t - w / 2 + d, y0 + d], [t + w / 2 - d, y0 + d], ...archPoints(t, w - 2 * d, y1 - w / 2, y1 - d).reverse()]; p.face(ring(0), [], 0.02, 'green'); p.face(ring(0.09), [], 0.032, 'glass'); p.box(t - w / 2, t + w / 2, y1 - w * 0.62, y1 - w * 0.62 + 0.08, 0, 0.05, 'green'); p.box(t - w / 2 - 0.1, t + w / 2 + 0.1, y0 - 0.1, y0, 0, 0.1, TRIM); };
 /** White stones in a flat brick arch, leaning out from the middle. */
-const fan = (ts: number[], ys: number[], w: number, n = 5, h = 0.42): Piece => p => { for (const y of ys) for (const t of ts) { p.face([[t - w / 2 - 0.04, y], [t + w / 2 + 0.04, y], [t + w / 2 + 0.16, y + h], [t - w / 2 - 0.16, y + h]], [], 0.014, 'greyBrick');
+export const fan = (ts: number[], ys: number[], w: number, n = 5, h = 0.42): Piece => p => { for (const y of ys) for (const t of ts) { p.face([[t - w / 2 - 0.04, y], [t + w / 2 + 0.04, y], [t + w / 2 + 0.16, y + h], [t - w / 2 - 0.16, y + h]], [], 0.014, 'greyBrick');
   for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, x = t + u * w / 2, d = 0.075, up = h + 0.1 + (1 - Math.abs(u)) * 0.16; p.slab([[x - d, y + 0.03], [x + d, y + 0.03], [x + d * 1.3 + u * 0.14, y + up], [x - d * 1.3 + u * 0.14, y + up]], 0, 0.045, TRIM); } } };
 /** A stair that climbs behind an arch in the front: the opening is real, `opens` keeps the wall out of it. */
 const openStair = (t: number, w: number, spring: number, crown: number, rise: number, sill: number, pair = false): Piece => Object.assign(((p): void => {
@@ -56,8 +56,8 @@ const openStair = (t: number, w: number, spring: number, crown: number, rise: nu
 /** A wide white dormer of `n` lights on the slope. */
 const wideDormer = (t: number, w: number, n: number, y0: number, y1: number): Piece => p => { flatDormer(p, BRICK, t, w, n, y0, y1); p.box(t - w / 2 - 0.15, t + w / 2 + 0.15, y1 + 0.05, y1 + 0.28, -1.6, 0.3, TRIM); };
 /** Iron railings at the middle door, one for each of these floors; a balcony on brackets where `deep`. */
-const rails = (t: number, list: [number, number, boolean?][]): Piece => p => { for (const [y, w, deep] of list) (deep ? ironBalcony(t, w, y) : juliet([t], y, w))(p, 0); };
-const white = (ts: [number, number, number, number][], out = 0.05, c: Col = TRIM): Piece => p => { for (const [a, z, y0, y1] of ts) p.box(a, z, y0, y1, 0, out, c); };
+export const rails = (t: number, list: [number, number, boolean?][]): Piece => p => { for (const [y, w, deep] of list) (deep ? ironBalcony(t, w, y) : juliet([t], y, w))(p, 0); };
+export const white = (ts: [number, number, number, number][], out = 0.05, c: Col = TRIM): Piece => p => { for (const [a, z, y0, y1] of ts) p.box(a, z, y0, y1, 0, out, c); };
 
 /* 1881, along the Singelgracht north of the Hugo de Grootplein: three storeys over a raised ground floor, under one deep white cornice. */
 const garland = (id: string, pand: string, brick: string, o: {at: Span; W: number; t: number[]; s: Span[]; hoist: Roof; dark?: boolean; door: Read['doors']; top: number; ground: number[]; gy: Span; paint?: Col; rails: [number, number, boolean?][]; gold?: boolean; extra?: Partial<Read>}, tints: LineHouse['tints'] = {}) => quay(id, pand, brick, {
