@@ -330,7 +330,7 @@ Free for Antigravity:
    Ground faults found on the way: Ceramiquelaan 437, Kadijksplein 17-18, Sint Jacob, Wiborgeiland 76, Bercylaan, Mauritskade 61 (ground lane has the list).
    **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
    from a water polygon that stops at the bridge's face.
-   **P1, buildings with daylight under a wall** (`npm run check:hovering-models`, 128 models, not one a monument): work down the list, worst first.
+   **P2, buildings with daylight under a wall** (`npm run check:hovering-models`, 7 models left): the yard side of Haarlemmerstraat 165 (1.2 m) first; the others are 0.1 to 0.4 m.
    **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
    **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
    cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis

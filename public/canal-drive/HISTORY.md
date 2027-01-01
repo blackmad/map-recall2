@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## No daylight under a hand-built building (2027-01-01)
+
+- **Cause:** a model stands on one height; where the ground beside it falls to a yard, a quay or a lower street, the 0.6 m its walls run on into the ground was too short. 128 models showed daylight.
+- **Rule, city-wide** (`footFor` in `landmarks/modelEdge.ts`): `stage:model-bases` gives every model that still shows daylight the foot that reaches the ground under 98 % of its edge, up to 3 m (117 models).
+  Deeper than that the model may stand on the wrong height, so a person looks at it.
+- **The four deeper ones:** the library on the Bijlmerplein and the Andreas Ensemble are buildings on two levels whose anchor lies on a raised garden, so they stood 4.2 and 5 m too high (the height survey and
+  their builders' own zero agree: -2.9 and -0.65 m NAP). They are set to their lower street (`SET`); the raised road passes them a storey up. Pieter de Hoochstraat 13 and the WTC have a pit beside them: a foot by hand.
+- **Tried and dropped:** counting wall parts that start 5 to 35 cm up as daylight. It named 25 more models; the two looked at in the game (De Clercqstraat 126-136, IJdock) are closed, by the shop's own step and the quay.
+- The list (`check:hovering-models`) is 7 long now, the worst 1.2 m, at the yard of Haarlemmerstraat 165.
+
 ## Awnings clear heads, and carry the name they would hide (2026-12-25)
 
 - **Asked** by David on the Willem de Zwijgerlaan picture ("real awning gap?"), and by the ride note on Café Pollux (23 December), whose awning hung across the top half of the door.

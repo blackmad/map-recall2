@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { hoverOf, modelEdge, monumentLift, ownFoot } from './modelEdge.ts';
+import { footFor, hoverOf, modelEdge, monumentLift, ownFoot } from './modelEdge.ts';
 
 /** A box from x0..x1, y0..y1, z0..z1 as positions and indices. */
 function box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, base = 0) {
@@ -46,4 +46,12 @@ test('the foot the game adds covers a small gap; a model with its own foundation
 test('a monument that comes down lands on the drawn pavement; one that stands well keeps its height', () => {
   assert.equal(monumentLift([0.94, 0.94, 0.95], 0.6, 0.14), -0.8);
   assert.equal(monumentLift([0.05, 0.1, 0.1], 0.6, 0.14), 0);
+});
+
+test('daylight under a wall: the foot reaches the lowest ground, but not for a pit or a model on the wrong height', () => {
+  const edge = { points: Array.from({ length: 100 }, (_, i) => [i, 0, 0] as const), lowest: 0 }, falls = (to: number) => edge.points.map((_, i) => to * i / 99);
+  assert.equal(footFor(falls(0.3), edge), undefined); // the usual foot does
+  assert.equal(footFor(falls(2), edge), 2.1);
+  assert.equal(footFor(edge.points.map((_, i) => i === 50 ? 2.5 : 0.8), edge), 0.9); // one hole in the survey
+  assert.equal(footFor(falls(4.4), edge), undefined);
 });

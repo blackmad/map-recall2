@@ -57,6 +57,20 @@ export function afterFoot(low: number, lowest: number, foot?: number): number {
   return Math.abs(low) <= FOOT.floorM || low <= lowest + FOOT.floorM ? Math.min(low, -foot) : low; // a foundation of its own (modelFoot.ts)
 }
 
+/** The longest foot a model gets unseen, m: under that a wall is a cellar or a quay, over it the model may stand on the wrong height. */
+export const FOOT_MAX_M = 3;
+
+/**
+ * The foot that closes the daylight under a model: 0.1 m into the lowest ground along its edge, but for the last fiftieth (a stair
+ * well, a hole in the survey). `floor`: its zero over the ground at each of `edge`'s points, m. Undefined where no foot does it.
+ */
+export function footFor(floor: readonly number[], edge: ModelEdge): number | undefined {
+  const need = +(Math.ceil((quantile(floor, 0.98) + 0.1) * 10 - 1e-9) / 10).toFixed(1);
+  if (!(need > FOOT.deepM) || need > FOOT_MAX_M) return undefined;
+  const left = (foot?: number): number => quantile(edge.points.map(([, , low], i) => floor[i] + afterFoot(low, edge.lowest, foot)), 0.95);
+  return left(need) < left() - 0.05 ? need : undefined;
+}
+
 /** The value a share `f` of `values` lies under; NaN for none. */
 export function quantile(values: readonly number[], f: number): number {
   const v = [...values].sort((a, b) => a - b);

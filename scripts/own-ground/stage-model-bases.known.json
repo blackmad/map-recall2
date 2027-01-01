@@ -2,7 +2,6 @@
  "why": "Hand-built models whose street front stands over or under the pavement, with their cost (streetBase.ts streetCost). May only shrink.",
  "models": {
   "andaz-prinsengracht": 0.42,
-  "andreas-ensemble": 0.48,
   "antonies-1954": 0.59,
   "arcam": 0.84,
   "astoria": 0.44,

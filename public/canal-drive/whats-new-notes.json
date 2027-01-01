@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "No more daylight under buildings",
+      "text": "About 120 hand-made buildings hung a little over a lower yard, quay or side street. Their walls now run down to the ground. The library on the Bijlmerplein and the hotel block of the Andreas Ensemble hung four to five metres up, and now stand on their own street.",
+      "where": [
+        4.95362,
+        52.31483
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-bijlmerplein-library-before.jpg",
+          "alt": "A yellow and grey block that floats metres above its square",
+          "caption": "Bijlmerplein — Before",
+          "guard": {
+            "target": [
+              0.35,
+              0.34,
+              0.3,
+              0.1
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-bijlmerplein-library-after.jpg",
+          "alt": "The same block with its shop windows standing on the square",
+          "caption": "Bijlmerplein — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-andreas-ensemble-before.jpg",
+          "alt": "A hotel that floats above a slope, with the street behind it in view",
+          "caption": "Andreas Ensemble — Before",
+          "guard": {
+            "target": [
+              0.55,
+              0.36,
+              0.25,
+              0.07
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-andreas-ensemble-after.jpg",
+          "alt": "The same hotel with its windows and garage door at street height",
+          "caption": "Andreas Ensemble — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Awnings hang above your head, and show the shop's name",
       "text": "Three in four shop awnings hung so low that you would walk into them. Every awning on a live shop now leaves 2.2 metres clear, and is rolled up where the shop is too low for one. Thirty shop names that were hidden behind an awning now hang on its front edge.",
       "where": [

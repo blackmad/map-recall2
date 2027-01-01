@@ -4,7 +4,7 @@
 // stand over 0.3 m above its floor, it fits a lift, and for a row of houses a slope along the street, and keeps it only where
 // that clears the walls without leaving others hanging. A model whose spec names the pavement it was measured from (`zeroAt`)
 // stands exactly there. Every other model stays where it is.
-// Where that fails, or leaves the front wrong, the floor follows the street alone and the walls run down to the yard (streetBase.ts).
+// Where that fails, or leaves the front wrong, the floor follows the street alone and the walls run down to the yard (streetBase.ts). Any other wall with daylight under it runs down too (daylight.ts).
 //   npm run stage:model-bases            writes src/canalRecall/ownGround/modelBases.json, prints the distribution before and after
 //   npm run check:model-bases            exits 1 when the file is stale, a named model stands in the ground, or more fronts
 //                                        stand wrong than in stage-model-bases.known.json (`-- --update` there after a gain)
@@ -19,6 +19,7 @@ import { a10Ring, inRingLL } from './levels/ringCells.ts';
 import { fitToStreet, STREET, streetCost, type WallSample } from '../../src/canalRecall/ownGround/streetBase.ts';
 import { FOOT } from '../../src/canalRecall/landmarks/modelFoot.ts';
 import { ratchet } from '../lib/ratchet.ts';
+import { daylightOf } from './daylight.ts';
 
 type V = [number, number];
 interface Spec { id: string; chunkPands?: boolean; suppressOsmIds?: string[]; surveyed?: Partial<Placed>; modelUrl: string; assetKind?: string; footprint: { centre: V; lengthMetres: number; widthMetres?: number }; buildingFootprint?: { type: string; coordinates: never } | null }
@@ -32,6 +33,13 @@ const SET: Record<string, { lift: number; gx: number; gy: number; foot?: number 
   'rechthuis-watergraafsmeer': { lift: 0.3, gx: 0, gy: 0, foot: 1.2 },
   // the lawn behind its brick wall lies 0.5 m higher than the survey's smoothed ground says: his foot is level with the wall's top on the photos
   'man-with-violin-case': { lift: 0.73, gx: 0, gy: 0 },
+  // buildings on two levels, drawn up from the lower one: the anchor lies on the raised garden, 4.3 m above the Bijlmerplein its shops stand on
+  'oba-bijlmerplein': { lift: -4.2, gx: 0, gy: 0 },
+  // the same: a garden at the height of the Cornelis Lelylaan, 5 m above the street the hotel opens on
+  'andreas-ensemble': { lift: -4.95, gx: 0, gy: 0 },
+  // a sunken court and a garage ramp go deeper beside these two than the rule's 3 m
+  'pieter-de-hoochstraat-13': { lift: 0, gx: 0, gy: 0, foot: 6.2 },
+  'wtc-amsterdam': { lift: 0, gx: 0, gy: 0, foot: 8.1 },
   // the anchor lies on the car park over the shops, 3.9 m above the Mosveld its fronts stand on
   'volewijkshof': { lift: -3.75, gx: 0, gy: 0 },
   // its street front stands right; the ground falls 0.6 m to the yard behind it, where the back walls hung 0.1 m over it
@@ -572,8 +580,8 @@ for (const [key, g] of [...groups].sort((a, b) => a[0] < b[0] ? -1 : 1)) {
     const all = g.pts.map((p, i): WallSample => [p[0], p[1], now[i]]), f = fitToStreet(all.filter((_, i) => g.street[i]), all, g.pands >= ROW_PANDS && g.len >= ROW_M);
     if (f && f.cost < front() - STREET.gain) { toStreet++; out[key] = { lift: f.lift, gx: f.gx, gy: f.gy, ...(f.foot > FOOT.deepM - 0.1 ? { foot: +(f.foot + 0.15).toFixed(1) } : {}) }; }
   }
-  // A floor its builder states or a person set (SET) was read off photos: a raised floor over a basement is no fault.
-  if (g.stated === undefined && !SET[key] && front() > STREET.faultCost) sunk[key] = +front().toFixed(2);
+  // A floor its builder states or a person set (SET) was read off photos: a raised floor over a basement is no fault. One set to a longer foot alone is still judged.
+  if (g.stated === undefined && !(SET[key]?.lift || SET[key]?.gx || SET[key]?.gy) && front() > STREET.faultCost) sunk[key] = +front().toFixed(2);
   after.push(...over());
 }
 let raised = 0;
@@ -586,6 +594,10 @@ console.log(`${moved} models set by the ground all round, ${toStreet} by their s
 for (const [id, c] of Object.entries(sunk).sort((a, b) => b[1] - a[1])) console.log(`  ${id}: ${c}`);
 console.log(`${wide.size} wide monuments measured along their edge; ${monuments.size} small monuments: ${raised} stood over ${DEEP_M} m in the ground under their own foot`);
 Object.assign(out, SET); // the monuments in it have no walls and were never measured above
+// Whatever still shows daylight under a wall runs its walls down to the ground there, the whole city over.
+const feet = (await daylightOf(store, id => out[id])).rows.filter(r => r.need !== undefined);
+for (const r of feet) out[r.id] = { ...(out[r.id] ?? { lift: 0, gx: 0, gy: 0 }), foot: r.need };
+console.log(`${feet.length} models get a longer foot, up to ${Math.max(0, ...feet.map(r => r.need!))} m`);
 /** The models that still stand wrong at their street: the list may only get shorter (`--update` after a gain). */
 const KNOWN = 'scripts/own-ground/stage-model-bases.known.json', known = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, 'utf8')) as { why: string; models: Record<string, number> } : null;
 const sorted = Object.fromEntries(Object.entries(out).sort((a, b) => a[0] < b[0] ? -1 : 1));
