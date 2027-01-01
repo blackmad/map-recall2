@@ -68,3 +68,26 @@ test('a board stays on the wall and is counted', () => {
   const r = addPhotoOpenings(pand(), 'x', anchorRD, [{ ...wall, rows: [{ sill: 3, h: 1, w: 4, n: 1, kind: 'board' as const }] }], colours, { cut: true });
   assert.deepEqual(r.onWall, { board: 1 });
 });
+
+test('with `shopVoidM` a shop window is cut open for the live shop, with a dark back and no glass, and returned as a void', () => {
+  const shop = { ...wall, rows: [{ sill: 0.5, h: 2.5, w: 3, n: 1, kind: 'shop' as const }] };
+  const g = pand(), r = addPhotoOpenings(g, 'x', anchorRD, [shop], colours, { shopVoidM: 1.5 });
+  assert.equal(r.placed, 1); assert.equal(r.voids?.length, 1);
+  const v = r.voids![0];
+  assert.ok(Math.abs(Math.hypot(v.b[0] - v.a[0], v.b[2] - v.a[2]) - 3) < 0.01, 'the mouth is the window\'s width');
+  assert.ok(Math.abs(v.a[1] - 0.5) < 0.01 && Math.abs(v.heightM - 2.5) < 0.01, 'from the sill up');
+  assert.ok(v.outward[1] > 0.99, 'facing the street'); assert.equal(v.depthM, 1.5);
+  assert.deepEqual(g.userData.photoShopVoids, r.voids);
+  assert.ok(!g.children.some(m => (m as T.Mesh).userData.surface === 'glass'), 'no pane');
+  const brick = g.children[0] as T.Mesh, ray = new T.Raycaster(); g.updateMatrixWorld(true);
+  ray.set(new T.Vector3(0, 1.5, 5), new T.Vector3(0, 0, -1));
+  const hits = ray.intersectObjects(g.children);
+  assert.ok(hits[0].object !== brick && Math.abs(hits[0].point.z + 1.48) < 0.01, 'the void\'s dark back stands 1.5 m in');
+});
+
+test('a shop window that cannot be cut that deep is cut shallower; a window row is never a void', () => {
+  const g = pand(), inner = new T.Mesh(new T.PlaneGeometry(10, 12).translate(0, 6, -1.2), new T.MeshStandardMaterial());
+  inner.userData = { surface: 'trim' }; g.add(inner);
+  const r = addPhotoOpenings(g, 'x', anchorRD, [{ ...wall, rows: [{ sill: 0.5, h: 2.5, w: 3, n: 1, kind: 'shop' as const }, { sill: 5, h: 1.5, w: 1, n: 2 }] }], colours, { shopVoidM: 1.5 });
+  assert.equal(r.voids?.length, 1); assert.equal(r.voids![0].depthM, 0.9);
+});

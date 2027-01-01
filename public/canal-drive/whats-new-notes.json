@@ -3,6 +3,40 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Corner shops open up round the corner",
+      "text": "Shops on a street corner in the rebuilt blocks now show their side-street windows as real shops you can see into, one window at a time as on the street photos, where one flat, blurry picture used to stretch along the side wall. Eighty-seven windows on 23 blocks, from the Overtoom and the Jan Pieter Heijestraat to the Kinkerstraat and the Linnaeusstraat.",
+      "where": [
+        4.875443,
+        52.362549
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-overtoom-side-shops-before.jpg",
+          "alt": "A long flat picture of a café's interior stretched along the side wall of a white corner building.",
+          "caption": "Gosling Coffee, Overtoom side — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.3,
+              0.75,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-overtoom-side-shops-after.jpg",
+          "alt": "The same wall with five separate shop windows, each with shelves and jars inside.",
+          "caption": "Gosling Coffee, Overtoom side — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-heije-side-shops-after.jpg",
+          "alt": "A brick corner house on the Jan Pieter Heijestraat with two side shop windows showing clothes and mannequins.",
+          "caption": "Jan Pieter Heijestraat corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Round the corner at the Vlaamsch Broodhuys",
       "text": "On the Vijzelstraat corner by the Keizersgracht, the Vlaamsch Broodhuys window in the side street is now a real shop you can see into, with its bread on the shelves and its name above the glass, where a flat picture with an awning stood over the green frame.",
       "where": [
