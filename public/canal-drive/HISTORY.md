@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The rest of the Cornelis Anthoniszstraat, with its corners (2027-01-01)
+
+- 41 houses in `scripts/twins/designs/cornelis-anthonisz-2.ts` and four corner buildings in `cornelis-corners.ts`, each from its straight photos. Left out: 158592, which holds a live shop.
+- A corner building is one design with two walls (`side`). The register starts some of their walls past the corner itself; `grow` in `rows.ts` lets the wall go on by so many metres. 090664 is one building with two house fronts: `pairOfLines`.
+- `openStair` is a real open porch: white walls, a stone stair to two doors on a landing, a cellar door under it. Its openings cross the top of the ground storey's wall, so each wall gets its own part and `reveal` leaves out the cheek between them.
+- Railings of a French balcony are open at their ends: a closed end post of 15 cm deep reads as a black slab when you ride along the wall.
+- The triangle limit in `designs.test.ts` counts the two walls of a long corner building as one front for every nine metres.
+
 ## The Cornelis Anthoniszstraat (2027-01-01)
 
 - 24 houses on 22 designs in `scripts/twins/designs/cornelis-anthonisz.ts`, each from its straight photo of December 2024. New pieces there: the glass bay (`bay`), the hoist dormer with its flat cap and beam (`hoist`), brick arches (`arches`, `lowArch`) and white courses from window to window (`courses`).

@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "The rest of the Cornelis Anthoniszstraat",
+      "text": "Forty-five more houses in De Pijp now follow their street photos, so nearly the whole street looks like itself. The four corner buildings are right on both their street sides, and you can spot open stair porches, blind arches, striped brick and a house with a stepped gable.",
+      "where": [
+        4.88453,
+        52.35366
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-cornelis-corner-before.jpg",
+          "alt": "A crossing in the Cornelis Anthoniszstraat from the saddle: a plain brick corner building with parked bikes before it.",
+          "caption": "A corner halfway the street — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-corner-after.jpg",
+          "alt": "The same spot: the corner building has a white ground storey with green boards round the corner, a blind brick corner above and French balconies.",
+          "caption": "A corner halfway the street — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-porch-before.jpg",
+          "alt": "Further on in the same street: plain brick houses.",
+          "caption": "Beside the crossing — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-porch-after.jpg",
+          "alt": "The same spot: two open stair porches with stone steps and dark doors, balconies above them, white bands and arches, and a white corner shop.",
+          "caption": "Beside the crossing — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The Cornelis Anthoniszstraat, house by house",
       "text": "Twenty-four houses in De Pijp now look like themselves: white glass bays with a balcony on top, a black painted front, a white one with red arches, stepped gables, old shop fronts and the big coach doors. Hoist beams stick out over the street again. Each was drawn from its own street photo.",
       "where": [
