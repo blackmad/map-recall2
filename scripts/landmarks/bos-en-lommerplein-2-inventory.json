@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "id": "bos-en-lommerplein-2",
+  "pand": "0363100012097332",
+  "brief": "scripts/landmarks/bos-en-lommerplein-2-brief.md",
+  "signature": [
+    "balconies",
+    "white-boxes",
+    "glass-wall",
+    "timber-line",
+    "slats"
+  ],
+  "walls": [
+    {
+      "tag": "w01-163",
+      "bearing": 163,
+      "lengthM": 58.95,
+      "centre": [
+        4.8466,
+        52.37825
+      ],
+      "evidence": "photo",
+      "panoId": "b_20240918_0854_Track07_Sphere_00818",
+      "capturedAt": "2024-09-18",
+      "checked": true,
+      "items": [
+        {
+          "id": "balconies",
+          "kind": "balcony-ironwork",
+          "where": "a balcony along every floor of the homes",
+          "approxSizeM": [
+            50,
+            1
+          ],
+          "plan": "modelled",
+          "seenIn": "b_20240918_0854_Track07_Sphere_00818",
+          "how": "balcony()"
+        },
+        {
+          "id": "white-boxes",
+          "kind": "window-shape",
+          "where": "tower windows of three lights in white boxes that stand out of the brick",
+          "approxSizeM": [
+            3.8,
+            1.6
+          ],
+          "plan": "modelled",
+          "seenIn": "TMX7316010203-002627_pano_0004_000869",
+          "how": "boxWindow()"
+        },
+        {
+          "id": "high-shops",
+          "kind": "other",
+          "where": "shop windows in two storeys with a timber board across, on a pavement that climbs to the west",
+          "approxSizeM": [
+            6.8,
+            5
+          ],
+          "plan": "modelled",
+          "seenIn": "b_20240918_0854_Track07_Sphere_00819",
+          "how": "south()"
+        },
+        {
+          "id": "kfc",
+          "kind": "lettering",
+          "where": "red KFC letters on the timber boards",
+          "approxSizeM": [
+            1.5,
+            0.6
+          ],
+          "plan": "modelled",
+          "seenIn": "b_20240918_0854_Track07_Sphere_00818",
+          "how": "boardSign()"
+        }
+      ]
+    },
+    {
+      "tag": "w02-073",
+      "bearing": 73,
+      "lengthM": 59.64,
+      "centre": [
+        4.84688,
+        52.37858
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_25_11_23_59_00089",
+      "capturedAt": "2025-09-25",
+      "checked": true,
+      "items": [
+        {
+          "id": "homes",
+          "kind": "window-shape",
+          "where": "wide and narrow french windows in turn, no floor like the next",
+          "approxSizeM": [
+            3.1,
+            2.2
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00088",
+          "how": "homeWindows()"
+        },
+        {
+          "id": "bays",
+          "kind": "other",
+          "where": "seven bays of glass in two storeys between brick piers",
+          "approxSizeM": [
+            6.8,
+            6.5
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00089",
+          "how": "east()"
+        },
+        {
+          "id": "ah",
+          "kind": "lettering",
+          "where": "blue Albert Heijn sign",
+          "approxSizeM": [
+            0.8,
+            0.6
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00088",
+          "how": "boardSign()"
+        },
+        {
+          "id": "goods",
+          "kind": "other",
+          "where": "grey doors and louvres of the supermarket",
+          "approxSizeM": [
+            6.7,
+            2.9
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00089",
+          "how": "east()"
+        }
+      ]
+    },
+    {
+      "tag": "w03-253",
+      "bearing": 253,
+      "lengthM": 47.17,
+      "centre": [
+        4.84637,
+        52.37854
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_25_11_23_59_00107",
+      "capturedAt": "2025-09-25",
+      "checked": true,
+      "items": [
+        {
+          "id": "glass-wall",
+          "kind": "window-shape",
+          "where": "glass wall of narrow panes between red-brown posts, a row of blue-grey panels",
+          "approxSizeM": [
+            39,
+            6.9
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00107",
+          "how": "glassWall()"
+        },
+        {
+          "id": "slats",
+          "kind": "other",
+          "where": "roof edge of steel slats that stands out from the wall",
+          "approxSizeM": [
+            41,
+            0.6
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00106",
+          "how": "slatEdge()"
+        },
+        {
+          "id": "timber-line",
+          "kind": "other",
+          "where": "pale timber board over all shops, grey stone piers",
+          "approxSizeM": [
+            47,
+            0.6
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00107",
+          "how": "shopLine()"
+        },
+        {
+          "id": "hema",
+          "kind": "lettering",
+          "where": "red HEMA letters",
+          "approxSizeM": [
+            1.5,
+            0.5
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00107",
+          "how": "boardSign()"
+        }
+      ]
+    },
+    {
+      "tag": "w04-253",
+      "bearing": 253,
+      "lengthM": 13.48,
+      "centre": [
+        4.84616,
+        52.37823
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_25_11_23_59_00112",
+      "capturedAt": "2025-09-25",
+      "checked": true,
+      "items": [
+        {
+          "id": "tower-west",
+          "kind": "window-shape",
+          "where": "blank brick beside white boxed windows, a window at the corner on every floor",
+          "approxSizeM": [
+            1.7,
+            1.6
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00112",
+          "how": "square()"
+        }
+      ]
+    },
+    {
+      "tag": "w05-343",
+      "bearing": 343,
+      "lengthM": 34.74,
+      "centre": [
+        4.84651,
+        52.37881
+      ],
+      "evidence": "photo",
+      "panoId": "2025_09_25_11_23_59_00079",
+      "capturedAt": "2025-09-25",
+      "checked": true,
+      "items": [
+        {
+          "id": "stairs-shops",
+          "kind": "other",
+          "where": "two tall windows, then shops at the height of the square with homes over them",
+          "approxSizeM": [
+            24,
+            3.2
+          ],
+          "plan": "modelled",
+          "seenIn": "2025_09_25_11_23_59_00079",
+          "how": "stairs()"
+        }
+      ]
+    }
+  ]
+}

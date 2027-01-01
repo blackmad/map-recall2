@@ -1,6 +1,7 @@
 // Lane 2d-f: rooms behind the storefront specs' glass (specRooms.ts). Example from the 2026-12-17 sweep: A-Fusion,
 // `a-fushion-42477`, pand 0363100012242477 (4.87742, 52.39488).
 //   node --import tsx --test src/canalRecall/specRooms.test.ts
+import './storefrontRelief.testenv.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { boxMinusHoles, SPEC_GLASS_TINT, SPEC_DEAD_PANES, specGlassOnEdges, specGlassStamps, specRoomsOn, tintToward, type SpecGlassRect } from './specRooms.js';

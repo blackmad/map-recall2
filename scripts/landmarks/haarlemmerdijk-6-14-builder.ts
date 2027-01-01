@@ -68,7 +68,7 @@ export function buildHaarlemmerdijk614(_w: number, _d: number, b: BuildingTools)
   // ---- 6: leaded lights
   const H6 = q.house(rings[0], 16.88, 21.11), b6 = [1.26, 3.2], y6 = [pair(3.72, 5.42), pair(6.15, 7.95)];
   const f6 = front('n223', H6.L, [[3.1, C.white], [99, C.b6]], [...cells(b6, 1.3, y6, SASH(1, 2)), shopBay(0.3, 2.2, [0.42, 2.35], [3.02, 3.38]), at(2.92, 0.8, [0.1, 2.85], DOORD(2.15)), at(3.8, 0.64, [0.1, 2.85], DOORD(2.15))], (t, F) => {
-    longBand(t, F, 0, F.len, 2.98, 3.12, 0.1, C.white); longBand(t, F, 0, F.len, 3.12, 3.42, 0.05, C.white); longBand(t, F, 0, F.len, 3.42, 3.54, 0.26, C.white); lightRow(t, F, 0.35, 2.15, 2.46, 2.9, 3, {frame: C.white, light: C.dark}); for (const s of [0.12, 2.36, 3.42, F.len - 0.06]) slab(t, F.f, s, 0.02, 0.12, 2.95, 0.08, C.white, 0); slab(t, F.f, 1.25, 0.04, 2.0, 0.46, 0.09, C.iron, 0);
+    longBand(t, F, 0, F.len, 2.98, 3.12, 0.1, C.white); longBand(t, F, 0, F.len, 3.12, 3.42, 0.05, C.white); longBand(t, F, 0, F.len, 3.42, 3.54, 0.26, C.white); lightRow(t, F, 0.35, 2.15, 2.46, 2.9, 3, {frame: C.white, light: 'glass'}); for (const s of [0.12, 2.36, 3.42, F.len - 0.06]) slab(t, F.f, s, 0.02, 0.12, 2.95, 0.08, C.white, 0); slab(t, F.f, 1.25, 0.04, 2.0, 0.46, 0.09, C.iron, 0);
     for (const s of b6) for (const [y0, y1] of y6) { for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.71, y0 - 0.02, 0.12, y1 - y0 + 0.04, 0.05, C.white, 0); slab(t, F.f, s, y1 + 0.02, 1.54, 0.12, 0.05, C.white, 0); slab(t, F.f, s, y0 - 0.14, 1.54, 0.12, 0.12, C.white, 0); }
     entablature(t, F, [8.5, 9.05, 9.62], C.white, {proj: 0.52}); dormer(t, F, 2.3, 9.62, 1.05, 0.75, TRIM, {out: -0.06}); drawHoistBeam(t, F, 2.3, 10.4, {c: C.white, reach: 1.2, out: 0.08});
   });

@@ -631,6 +631,8 @@ export interface FrontIntent {
    * it). Absent = every bay, byte-identical.
    */
   surroundBays?: number[];
+  /** Panes of one upper window as counted on the photo, [across, rows]: the bars come from it instead of from `windows` (paneBars.ts). Absent = byte-identical. */
+  panes?: [number, number];
   /** Thick painted window frames, with an eared surround on the top storeys (Keizersgracht 616A; buildingRecipe/beltFront.ts). Absent = byte-identical. */
   windowFrames?: WindowFramesIntent;
   /** A street-level door in the souterrain's base on this ground bay, under an all-window bel-etage (Keizersgracht 616A, 614; beltFront.ts). Absent = byte-identical. */
@@ -2230,6 +2232,7 @@ export function validateIntent(input: unknown): CanalHouseIntent {
       if (!h || typeof h !== 'object' || Array.isArray(h) || Object.keys(h).some(k => k !== 'colour') || !['band', 'stone'].includes(h.colour as string)) problems.push(`${at}.windowHoods: true or {colour: band | stone} (or leave it out)`);
       else if (h.colour === 'band' && !(f.palette?.band ?? intent.palette.band)) problems.push(`${at}.windowHoods: colour band needs palette.band`);
     }
+    if (f.panes !== undefined && !(Array.isArray(f.panes) && f.panes.length === 2 && f.panes.every(n => Number.isInteger(n) && n >= 1 && n <= 8))) problems.push(`${at}.panes: [across, rows], each 1-8 (or leave it out)`);
     if (f.wallAnchors !== undefined) problems.push(...wallAnchorProblems(f, at));
     if (f.windowCanopies !== undefined) problems.push(...windowCanopyProblems(f, at));
     if (f.pierBlocks !== undefined) problems.push(...pierBlockProblems(f, at));

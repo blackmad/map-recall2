@@ -9,6 +9,7 @@
 // (shadowStandIns.ts SHADOW_ONLY_LAYER): off-screen instances still shade the screen. THREE is injected.
 
 import { SHADOW_ONLY_LAYER } from './shadowStandIns.js';
+import { uploadFirst } from './uploadPart.ts';
 
 /** Margin (local units, metres) round the view when the kept set is chosen. */
 export const CULL_MARGIN = 30;
@@ -95,9 +96,9 @@ export class InstanceCull {
     this.mesh.count = k;
     this.stats.kept = k;
     this.stats.uploads++;
-    upload(this.mesh.instanceMatrix, k * 16);
-    if (this.mesh.instanceColor) upload(this.mesh.instanceColor, k * 3);
-    for (const e of this.extras) upload(e.attr, k * e.size);
+    uploadFirst(this.mesh.instanceMatrix, k * 16);
+    if (this.mesh.instanceColor) uploadFirst(this.mesh.instanceColor, k * 3);
+    for (const e of this.extras) uploadFirst(e.attr, k * e.size);
     return true;
   }
 
@@ -116,21 +117,16 @@ export class InstanceCull {
     const n = this.stats.instances;
     (this.mesh.instanceMatrix.array as Float32Array).set(this.matrices);
     if (this.colours) (this.mesh.instanceColor.array as Float32Array).set(this.colours);
-    for (const e of this.extras) { e.attr.array.set(e.full); upload(e.attr, n * e.size); }
+    for (const e of this.extras) { e.attr.array.set(e.full); uploadFirst(e.attr, n * e.size); }
     this.mesh.count = n;
     this.keptFlags.fill(1);
     this.keptCount = -1;
     this.stats.kept = n;
-    upload(this.mesh.instanceMatrix, n * 16);
-    if (this.mesh.instanceColor) upload(this.mesh.instanceColor, n * 3);
+    uploadFirst(this.mesh.instanceMatrix, n * 16);
+    if (this.mesh.instanceColor) uploadFirst(this.mesh.instanceColor, n * 3);
   }
 }
 
-function upload(attribute: any, count: number): void {
-  attribute.clearUpdateRanges?.();
-  if (count > 0) attribute.addUpdateRange?.(0, count);
-  attribute.needsUpdate = true;
-}
 
 /** Whether a sphere meets all six planes (three Frustum.intersectsSphere, unrolled over plain numbers). */
 export function meets(planes: any[], x: number, y: number, z: number, r: number): boolean {

@@ -1065,7 +1065,7 @@ test('houseShells steps: a lower bay over part of the front, its own roof, step 
 
 // ---- a window across a gable foot (lane mon-gable-cut-20261211) ---------------------------------------------------------
 import {cutGable, gableWall} from './shell-gable-fit';
-import {notchShellRing, wallInfo} from './hand-block-kit';
+import {notchShellRing, trimToWall, wallInfo} from './hand-block-kit';
 
 test('cutGable: an opening reaching the foot notches it, one above the foot is a hole, one below the foot cuts nothing', () => {
   const tri: P2[] = [[0, 6], [6, 6], [3, 9]];
@@ -1464,7 +1464,24 @@ test('declareRetailBay registers a bay a bespoke builder cut itself; a bespoke f
   assert.equal(pandOfBay(fp, {a: [2.2, 0], b: [3.8, 0], n: [0, 1]}).pandId, 'b');
 });
 
-import {clearOfFoot, isEntrance, isStoopDoor, turnedFront} from './hand-block-kit';
+test('wallInfo: extra vertices along a level top leave the wall a rectangle; a sloped top does not', () => {
+  const wall = (ring: number[][]) => ({type: 'WallSurface', rings: [ring]}) as never;
+  const flat = wall([[0, 9.2, 0], [0, -0.07, 0], [6.87, -0.06, 0], [6.87, 0.18, 0], [6.87, 9.2, 0], [5.15, 9.2, 0], [3.44, 9.2, 0], [1.72, 9.2, 0]]);
+  const slope = wall([[0, 9.2, 0], [0, 0, 0], [6.87, 0, 0], [6.87, 7, 0], [3.44, 8.1, 0]]);
+  assert.equal(wallInfo({surfaces: [flat], nativeRing: []}, flat, 0)!.rect, true);
+  assert.equal(wallInfo({surfaces: [slope], nativeRing: []}, slope, 0)!.rect, false);
+});
+
+test('trimToWall: a door or window a few centimetres out of its wall is trimmed, one further out is left for the cut to refuse', () => {
+  const near = (a: number[], b: number[]) => a.forEach((v, k) => assert.ok(Math.abs(v - b[k]) < 1e-9, `${a} is not ${b}`));
+  near(trimToWall([0.32, 2.4], 0.3, 13), [0.35, 2.4]);
+  near(trimToWall([10.1, 11.8], 0, 11.8), [10.1, 11.75]);
+  near(trimToWall([1, 2.5], 0, 13), [1, 2.5]);
+  near(trimToWall([0.1, 2.3], 1.4, 13), [0.1, 2.3]);
+  near(trimToWall([9.3, 10.8], 0, 10), [9.3, 10.8]);
+});
+
+import {isEntrance, isStoopDoor, turnedFront} from './hand-block-kit';
 test('turnedFront: a front written right to left is read along its walls, its `s` kept', () => {
   // Kloveniersburgwal 67: written from its right end to its left, facing the canal
   const front = {tag: 'w07-300', a: [-20.22, 8.75], b: [-17.32, 3.73], n: [-0.866, -0.5], segs: []} as unknown as Front;
@@ -1472,11 +1489,8 @@ test('turnedFront: a front written right to left is read along its walls, its `s
   assert.deepEqual([turned.a, turned.b, turned.n], [front.b, front.a, front.n]);
   assert.equal(turnedFront(turned), turned, 'the right way round: untouched');
 });
-test('clearOfFoot: an opening standing on a band line is lifted clear of it, not dropped', () => {
+test('isStoopDoor: a dark opening on a stoop is a door, a tall window beside it is not', () => {
   const door = {y: [2, 5.25] as [number, number], w: 1.1, o: {back: 'dark' as const}};
-  assert.deepEqual(clearOfFoot(door, 2).y, [2.05, 5.25]);
-  assert.equal(clearOfFoot(door, 1.9), door, 'already clear');
-  assert.equal(clearOfFoot(door, 2.5), door, 'crossing the line is another matter');
   assert.ok(!isEntrance(door) && isStoopDoor(door), 'the door of singel-20-34, w05-123, stands on its stoop');
   assert.ok(!isStoopDoor({...door, o: {}}), 'a tall window beside it is no door');
 });

@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-50-80",
+ "pand": "0363100012233488",
+ "brief": "scripts/landmarks/overtoom-10-builder.ts",
+ "signature": [
+  "street-gables",
+  "pointed-gables",
+  "white-box-bays",
+  "white-stone-blocks",
+  "white-house",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 157,
+   "lengthM": 71.9,
+   "centre": [
+    4.8759806,
+    52.3630967
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_06-59-14_01790",
+   "capturedAt": "2025-07-31T07:48:18Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "bell gables, one shared between two fronts",
+     "approxSizeM": [
+      4.5,
+      3.6
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01790",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "pointed-gables",
+     "kind": "other",
+     "where": "one narrow front with a plain pointed gable four times",
+     "approxSizeM": [
+      5.9,
+      4.2
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01790",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-box-bays",
+     "kind": "other",
+     "where": "white wooden bays on the second floor",
+     "approxSizeM": [
+      1.8,
+      2.8
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01790",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stone-blocks",
+     "kind": "other",
+     "where": "white key stones and corner blocks over the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01790",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-house",
+     "kind": "other",
+     "where": "low white house with a red roof",
+     "approxSizeM": [
+      6,
+      7
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01790",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01790",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_06-59-14_01790",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

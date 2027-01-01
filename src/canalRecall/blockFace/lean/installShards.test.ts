@@ -64,3 +64,12 @@ test('committed shards reproduce chunks.json', () => {
   const file = fs.readFileSync(path.join(root, 'public/canal-drive/ordinary-buildings-data/chunks.json'), 'utf8');
   assert.ok(serializeManifest(buildManifest(header, shards)) === file, 'shards differ from chunks.json: run scripts/block-face/lean/install-entries.ts --import after a legacy writer');
 });
+
+test('a hand-written tower suppress stays when its face is installed again', () => {
+  const m = manifest(), tower = 'tower:NL.IMBAG.Pand.4';
+  m.chunks[3] = {...m.chunks[3], suppress: [...m.chunks[3].suppress, tower as never]};
+  const {header, shards} = shardManifest(m, has), again = entry('face-c', ['4', '5']);
+  const built = buildManifest(header, applyInstall(header, shards, 'c', again, 't').shards.values());
+  assert.ok((built.chunks.find(c => c.id === 'chunk-face-c')!.suppress as string[]).includes(tower));
+  assert.deepEqual(legacyUpsert(m, again, 't').manifest.chunks.at(-1)!.suppress, built.chunks.at(-1)!.suppress);
+});

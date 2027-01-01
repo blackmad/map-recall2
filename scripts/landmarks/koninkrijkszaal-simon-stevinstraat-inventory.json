@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "koninkrijkszaal-simon-stevinstraat",
+ "pand": "0363100012235970",
+ "brief": "scripts/landmarks/koninkrijkszaal-simon-stevinstraat-brief.md",
+ "signature": [
+  "ss-windows",
+  "ss-arches",
+  "ss-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-46",
+   "bearing": 46,
+   "lengthM": 20.6,
+   "centre": [
+    4.928073,
+    52.353946
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-140",
+   "bearing": 140,
+   "lengthM": 5.3,
+   "centre": [
+    4.928121,
+    52.3537845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-226",
+   "bearing": 226,
+   "lengthM": 5.1,
+   "centre": [
+    4.9279385,
+    52.3538145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-226",
+   "bearing": 226,
+   "lengthM": 5,
+   "centre": [
+    4.9280295,
+    52.353767
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-231",
+   "bearing": 231,
+   "lengthM": 4.9,
+   "centre": [
+    4.927865,
+    52.353866
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-45",
+   "bearing": 45,
+   "lengthM": 4.8,
+   "centre": [
+    4.928147,
+    52.353836
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-30_10-15-25_00666",
+   "capturedAt": "2025-09-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "ss-windows",
+     "kind": "window-shape",
+     "where": "tall round-arched windows in threes and fives under stepped cream stone",
+     "approxSizeM": [
+      7.7,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_10-15-25_00668",
+     "how": "Both street gables"
+    },
+    {
+     "id": "ss-arches",
+     "kind": "window-shape",
+     "where": "round door arches with a stepped edge of cream stone",
+     "approxSizeM": [
+      5.8,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_10-15-25_00668",
+     "how": "Both street gables"
+    },
+    {
+     "id": "ss-gable",
+     "kind": "tower",
+     "where": "gable that ends in a small square brick block",
+     "approxSizeM": [
+      5.7,
+      10.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-30_10-15-25_00668",
+     "how": "Both street gables"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

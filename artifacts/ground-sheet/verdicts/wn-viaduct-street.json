@@ -1,0 +1,18 @@
+{
+ "pair": "wn-viaduct-street",
+ "sheet": "three-panel sheet: street photo recording_2025-07-03_04-36-25_01875, then the two published pictures shuffled; reviewer (Opus, not the builder) saw only the sheet",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "e Panel 1 shows the photo's stepped concrete beams, concrete portal frames and vertical white SPORTSTUDIO lettering beside grey double doors, while panel 2 has an invented brown shopfront with a black fascia sign and no concrete frames.",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "892bf2e4f4d0ac39f3d824957ab235774fc305b0",
+   "after": "187acde9621a750e722ab1d927e2ea09c96e0845"
+  }
+ ],
+ "answer": "01 1 broken: none Panel 1 shows the photo's stepped concrete beams, concrete portal frames and vertical white SPORTSTUDIO lettering beside grey double doors, while panel 2 has an invented brown shopfront with a black fascia sign and no concrete frames."
+}

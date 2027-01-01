@@ -13,7 +13,7 @@ import { bandCoverage, deckStreetTop, DE_CLERCQSTRAAT, KNOWN_SPOT_M, RAIL_ON_BAN
 import { crossSection, parseMetres, areaKind, pavedAreaSurface, carriagewayClass, SURFACE_LEGEND } from './osmGround';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES } from './streetTextures';
 import { mouthMarking, sharkTeeth, TEETH } from './roadMarkings';
-import { inTouchRing, RADIUS_STEP_M, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM, TOUCH_AHEAD_MAX_M, TOUCH_RADIUS_STEP_M } from '../engine/worldStreamer.js';
+import { inTouchRing, inViewSector, viewHalfAngleDeg, RADIUS_STEP_M, residentRadius, touchAheadMarginM, touchResidentRadius, viewCornerReachM, viewReachM, TOUCH_AHEAD_MAX_M, TOUCH_RADIUS_STEP_M } from '../engine/worldStreamer.js';
 import { cellTileGrid, layerTiles, splitIntoTiles, tileTransferables } from './cellTiles';
 import { groundReachFlag, REACH_M } from './gameGround';
 import { rawTiles } from '../rendererShared/tiledGeometry.js';
@@ -36,7 +36,7 @@ import { binByBase, drapeFoot, drapeRange, DRAPE_MIN_M, DRAPE_SINK_M, footprintB
 import { CAP_M, RAIL_VIADUCTS, STRIP_M, TOP_LIFT_M, capViaductFloor, floorZone, insideRing, planarRing, viaductMesh, type RailViaduct } from './railViaducts';
 import { routeAhead } from './route';
 import { PINNED_CROWNS, crownOverHigherEnd } from './bridgeCrowns';
-import { FLUSH_PARAPET } from './bridgeKit';
+import { FLUSH_PARAPET, KIT_BUDGET } from './bridgeKit';
 import { fillPockets, POCKET_LIFT, SURVEY_GAP_MAX_R } from './pockets';
 import { berthRect, openUnderHouseboats, MOORING_MARGIN_M } from './moorings';
 import { houseboatsOnLand, HOUSEBOAT_LAND_CELLS } from './houseboatLand';
@@ -366,14 +366,14 @@ test('measured deck: the top fills the footprint, railings on both edges, abutme
   assert.equal(info.length, 1);
   // The kit (bridgeKit.ts): a masonry deck is an arch bridge, within the near budget, stone pillars at the ends and at least one between on each side (the iron railing runs between them).
   assert.equal(info[0].kind, 'arch');
-  assert.ok(info[0].triangles <= 600, `triangles ${info[0].triangles}`);
+  assert.ok(info[0].triangles <= KIT_BUDGET.near, `triangles ${info[0].triangles}`);
   assert.ok(info[0].railingPosts >= 2 * 3, `posts ${info[0].railingPosts}`);
   const f = faces(body);
   const railTop = f.filter(x => x.n[2] > 0 && Math.abs(x.c[0] - 20) < 1 && Math.abs(x.c[1]) > 3.5);
   assert.ok(railTop.some(x => x.c[2] > s.height(20, 0) + RAILING.height - 0.1), 'rails stand a railing height over the crown');
   assert.equal(info[0].abutments, 2, 'one abutment at each bank');
-  // The outer springing faces stand at the banks, facing the opening, down past the water.
-  const abut = f.filter(x => Math.abs(x.n[2]) < 1e-6 && Math.abs(x.c[1]) < 3 && Math.abs(x.n[0]) > Math.abs(x.n[1]) * 10 && (Math.abs(x.c[0] - 12) < 0.6 || Math.abs(x.c[0] - 28) < 0.6));
+  // The outer springing faces stand a pier's width off the banks, facing the opening, down past the water.
+  const abut = f.filter(x => Math.abs(x.n[2]) < 1e-6 && Math.abs(x.c[1]) < 3 && Math.abs(x.n[0]) > Math.abs(x.n[1]) * 10 && (Math.abs(x.c[0] - 12) < 1.1 || Math.abs(x.c[0] - 28) < 1.1));
   assert.ok(abut.length >= 2 && abut.every(x => Math.sign(x.n[0]) === (x.c[0] < 20 ? 1 : -1)), 'abutments face the water');
   let lowest = Infinity; for (let i = 0; i < body.positions.length; i += 3) if (Math.abs(body.positions[i] - 12) < 0.6) lowest = Math.min(lowest, body.positions[i + 2]);
   assert.ok(lowest <= -1.77 - 0.3, `abutment reaches below the water (${lowest})`);
@@ -819,6 +819,17 @@ test('touch ring reaches further only ahead of a moving rider', () => {
   assert.ok(inTouchRing(480, -1, 500, 100), 'the disc itself always counts');
 });
 
+test('a phone holds the ground ahead of the camera, not the squares beside and behind it', () => {
+  // The profiled ride: Prinsengracht heading south, zoom 16.1, pitch 60, 393 x 659.
+  const half = viewHalfAngleDeg(16.1, 60, 52.374, 393, 659);
+  assert.ok(half > 10 && half < 45, `corner at ${half}`);
+  const at: [number, number] = [900, 500], south: [number, number] = [0, -1];
+  const wanted = (halfDeg: number) => [-1, 0, 1].flatMap(j => [-1, 0, 1].filter(i => inViewSector([i * 1000, j * 1000, i * 1000 + 1000, j * 1000 + 1000], at, south, halfDeg, 1200)).map(i => `${i}_${j}`));
+  assert.deepEqual(wanted(half + 20), ['0_-1', '1_-1', '0_0', '1_0'], 'ahead, both sides of the seam, and its own');
+  assert.ok(!wanted(half + 45).includes('0_1'), 'nothing behind stays after a turn');
+  assert.ok(inViewSector([0, 1000, 1000, 2000], at, south, 180, 1200), 'half a turn either side is the disc');
+});
+
 test('cell tiles partition a layer\'s triangles exactly once, each tile bounded by its own sphere', () => {
   // A 1 km strip of 2×2 m quads (two triangles each) over 0..1000 × 0..20.
   const nx = 500, ny = 10, pos: number[] = [], idx: number[] = [];
@@ -1040,6 +1051,12 @@ test('front bases (lane F4): the street wall level over the yards, capped; feet 
   // An embankment beside a low house: never more than FRONT_MAX_RAISE_M over the lowest relief.
   const dike = (x: number, y: number) => (y < 0 ? 8 : 0);
   assert.equal(frontBase(ring, dike).base, FRONT_MAX_RAISE_M);
+  // A small building on a bank stands on the level ground, a large one and a small one on a street keep the street.
+  const bank = (x: number, y: number) => Math.max(0, 0.5 * -y), cabin: Vec2[] = [[0, -2], [4, -2], [4, 3], [0, 3]];
+  assert.ok(frontBase(cabin, bank).base < 0.3, 'the slope of a dike does not lift a cabin (Uitdammerdijk)');
+  assert.ok(frontBase([[0, -2], [40, -2], [40, 3], [0, 3]], bank).base > 1, 'a large footprint keeps the old rule');
+  const terrace = (x: number, y: number) => (y < -2 ? 1 : 0);
+  assert.equal(frontBase(cabin, terrace).base, 1, 'level ground over the yard is a street: the front follows it');
   // Feet: the yard wall's foot drops to the yard (less the sink), the street wall's stays at the base, the rest moves.
   assert.ok(Math.abs(drapeFoot(3, 10, 1, street) - (-1.5 - DRAPE_SINK_M)) < 1e-9);
   assert.equal(drapeFoot(3, 0, 1, () => 1.04), 1, 'a foot on the street stays at the base');
@@ -1090,6 +1107,14 @@ test('shared-frame adapter maps the ground frame to Mercator like the facades', 
   assert.ok(Math.hypot(got[0] - want[0], got[1] - want[1]) / metre < 0.5, 'within half a metre 1.3 km from the origin');
   const p = groundParticipant({});
   assert.equal(p.mercatorFromLocal!({} as never), p.mercatorFromLocal!({} as never));
+  const seen: Float64Array[] = [];
+  const p2 = groundParticipant({}, { onMainPass: c => seen.push(c) });
+  const id = { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] };
+  p2.beforeRender!({ pass: 'main', clipFromWorld: id, worldFromMercator: id, zoom: 17 } as never);
+  p2.beforeRender!({ pass: 'main', clipFromWorld: id, worldFromMercator: id, zoom: 17 } as never);
+  assert.equal(seen.length, 2);
+  assert.equal(seen[0], seen[1], 'reuses scratch Float64Array across frames');
+  assert.deepEqual(Array.from(seen[0]), m);
 });
 
 // ------------------------------------------------------------- named regressions on the published extracts

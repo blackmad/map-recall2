@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "archangelkade-43-49",
+ "pand": "0363100012064886",
+ "brief": "scripts/landmarks/archangelkade-43-49-brief.md",
+ "signature": [
+  "ak47-bays"
+ ],
+ "walls": [
+  {
+   "tag": "w01-53",
+   "bearing": 53,
+   "lengthM": 38.3,
+   "centre": [
+    4.871533,
+    52.396306
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00257",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-323",
+   "bearing": 323,
+   "lengthM": 30.8,
+   "centre": [
+    4.8711825,
+    52.396357
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00542",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "ak47-bays",
+     "kind": "other",
+     "where": "five window boxes standing out of the front",
+     "approxSizeM": [
+      24,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-22_06-34-31_00460",
+     "how": "bay items"
+    }
+   ]
+  },
+  {
+   "tag": "w03-53",
+   "bearing": 53,
+   "lengthM": 6.3,
+   "centre": [
+    4.8717435,
+    52.3961525
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00261",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

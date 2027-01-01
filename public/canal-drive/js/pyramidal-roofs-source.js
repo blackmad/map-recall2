@@ -103,11 +103,16 @@ export class PyramidalRoofs {
 
   setHiddenReason(reason, ids) {
     this._hiddenReasons.set(reason, new Set([...ids].map(String)));
-    this._hiddenIds = new Set([...this._hiddenReasons.values()].flatMap(values => [...values]));
-    this._hiddenRevision = (this._hiddenRevision || 0) + 1;
+    const nextHidden = new Set();
+    for (const values of this._hiddenReasons.values()) for (const id of values) nextHidden.add(id);
+    this._hiddenIds = nextHidden;
+    let visChanged = false;
     for (const entry of this._entries) {
-      entry.mesh.visible = !entry.ids.some(id => this._hiddenIds.has(id));
+      const want = !entry.ids.some(id => nextHidden.has(id));
+      if (entry.mesh.visible !== want) { entry.mesh.visible = want; visChanged = true; }
     }
+    if (!visChanged && this._merged !== null) return;
+    this._hiddenRevision = (this._hiddenRevision || 0) + 1;
     this._mergeDirty = true;
     this.map.triggerRepaint();
   }

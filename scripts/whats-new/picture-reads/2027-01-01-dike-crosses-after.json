@@ -1,0 +1,26 @@
+{
+  "pic": "2027-01-01-dike-crosses-after",
+  "sha": "174ffe50f1ba1efd",
+  "at": "52.39129,4.92752,312",
+  "photo": "2025, 2 m away",
+  "faults": [
+    {
+      "kind": "broken or missing",
+      "where": "brown-two-storey (9-21 % from the left)",
+      "what": "full two-storey flat-roofed front where the photo shows only single-storey houses with pitched roofs, solar panels and a continuous cornice",
+      "answer": "known: a plain house that is not drawn yet; its side wall beside the low house is new here"
+    },
+    {
+      "kind": "blank wall",
+      "where": "corner-side-wall (54-71 % from the left)",
+      "what": "no window or door; photo: home",
+      "answer": "not a fault: the photo shows the same blank brick side wall"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "house-57 (72-100 % from the left)",
+      "what": "thin diagonal crack-like line running across the brickwork between the arched door and the right edge",
+      "answer": "not a fault: no line there in the full-size picture, and the house is the same in the before picture"
+    }
+  ]
+}

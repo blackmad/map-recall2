@@ -27,6 +27,8 @@ export type ExtraContext = {
    *  the bay grid whose middle lies outside them is not drawn (the facet stays plain, a neighbour or a shopfront's end cut
    *  the column, or the grid runs past the wall), so it gets no sill, head, frame or balcony. Absent: not checked. */
   glassCells?: ReadonlyArray<readonly [number, number, number, number]>;
+  /** The wall carries on past this end as a bare strip (bentFrontFacets.ts stripsBesideParty): a window over the end has no trim. */
+  bareStart?: boolean; bareEnd?: boolean;
   /** The lowest wall drawn on this frame: above `base` where a lower neighbour or wing stands against it. No band hangs
    *  under it. Absent: not checked. */
   wallFootZ?: number;
@@ -43,7 +45,7 @@ export type ExtraContext = {
   groundFrontageActive?: boolean;
   canopyFrames?: readonly WallFrame[];
   id: string; style: FacadeStyle; wallKey: string; f: WallFrame; base: number; top: number;
-  layout: WallLayout; wallHex: string; accentHex: string; roofKind?: string; groundLevel: boolean;
+  layout: WallLayout; wallHex: string; accentHex: string; roofKind?: string; /** The planned roof draws a gable or cornice crown on this wall. */ crownOnWall?: true; groundLevel: boolean;
   /**
    * The building's period when it differs from the layout style: the bay looks lay every pre-1915
    * house out as `canal`, but a known 19th-century house should still get 19th-century stucco.
@@ -102,6 +104,9 @@ export type ExtraContext = {
   /** A house in no wall run that shares a party wall: a row of single designs. Its own dice put no pale floor bands on it
    *  (LONE_BAND_IDS): they stop at both party walls, and no neighbour has them (Edmond Halleylaan, 2026-12-22). */
   loneInRow?: true;
+  /** A house of this wall's run is described and draws only the bands its record states: the dice put none (RUN_BAND_IDS)
+   *  on its neighbours, where they would stop at the party wall (Jan van Galenstraat, 2026-12-26). */
+  runStated?: true;
   /** Design units (`?designUnits=1`): a segment member's street wall; it takes the row budget so a wide plot dresses every
    *  window as its narrow neighbours do (one design per segment). */
   designMember?: true;
@@ -191,7 +196,8 @@ export function extraUndersidesOn(): boolean {
   if (/[?&]extraUndersides=(0|false|off)\b/.test(g.location?.search ?? '')) return false;
   return g.process?.env?.EXTRA_UNDERSIDES !== '0';
 }
-const BLOSSOMS = 4, LEAVES = '#47743a';
+/** `ExtraSink.flowers`; freePlants/housePlants.ts finds the boxes of a chunk by them. */
+export const BLOSSOMS = 4, FLOWER_LEAVES = '#47743a';
 export class ExtraSink {
   readonly tris: FlatTri[] = [];
   /** Primitives (boxes, strips, slopes) accepted so far. */
@@ -207,6 +213,8 @@ export class ExtraSink {
    *  more above it gets its bottom face even when the component did not ask, whenever the budget has room: a rider
    *  looks up at every balcony, bay and canopy. null (Node audits, `?extraUndersides=0`): only asked-for bottoms. */
   undersideBase: number | null = null;
+  /** Railing sides waiting for `drawSides`, each with the triangle count its railing ended at. */
+  private readonly sides: Array<{ at: number; tris: FlatTri[] }> = [];
   /** `budget`: triangles. */
   constructor(public budget: number) {}
   private fits(n: number): boolean {
@@ -222,7 +230,7 @@ export class ExtraSink {
   commit(): boolean {
     const m = this.mark; this.mark = null;
     if (!m || !m.failed) return true;
-    this.tris.length = m.tris; this.boxes = m.boxes;
+    this.tris.length = m.tris; this.boxes = m.boxes; this.dropSides();
     if (this.contact) { this.contact.rects.length = m.rects; this.contact.faces.length = m.faces; }
     return false;
   }
@@ -230,7 +238,7 @@ export class ExtraSink {
   contactMark(): [number, number] { return [this.contact?.rects.length ?? 0, this.contact?.faces.length ?? 0]; }
   /** Take a drawn component out again: triangles, primitives and (contact shade) its registered parts and undersides. */
   rollback(tris: number, boxes: number, contact: [number, number]) {
-    this.tris.length = tris; this.boxes = boxes;
+    this.tris.length = tris; this.boxes = boxes; this.dropSides();
     if (this.contact) { this.contact.rects.length = contact[0]; this.contact.faces.length = contact[1]; }
   }
   /**
@@ -318,6 +326,24 @@ export class ExtraSink {
     this.face([a, b, c, d], n, hex);
     return true;
   }
+  /**
+   * The two sides of a railing that stands `out` metres before the wall, back to the wall: a top rail, a foot rail and one
+   * middle bar each, flat and seen from both sides. Held apart (24 triangles) until `drawSides`, after every part has had its room:
+   * counted in the budget they cost other fronts their floor bands (check:band-steps, 2026-12-27).
+   */
+  railSides(f: WallFrame, a0: number, a1: number, out: number, z0: number, z1: number, hex: string): boolean {
+    if (this.mark?.failed) return false;
+    const at = this.tris.length;
+    const P = (a: number, o: number, z: number): V3 => [f.x0 + f.ux * a + f.nx * o, f.y0 + f.uy * a + f.ny * o, z], mid = out / 2;
+    for (const a of [a0, a1]) for (const [o0, o1, lo, hi] of [[0, out, z1 - 0.06, z1], [0, out, z0 + 0.08, z0 + 0.12], [mid - 0.02, mid + 0.02, z0, z1 - 0.06]])
+      for (const s of [1, -1]) this.face([P(a, o0, lo), P(a, o1, lo), P(a, o1, hi), P(a, o0, hi)], [f.ux * s, f.uy * s, 0], hex);
+    this.sides.push({ at, tris: this.tris.splice(at) });
+    return true;
+  }
+  /** The held railing sides, drawn over any budget. Once, when nothing else is to be added. */
+  drawSides() { for (const s of this.sides) this.tris.push(...s.tris); this.sides.length = 0; }
+  /** Sides whose railing was taken out again go with it. */
+  private dropSides() { while (this.sides.length && this.sides[this.sides.length - 1].at > this.tris.length) this.sides.pop(); }
   /** A sloped quad (a hood or a canopy): from (a0..a1, o0, zWall) at the wall to (o1, zOut) outside. */
   slope(f: WallFrame, a0: number, a1: number, o0: number, o1: number, zWall: number, zOut: number, hex: string): boolean {
     if (this.mark?.failed || !this.fits(2)) return false;
@@ -340,8 +366,8 @@ export class ExtraSink {
     /** A point `t` of the way up the leaves, lifted a finger off them. */
     const on = (a: number, t: number): V3 => P(a, lip + (back - lip) * t + 0.012, low + (ridge - low) * t + 0.008);
     const n: V3 = [f.nx * (ridge - low), f.ny * (ridge - low), lip - back];
-    this.face([P(a0, lip, low), P(a1, lip, low), P(a1, back, ridge), P(a0, back, ridge)], n, LEAVES);
-    for (const [a, side] of [[a0, -1], [a1, 1]] as const) this.face([P(a, o0, z0), P(a, lip, low), P(a, back, ridge)], [f.ux * side, f.uy * side, 0], LEAVES);
+    this.face([P(a0, lip, low), P(a1, lip, low), P(a1, back, ridge), P(a0, back, ridge)], n, FLOWER_LEAVES);
+    for (const [a, side] of [[a0, -1], [a1, 1]] as const) this.face([P(a, o0, z0), P(a, lip, low), P(a, back, ridge)], [f.ux * side, f.uy * side, 0], FLOWER_LEAVES);
     for (let i = 0; i < BLOSSOMS; i++) {
       // Wide end up, then wide end down, so that the leaves show between them.
       const l = a0 + (i - 0.08) * step + (i ? 0 : 0.08 * step), r = a0 + (i + 1.08) * step - (i === BLOSSOMS - 1 ? 0.08 * step : 0), m = (l + r) / 2;

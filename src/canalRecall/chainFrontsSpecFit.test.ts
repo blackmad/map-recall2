@@ -2,6 +2,7 @@
 // own shop (storefrontSpecFit.ts). David's notes 4bbb6778 (Westermarkt AH), 4d040a66 (AH Frederik Hendrikstraat),
 // 093d1931 / eccff7f9 (Salvo under De Aardige Pers, 2e Hugo de Grootstraat) and 5b5469d3 (El Torado, Reguliersbreestraat).
 //   node --import tsx --test src/canalRecall/chainFrontsSpecFit.test.ts
+import './storefrontRelief.testenv.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -158,7 +159,8 @@ test('chain units (batch 2, note 1fcd668d): the HEMA beside the AH row on Haarle
   try {
     g.__canalRecallChainUnits = true;
     const on = decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties;
-    assert.deepEqual((on.shopUnits as unknown[][]).map(u => u[0]), ['ah', 'bike', 'hema']);
+    // Laid out from the photos of June and July 2025: De Deli, Albert Heijn, HEMA on the square and round the corner, the bike shop behind.
+    assert.deepEqual((on.shopUnits as unknown[][]).map(u => u[0]), ['coffeeBar', 'ah', 'hema', 'hema', 'bike']);
     // shopHost (default on, 2026-12-17) stamps a multi-unit pand's units too: off here, this pins chainUnits alone.
     g.__canalRecallChainUnits = false; (g as { __canalRecallShopHost?: boolean }).__canalRecallShopHost = false;
     assert.equal(decorateShopfront(feat('NL.IMBAG.Pand.0363100012237434')).properties.shopUnits, undefined);

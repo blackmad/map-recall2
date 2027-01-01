@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-491-499",
+ "pand": "0363100012067105",
+ "brief": "scripts/landmarks/overtoom-471-builder.ts",
+ "signature": [
+  "canted-bays",
+  "street-gables",
+  "awnings",
+  "toothed-eaves"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 324,
+   "lengthM": 34.7,
+   "centre": [
+    4.8576124,
+    52.3581633
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00101",
+   "capturedAt": "2025-06-30T05:20:23Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "canted-bays",
+     "kind": "other",
+     "where": "canted brick bays over three floors under small pointed roofs",
+     "approxSizeM": [
+      3,
+      9
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00101",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "broad curved gable on the side street",
+     "approxSizeM": [
+      5,
+      3.4
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00101",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "awnings",
+     "kind": "other",
+     "where": "dark awnings round the café corner",
+     "approxSizeM": [
+      8,
+      0.7
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00101",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "toothed-eaves",
+     "kind": "other",
+     "where": "white gutter on a row of small brick teeth",
+     "approxSizeM": [
+      5.6,
+      0.6
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00101",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00101",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

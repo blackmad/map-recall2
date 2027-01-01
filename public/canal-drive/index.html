@@ -5,6 +5,7 @@
 <script src="js/runtime-config.js"></script>
 <script src="js/i18n.bundle.js?v=20261025-free-ride"></script>
 <script>if(location.hash.indexOf('#race=')===0)document.documentElement.classList.add('direct-start');</script>
+<script>/* The light a rider chose (look/timeOfDay.ts), before anything is drawn. */try{var l=JSON.parse(localStorage.getItem('canalRecall.preferences.v1')||'{}').light;if(l==='golden'||l==='night')window.__canalRecallTime=l;}catch(e){}</script>
 <script>/* Language before paint: Dutch browsers open in Dutch, and `lang` matches. */if(window.CanalI18n)CanalI18n.applyDocumentLanguage();</script>
 <script>/* Sentry loads only once a DSN is configured, off the critical path. */(function(){var c=window.CANAL_RUNTIME_CONFIG;if(!c||!c.sentryDsn)return;var s=document.createElement("script");s.src="js/monitoring.bundle.js";s.async=true;document.head.appendChild(s);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -611,18 +612,6 @@ body.setup-open #utility-buttons #open-settings { display: none; }
 .help-dev-keys summary { cursor: pointer; color: var(--enamel-muted); font: 700 12px/1.2 var(--font-plaque); }
 .help-credits { margin: 12px 0 0; color: var(--enamel-muted); font: 12px/1.45 var(--font-ui); }
 .help-credits a { color: var(--day-accent-ink); }
-/* The landmark panel is the card's expanded form: the full extract, at length,
-   with real scrolling. The canvas card is a glance; this is the read. */
-#landmark-panel .utility-card { display: flex; flex-direction: column; width: min(100%, 640px); max-height: min(86dvh, 760px); }
-#landmark-panel-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-#landmark-panel-badges span { color: var(--day-ink-muted); font-size: 14px; }
-#landmark-panel-badges span + span::before { content: "·"; margin-right: 6px; }
-#landmark-panel h2 { margin-bottom: 12px; }
-#landmark-panel-scroll { overflow-y: auto; flex: 1; min-height: 0; -webkit-overflow-scrolling: touch; }
-#landmark-panel-image { float: right; width: 168px; margin: 0 0 12px 14px; border-radius: var(--radius-sm); }
-#landmark-panel-body { font-size: 15px; line-height: 1.65; white-space: pre-wrap; }
-#landmark-panel-link, #landmark-panel-research-source { display: inline-block; margin-top: 14px; color: var(--day-accent-ink); font-size: 14px; }
-@media (max-width: 760px) { #landmark-panel-image { float: none; width: 100%; margin: 0 0 12px; } }
 input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); background: transparent; }
 /* Free Ride (game/freeRideRuntime.ts): an enamel "Free ride" sign and Exit,
    placed each frame where the destination card would be, or under the plaque
@@ -654,6 +643,12 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
 #utility-buttons #open-settings { grid-column: 2; grid-row: 1; }
 #utility-buttons #open-help { grid-column: 3; grid-row: 1; }
 #utility-buttons #build-stamp { position: static !important; grid-column: 1 / -1; justify-self: end; }
+/* A phone on a ride: one pause button, a plate like the signs; its card holds the rest (game/utilityTuck.ts). */
+#utility-buttons #open-pause { display: none; }
+#utility-buttons.pause-only.pause-only { display: block; }
+#utility-buttons.pause-only.pause-only > * { display: none; }
+#utility-buttons.pause-only.pause-only > #open-pause { display: grid; width: 44px; height: 44px; border: 0; border-radius: 4px; background: #fff; color: #111; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
+#utility-buttons.pause-only #open-pause svg { stroke-width: 3.5; stroke-linecap: butt; }
 #settings-account-label { white-space: normal; overflow-wrap: anywhere; }
 #map-attribution { position: fixed; left: 10px; bottom: 6px; z-index: 10; max-width: min(60vw, 420px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--day-ink-muted); font: 10px/1.3 var(--font-ui); text-shadow: 0 0 3px rgba(251,248,242,.9); pointer-events: none; }
 #map-attribution a { color: inherit; pointer-events: auto; text-decoration: underline; text-underline-offset: 2px; }
@@ -1178,12 +1173,13 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   .canal-choice { min-height: 46px; }
   #canal-answer { font-size: 16px; }
   #canal-submit, #canal-no-idea { min-height: 46px; }
-  /* The d-pad owns the bottom centre, so these sit beside it on the right. */
   #utility-buttons { right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(12px + var(--safe-bottom)); grid-template-columns: 46px 46px; }
   #utility-buttons button { width: 46px; height: 46px; }
   #utility-buttons .cf-launch { grid-column: 1 / -1; justify-self: end; }
   #utility-buttons #open-settings { grid-column: 1; grid-row: 2; }
   #utility-buttons #open-help { grid-column: 2; grid-row: 2; }
+  /* On a ride the lower corners hold the turn buttons (touchControls.ts), so these open under the top cards. */
+  #utility-buttons.beside-map { top: var(--ride-top); bottom: auto; right: calc(12px + env(safe-area-inset-right, 0px)); }
   #map-attribution { display: none; }
   .utility-panel { padding: 12px; align-items: flex-end; }
   /* Card already flex-scrolls on every viewport; phone only nudges padding and
@@ -1232,7 +1228,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
 <select id="route-from" hidden></select>
 <select id="route-to" hidden></select>
 <div id="canal-overlay-root"></div>
-<div id="utility-buttons"><button id="open-settings" title="Settings (G)" aria-label="Settings" data-i18n-title="utility.settings" data-i18n-aria="utility.settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="open-help" title="How to play (?)" aria-label="How to play" data-i18n-title="utility.help" data-i18n-aria="utility.help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></div>
+<div id="utility-buttons"><button id="open-pause" title="Pause (P)" aria-label="Pause" data-i18n-title="ride.pause" data-i18n-aria="ride.pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button><button id="open-settings" title="Settings (G)" aria-label="Settings" data-i18n-title="utility.settings" data-i18n-aria="utility.settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="open-help" title="How to play (?)" aria-label="How to play" data-i18n-title="utility.help" data-i18n-aria="utility.help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></button></div>
 <div id="help-panel" class="utility-panel enamel-utility"><div class="utility-card enamel-plaque enamel-framed enamel-panel">
   <h2 data-i18n="help.title">How to play</h2>
   <div class="utility-scroll">
@@ -1266,7 +1262,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
       <h4 data-i18n="help.answerSection">Answer</h4>
       <table>
         <tr><td>1 – 4</td><td data-i18n="help.multipleChoice">Multiple-choice answer</td></tr>
-        <tr><td>0</td><td data-i18n="help.noIdeaTellMe">No idea — tell me</td></tr>
+        <tr><td>0</td><td data-i18n="help.noIdeaTellMe">No idea, tell me</td></tr>
         <tr><td>E</td><td data-i18n="help.wikipediaLandmark">Wikipedia for the on-screen landmark</td></tr>
         <tr><td>Click card</td><td data-i18n="help.fullArticle">Full landmark article</td></tr>
       </table>
@@ -1297,10 +1293,12 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
   </div>
   <button class="utility-close enamel-plaque enamel-framed enamel-start" type="button" data-i18n="help.close">Close</button>
 </div></div>
-<div id="landmark-panel" class="utility-panel enamel-utility"><div class="utility-card enamel-plaque enamel-framed enamel-panel">
+<div id="landmark-panel" class="utility-panel enamel-utility landmark-panel"><div class="utility-card enamel-plaque enamel-framed enamel-panel">
+  <div id="landmark-panel-grip" aria-hidden="true"></div>
   <div id="landmark-panel-badges"></div>
   <h2 id="landmark-panel-title"></h2>
   <div id="landmark-panel-scroll">
+    <span id="landmark-panel-picture" aria-hidden="true" hidden></span>
     <img id="landmark-panel-image" alt="" hidden>
     <div id="landmark-panel-body"></div>
     <a id="landmark-panel-link" target="_blank" rel="noopener" hidden data-i18n="landmark.readArticle">Read the full article on Wikipedia &rarr;</a>
@@ -1318,7 +1316,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
     <input id="canal-answer" autocomplete="off" autocapitalize="words" aria-label="Waterway name">
     <div id="canal-choices"></div>
     <button id="canal-submit" type="submit" data-i18n="prompt.submit">Submit answer</button>
-    <button id="canal-no-idea" type="button"><span data-i18n="prompt.noIdea">No idea — tell me</span> <span class="canal-choice-key">0</span></button>
+    <button id="canal-no-idea" type="button"><span data-i18n="prompt.noIdea">No idea, tell me</span> <span class="canal-choice-key">0</span></button>
     <div id="canal-riding-on" aria-hidden="true"><span data-i18n="prompt.ridingOn">Riding on</span><i></i></div>
   </form>
 </div>
@@ -1389,6 +1387,7 @@ input[type="range"] { width: 100%; height: 24px; accent-color: var(--accent); ba
 <script src="js/game-route.js?v=20261127-ready-last"></script>
 <script src="js/game-presentation.bundle.js?v=20261109-g1run"></script>
 <script src="js/game.js?v=20261025-free-ride"></script>
+<script>/* The phone test (phone-test.html) steers and times this ride; a script added here still runs before `load`, when the game starts. */if(/[?&]phoneTest=/.test(location.search)){var pt=document.createElement('script');pt.src='js/phone-test.bundle.js';pt.async=false;document.body.appendChild(pt);}</script>
 <!-- Shows the deployed revision (SHA + build date) from deployment.json. -->
 <script src="js/build-stamp.js"></script>
 <script src="js/feedback/browser.js"></script>

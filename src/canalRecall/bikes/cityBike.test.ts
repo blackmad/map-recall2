@@ -10,7 +10,7 @@ const fromTheFront = (tris: readonly BikeTri[]) => {
 };
 
 test('the tyres have real width from the front, near and far (David 2026-12-23: "bike wheels too thin")', () => {
-  for (const level of ['near', 'far'] as const) {
+  for (const level of ['show', 'near', 'window', 'far'] as const) {
     const tyres = cityBike(level).filter(t => t.part === 'tyre'), f = fromTheFront(tyres);
     assert.ok(f.w >= 0.058 && f.h > 0.6, `${level}: ${f.w} x ${f.h}`);
     // And as thick seen from the side: nothing of the tyre further in than its depth.

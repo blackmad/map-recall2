@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room shuffler · Ride Amsterdam</title>
+<!-- build.ts puts the shared look of the tool pages here: linked on the site, written into the page elsewhere. -->
+<!-- look -->
+<style>
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font-size:16px;line-height:1.5;overflow-x:clip}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px}
+.top .tool-lede{margin-bottom:12px}
+.seg{display:inline-flex;overflow:hidden;margin-bottom:14px}
+.seg button{border:0;background:none;color:var(--mut);font:inherit;font-size:14px;padding:6px 14px;cursor:pointer}
+#view{position:relative;background:#5a3026;height:min(50vh,560px);height:min(50svh,560px);overflow:hidden;touch-action:pan-y;cursor:grab}
+#view canvas,#view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none}
+#hint{position:absolute;left:0;right:0;bottom:8px;text-align:center;color:#fff;font-size:14px;text-shadow:0 1px 3px #000;pointer-events:none}
+#busy{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#0007}
+main.tool-main{display:grid;gap:28px 40px;padding-top:16px;padding-bottom:64px}
+@media(min-width:900px){main.tool-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+main h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+.go{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
+html.tool .go button{min-height:50px}
+html.tool #shuffle{background:var(--enamel-copper-mid);border-color:transparent;color:var(--day-ink);font-weight:700;font-size:18px}
+#name{margin:10px 0;font-weight:600}
+.rate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html.tool .rate button{min-height:46px}
+html.tool .rate button.on{background:var(--day-accent-soft);border-color:var(--day-accent);color:var(--day-accent-ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+html.tool .tags button{font-weight:500}
+textarea{width:100%;min-height:76px;padding:10px;font-size:16px;resize:vertical}
+#save{margin-top:6px}
+#status{color:var(--mut);min-height:24px;margin:6px 0 0}
+.part{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.part select{width:100%;padding:4px 10px;font-size:16px}
+.lock{display:flex;align-items:center;gap:6px;min-height:44px}
+.lock input{width:20px;height:20px}
+p.s{color:var(--mut);margin:0 0 12px}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:flex;gap:8px;align-items:start;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+#list button{flex:none}
+#list b{display:block}
+#list span{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<!-- bar -->
+<header class="top tool-head">
+<div><h1>Room shuffler</h1><p class="tool-lede">The rooms you see behind windows on a ride are made up on the spot. Shuffle to look into another one, and drag the picture to walk past it.</p></div>
+<div class="seg" role="group" aria-label="Kind of room"><button id="t-home" aria-pressed="true">Homes</button><button id="t-grand" aria-pressed="false">Grand homes</button><button id="t-shop" aria-pressed="false">Shops</button></div></header>
+<div id="view"><canvas id="cv"></canvas><img id="im" alt="The shop room" hidden><div id="busy" hidden>Fetching the shop's goods</div><div id="hint">Drag sideways to walk past</div></div>
+<main class="tool-main tool-buttons">
+<section>
+<div class="go"><button id="back">Back</button><button id="shuffle">Shuffle</button><button id="dist">Closer</button></div>
+<p id="name"></p>
+<div class="feedback">
+<div class="rate"><button data-v="good">Good</button><button data-v="nearly">Nearly</button><button data-v="no">No</button></div>
+<div class="tags" id="tags"></div>
+<label for="note">What should change?</label>
+<textarea id="note" placeholder="This room, or the rooms in general"></textarea>
+<button id="save">Save note</button>
+</div>
+<p id="status" role="status"></p>
+</section>
+<section>
+<h2>Choose the parts</h2>
+<p class="s">Tick Keep to hold a part while you shuffle the rest.</p>
+<div id="parts"></div>
+</section>
+<section class="feedback"><h2>Your feedback</h2><p class="s" id="none">Nothing saved yet. Tap Good, Nearly or No under a room.</p><ul id="list"></ul></section>
+</main>
+<script src="rooms.js"></script>
+<script src="page.js"></script>
+<!-- after -->
+</body>
+</html>

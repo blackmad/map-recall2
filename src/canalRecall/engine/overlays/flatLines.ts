@@ -6,8 +6,10 @@
 // buildings and the relief still hide them). The route and the question
 // street are not here: the own ground drapes those (routeRibbon).
 
+import { packLines, unpackLines, type PackedLineSet } from '../../rendererShared/packedLine';
 import * as THREE from 'three';
 import { lineGeometry, lineMaterial } from '../../ownMap/layers';
+import { forUpload } from '../../ownMap/overviewArrays';
 import { interpolateStops, type Stops } from '../../ownMap/style';
 import { toLocal, ORIGIN, type Vec2 } from '../../ownMap/frame';
 import { metresPerPixel } from '../../ownMap/mapCamera';
@@ -26,7 +28,7 @@ export class FlatLines implements FrameParticipant {
   private meshes: { fill: THREE.Mesh; casing: THREE.Mesh | null; style: LineStyleSpec; spans: boolean }[] = [];
   private centreLat: number = ORIGIN.lat;
   /** The last `set`, to build the geometry again after a context loss (its CPU arrays are freed once uploaded, #130). */
-  private groups: readonly { lines: readonly LngLatLine[]; style: LineStyleSpec }[] = [];
+  private groups: readonly { lines: PackedLineSet; style: LineStyleSpec }[] = [];
 
   constructor(readonly id: string, private readonly view: { center(): { lng: number; lat: number }; zoom(): number }) { this.root.name = `engine-${id}`; }
 
@@ -34,19 +36,25 @@ export class FlatLines implements FrameParticipant {
   set(groups: readonly { lines: readonly LngLatLine[]; style: LineStyleSpec }[]): void {
     for (const m of this.meshes) { this.root.remove(m.fill); m.fill.geometry.dispose(); (m.fill.material as THREE.Material).dispose(); if (m.casing) { this.root.remove(m.casing); (m.casing.material as THREE.Material).dispose(); } }
     this.meshes = [];
-    this.groups = groups;
+    this.groups = groups.map(({ lines, style }) => ({ lines: packLines(lines), style }));
     for (const { lines, style } of groups) {
       const local: Vec2[][] = lines.filter(l => l.length > 1).map(l => l.map(([lng, lat]) => toLocal(lng, lat)));
       if (!local.length) continue;
       const geo = lineGeometry(local);
-      for (const a of [...Object.values(geo.attributes), geo.index]) (a as THREE.BufferAttribute | null)?.onUpload(releaseArray);
       const z = style.z ?? 0.15;
       const fill = new THREE.Mesh(geo, lineMaterial(style.color, z)); fill.frustumCulled = false; fill.renderOrder = 51;
       let casing: THREE.Mesh | null = null;
       if (style.casing) { casing = new THREE.Mesh(geo, lineMaterial(style.casing.color, z)); casing.frustumCulled = false; casing.renderOrder = 50; this.root.add(casing); }
       for (const m of [fill, casing]) if (m) { (m.material as THREE.ShaderMaterial).depthTest = true; (m.material as THREE.ShaderMaterial).uniforms.uNear = { value: 0 }; }
       this.root.add(fill);
-      this.meshes.push({ fill, casing, style, spans: this.cut(fill, casing) });
+      const spans = this.cut(fill, casing);
+      // After the cut, which reads xyz: the uploaded form (overviewArrays.ts forUpload), 16 bytes a vertex, not 28.
+      const small = forUpload({ attributes: { position: geo.getAttribute('position').array as Float32Array, aDir: geo.getAttribute('aDir').array as Float32Array, aCorner: geo.getAttribute('aCorner').array as Float32Array } }).attributes;
+      geo.setAttribute('position', new THREE.BufferAttribute(small.position, 2));
+      geo.setAttribute('aDir', new THREE.BufferAttribute(small.aDir!, 2, true));
+      geo.setAttribute('aCorner', new THREE.BufferAttribute(small.aCorner!, 2));
+      for (const a of [...Object.values(geo.attributes), geo.index]) (a as THREE.BufferAttribute | null)?.onUpload(releaseArray);
+      this.meshes.push({ fill, casing, style, spans });
     }
   }
 
@@ -67,9 +75,10 @@ export class FlatLines implements FrameParticipant {
   }
 
   /** A new renderer after a context loss: the freed CPU copies are built again from the last `set`. */
-  onContextRestored(): void { if (this.groups.length) this.set(this.groups); }
+  onContextRestored(): void { if (this.groups.length) this.set(this.groups.map(({ lines, style }) => ({ lines: unpackLines(lines), style }))); }
 
   get lineCount(): number { return this.meshes.length; }
+  lateRoot(): THREE.Group { return this.root; }
   mercatorFromLocal(): number[] { return mercatorFromOwnLocal(this.centreLat); }
 
   beforeRender(): boolean {

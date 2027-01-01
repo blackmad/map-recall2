@@ -21,7 +21,7 @@ const {SASH} = windowKinds(C.frame, C.dark), {SASH: SASHD, DOOR: DOORD} = window
 /** an old wooden shop front between two carved posts: panels under the glass, stained lights over it, a board with its cornice */
 const oldShop = (b: BuildingTools, F: FR, x0: number, bay: [number, number], posts: number[]) => {
   const x1 = F.len; for (const s of posts) { slab(b, F.f, s, 0.02, 0.2, 0.62, 0.17, C.wood, 0); slab(b, F.f, s, 0.64, 0.14, 2.86, 0.12, C.wood, 0); slab(b, F.f, s, 3.5, 0.22, 0.62, 0.24, C.wood, 0); }
-  slab(b, F.f, (bay[0] + bay[1]) / 2, 0.03, bay[1] - bay[0] + 0.1, 0.56, 0.1, C.wood, 0); lightRow(b, F, x0 + 0.22, x1 - 0.22, 2.84, 3.42, 6, {frame: C.wood, light: C.dark}, 0.02);
+  slab(b, F.f, (bay[0] + bay[1]) / 2, 0.03, bay[1] - bay[0] + 0.1, 0.56, 0.1, C.wood, 0); lightRow(b, F, x0 + 0.22, x1 - 0.22, 2.84, 3.42, 6, {frame: C.wood, light: 'glass'}, 0.02);
   slab(b, F.f, (x0 + x1) / 2, 3.5, x1 - x0, 0.1, 0.18, C.wood, 0); slab(b, F.f, (x0 + x1) / 2, 4.02, x1 - x0, 0.14, 0.3, C.wood, 0);
 };
 

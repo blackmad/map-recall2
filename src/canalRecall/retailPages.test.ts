@@ -52,7 +52,7 @@ test('goods tiles: about one per 1.15 m of pane, alternate tiles mirrored; a goo
       // Round t: postcard stands (racks) are props, default since their blind: within 220.
       // Lane retail-bays-e: a chain front's window vinyl (retailChainFront.ts) is one quad a piece, on top.
       const vinyl = 2 * (chainFrontStyle(chainFrontKey({ template: t }))?.vinyl.length ?? 0);
-      assert.ok(tris.length <= (TEMPLATE_LOOKS[t].pavement === 'racks' ? 160 + 2 * PROP_COST.postcardSpinner : TEMPLATE_LOOKS[t].pavement === 'promo' ? 220 : 160) + vinyl, `${t}: ${tris.length} tris`);
+      assert.ok(tris.length <= (TEMPLATE_LOOKS[t].pavement === 'racks' ? 160 + 2 * PROP_COST.postcardSpinner : TEMPLATE_LOOKS[t].pavement === 'promo' ? 240 /* two windows beside a door in the middle */ : 160) + vinyl, `${t}: ${tris.length} tris`);
       if (TEMPLATE_LOOKS[t].goods) assert.ok(tris.some(tri => (tri.layer ?? 0) >= 300), `${t}: goods tiles drawn`);
     }
   } finally { delete g.__canalRecallRetailReal; }

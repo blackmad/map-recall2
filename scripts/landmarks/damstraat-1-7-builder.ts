@@ -4,7 +4,7 @@ import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {cells, faceWindow, front, line, pair, windowKinds} from './canal-monument-row-kit';
 import {corniceRun, garland, gableFace} from './canal-gables';
-import {archBand, at, ironRail, leafOver, lightRow, quayRow, raiseRow, ribbon, shopBay, shopFrame, type RowSource} from './quay-row-kit';
+import {archBand, at, ironRail, leafOver, quayRow, raiseRow, ribbon, shopBay, shopFrame, type RowSource} from './quay-row-kit';
 import source from './damstraat-1-7-footprints.json';
 
 /**
@@ -42,10 +42,10 @@ export function buildDamstraat17(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 3: Hotel Doria
   const s3 = [1.6, 4.45, 7.42, 10.35, 13.3], glass3 = [[0.65, 4.9], [5.55, 9.35], [9.85, 14.3]] as V[];
-  const f3 = front('n213', L3, [[4.35, C.stucco], [99, C.stucco]], [...cells(s3, 1.24, [pair(8.95, 11.0), pair(12.1, 13.95)], SASHG(2, 2), 0.14), ...glass3.map(([a, c]) => at((a + c) / 2, c - a, [5.1, 7.95], SASHG(5, 2))),
+  const f3 = front('n213', L3, [[4.35, C.stucco], [99, C.stucco]], [...cells(s3, 1.24, [pair(8.95, 11.0), pair(12.1, 13.95)], SASHG(2, 2), 0.14), ...glass3.map(([a, c]) => at((a + c) / 2, c - a, [5.1, 7.95], SASHG(5, 2))), ...[[0.65, 4.85, 4], [5.35, 9.2, 4], [9.8, 12.45, 3]].map(([a, c, n]) => at((a + c) / 2, c - a, [3.38, 4.22], SASHG(n, 1))),
     shopBay(0.65, 4.85, [0.12, 2.72], [2.8, 3.1]), shopBay(5.35, 8.05, [0.12, 2.72], [2.8, 3.1]), at(8.75, 0.95, [0.1, 2.72], DOOR(2.25)), shopBay(9.75, 12.45, [0.12, 2.72], [2.8, 3.1]), at(13.5, 1.35, [0.1, 2.72], DOOR(2.25))], (t, F) => {
     shopFrame(t, F, [2.77, 3.14, 3.2], [[0.3, 0.5], [5.1, 0.34], [9.42, 0.3], [12.62, 0.2], [F.len - 0.32, 0.5]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.16}); for (const [a, c] of [[0.7, 9.2], [9.8, 12.5]]) { slab(t, F.f, (a + c) / 2, 3.2, c - a, 0.12, 0.85, C.red, 0); slab(t, F.f, (a + c) / 2, 3.0, c - a, 0.24, 0.05, C.red, 0.8); }
-    poly(t, F.f, 13.5, 3.3, [[-0.95, 0], [0.95, 0], [0.85, 0.85], [-0.85, 0.85]], 0.75, C.red, 0); for (const [a, c, n] of [[0.65, 4.85, 4], [5.35, 9.2, 4], [9.8, 12.45, 3]]) lightRow(t, F, a, c, 3.36, 4.22, n, {frame: C.white, light: C.dark}); longBand(t, F, 0, F.len, 4.35, 4.5, 0.12, C.white);
+    poly(t, F.f, 13.5, 3.3, [[-0.95, 0], [0.95, 0], [0.85, 0.85], [-0.85, 0.85]], 0.75, C.red, 0); longBand(t, F, 0, F.len, 4.35, 4.5, 0.12, C.white);
     for (const [a, c] of glass3) { slab(t, F.f, (a + c) / 2, 4.86, c - a + 0.1, 0.16, 0.16, C.hard, 0); slab(t, F.f, (a + c) / 2, 7.98, c - a + 0.1, 0.12, 0.12, C.sash, 0); } for (const s of [0.3, 5.22, 9.6, F.len - 0.3]) slab(t, F.f, s, 4.5, 0.36, 3.85, 0.1, C.white, 0); longBand(t, F, 0, F.len, 8.35, 8.55, 0.2, C.white);
     for (const s of s3) for (const [y0, y1] of [[8.95, 11.0], [12.1, 13.95]]) { slab(t, F.f, s, y0 - 0.14, 1.6, 0.14, 0.2, C.hard, 0); archBand(t, F, s, y1 + 0.04, 1.7, 0.2, C.white, 0.12, 0.16); for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.75, y0, 0.16, y1 - y0 + 0.04, 0.06, C.white, 0); }
     for (const s of [3.02, 5.93, 8.88, 11.83]) { slab(t, F.f, s, 10.65, 0.3, 0.3, 0.12, C.sash, 0); slab(t, F.f, s, 10.1, 0.08, 0.6, 0.07, C.sash, 0); for (let k = 0; k < 6; k++) slab(t, F.f, s - 0.45 + k * 0.18, 8.75, 0.06, 0.42, 0.06, C.hard, 0); longBand(t, F, s - 0.55, s + 0.55, 9.18, 9.26, 0.08, C.hard); }

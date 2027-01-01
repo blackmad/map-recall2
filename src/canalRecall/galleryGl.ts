@@ -6,6 +6,8 @@
 
 import { VERTEX, FRAGMENT, buildLookTextures } from './threeBuildingsBrowser.js';
 import { type BuildingLook } from './threeBuildingFeatures.js';
+import { BAY_LAYER_COUNT } from './bayLook.js';
+import { facadeTierUniform, roofTierUniform } from './roofTier.js';
 import type { Chunk } from './threeBuildingMesh.js';
 import { orbitPosition, type Orbit } from './galleryOrbit.js';
 
@@ -68,7 +70,8 @@ export class GalleryGL {
       if (!hit) {
         hit = new THREE.RawShaderMaterial({
           glslVersion: THREE.GLSL3, vertexShader: VERTEX, fragmentShader: flat ? FLAT_FRAGMENT : FRAGMENT, side: THREE.FrontSide,
-          uniforms: set ? { cells: { value: set.colour }, masks: { value: set.mask } } : {},
+          // Every uniform the shader reads: an unset cityFade is 0 and drops every pixel, an unset tier blurs every cell.
+          uniforms: set ? { cells: { value: set.colour }, masks: { value: set.mask }, cityFade: { value: 1 }, cityTone: { value: 1 }, cityFlat: { value: [1, 1, 1] }, roofLayers: { value: [BAY_LAYER_COUNT, BAY_LAYER_COUNT + 2] }, roofTier: { value: roofTierUniform() }, cellTier: { value: facadeTierUniform(Math.min(2, window.devicePixelRatio || 1)) } } : {},
         });
         this.materials.set(key, hit);
       }

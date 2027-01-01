@@ -51,8 +51,9 @@ async function canvasBox(page: Page) {
 async function resident(page: Page, id: string) {
   await expect.poll(() => page.evaluate((id) => {
     const tb = (window as any).canalRecallGame.vectorMap._threeBuildings;
-    return [...tb.chunks.values()].some((c: any) => c.mesh && c.ranges.has(id));
-  }, id), { timeout: 90_000 }).toBe(true);
+    // Meshed here, or ready-made in the compiled world's cells.
+    return [...tb.chunks.values(), ...tb.bakedEntries.values()].some((c: any) => c.mesh && c.ranges.has(id));
+  }, id), { timeout: 90_000, message: `${id} is drawn` }).toBe(true);
   await page.waitForTimeout(1500);
 }
 
@@ -60,7 +61,9 @@ async function roofPoint(page: Page, id: string) {
   return page.evaluate((id) => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, tb = vm._threeBuildings, T = w.CanalRecallThree.THREE;
     const canvas = vm.frameCanvas(), W = canvas.clientWidth, H = canvas.clientHeight;
-    for (const [key, chunk] of tb.chunks) {
+    // A ready-made cell stands at its own origin; its buildings are measured from the group it hangs in.
+    const baked = [...tb.bakedEntries].map(([key, e]: [string, any]) => [key, { mesh: e.mesh && e.mesh.parent, ranges: e.ranges, source: tb.bakedSources.get(key) ?? [], lift: e }]);
+    for (const [key, chunk] of [...tb.chunks, ...baked] as Array<[string, any]>) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
       const f = chunk.source.find((x: any) => String(x.properties.id) === id);
       if (!f || !chunk.ranges.has(id)) continue;
@@ -112,8 +115,8 @@ test('street art, promoted landmarks and street articles open their cards', asyn
   expect(zeedijk, 'Zeedijk has a ride card').not.toBeNull();
   expect(zeedijk!.type).toBe('street');
   expect(zeedijk!.extractLang).toBe('en');
-  // The short line may be the street-name origin; the article lede sits in the long text.
-  expect(`${zeedijk!.detail} ${zeedijk!.longDetail}`).toMatch(/Zeedijk|dike|dyke|street/);
+  // Its best story leads (facts/factOrder.ts); the street's name and article follow on later visits.
+  expect(zeedijk!.detail).toMatch(/Chet Baker/);
   expect(zeedijk!.wikipediaUrl).toMatch(/wikipedia\.org\/wiki\//);
   if (process.env.SHOT_DIR) { await page.waitForTimeout(2500); await page.screenshot({ path: `${process.env.SHOT_DIR}/zeedijk-card.png` }); }
 });

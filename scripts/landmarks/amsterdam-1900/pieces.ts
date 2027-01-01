@@ -117,10 +117,13 @@ export const rect = (t0: number, t1: number, y0: number, y1: number): Pt[] => [[
 export const opening = (t: number, w: number, y0: number, spring: number, crown: number): Pt[] =>
   [[t - w / 2, y0], [t + w / 2, y0], ...archPoints(t, w, spring, crown).reverse()];
 
-/** The opening's cheeks and soffit, from the wall face back to `depth`. */
-export function reveal(p: Pen, ring: Pt[], depth: number, c: Col) {
+/** The opening's cheeks and soffit, from the wall face back to `depth`. An opening that runs on into the wall over or under this one (it stops 0.2 to 5 mm short
+ * of `wall`'s edge) has no cheek there. */
+export function reveal(p: Pen, ring: Pt[], depth: number, c: Col, wall: Pt[] = []) {
+  const ys = wall.map(q => q[1]), runsOn = (y: number) => [Math.min(...ys), Math.max(...ys)].some(e => Math.abs(y - e) > 0.0002 && Math.abs(y - e) < 0.005);
   ring.forEach((q, i) => {
     const r = ring[(i + 1) % ring.length];
+    if (runsOn(q[1]) && runsOn(r[1])) return;
     p.quad([q[0], q[1], 0], [q[0], q[1], -depth], [r[0], r[1], -depth], [r[0], r[1], 0], c);
   });
 }
@@ -476,7 +479,7 @@ export function downpipe(p: Pen, k: Look, t: number, y0: number, y1: number) {
 /** The front's brick sheet with its openings cut and their cheeks. */
 export function brickFront(p: Pen, k: Look, outline: Pt[], holes: Pt[][]) {
   p.face(outline, holes, 0, k.wall);
-  for (const h of holes) reveal(p, h, 0.24, k.wall);
+  for (const h of holes) reveal(p, h, 0.24, k.wall, outline);
 }
 
 /** Small panes in a window's upper light: `posts` uprights and one bar across. `light` is the upper light's height where doors fix it. */

@@ -1,0 +1,244 @@
+{
+ "schemaVersion": 1,
+ "kind": "block-face",
+ "id": "vijzel-83-103",
+ "street": "Vijzelstraat",
+ "sources": [
+  {
+   "id": "strip-2025-06-16",
+   "kind": "street-panorama",
+   "capturedAt": "2025-06-16",
+   "image": "staging/block-face/vijzel-83-103/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  },
+  {
+   "id": "strip-2024-12-03",
+   "kind": "street-panorama",
+   "capturedAt": "2024-12-03",
+   "image": "staging/block-face/vijzel-83-103/strip.jpg",
+   "license": "Gemeente Amsterdam panorama, CC BY 4.0"
+  }
+ ],
+ "authoring": {
+  "author": "phase-a-lane5",
+  "passes": 1,
+  "note": "Vijzelstraat 81-111A (odd), between Keizersgracht and Kerkstraat: 13 pands (16 historic fronts including 165079 4-front corner Vlaamsch Broodhuis)."
+ },
+ "houses": [
+  {
+   "pandId": "0363100012165079",
+   "slug": "vface-165079",
+   "address": "Vijzelstraat 105-111A",
+   "design": {
+    "fronts": [
+     {
+      "id": "a",
+      "street": "Vijzelstraat",
+      "share": 0.28,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       4.1,
+       4.0
+      ],
+      "windowSurround": "keystone",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "palette": {
+       "brick": "#50524e",
+       "frame": "#dedad0",
+       "stone": "#d8d2c4"
+      },
+      "partyClip": true,
+      "retailSlot": {
+       "paint": "#dedad0"
+      }
+     },
+     {
+      "id": "b",
+      "street": "Vijzelstraat",
+      "share": 0.18,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "bracketed",
+      "doorBay": null,
+      "windows": "arched",
+      "bays": [
+       1,
+       2,
+       1,
+       3
+      ],
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       3.8,
+       3.8,
+       3.3
+      ],
+      "bayWindows": {
+       "bay": 0,
+       "storeys": [
+        2
+       ]
+      },
+      "dormers": 0,
+      "palette": {
+       "brick": "#543f35",
+       "frame": "#dedad0",
+       "stone": "#c8b8a4"
+      },
+      "partyClip": true,
+      "retailSlot": {
+       "paint": "#5c241c"
+      }
+     },
+     {
+      "id": "c",
+      "street": "Vijzelstraat",
+      "share": 0.16,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "simple",
+      "doorBay": null,
+      "windows": "sash",
+      "bays": 2,
+      "storeys": 3,
+      "storeyHeights": [
+       3.8,
+       3.8,
+       3.7
+      ],
+      "windowSurround": "sill",
+      "dormers": 1,
+      "dormerStyle": "pediment",
+      "palette": {
+       "brick": "#4c4a44",
+       "frame": "#dedad0",
+       "stone": "#d4cec0"
+      },
+      "partyClip": true,
+      "retailSlot": {
+       "paint": "#dcd6c8"
+      }
+     },
+     {
+      "id": "d",
+      "street": "Vijzelstraat",
+      "share": 0.38,
+      "basement": "none",
+      "hoist": false,
+      "gable": "cornice",
+      "cornice": "heavy",
+      "doorBay": null,
+      "windows": "t-window",
+      "bays": 3,
+      "storeys": 4,
+      "storeyHeights": [
+       3.8,
+       4.0,
+       3.8,
+       3.5
+      ],
+      "windowSurround": "keystone",
+      "dormers": 0,
+      "partyClip": true,
+      "retailSlot": {
+       "paint": "#243632"
+      }
+     }
+    ],
+    "palette": {
+     "brick": "#5f5a56",
+     "frame": "#dedad0",
+     "door": "#243632",
+     "stone": "#d8d2c4",
+     "cornice": "#d4cec0"
+    },
+    "roof": {
+     "material": "slate"
+    }
+   },
+   "groundFloor": {
+    "use": "shop",
+    "name": "Vlaamsch Broodhuis",
+    "category": "shop=bakery",
+    "osm": {
+     "type": "node",
+     "id": 7824913273,
+     "name": "Vlaamsch Broodhuis"
+    },
+    "bag": [
+     "winkelfunctie",
+     "woonfunctie"
+    ],
+    "photoDate": "2024-12-03",
+    "agreement": "osm-and-photo",
+    "note": "strip 2024-12-03: corner pand spans 4 historic fronts (105-111A): 3-bay dark brick + pediment dormer, 4-storey brick with red oriel, narrow 2-bay house, ornate 4-storey corner Vlaamsch Broodhuis."
+   },
+   "rhythm": {
+    "bays": "4 fronts: a 3 bays, b 2/1/3 bays, c 2 bays, d 3 bays",
+    "windowsPerStorey": "a: shop | 3 | 3 | dormer; b: shop | 2 | 1 oriel | 3; c: shop | 2 | 2 | dormer; d: shop | 3 | 3 | 3 | dormer",
+    "symmetry": "each front symmetric",
+    "groundFloor": "four storefronts along corner block",
+    "signage": "VLAAMSCH BROODHUIS on dark green corner fascia",
+    "roofline": "varied cornices and pediment dormers",
+    "citation": "strip.jpg pand 13 (x 2233-2930 px)",
+    "photoRows": [
+     4,
+     10,
+     9,
+     6,
+     2
+    ],
+    "photoGables": 0
+   }
+  }
+ ],
+ "continuity": {
+  "streetLevel": "shared",
+  "measuredEaves": [
+   {
+    "pand": "0363100012165079",
+    "front": "a",
+    "stripRow": 445,
+    "evidence": "2024-12-03 strip: 105 cornice at ~12.2 m"
+   },
+   {
+    "pand": "0363100012165079",
+    "front": "b",
+    "stripRow": 337,
+    "evidence": "2024-12-03 strip: 107 top cornice at ~14.9 m"
+   },
+   {
+    "pand": "0363100012165079",
+    "front": "c",
+    "stripRow": 465,
+    "evidence": "2024-12-03 strip: 109 cornice at ~11.7 m"
+   },
+   {
+    "pand": "0363100012165079",
+    "front": "d",
+    "stripRow": 333,
+    "evidence": "2024-12-03 strip: 111 cornice at ~15.0 m"
+   }
+  ],
+  "corniceGroups": [],
+  "identical": [],
+  "partyClip": true,
+  "roof": {
+   "source": "recipe",
+   "pitchDeg": 65,
+   "evidence": "2025-06-16 strip shows steep gables and slated roofs behind cornices on Vijzelstraat 81-111"
+  }
+ }
+}

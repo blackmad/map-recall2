@@ -16,7 +16,7 @@ test('street surveys: faces with photo vs model, superseded per-house models, th
   // The 122–134 face was installed (now retired) and still shows its strip and model thumbnails.
   const face = page.locator('article.face#bilder-081118-155417');
   await expect(face.locator('.badge.retired')).toHaveText('Retired');
-  await expect(face.locator('.reason').first()).toContainText('generic city mesh');
+  await expect(face.locator('.reason').first()).toContainText('plain city shape');
   await expect(face.locator('figure.shot img')).toHaveCount(2);
   // Thumbnails are lazy: bring each into view before checking it decoded.
   for (const img of await face.locator('figure.shot img').all()) await img.scrollIntoViewIfNeeded(), await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth)).toBeGreaterThan(100);
@@ -69,15 +69,29 @@ test('street surveys: long names and missing images degrade without horizontal s
 });
 
 test('landmark gallery lists landmarks only; ordinary gallery lists no street-survey houses', async ({ page }) => {
-  await page.goto('/canal-drive/manual-landmarks.html');
-  const names = await page.locator('main article h2').allTextContents();
-  expect(names.length).toBeGreaterThan(100);
-  expect(names.filter(n => /Bilderdijkstraat|^face-|Haparandaweg 9$|Het Pakhuis/.test(n))).toEqual([]);
-  await expect(page.locator('header a[href="street-surveys.html"]').first()).toBeVisible();
+  // The survey houses by name, as the catalogue marks them. Not "anything on the Bilderdijkstraat": hand-made models of
+  // that street (37, 87-97) are ordinary buildings and belong in the ordinary gallery.
+  const catalogue = await (await page.request.get('/canal-drive/ordinary-buildings-data/catalogue.json')).json();
+  const surveyed = new Set<string>(catalogue.models.filter((m: any) => m.category === 'street-survey').map((m: any) => m.name));
+  expect(surveyed.size).toBeGreaterThan(10);
+  // The lists stand as soon as the page's script has run; the load event waits for hundreds of models.
+  const listed = async (url: string) => {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => { const r = (window as any).review; return r?.total > 0 && document.querySelectorAll('main article h2').length >= r.total; });
+    return page.locator('main article h2').allTextContents();
+  };
+  const landmarks = await listed('/canal-drive/manual-landmarks.html');
+  expect(landmarks.length).toBeGreaterThan(100);
+  // By id: five surveyed houses (Herengracht 149, 245A, Nieuwmarkt 14, Kloveniersburgwal 17 and 21) have a hand-made model of
+  // their own since, which is a landmark under the same name.
+  const surveyIds = new Set<string>(catalogue.models.filter((m: any) => m.category === 'street-survey').map((m: any) => m.id));
+  const ids = await page.evaluate('MODELS.map(spec => spec.id)') as string[];
+  expect(ids.length).toBe(landmarks.length);
+  expect(ids.filter(id => surveyIds.has(id))).toEqual([]);
+  expect(landmarks.filter(n => /Bilderdijkstraat|^face-|Haparandaweg 9$|Het Pakhuis/.test(n))).toEqual([]);
+  await expect(page.locator('.tool-bar a[href="whats-new.html#tools"]')).toBeVisible();
 
-  await page.goto('/canal-drive/manual-ordinary-buildings.html?sort=name');
-  await page.waitForFunction(() => (window as any).review?.total >= 0);
-  const ordinary = await page.locator('main article h2').allTextContents();
-  expect(ordinary.some(n => /Bilderdijkstraat/.test(n))).toBe(false);
+  const ordinary = await listed('/canal-drive/manual-ordinary-buildings.html?sort=name');
+  expect(ordinary.filter(n => surveyed.has(n))).toEqual([]);
   expect(ordinary.some(n => /Keizersgracht 569/.test(n))).toBe(true);
 });

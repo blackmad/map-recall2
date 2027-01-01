@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import {GEOMETRY_THRESHOLDS, analyseRhythm, auditNormals, auditOpenings, auditZFight, coplanarOverlap, geometryAudit, isCoverMaterial, isOpeningMaterial, isRoofMaterial, materialSlotCoverage, nonOpeningShape, onTriangleBoundary, footClearsWall, openingsWithinWalls, regressions, rhythmVerdict, RHYTHM_FAIL} from './geometryAudit';
+import {GEOMETRY_THRESHOLDS, corniceShape, analyseRhythm, auditNormals, auditOpenings, auditZFight, coplanarOverlap, geometryAudit, isCoverMaterial, isOpeningMaterial, isRoofMaterial, materialSlotCoverage, nonOpeningShape, onTriangleBoundary, footClearsWall, openingsWithinWalls, regressions, rhythmVerdict, RHYTHM_FAIL} from './geometryAudit';
 import type {MaterialSoup, Opening} from './facadeCompare';
 import {zFightArea} from '../blockFace/compile';
 import {clusterWalls} from './wallPlanes';
@@ -550,6 +550,18 @@ test('shape classes: a handrail or beam is not an opening, a loose sill or a win
   assert.equal(nonOpeningShape(sill, tris(sill), [0, 1]), undefined);
   const win = boxes({min: [0, 3, 8], max: [1.2, 5, 8.1], mat: 'glass'});
   assert.equal(nonOpeningShape(win, tris(win), [0, 1]), undefined);
+});
+
+test('a white cornice board on the wall top is not an opening outside its wall; a ribbon window frame there still is', () => {
+  const tris = (s: MaterialSoup) => Array.from({length: s.indices.length / 3}, (_, i) => i);
+  const board = {min: [0, 12.9, 8] as V3, max: [8.4, 13.4, 8.2] as V3, mat: 'frame'};
+  assert.equal(corniceShape(boxes(board), tris(boxes(board)), [0, 1]), true);
+  const wall = {min: [0, 0, 0] as V3, max: [8.4, 13.1, 8] as V3, mat: 'brick'};
+  assert.deepEqual(openingsWithinWalls(boxes(wall, board)).failing, []);
+  const ring = boxes({min: [0, 12.9, 8], max: [8.4, 13, 8.2], mat: 'frame'}, {min: [0, 13.3, 8], max: [8.4, 13.4, 8.2], mat: 'frame'}, {min: [0, 13, 8], max: [0.1, 13.3, 8.2], mat: 'frame'}, {min: [8.3, 13, 8], max: [8.4, 13.3, 8.2], mat: 'frame'});
+  assert.equal(corniceShape(ring, tris(ring), [0, 1]), false);
+  const pane = {min: [1, 12.6, 8] as V3, max: [2.2, 13.6, 8.05] as V3, mat: 'glass'};
+  assert.equal(openingsWithinWalls(boxes(wall, pane)).failing.length, 1);
 });
 
 test('a window on a 45-degree wall is not mistaken for a column; one floating off it still fails', () => {

@@ -1,0 +1,233 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-385-397",
+ "pand": "0363100012172342",
+ "brief": "scripts/landmarks/keizersgracht-385-397-brief.md",
+ "signature": [
+  "k387-gable",
+  "k393-neck",
+  "k395-neck"
+ ],
+ "walls": [
+  {
+   "tag": "w01-4",
+   "bearing": 4,
+   "lengthM": 28.8,
+   "centre": [
+    4.8850272,
+    52.3679321
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-273",
+   "bearing": 273,
+   "lengthM": 23.8,
+   "centre": [
+    4.8848077,
+    52.3678328
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241121_1354_Track03_Sphere_00982",
+   "capturedAt": "2024-11-21",
+   "checked": true,
+   "items": [
+    {
+     "id": "k385-neck",
+     "kind": "crest",
+     "where": "385: small neck gable under a round white head",
+     "approxSizeM": [
+      4.1,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000155",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "k387-gable",
+     "kind": "crest",
+     "where": "387: grey stone gable stepping up in carved leaves under a heavy round head",
+     "approxSizeM": [
+      6.2,
+      6.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000155",
+     "how": "stepGable, volute, lumps"
+    },
+    {
+     "id": "k387-pediments",
+     "kind": "sculpture",
+     "where": "387: round pediments and garlands at the main floor",
+     "approxSizeM": [
+      1.8,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000155",
+     "how": "poly, lumps"
+    },
+    {
+     "id": "k387-door",
+     "kind": "other",
+     "where": "387: white door case",
+     "approxSizeM": [
+      2.1,
+      4.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0010_000112",
+     "how": "slabs"
+    },
+    {
+     "id": "k389-lijst",
+     "kind": "crest",
+     "where": "389: white lijst on blocks",
+     "approxSizeM": [
+      7.1,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000154",
+     "how": "cornice"
+    },
+    {
+     "id": "k391-door",
+     "kind": "other",
+     "where": "391: dark red double door under a carved fanlight",
+     "approxSizeM": [
+      1.4,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002989_pano_0010_000112",
+     "how": "slabs, ringSlab"
+    },
+    {
+     "id": "k393-neck",
+     "kind": "crest",
+     "where": "393: neck gable with white wings",
+     "approxSizeM": [
+      5.6,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000153",
+     "how": "scrollNeckGable, crest"
+    },
+    {
+     "id": "k395-neck",
+     "kind": "crest",
+     "where": "395: neck gable with two oval lights",
+     "approxSizeM": [
+      5.5,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000153",
+     "how": "scrollNeckGable, ovalLight"
+    },
+    {
+     "id": "k397-lijst",
+     "kind": "crest",
+     "where": "397: deep white lijst with a light over each bay",
+     "approxSizeM": [
+      5.5,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000152",
+     "how": "cornice, slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w03-93",
+   "bearing": 93,
+   "lengthM": 7.4,
+   "centre": [
+    4.8852352,
+    52.3678912
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-93",
+   "bearing": 93,
+   "lengthM": 5.5,
+   "centre": [
+    4.8851649,
+    52.3677358
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-184",
+   "bearing": 184,
+   "lengthM": 4.5,
+   "centre": [
+    4.8852,
+    52.3677593
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-5",
+   "bearing": 5,
+   "lengthM": 4.2,
+   "centre": [
+    4.8852035,
+    52.3677715
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w07-185",
+   "bearing": 185,
+   "lengthM": 4.2,
+   "centre": [
+    4.8852045,
+    52.3677975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

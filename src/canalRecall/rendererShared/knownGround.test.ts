@@ -1,7 +1,7 @@
 // Run: node --import tsx --test src/canalRecall/rendererShared/knownGround.test.ts
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { LeftOutWait, onKnownGround } from './knownGround';
+import { GroundHeights, LeftOutWait, onKnownGround } from './knownGround';
 
 test('things wait for the ground under them, and all stand in a flat world', () => {
   const things = [{ lng: 4.78, lat: 52.36 }, { lng: 4.9, lat: 52.37 }];
@@ -21,4 +21,14 @@ test('LeftOutWait: things left out ask again until their ground is there, and on
   wait.clear(); wait.note(all, onKnownGround(all, base), base);
   assert.equal(wait.arrived(base), false);
   assert.equal(wait.arrived(null), false);
+});
+
+test('GroundHeights: a known height is asked once until the ground changes, an unknown one every time', () => {
+  let asked = 0, level: number | undefined;
+  const thing = { lng: 4.9, lat: 52.37 }, heights = new GroundHeights(), at = () => heights.at(thing, () => { asked++; return level; });
+  assert.equal(at(), undefined); assert.equal(at(), undefined); assert.equal(asked, 2);
+  level = 0;
+  assert.equal(at(), 0); assert.equal(at(), 0); assert.equal(asked, 3, 'a known height of 0 counts');
+  level = 1; heights.reset();
+  assert.equal(at(), 1);
 });

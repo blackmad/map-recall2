@@ -15,8 +15,8 @@ export const COPING_UNDER: readonly GroundLayer[] = ['park', 'wood', 'lawn', 'be
 /** Only triangles this near (m) a shore are looked at. */
 const NEAR_M = 4;
 
-/** copingBase's answer at a point, and `highest`: the highest of several points, or `over` when none is higher. */
-export type CopingBase = HeightFn & { highest(points: readonly Vec2[], over: number): number };
+/** copingBase's answer at a point; `highest`: the highest of several points, or `over` when none is higher; `green`: a green lies on top here. */
+export type CopingBase = HeightFn & { highest(points: readonly Vec2[], over: number): number; green(x: number, y: number): boolean };
 
 /** The triangles whose box comes near one of these lines. */
 function nearLines(meshes: readonly MeshArrays[], lines: readonly (readonly Vec2[])[]): { mesh: MeshArrays[]; box: [number, number, number, number] } {
@@ -51,7 +51,7 @@ function nearLines(meshes: readonly MeshArrays[], lines: readonly (readonly Vec2
  * -Infinity where there is nothing to lie on. Where a green lies on top the bank is soft: no stone is raised through it.
  */
 export function copingBase(hard: readonly MeshArrays[], green: readonly MeshArrays[], shores: readonly (readonly Vec2[])[], relief: HeightFn): CopingBase {
-  if (!shores.length) return Object.assign(() => -Infinity, { highest: (_: readonly Vec2[], over: number) => over });
+  if (!shores.length) return Object.assign(() => -Infinity, { highest: (_: readonly Vec2[], over: number) => over, green: () => false });
   const h = nearLines(hard, shores), g = nearLines(green, shores), onHard = drawnOver(h.mesh, h.box), onGreen = drawnOver(g.mesh, g.box);
   // The relief is by far the dearest of the three to ask, so it comes last, and `highest` asks from the top down.
   const drawn = (x: number, y: number) => { const z = onHard(x, y); return onGreen(x, y) > z ? -Infinity : z; };
@@ -59,7 +59,18 @@ export function copingBase(hard: readonly MeshArrays[], green: readonly MeshArra
   const at = (x: number, y: number) => { const z = drawn(x, y); return z === -Infinity || low(x, y, z) ? z : -Infinity; };
   const highest = (points: readonly Vec2[], over: number) =>
     points.map(([x, y]) => ({ x, y, z: drawn(x, y) })).filter(q => q.z > over).sort((a, b) => b.z - a.z).find(q => low(q.x, q.y, q.z))?.z ?? over;
-  return Object.assign(at, { highest });
+  return Object.assign(at, { highest, green: (x: number, y: number) => onGreen(x, y) > onHard(x, y) });
+}
+
+/** The paving alone, without the land and the kerbs. */
+export const PAVED: readonly GroundLayer[] = COPING_ON.filter(l => l !== 'land' && l !== 'bare' && l !== 'kerb');
+/** What grows beside the quay, or is laid out in a park there: no paving is put under it (cornerPaving.ts). */
+export const GREEN: readonly GroundLayer[] = ['lawn', 'garden', 'park', 'wood', 'bed', 'shrub', 'bark', 'sand', 'parkGravel', 'parkPath', 'turf'];
+/** The top of the paving as it is drawn near these shores, -Infinity where none is. */
+export function pavedTop(paved: readonly MeshArrays[], shores: readonly (readonly Vec2[])[]): HeightFn {
+  if (!shores.length) return () => -Infinity;
+  const h = nearLines(paved, shores);
+  return drawnOver(h.mesh, h.box);
 }
 
 /** Every this far (m) along a shore the buried coping is asked for; and how deep (m) it lies before it counts. */

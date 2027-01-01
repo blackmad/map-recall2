@@ -405,7 +405,13 @@
        }
       ]
      }
-    ]
+    ],
+    "lod2": {
+     "sourceHash": "ee17b344b657f320",
+     "buildVersion": 4,
+     "bytes": 38480,
+     "triangles": 1475
+    }
    }
   }
  ]

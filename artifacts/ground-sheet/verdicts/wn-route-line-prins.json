@@ -1,0 +1,17 @@
+{
+ "pair": "wn-route-line-prins",
+ "sheet": "the two published pictures, shuffled as A and B; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "The route line lies flat down the middle of the brick roadway, under the bike, whereas in the other it runs along the house fronts and covers the sidewalk. Fault left: its edges kink slightly in the middle distance.",
+ "valid": true,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "8711929d6eae47d1ebcf57dedbd402927fa5af52",
+   "after": "4b6dbb3737c30dd79fa9e181156de9b0966983e9"
+  }
+ ],
+ "answer": "pair 1: B, clearly."
+}

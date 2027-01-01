@@ -1,3 +1,4 @@
+import { tappedPin } from './pins.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -157,4 +158,11 @@ test('compactIndex drops default model URLs and expandIndex restores them exactl
   assert.equal(JSON.stringify(stored).includes('models/a.glb'), false);
   assert.deepEqual(stored.models[0], { id: 'a', kind: 'landmark', name: 'A', lngLat: [4.9, 52.37], buurt: ELSEWHERE, bytes: 1, pandIds: [], lod: 1 });
   assert.deepEqual(expandIndex(JSON.parse(JSON.stringify(stored))).models.map(m => [m.glbUrl, m.lodUrl]), index.models.map(m => [m.glbUrl, m.lodUrl]));
+});
+
+test('a tap opens the nearest pin, not the one drawn on top (the Westerkerk beside Westermarkt 1-17)', () => {
+  const hits = [{ id: 'westermarkt-1-17', x: 104, y: 97 }, { id: 'westerkerk', x: 100, y: 100 }];
+  assert.equal(tappedPin({ x: 100, y: 100 }, hits)?.id, 'westerkerk');
+  assert.equal(tappedPin({ x: 103, y: 97 }, hits)?.id, 'westermarkt-1-17');
+  assert.equal(tappedPin({ x: 0, y: 0 }, []), null);
 });

@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "minervahavenweg-17-19",
+ "pand": "0363100012109655",
+ "brief": "scripts/landmarks/minervahavenweg-17-19-brief.md",
+ "signature": [
+  "mw19-yellow"
+ ],
+ "walls": [
+  {
+   "tag": "w01-75",
+   "bearing": 75,
+   "lengthM": 30.1,
+   "centre": [
+    4.8757585,
+    52.400261
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002366_pano_0003_000520",
+   "capturedAt": "2021-12-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "mw19-yellow",
+     "kind": "other",
+     "where": "yellow rear wall with an open gate",
+     "approxSizeM": [
+      30,
+      6.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-09_07-28-34_00830",
+     "how": "shed() wall colours"
+    }
+   ]
+  },
+  {
+   "tag": "w02-254",
+   "bearing": 254,
+   "lengthM": 30,
+   "centre": [
+    4.8755045,
+    52.4002165
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00871",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-344",
+   "bearing": 344,
+   "lengthM": 18,
+   "centre": [
+    4.875571,
+    52.4003685
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00860",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-165",
+   "bearing": 165,
+   "lengthM": 18,
+   "centre": [
+    4.875692,
+    52.400109
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

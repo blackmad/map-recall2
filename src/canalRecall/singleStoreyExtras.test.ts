@@ -17,7 +17,8 @@ import { buildFeatureChunk } from './threeBuildingFeatures.js';
 const STYLES: readonly FacadeStyle[] = ['canal', 'c19', 'school', 'postwar', 'modern', 'tower'];
 const CROWN_ALLOW = new Set(['corbel-roofline', 'stepped-parapet', 'cornice-vases', 'school-tower']);
 
-function singleStoreyWall(style: FacadeStyle, heightM = 5.14): ExtraContext {
+// A new-build wall has two floors from 4.6 m (TWO_FLOORS_M, 2026-12-25): its one-floor case is a lower wall.
+function singleStoreyWall(style: FacadeStyle, heightM = style === 'modern' ? 4.5 : 5.14): ExtraContext {
   const len = 12;
   const layout = layoutRun(style, [len], heightM, 42, true);
   assert.ok(layout, `${style} at ${heightM} m should produce a layout`);

@@ -17,7 +17,7 @@ type OverlayGame = {
   viewport: { width: number; height: number; mode: string };
   routeOptions: { answerMode: string };
   hud: { drawStick: (...args: unknown[]) => void; drawStreetPad: (...args: unknown[]) => void };
-  input: { dpad: { cx: number; cy: number } | null };
+  input: { dpad: { cx: number; cy: number; buttons: Record<'left' | 'right' | 'back', { x: number; y: number; width: number; height: number }> | null } | null };
   canvas: HTMLCanvasElement;
   camera: { rotation: number };
   _finishButtonBounds?: Array<{ x: number; y: number; w: number; h: number; id: string }>;
@@ -43,16 +43,13 @@ async function drive(page: Page, controlMode?: 'street' | 'relative' | 'absolute
   await openRoute(page, { travelMode: 'car', controlMode });
 }
 
-/** Mid-ride the settings/help buttons are tucked away; a tap on the map
- *  (clear of the stick) brings them up, as a player would. */
+/** Settings are on the pause card, behind the one button of a ride. */
 async function openSettings(page: Page): Promise<void> {
-  const utility = page.locator('#utility-buttons');
-  // The route can still be settling right after spawn, so reveal and tap as
-  // one retried step rather than trusting a single reveal.
+  // The ride can still be loading, and its start ends a pause: then pause once more.
   await expect(async () => {
-    if (await utility.evaluate(el => el.classList.contains('tucked'))) await page.touchscreen.tap(195, 260);
-    await page.locator('#open-settings').click({ timeout: 1500 });
-  }).toPass({ timeout: 15_000 });
+    if (!await page.locator('#pause-card').isVisible()) await page.locator('#open-pause').click({ timeout: 8000 });
+    await page.locator('[data-pause-action="settings"]').click({ timeout: 8000 });
+  }).toPass({ timeout: 50_000 });
 }
 
 /** Did this frame draw the touch controls (the street pad or the stick)? */
@@ -88,15 +85,16 @@ test('street pad: parked until pressed, then rides on, queues a turn, and back t
     game._updateBridgeQuiz = () => {};
   });
   const cdp = await page.context().newCDPSession(page);
-  const buttons = await page.evaluate(() => {
+  const layout = () => page.evaluate(() => {
     const game = window.canalRecallGame;
     const rect = game.canvas.getBoundingClientRect();
     const scale = rect.width / CANVAS_W;
-    const ui = (window as unknown as { CanalRecallUi: { streetPadRects: (p: unknown) => Record<string, { x: number; y: number; width: number; height: number }> } }).CanalRecallUi;
-    const rects = ui.streetPadRects(game.input.dpad);
+    const rects = game.input.dpad!.buttons!;
     const centre = (r: { x: number; y: number; width: number; height: number }) => ({ x: rect.left + (r.x + r.width / 2) * scale, y: rect.top + (r.y + r.height / 2) * scale });
-    return { left: centre(rects.left), right: centre(rects.right), back: centre(rects.back) };
+    return { left: centre(rects.left), right: centre(rects.right), back: rects.back && centre(rects.back) };
   });
+  const buttons = await layout();
+  expect(buttons.back, 'no turning round before setting off').toBeNull();
   const pose = () => page.evaluate(() => {
     const p = window.canalRecallGame.player as unknown as { x: number; y: number; angle: number; speed: number; streetFollowView: { queuedTurn: number; turning: boolean } | null };
     return { x: p.x, y: p.y, angle: p.angle, speed: p.speed, queued: p.streetFollowView?.queuedTurn ?? 0, turning: !!p.streetFollowView?.turning };
@@ -114,25 +112,31 @@ test('street pad: parked until pressed, then rides on, queues a turn, and back t
   await tap(buttons.left);
   const left = await pose();
   expect(left.queued === -1 || left.turning, 'a tap on ◀ queues a left and sets off').toBe(true);
-  await page.waitForTimeout(1500);
+  // By the ride's own clock: a machine without a graphics card rides slower than the clock on the wall.
+  const clock = () => page.evaluate(() => (window.canalRecallGame as unknown as { raceTime: number }).raceTime);
+  const set = await clock();
+  await expect.poll(async () => await clock() - set, { timeout: 45_000 }).toBeGreaterThan(1.5);
   const rolled = await pose();
   expect(Math.hypot(rolled.x - start.x, rolled.y - start.y), 'then the bike rides along the street by itself').toBeGreaterThan(30);
   await tap(buttons.right);
   const right = await pose();
   expect(right.queued === 1 || right.turning, 'a tap on ▶ queues a right').toBe(true);
   const before = await pose();
-  await tap(buttons.back);
-  let turned = 0, last = before.angle, slowest = Infinity;
-  for (let t = 0; t < 3000; t += 100) {
+  await tap((await layout()).back!);
+  // The furthest it swings either way: a right already begun counts against the turn round in a plain sum.
+  let turned = 0, most = 0, least = 0, last = before.angle, slowest = Infinity;
+  const until = await clock() + 3, giveUp = Date.now() + 45_000;
+  for (let ridden = 0; ridden < until && Date.now() < giveUp; ridden = await clock()) {
     await page.waitForTimeout(100);
     const now = await pose();
     const step = Math.atan2(Math.sin(now.angle - last), Math.cos(now.angle - last));
     turned += step;
+    most = Math.max(most, turned); least = Math.min(least, turned);
     last = now.angle;
     slowest = Math.min(slowest, now.speed);
   }
   // Round onto the street's own line, which need not be exactly 180°.
-  expect(Math.abs(turned) * 180 / Math.PI, 'a tap on back swings the bike round').toBeGreaterThan(120);
+  expect((most - least) * 180 / Math.PI, 'a tap on back swings the bike round').toBeGreaterThan(120);
   expect(slowest, 'without rolling backwards').toBeGreaterThanOrEqual(0);
 });
 
@@ -174,13 +178,14 @@ test('a recall question hides the stick and leaves the vehicle visible', async (
 
 test('the arrival card offers tappable actions, not keys a phone does not have', async ({ page }) => {
   await drive(page);
-  const buttons = await page.evaluate(() => {
+  await page.evaluate(() => {
     const game = window.canalRecallGame;
     game._shareUrl = 'https://example.test/route';
     game.state = 5; // FINISHED
-    game._render();
-    return game._finishButtonBounds ?? [];
   });
+  // The card is a page element since 2026-12-17: its buttons are measured once it is on the page.
+  await page.waitForFunction(() => (window.canalRecallGame._finishButtonBounds ?? []).length >= 3, null, { timeout: 10_000 });
+  const buttons = await page.evaluate(() => window.canalRecallGame._finishButtonBounds ?? []);
   // In a run (G1, chained-run.spec.ts) End run shares the primary row.
   expect(buttons.map(button => button.id).filter(id => id !== 'end')).toEqual(['again', 'route', 'copy']);
   const viewport = await page.evaluate(() => window.canalRecallGame.viewport);
@@ -315,7 +320,8 @@ test('a wrong answer marks the right choice and puts readable feedback under the
   });
   expect(layout.text).toContain('Prinsengracht');
   expect(layout.afterHeading && layout.beforeChoices, 'feedback sits between the question and the choices').toBe(true);
-  expect(layout.colour, 'feedback is the dark copper ink, not the old amber').toBe('rgb(138, 74, 24)');
+  const [red, green, blue] = layout.colour.match(/\d+/g)!.map(Number);
+  expect((red + green + blue) / 3, `feedback is dark ink on the white plate, not the old amber (${layout.colour})`).toBeLessThan(60);
 });
 
 // Named regression (UI review 2026-09-26): the phone HUD could latch the
@@ -406,26 +412,30 @@ test('a new question shows every choice alike, with no hover left over from the 
   }
 });
 
-// Named regression (user request 2026-09-28, "hide these controls by
-// default"): the settings/help buttons sat over the corridor for the whole
-// ride. They are tucked while riding and come back on a tap on the map.
-test('settings and help stay tucked while riding until the map is tapped', async ({ page }) => {
-  await drive(page);
-  // The cluster always carries `tucked-all` (the whole corner tucks, Feedback
-  // too, 2026-10-16), so a /tucked/ regex matched it for good and `not
-  // tucked` could never pass; and the container keeps pointer-events, only
-  // its buttons drop them. Read the `tucked` token and the buttons instead.
-  const utility = page.locator('#utility-buttons');
-  const tucked = () => utility.evaluate(el => el.classList.contains('tucked'));
-  const buttons = () => utility.evaluate(el => [...el.children]
-    .filter(child => getComputedStyle(child).display !== 'none')
-    .map(child => getComputedStyle(child).pointerEvents));
-  await expect.poll(tucked).toBe(true);
-  await expect.poll(async () => (await buttons()).every(value => value === 'none')).toBe(true);
+// Named regression (David 2026-12-31, "this UI is chaos"): settings, help, "Report a problem" and the build number
+// stood over the city at the start and after every tap on the map. A phone's ride has one pause button; its card holds the rest.
+test('a ride shows one pause button, and its card holds settings, help and the report', async ({ page }) => {
+  // The real start: a state set by hand is set again once the ride has loaded, which would end the pause.
+  await openRoute(page, { travelMode: 'car', enterRacing: false });
+  await expect.poll(() => page.evaluate(() => window.canalRecallGame.state), { timeout: 90_000 }).toBe(4);
+  const shown = () => page.evaluate(() => [...document.querySelectorAll('#utility-buttons > *')]
+    .filter(el => (el as HTMLElement).checkVisibility({ opacityProperty: true })).map(el => el.id));
+  await expect.poll(shown).toEqual(['open-pause']);
   await page.touchscreen.tap(195, 260);
-  await expect.poll(tucked).toBe(false);
-  expect((await buttons()).every(value => value !== 'none')).toBe(true);
-  await expect.poll(tucked, { timeout: 6000 }).toBe(true);
+  await page.waitForTimeout(300);
+  expect(await shown(), 'a tap on the map brings nothing else').toEqual(['open-pause']);
+  await page.locator('#open-pause').tap();
+  await expect(page.locator('#pause-card')).toBeVisible();
+  expect(await shown()).toEqual([]);
+  await page.locator('[data-pause-action="help"]').tap();
+  await expect(page.locator('#help-panel')).toBeVisible();
+  await page.evaluate(() => (window.canalRecallGame as unknown as { _closeUtilityPanels(): void })._closeUtilityPanels());
+  await page.locator('[data-pause-action="report"]').tap();
+  await expect(page.locator('#cf-text')).toBeVisible();
+  await page.locator('.cf-close').tap();
+  await page.locator('[data-pause-action="resume"]').tap();
+  await expect(page.locator('#pause-card')).toHaveCount(0);
+  await expect.poll(shown).toEqual(['open-pause']);
 });
 
 // Named regression (teaser capture 2026-10-22, 390×844): a map tap or a key

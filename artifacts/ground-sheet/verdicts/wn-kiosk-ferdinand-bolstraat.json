@@ -1,0 +1,18 @@
+{
+ "pair": "wn-kiosk-ferdinand-bolstraat",
+ "sheet": "three-panel sheet: street photo (panorama recording_2025-09-29_09-14-27_01018, heading 215), then the two published frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the plain grey flat-roofed box reads closer to the photo's dark/white kiosk than 2's red-brick cottage with a house door and window; ground, trees and streets are otherwise the same",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "9073ad14763c5d5f0b848c24f901eaa60a42656c",
+   "after": "090de91d8364bdb07a62f96bef4c94fccc788796"
+  }
+ ],
+ "answer": "winner: 1"
+}

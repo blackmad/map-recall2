@@ -58,10 +58,14 @@ test('programs: glassView off is untouched by the coherence flag; on, one progra
     // One suffix tells the per-window program apart; the default keeps glass with a view's key.
     assert.equal(old.key, `${coh.key}|gcoh0`);
     assert.equal(coh.vs, old.vs, 'the vertex stage is shared');
-    assert.equal(coh.defines, old.defines, 'no define');
+    // A model's own panes (landmarks/modelPanes.ts, 2026-12-25) are read by the coherent view only: its slot program carries one define more.
+    const { CITY_PANES, ...rest } = JSON.parse(coh.defines) as Record<string, string>;
+    assert.equal(CITY_PANES, v.kind === 'slot' ? '' : undefined);
+    assert.equal(JSON.stringify(rest), old.defines, 'no other define');
     assert.ok(old.fs.includes(GLASS_VIEW_GLSL.trim()) && !old.fs.includes('cityGlassHouse'), 'the per-window program carries the shipped view text');
     assert.ok(coh.fs.includes(GLASS_VIEW_COHERENT_GLSL.trim()) && coh.fs.includes('cityGlassHouse'));
-    const fetches = (s: string) => (s.match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
+    // The one exception is the pictures in the living rooms (homeArt.ts), sampled on a picture's own pixels.
+    const fetches = (s: string) => (s.replace('textureGrad(homeArt,', '').match(/\btexture(Lod|Grad)?\(|\btexelFetch\(/g) ?? []).length;
     assert.equal(fetches(coh.fs), fetches(old.fs), 'no texture sample added');
   }
   // As many programs on as off: the coherence flag swaps the glass-view programs one for one.
@@ -144,7 +148,7 @@ test('a large glazed unit (wider than coverMaxM) never draws a covered state; c1
   assert.ok((k.net + k.curtain) / hashes.length > 0.6, JSON.stringify(k));
 });
 
-test('shares: covered ~0.34, reflect ~0.53, dark ~0.13 of panes (Brederodestraat count), by house and departure', () => {
+test('shares: covered ~0.43, reflect ~0.44, dark ~0.13 of panes, by house and departure', () => {
   const c = { covered: 0, dark: 0, reflect: 0 }, H = 300, W = 300;
   let n = 0;
   for (let i = 0; i < H; i++) for (let j = 0; j < W; j++) {
@@ -153,7 +157,8 @@ test('shares: covered ~0.34, reflect ~0.53, dark ~0.13 of panes (Brederodestraat
   }
   const s = { covered: c.covered / n, dark: c.dark / n, reflect: c.reflect / n };
   // Without panes over coverMaxM; on four real detail cells (~8 % of windows wider) the drawn shares are 0.340 / 0.129 / 0.531.
-  assert.ok(Math.abs(s.covered - 0.36) < 0.03 && Math.abs(s.dark - 0.13) < 0.03 && Math.abs(s.reflect - 0.51) < 0.03, JSON.stringify(s));
+  // Those were the Brederodestraat count. The lighter glass (David's pick, 2026-12-25) covers a few more: 0.36 / 0.13 / 0.51 before it.
+  assert.ok(Math.abs(s.covered - 0.43) < 0.03 && Math.abs(s.dark - 0.13) < 0.03 && Math.abs(s.reflect - 0.44) < 0.03, JSON.stringify(s));
 });
 
 test('the skyline: the row opposite fills the glass seen level; the sky comes in softly above it', () => {

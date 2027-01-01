@@ -13,8 +13,7 @@
   "0363100012175154",
   "0363100012175153",
   "0363100012175152",
-  "0363100012165050",
-  "0363100012165079"
+  "0363100012165050"
  ],
  "ends": [
   {
@@ -242,6 +241,10 @@
   {
    "pandId": "0363100012165077",
    "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012165079",
+   "reason": "drawn whole by its own model, vijzelstraat-103"
   }
  ],
  "areaHalfSizeM": 90,
@@ -364,16 +367,6 @@
    "roofMaxM": 15.75,
    "storeys3dbag": 5,
    "builtYear": 1738,
-   "uncertainty": []
-  },
-  {
-   "pandId": "0363100012165079",
-   "alongM": 55.93,
-   "widthM": 17.42,
-   "eavesM": 12.11,
-   "roofMaxM": 17.08,
-   "storeys3dbag": 5,
-   "builtYear": 1748,
    "uncertainty": []
   }
  ]

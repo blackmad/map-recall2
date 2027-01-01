@@ -1,0 +1,14 @@
+{
+  "pic": "2027-01-01-cornelis-corner-after",
+  "sha": "c1a015daceaeb9af",
+  "at": "52.35366,4.88453,298",
+  "photo": "2025",
+  "faults": [
+    {
+      "kind": "object",
+      "where": "corner building",
+      "what": "the door of no. 6, just right of the corner in the photo, is missing",
+      "answer": "known: the cut-off corner is drawn square, and its door stands on the wall beside it"
+    }
+  ]
+}

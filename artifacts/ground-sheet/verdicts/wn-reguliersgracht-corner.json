@@ -1,0 +1,18 @@
+{
+ "pair": "wn-reguliersgracht-corner",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "all the arches, a continuous parapet and a railing down to the quay; the other has a brick block before the near arch, a pale slab in the water, jagged coping, a dark slot in the paving and a railing that ends in mid-span (left in the after: the quay's railing ends at a post, a sharp angle by the lamp, a pale strip bottom left in both)",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "5b1d359d649e73b34af0ad1d4bcd6eac6bf84459",
+   "after": "bccc36d07473a75ddd94b5c5f58320d1776b9dcd"
+  }
+ ],
+ "answer": "winner: 2"
+}

@@ -68,6 +68,23 @@ export class SeamIndex {
   }
 }
 
+/** The part (0-1) of an edge that another building at least `topM` tall stands against, its wall running back along it. */
+export function partyShare(e: SeamEdge, own: string, index: SeamIndex, topM: number): number {
+  const ux = (e.x1 - e.x0) / e.len, uy = (e.y1 - e.y0) / e.len, spans: Array<[number, number]> = [];
+  for (const { o, e: q } of index.near(e)) {
+    if (o.id === own || o.top < topM || e.nx * q.nx + e.ny * q.ny > -0.98) continue;
+    const off = (x: number, y: number) => Math.abs((x - e.x0) * e.nx + (y - e.y0) * e.ny), at = (x: number, y: number) => Math.min(e.len, Math.max(0, (x - e.x0) * ux + (y - e.y0) * uy));
+    const a = at(q.x1, q.y1), b = at(q.x0, q.y0);
+    if (b - a < 0.01) continue;
+    // The gap where they overlap, not at the far end of a longer wall a degree or two off.
+    const t = (d: number) => ((e.x0 + ux * d - q.x1) * (q.x0 - q.x1) + (e.y0 + uy * d - q.y1) * (q.y0 - q.y1)) / (q.len * q.len);
+    if ([a, b].every(d => off(q.x1 + (q.x0 - q.x1) * t(d), q.y1 + (q.y0 - q.y1) * t(d)) < SLIVER_MAX_M)) spans.push([a, b]);
+  }
+  let covered = 0, end = 0;
+  for (const [a, b] of spans.sort((p, q) => p[0] - q[0])) { covered += Math.max(0, b - Math.max(a, end)); end = Math.max(end, b); }
+  return covered / e.len;
+}
+
 /**
  * One strip per mouth (coplanar-surfaces gate, tiles 8412/5382, 8415/5383, 8413/5383). A slit can face several
  * neighbours stacked on one footprint (BAG pands and an OSM relation over the same ground) or several collinear edges

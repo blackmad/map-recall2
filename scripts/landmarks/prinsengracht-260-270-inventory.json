@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-260-270",
+ "pand": "0363100012173911",
+ "brief": "scripts/landmarks/prinsengracht-260-270-brief.md",
+ "signature": [
+  "bay-270",
+  "shop-266",
+  "loft-260"
+ ],
+ "walls": [
+  {
+   "tag": "w01-337",
+   "bearing": 337,
+   "lengthM": 24.7,
+   "centre": [
+    4.8823345,
+    52.3712855
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-94",
+   "bearing": 94,
+   "lengthM": 10.4,
+   "centre": [
+    4.882496,
+    52.3712825
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001974_pano_0000_000620",
+   "capturedAt": "2021-01-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "bay-270",
+     "kind": "other",
+     "where": "270: glazed bay of three storeys under a pointed brick gable",
+     "approxSizeM": [
+      3.8,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000619",
+     "how": "cantedBayOn"
+    },
+    {
+     "id": "shop-266",
+     "kind": "other",
+     "where": "266-268: many-paned shop window between rusticated ends",
+     "approxSizeM": [
+      5.8,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000620",
+     "how": "retailBay, slab"
+    },
+    {
+     "id": "loft-260",
+     "kind": "crest",
+     "where": "260: round-headed loft light between two quarter lights, balconies below",
+     "approxSizeM": [
+      3.4,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001974_pano_0000_000792",
+     "how": "poly, dome"
+    }
+   ]
+  },
+  {
+   "tag": "w03-93",
+   "bearing": 93,
+   "lengthM": 7.7,
+   "centre": [
+    4.882492,
+    52.3711975
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -62,6 +62,7 @@ export class BikeHudLayer {
       geo.setAttribute('normal', new THREE.Float32BufferAttribute(a.normals, 3));
       geo.setAttribute('color', new THREE.Float32BufferAttribute(a.colors, 3));
       const m = new THREE.Mesh(geo, this.material);
+      m.name = 'bike-hud';
       m.frustumCulled = false;
       this.meshes.push(m);
       return m;
@@ -166,6 +167,11 @@ export class BikeHudLayer {
     if (renderer.shadowMap) renderer.shadowMap.needsUpdate = false;
     try { renderer.render(this.scene, this.camera); } finally { if (renderer.shadowMap) renderer.shadowMap.needsUpdate = shadowNeeds; }
     this.last = { calls: (info?.calls ?? 0) - c0, triangles: (info?.triangles ?? 0) - tr0, ms: performance.now() - t0 };
+  }
+
+  /** Pre-compile the HUD's own material against its scene and lights through SharedFrame.compile so the first FPS frame never links a shader. */
+  prewarm(frame: { compile?(object: any, pass?: any, scene?: any, camera?: any): void } | null | undefined): void {
+    frame?.compile?.(this.scene, 'overlay', this.scene, this.camera);
   }
 
   dispose(): void {

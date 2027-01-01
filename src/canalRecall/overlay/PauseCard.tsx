@@ -1,6 +1,6 @@
 /** The pause card: where the ride is going, one copper action, two quiet ones (game/pauseCard.ts says the words). */
 import type { PauseActionId, PauseCardModel } from '../game/pauseCard.ts';
-import { StreetSign } from './StreetSign.tsx';
+import { GoalPlate } from './GoalPlate.tsx';
 
 export function PauseCard({ model, onAction }: { model: PauseCardModel; onAction: (id: PauseActionId) => void }) {
   return (
@@ -10,7 +10,7 @@ export function PauseCard({ model, onAction }: { model: PauseCardModel; onAction
         {model.destination ? (
           <p className="pause-goal">
             <span className="ui-label">{model.destination.label}</span>
-            <StreetSign sign={{ name: model.destination.name }} size="medium" />
+            <GoalPlate sign={{ name: model.destination.name }} />
           </p>
         ) : null}
         {model.subtitle ? <p className="pause-goal">{model.subtitle}</p> : null}
@@ -30,7 +30,17 @@ export function PauseCard({ model, onAction }: { model: PauseCardModel; onAction
             </button>
           ))}
         </div>
+        {model.more?.length ? (
+          <div className="pause-more">
+            {model.more.map(action => (
+              <button key={action.id} type="button" data-pause-action={action.id} className="ui-button" onClick={() => onAction(action.id)}>
+                {action.caption}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <p className="ui-numbers">{model.stats}</p>
+        {model.build ? <p className="pause-build">{model.build}</p> : null}
       </section>
     </div>
   );

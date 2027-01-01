@@ -19,7 +19,7 @@ const withGlobal = <T>(key: string, value: unknown, fn: () => T): T => {
 test('flags: analytic windows follow the tier defaults unless asked; ?windowSdf=0 off, =1 on; cellDebug off by default', () => {
   assert.equal(windowSdfEnabled(false), WINDOW_SDF_DESKTOP_DEFAULT);
   assert.equal(WINDOW_SDF_DESKTOP_DEFAULT, true, 'desktop default flipped on 2026-11-07 after the quiet GPU read (#231)');
-  assert.equal(WINDOW_SDF_TOUCH_DEFAULT, false, 'touch waits for a measurement on the user\'s iPhone');
+  assert.equal(WINDOW_SDF_TOUCH_DEFAULT, true, 'timed on the user\'s iPhone, 27 and 28 December 2026');
   assert.equal(windowSdfEnabled(true), WINDOW_SDF_TOUCH_DEFAULT);
   assert.equal(withGlobal('__canalRecallWindowSdf', false, () => windowSdfEnabled(false)), false);
   assert.equal(withGlobal('__canalRecallWindowSdf', true, () => windowSdfEnabled(true)), true);
@@ -32,11 +32,11 @@ test('flags: analytic windows follow the tier defaults unless asked; ?windowSdf=
 test('defines and program keys: only the windows / debug variants carry the probe; the default keys are unchanged', () => {
   const plain: CityVariant = { lit: true, kind: 'chunk', swap: true };
   assert.equal(cityProgramKey(plain), 'city-look-v4|lit|chunk|swap');
-  assert.equal(cityProgramKey({ ...plain, windows: true }), 'city-look-v4|lit|chunk|swap|wsdf2');
+  assert.equal(cityProgramKey({ ...plain, windows: true }), 'city-look-v4|lit|chunk|swap|wsdf2|inset');
   assert.equal(cityProgramKey({ ...plain, cellDebug: 'rho' }), 'city-look-v4|lit|chunk|swap|dbg-rho');
   const d = (v: CityVariant) => Object.keys(variantDefines(v)).filter(k => !k.startsWith('HL_')).sort();
   assert.deepEqual(d(plain), ['CITY_SLOT_COUNT', 'CITY_SWAP', 'CITY_VARIANT_UNIFORMS']);
-  assert.deepEqual(d({ ...plain, windows: true }), ['CELL_TIER_PROBE', 'CITY_SCAN', 'CITY_SLOT_COUNT', 'CITY_SWAP', 'CITY_VARIANT_UNIFORMS', 'CITY_WINDOW_SDF']);
+  assert.deepEqual(d({ ...plain, windows: true }), ['CELL_TIER_PROBE', 'CITY_CELL_INSET', 'CITY_SCAN', 'CITY_SLOT_COUNT', 'CITY_SWAP', 'CITY_VARIANT_UNIFORMS', 'CITY_WINDOW_SDF']);
   // Slot meshes never take the facade windows (they have no window table rows).
   assert.ok(!('CITY_WINDOW_SDF' in variantDefines({ lit: true, kind: 'slot', windows: true })));
 });
@@ -67,7 +67,7 @@ test('lit facade material (cityLook=0): same window injection under the same def
   const table = createWindowTableTexture(THREE, 'photo');
   const off = createLitFacadeMaterial(THREE), on = createLitFacadeMaterial(THREE, undefined, { windowTable: table });
   assert.equal(off.customProgramCacheKey(), 'shared-frame-facade-v7');
-  assert.equal(on.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2');
+  assert.equal(on.customProgramCacheKey(), 'shared-frame-facade-v7-wsdf2-inset');
   assert.ok(!('CITY_WINDOW_SDF' in off.defines) && 'CITY_WINDOW_SDF' in on.defines);
   const s = compiled(on);
   assert.match(s.fragmentShader, /windowSdf\(vFacUv, vLayer, 1\.0 - cellFar, wsGlassGain\(vTint \* \(wallGain \* [0-9.]+\)\), fc, fm\);/);
@@ -92,7 +92,7 @@ test('rho debug classes: exact colours classify to themselves, a slot-mesh brick
 test('anisotropy-aware tier (lane R3-D #233): its define, uniforms and key suffix; ?cellDebug=under; the debug classes', () => {
   const v = { lit: true, kind: 'chunk' as const, swap: true };
   assert.equal(cityProgramKey({ ...v, aniso: true }), 'city-look-v4|lit|chunk|swap|aniso');
-  assert.equal(cityProgramKey({ ...v, windows: true, lodBias: true, aniso: true }), 'city-look-v4|lit|chunk|swap|wsdf2|lodb|aniso');
+  assert.equal(cityProgramKey({ ...v, windows: true, lodBias: true, aniso: true }), 'city-look-v4|lit|chunk|swap|wsdf2|inset|lodb|aniso');
   assert.ok('CELL_TIER_ANISO' in variantDefines({ ...v, aniso: true }));
   assert.ok(!('CELL_TIER_ANISO' in variantDefines(v)), 'absent without the flag: the major-axis rule');
   assert.ok(!('CELL_TIER_ANISO' in variantDefines({ ...v, kind: 'slot', aniso: true })), 'slot meshes never take the facade tier');

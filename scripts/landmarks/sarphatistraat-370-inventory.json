@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "sarphatistraat-370",
+ "pand": "0363100012164970",
+ "brief": "scripts/landmarks/sarphatistraat-370-builder.ts",
+ "signature": [
+  "pediments",
+  "white-entablature",
+  "rusticated-corners",
+  "coat-of-arms",
+  "modern-wing"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 342,
+   "lengthM": 85.0,
+   "centre": [
+    4.9154775,
+    52.3625569
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002371_pano_0008_000044",
+   "capturedAt": "2021-12-31",
+   "checked": true,
+   "items": [
+    {
+     "id": "pediments",
+     "kind": "other",
+     "where": "three brick pediments with white rakes over the pavilions",
+     "approxSizeM": [
+      14.2,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002371_pano_0008_000044",
+     "how": "pavilion"
+    },
+    {
+     "id": "white-entablature",
+     "kind": "other",
+     "where": "deep white entablature with a vent over every window",
+     "approxSizeM": [
+      85,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002371_pano_0008_000044",
+     "how": "wall"
+    },
+    {
+     "id": "rusticated-corners",
+     "kind": "other",
+     "where": "white rusticated corners on every pavilion",
+     "approxSizeM": [
+      1.2,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002371_pano_0008_000044",
+     "how": "hip-block-kit rusticated"
+    },
+    {
+     "id": "coat-of-arms",
+     "kind": "other",
+     "where": "painted coat of arms with lions in the middle pediment",
+     "approxSizeM": [
+      4,
+      1.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002371_pano_0008_000044",
+     "how": "lump shapes in one gold colour"
+    },
+    {
+     "id": "modern-wing",
+     "kind": "other",
+     "where": "wing of white concrete frames with brick panels to the Singelgracht",
+     "approxSizeM": [
+      51,
+      16.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002371_pano_0008_000044",
+     "how": "frames; the open floors at the end are deep glass"
+    }
+   ]
+  }
+ ]
+}

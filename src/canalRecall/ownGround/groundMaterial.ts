@@ -14,6 +14,7 @@
 import { SCAN_GLSL, SCAN_RELIEF } from '../look/scannedSurfaces.js';
 import { BAY_LINE_GLSL } from '../paving/bayLines.js';
 import { TURN_STEPS, MIX_STEPS } from '../paving/looks.js';
+import { writeAsSource } from '../rendererShared/cloneShader.js';
 import { FLAT_GROUND_GAIN } from './groundLight.js';
 import { MARKING_FADE_FRAGMENT, MARKING_FADE_FRAGMENT_PARS, MARKING_FADE_VERTEX, MARKING_FADE_VERTEX_PARS, markingFadeFlag, markingFadeUniforms } from '../look/markingFade.js';
 
@@ -54,8 +55,9 @@ export interface CutUniforms {
   maskChannel: Uniform<unknown>;
 }
 
-/** The `maskChannel` selector of a mask channel. */
-export const MASK_CHANNEL: Readonly<Record<'r' | 'g', readonly number[]>> = Object.freeze({ r: Object.freeze([1, 0, 0, 0]), g: Object.freeze([0, 1, 0, 0]) });
+/** The `maskChannel` selector of a mask channel; `keep` cuts nothing (the texture has no alpha, which reads as 1), for a surface that only asks the mask how far the shore is. */
+export type MaskChannel = 'r' | 'g' | 'keep';
+export const MASK_CHANNEL: Readonly<Record<MaskChannel, readonly number[]>> = Object.freeze({ r: Object.freeze([1, 0, 0, 0]), g: Object.freeze([0, 1, 0, 0]), keep: Object.freeze([0, 0, 0, 1]) });
 
 /** The screen-door dissolve (`ownFade` 0 → 1); a compare and no hash when `ownFade` is 1. */
 const FADE_GLSL = 'if (ownFade < 1.0 && fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) > ownFade) discard;';
@@ -190,11 +192,11 @@ export function groundProgram(m: GroundShaderMaterial, blend: GroundBlend | null
  * A per-cell clone of `source` cut by the cell's water mask (`cut`, with the layer's channel). Same program as the
  * source; only the mask uniforms differ.
  */
-export function cutClone<M extends GroundShaderMaterial>(source: M, cut: Omit<CutUniforms, 'maskChannel'>, channel: 'r' | 'g'): M {
+export function cutClone<M extends GroundShaderMaterial>(source: M, cut: Omit<CutUniforms, 'maskChannel'>, channel: MaskChannel): M {
   const m = source.clone() as M;
   const maskChannel = { value: MASK_CHANNEL[channel] };
   m.onBeforeCompile = (shader: ShaderSource, renderer: unknown) => {
-    source.onBeforeCompile(shader, renderer);
+    writeAsSource(source, shader, renderer);
     Object.assign(shader.uniforms, cut, { maskChannel });
   };
   m.customProgramCacheKey = () => source.customProgramCacheKey();
@@ -208,7 +210,7 @@ export function cutClone<M extends GroundShaderMaterial>(source: M, cut: Omit<Cu
 export function fadeClone<M extends GroundShaderMaterial>(source: M, fade: Uniform<number>): M {
   const m = source.clone() as M;
   m.onBeforeCompile = (shader: ShaderSource, renderer: unknown) => {
-    source.onBeforeCompile(shader, renderer);
+    writeAsSource(source, shader, renderer);
     shader.uniforms.ownFade = fade as Uniform;
   };
   m.customProgramCacheKey = () => source.customProgramCacheKey();

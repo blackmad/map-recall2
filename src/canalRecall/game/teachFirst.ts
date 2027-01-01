@@ -2,13 +2,13 @@
 // a street you have met is ever asked. The first ride asks nothing at all, every ride goes to a named place, and
 // the arrival card says what you met instead of grading you.
 //
-// Behind `?teach=1` until David has played it. The rules are here, tested without a DOM; recallRuntime.ts,
+// On for everyone since 2026-12-26; `?teach=0` turns it off for the tab. The rules are here, tested without a DOM; recallRuntime.ts,
 // landmarkQuestionRuntime.ts and presentationRuntime.ts apply them.
 
 import { queryFlag } from '../featureFlags.ts';
 
-/** Off until David says yes; flipping this turns it on for everyone (`?teach=0` then turns it off). */
-export const TEACH_FIRST_DEFAULT = false;
+/** David said yes on 2026-12-26. False here puts the old questions back for everyone. */
+export const TEACH_FIRST_DEFAULT = true;
 /** The switch is kept for the tab: route setup drops the query from the address. */
 export const TEACH_FIRST_SESSION_KEY = 'canalRecall.teachFirst';
 
@@ -33,13 +33,13 @@ export function teachFirstBriefKey(input: { firstRide: boolean; metOnRoute: numb
   return input.metOnRoute === 1 ? 'mission.teach.metOne' : 'mission.teach.metMany';
 }
 
-/** Whether a landmark has been named to the rider before: asked, noticed, or shown on a card on an earlier ride. */
 /**
  * Street cards a minute once a rider has met streets. A first ride meets about ten, and the ordinary budget would
  * ask them all on the second one, stopping the bike each time. A met street that is not asked shows its sign.
  */
 export const TEACH_ASKS_PER_MINUTE = 1;
 
+/** Whether a landmark has been named to the rider before: asked, noticed, or shown on a card on an earlier ride. */
 export function landmarkMet(
   landmark: { id: string; name: string },
   known: { reviews: Record<string, unknown>; sightings: Record<string, unknown>; seenNames: readonly string[] },

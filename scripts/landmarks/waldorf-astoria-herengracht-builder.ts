@@ -185,7 +185,7 @@ export function buildWaldorfAstoriaHerengracht(_w: number, _d: number, b: Buildi
   }
 
   // ---------- 550-552: two neck dormers on the cornice line ----------
-  for (const t of [36.3, 43.6]) neckDormer(t, 1.3, 16.0, 17.1, 18.5, 19.2, 'frame');
+  for (const t of [36.3, 43.6]) neckDormer(t, 1.0, 16.0, 17.7, 18.05, 18.75, 'frame');
 
   // ---------- 548: white frontispiece, round-headed door, balcony, flag, crest ----------
   {
@@ -293,10 +293,10 @@ export function buildWaldorfAstoriaHerengracht(_w: number, _d: number, b: Buildi
   }
   /** Neck dormer on the facade plane over the cornice: claws, a pediment, its window, a hoist beam and a slate cheek roof behind. */
   function neckDormer(t: number, half: number, base: number, clawTop: number, corniceY: number, apex: number, bar: Col, beam = true) {
-    const g: NeckGableSpec = {x0: t - half - 0.75, x1: t + half + 0.75, axis: t, neckHalf: half, shoulderY: base, clawTopY: clawTop, corniceY, corniceH: 0.25, corniceHalf: half + 0.2, apexY: apex, thick: 0.4};
+    const g: NeckGableSpec = {x0: t - half - 0.42, x1: t + half + 0.42, axis: t, neckHalf: half, shoulderY: base, clawTopY: clawTop, corniceY, corniceH: 0.18, corniceHalf: half + 0.18, apexY: apex, thick: 0.4, crown: 'segment', footScroll: false};
     neckGable(k, F, g, {wall: 'stone', trim: 'stone'});
     win(k, F, t, {w: half * 2 - (beam ? 0.7 : 0.9), y0: base + 0.25, y1: corniceY - (beam ? 0.6 : 0.35), head: 'flat', bars: 1, rowM: 0.7, surround: 'white', bar});
-    if (beam) P(new T.BoxGeometry(0.18, 0.2, 1.1).translate(0, 0.1, 0.5), t, corniceY - 0.45, 0, 'frame');
+    if (beam) P(new T.BoxGeometry(0.18, 0.2, 1.1).translate(0, 0.1, 0.5), t, corniceY - 0.4, 0, 'bronze');
     // cheek and roof behind the dormer face
     const z0 = -0.4, z1 = -3.2, x0 = t - half, x1 = t + half;
     extrude(k, [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], base - 0.3, corniceY, 'stone');

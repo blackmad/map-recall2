@@ -8,11 +8,13 @@
 // the building frame's transform (rendererShared/worldFrame.ts) like the own
 // ground and the buildings.
 
+import { FAR_LINES_MIN_BAND_PX, bandPx, eyeOf } from './farMapBand';
 import * as THREE from 'three';
-import { decodeOverview, STREET_CLASSES, type OverviewData, type OverviewFile, type StreetClass } from '../ownMap/overviewFormat';
+import { decodeOverview, openOverview, STREET_CLASSES, type OverviewData, type OverviewFile, type StreetClass } from '../ownMap/overviewFormat';
 import { fillMaterial, lineMaterial, handover, railLineMaterial, railViewport } from '../ownMap/layers';
-import { overviewRecipes, railGroups, type BuiltOverviewGeometry, type GeometryArrays } from '../ownMap/overviewArrays';
-import { overviewText } from '../ownMap/overviewPool';
+import { forUpload, overviewRecipes, railGroups, uploadWithTiles, type BuiltOverviewGeometry, type GeometryArrays, type UploadArrays } from '../ownMap/overviewArrays';
+import { overviewFromPool, overviewText } from '../ownMap/overviewPool';
+import { awaitWorkerPool } from './workerPool';
 import type { CellTile } from '../ownGround/cellTiles';
 import { interpolateStops, LANDUSE_STYLE, MIN_LINE_PX, overviewRailFlag, PALETTE, PIER_STYLE, RAIL_LINE_STYLE, RAIL_STYLE, RAIL_TUNNEL_STYLE, railLinePx, STREET_STYLE, type Stops } from '../ownMap/style';
 import type { RailKind } from '../ownMap/overviewFormat';
@@ -45,11 +47,23 @@ export async function fetchOverviewBytes(extractRoot: string): Promise<Uint8Arra
   return new Uint8Array(await r.arrayBuffer());
 }
 
-/** A geometry over these arrays (overviewArrays.ts): the attributes, index and bounding sphere polygonGeometry / lineGeometry make. */
-export function geometryOf(a: GeometryArrays): THREE.BufferGeometry {
+/**
+ * The overview's data and its geometry, both made in a pool worker (ownMap/overviewPool.ts) so that the page never holds
+ * the parsed file; without a pool, or if the worker fails, the data is decoded here and the layer builds the geometry.
+ * A function of its own: the layer's callbacks live all ride long and must not keep the file's bytes with them.
+ */
+export async function loadOverviewParts(extractRoot: string): Promise<{ data: OverviewData; prebuilt: readonly BuiltOverviewGeometry[] | null }> {
+  const bytes = await fetchOverviewBytes(extractRoot);
+  // The facades layer owns the pool's stamped URL and loads in parallel: wait for its decision instead of racing it.
+  const made = await overviewFromPool(await awaitWorkerPool(), bytes, overviewTileGrid(), OVERVIEW_TILE_MIN_TRIANGLES);
+  return made ? { data: openOverview(made.packed), prebuilt: made.built } : { data: await decodeOverviewBytes(bytes), prebuilt: null };
+}
+
+/** A geometry over these arrays (overviewArrays.ts forUpload): polygonGeometry / lineGeometry's in fewer bytes. */
+export function geometryOf(a: UploadArrays): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(a.attributes.position, 3));
-  if (a.attributes.aDir) g.setAttribute('aDir', new THREE.BufferAttribute(a.attributes.aDir, 2));
+  g.setAttribute('position', new THREE.BufferAttribute(a.attributes.position, 2));
+  if (a.attributes.aDir) g.setAttribute('aDir', new THREE.BufferAttribute(a.attributes.aDir, 2, true));
   if (a.attributes.aCorner) g.setAttribute('aCorner', new THREE.BufferAttribute(a.attributes.aCorner, 2));
   g.setIndex(new THREE.BufferAttribute(a.index, 1));
   const [x, y, z, r] = a.sphere;
@@ -119,11 +133,11 @@ export class OverviewLayer implements FrameParticipant {
    * it again. Wraps the pool's arrays when it built them (the same arrays and sphere as the recipe: overviewArrays.test).
    */
   private built(id: string): THREE.BufferGeometry {
-    const recipe = this.recipes.get(id)!, make = () => geometryOf(recipe());
+    const recipe = this.recipes.get(id)!, make = () => geometryOf(forUpload(recipe()));
     const pre = this.prebuilt.get(id);
     this.prebuilt.delete(id);
-    const g = pre ? geometryOf(pre) : make();
-    if (pre) this.preTiles.set(g, pre.tiles);
+    const made = pre ?? uploadWithTiles(recipe(), overviewTileGrid(), OVERVIEW_TILE_MIN_TRIANGLES), g = geometryOf(made);
+    this.preTiles.set(g, made.tiles);
     return this.track(g, make);
   }
   private track(g: THREE.BufferGeometry, make: () => THREE.BufferGeometry): THREE.BufferGeometry {
@@ -167,7 +181,7 @@ export class OverviewLayer implements FrameParticipant {
     // water, which then failed the depth test: at zoom 14.2 (presence 0.11) the view showed the clear colour through
     // a 10 % ground, ΔE>20 on 17.7 % of the frame (overview-transition:101 under ?engine=own).
     this.root.renderOrder = OVERVIEW_GROUP_ORDER;
-    this.water = new WaterIndex(data.water, data.underBridges);
+    this.water = new WaterIndex(data.waterStore, data.underBridges);
     for (const r of overviewRecipes(data)) this.recipes.set(r.id, r.make);
     for (const g of prebuilt ?? []) if (this.recipes.has(g.id)) this.prebuilt.set(g.id, g);
     this.land = new THREE.Mesh(this.built('land'), fillMaterial(PALETTE.land, OVERVIEW_Z));
@@ -227,6 +241,8 @@ export class OverviewLayer implements FrameParticipant {
       }
       this.spanned.push({ owner, meshes, line: !!geo.getAttribute('aDir') });
     }
+    // The spans hold their own ranges: the pool's index copies (9 MB) are done with.
+    this.preTiles.clear();
   }
 
   /** The A/B for span culling (the census, specs): off draws every geometry whole. */
@@ -295,6 +311,9 @@ export class OverviewLayer implements FrameParticipant {
 
   isWater(lng: number, lat: number): boolean { return this.water.isWater(lng, lat); }
 
+  /** Build the overview's flat fill/line/rail programs on attach instead of inside the first frame. */
+  onAttach(frame: { compile(object: unknown): void }): void { frame.compile(this.root); }
+
   /** A new renderer after a context loss: the freed CPU copies are built again from the overview data. */
   onContextRestored(): void {
     const fresh = new Map<THREE.BufferGeometry, THREE.BufferGeometry>();
@@ -313,7 +332,16 @@ export class OverviewLayer implements FrameParticipant {
 
   mercatorFromLocal(): number[] { return mercatorFromOwnLocal(this.centreLat); }
 
-  beforeRender(_ctx: FrameContext): boolean {
+  /** `?farLines=1`: the far map's streets and rails also where they are a strip of a few px under the horizon (farMapBand.ts). */
+  private readonly allLines = /[?&]farLines=1\b/.test((globalThis as { location?: { search?: string } }).location?.search ?? '');
+  /** Draw the far map's lines this frame? From a low eye with the own ground all round, they are under 3 px of the horizon. */
+  private linesShow(ctx: FrameContext): boolean {
+    const clip = this.allLines || !(this.coveredR > 0) ? null : ctx.clipFromWorld?.elements, vp = clip && this.view.viewport?.();
+    const eye = vp ? eyeOf(clip) : null;
+    return !eye || bandPx(eye, this.coveredR, vp.height) >= FAR_LINES_MIN_BAND_PX;
+  }
+
+  beforeRender(ctx: FrameContext): boolean {
     const c = this.view.center();
     this.centreLat = c.lat;
     const zoom = this.view.zoom();
@@ -359,6 +387,11 @@ export class OverviewLayer implements FrameParticipant {
       let half = 0;
       if (sp.line) for (const m of sp.meshes) half = Math.max(half, (m.material as THREE.ShaderMaterial).uniforms.uHalf.value as number);
       growTileSpheres(sp.owner, half * Math.SQRT2 + Math.abs(this.depth.value) + 1);
+    }
+    if (!this.linesShow(ctx)) {
+      for (const l of this.lines) { l.fill.visible = false; if (l.casing) l.casing.visible = false; }
+      for (const l of this.extraLines) l.mesh.visible = false;
+      for (const r of this.railLines) r.mesh.visible = false;
     }
     // Inside the radius the own ground fully covers round the rider the flat fills and lines would only be overdraw:
     // discard them there (checked twice a second; the ground's ring changes a cell at a time).

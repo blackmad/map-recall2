@@ -18,12 +18,13 @@ import { CLASSIC_ONE_SPAN_M, insideBelt } from './bridgeBelt.js';
 import earcut from 'earcut';
 import { drapeTriangles, emptyMesh, vertex, type MeshArrays } from './drape.js';
 import {
-  basculeColour, basculeLeaves, basculeStyle, basculeUnit, basementEnd, BASCULE_TRIM, bridgeFacts, buildKit, flatHintAt, flatKind, FRAME, LATTICE_FRAME, materialOf, measuredKind, registerHint, KIT_BUDGET, KIT_COLOURS,
-  BRIDGE_TOWER, bridgeTower, heelAtEnd, kitAllowance, PORTAL_FIT, singleLeafPlan, SWING, towardCompass, towerTriangles, swingPivot, type BasculeStyle, type BridgeFacts, type FrameLook, type BridgeKind, type KitInput, type KitRow, type RegisterHint, type RGB,
+  basculeColour, basculeLeaves, basculeStyle, basculeUnit, basementEnd, BASCULE_TRIM, bridgeFacts, buildKit, slabThickness, flatHintAt, flatKind, FRAME, LATTICE_FRAME, materialOf, measuredKind, registerHint, KIT_BUDGET, KIT_COLOURS,
+  BRIDGE_TOWER, bridgeTower, PIER_SPAN_M, heelAtEnd, kitAllowance, PORTAL_FIT, singleLeafPlan, SWING, towardCompass, towerTriangles, swingPivot, type BasculeStyle, type BridgeFacts, type BridgeMaterial, type FrameLook, type BridgeKind, type KitInput, type KitRow, type RegisterHint, type RGB, type KitFeet,
 } from './bridgeKit.js';
 import type { DeckSurface, HeightFn, Vec2 } from './surface.js';
-import { sideWidths } from '../elevation/bridgeDeck.js';
+import { sideWidths, type DeckProfile } from '../elevation/bridgeDeck.js';
 import { waterOutside, type CrossingTest } from './railingRuns.js';
+import type { Widths } from './deckLine.js';
 import { dryOverpassFacts, isDryOverpass } from './dryOverpasses.js';
 import { DRY_WAY_DECK, HOLE_M } from './wayDecks.js';
 /** How far outside a way deck's edge over a hole the drop is looked for (past the deck's DECK_BLEND_M). */
@@ -52,7 +53,7 @@ function quad(m: MeshArrays, a: number, b: number, c: number, d: number): void {
  * (the Blauwbrug's deck top and faces zigzagged).
  */
 const AXIS_WINDOW = 4;
-function axisAt(p: { x: Float64Array; y: Float64Array }, i: number): [number, number] {
+export function axisAt(p: { x: Float64Array; y: Float64Array }, i: number): [number, number] {
   const n = p.x.length, a = Math.max(0, i - AXIS_WINDOW), b = Math.min(n - 1, i + AXIS_WINDOW);
   return [p.x[b] - p.x[a], p.y[b] - p.y[a]];
 }
@@ -165,6 +166,59 @@ export function deckWidths(deck: DeckSurface, overWater: WaterTest, onBand?: Ban
   return capWidths(deck, { left: out[0], right: out[1] });
 }
 
+/** Is station `s` on the way from the measured deck to a declared end (DeckProfile.landing)? */
+const onLanding = (p: DeckSurface['profile'], s: number): boolean => !!p.landing && ((p.landing[0] > 0 && s <= p.landing[0] + 0.6) || (p.landing[1] > 0 && s >= p.s[p.s.length - 1] - p.landing[1] - 0.6));
+/** How far off a railing road lies on both its sides, metres, where it stands in the road. */
+export const RAIL_IN_ROAD_M = 0.6;
+/**
+ * On the way to a declared end a railing stands beside the road and not in it: another road joins there, or the bridge's own widens
+ * (52.350989, 4.767157: 13 m of it over the asphalt). `road`: is there a road, cycle path or parking bay here?
+ */
+export function railInRoad(deck: DeckSurface, road: (x: number, y: number) => boolean): (x: number, y: number) => boolean {
+  const R = RAIL_IN_ROAD_M;
+  return deck.profile.landing ? (x, y) => onLanding(deck.profile, nearestStation(deck.profile, x, y)) && road(x, y) && road(x + R, y) && road(x - R, y) && road(x, y + R) && road(x, y - R) : () => false;
+}
+const nearestStation = (p: DeckSurface['profile'], x: number, y: number): number => { let k = 0, best = Infinity; for (let i = 0; i < p.x.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < best) { best = d; k = i; } } return p.s[k]; };
+/** A gap in what covers the slab at most this wide, metres, is a seam. */
+const COVER_GAP_M = 0.5;
+/** The deck's top is narrowed only where this much of it lies bare on a side, metres: the land beside it stands at its level, and past a narrower
+ * strip that ended in a step with no face (52.419386, 4.885565). */
+const BARE_TOP_MIN_M = 2;
+/** The top's widths: `trimmed` (landedWidths) where a wide strip of `full` lies bare, `full` elsewhere. */
+export function topTrim(full: { left: Float64Array; right: Float64Array }, trimmed: { left: Float64Array; right: Float64Array }): { left: Float64Array; right: Float64Array } {
+  const one = (f: Float64Array, t: Float64Array) => Float64Array.from(f, (v, i) => (v - t[i] >= BARE_TOP_MIN_M ? t[i] : v));
+  return full === trimmed ? full : { left: one(full.left, trimmed.left), right: one(full.right, trimmed.right) };
+}
+
+/**
+ * Widths held to what the survey has there on the way to a declared end, and at the stations before that where the survey has nothing `raised`
+ * across the deck: there the road runs on at ground level, and bare slab or deck lay beside it (52.388695, 4.920488; 52.310137, 4.97916: 8 m
+ * wide to each side of a road of 4). `covered`: is there a surveyed road or pavement here? The same arrays where nothing changes.
+ */
+export function landedWidths(deck: DeckSurface, w: { left: Float64Array; right: Float64Array }, covered: (x: number, y: number) => boolean, raised?: (x: number, y: number) => boolean): { left: Float64Array; right: Float64Array } {
+  const p = deck.profile, n = p.s.length;
+  if (!p.landing && !raised) return w;
+  const across = (i: number, t: number): Vec2 => { const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1; return [p.x[i] - dy / l * t, p.y[i] + dx / l * t]; };
+  const low = Array.from({ length: n }, (_, i) => {
+    // A bridge the survey has no road for keeps its width (a footbridge of 107 m, 52.432935, 4.752006).
+    if (![0, 0.5, -0.5].some(t => covered(...across(i, t)))) return false;
+    if (onLanding(p, p.s[i])) return true;
+    if (!raised) return false;
+    for (let t = -w.right[i]; t <= w.left[i] + 1e-6; t += 0.5) if (raised(...across(i, t))) return false;
+    return true;
+  });
+  if (!low.includes(true)) return w;
+  const one = (from: Float64Array, side: 1 | -1) => Float64Array.from(from, (v, i) => {
+    if (!low[i]) return v;
+    let last = 0;
+    // Past a gap only what is raised itself lies on the bridge: a strip between road and pavement is often not surveyed (52.350667, 5.019166).
+    for (let t = 0; t <= v + 1e-6; t += 0.25) { const q = across(i, side * t); if ((t - last <= COVER_GAP_M && covered(...q)) || raised?.(...q)) last = t; }
+    // One step on: the road's edge lies between this one and the next, and a deck short of it left a slit (52.419379, 4.88558).
+    return Math.min(v, Math.max(last + 0.25, COVER_GAP_M));
+  });
+  return { left: one(w.left, 1), right: one(w.right, -1) };
+}
+
 /**
  * Widths held under the survey's caps (DeckProfile.caps, bridgeGaps.ts surveyDeckCaps): the deck body and top stop where
  * the survey's deck polygons end over open water (the Rijckerbrug BRU0167's 6 m slab beside its railing). Unchanged
@@ -266,8 +320,77 @@ export function mouthFacts(facts: BridgeFacts | null, masonry: boolean, waterM: 
   };
 }
 
+/**
+ * A humped canal-belt deck of steel or concrete is girders on brick piers, not a brick arch: of the 159 whose face was read
+ * from the city's photos 110 are steel and 25 brick (BRU0117, BRU0065 from the water). A read family other than steel stays.
+ */
+export function steelFacts(facts: BridgeFacts | null, material: BridgeMaterial, waterM: number): BridgeFacts | null {
+  const steel = facts?.family ? facts.family === 'steel' : material !== 'masonry';
+  if (!steel || facts?.shapes) return facts;
+  return { ...(facts ?? { named: false }), family: 'steel', arches: facts?.arches ?? (waterM <= PIER_SPAN_M ? 1 : waterM <= 60 ? 3 : 5), shapes: ['flat'] };
+}
+
 /** What one measured deck drew (named regressions and the lane report). */
-export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number; level: number; railingPosts: number; piers: number; arches: number; abutments: number; lamps: number; topRows: number; mouth?: boolean; parapetSides?: [[number, number], [number, number]] }
+export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number; level: number; railingPosts: number; piers: number; arches: number; abutments: number; lamps: number; topRows: number; mouth?: boolean; parapetSides?: [[number, number], [number, number]]; feet?: KitFeet }
+
+/** Two decks whose edges lie this near each other, m, and no further apart in height than this, are one roadway. */
+const BESIDE_M = 0.6, BESIDE_DZ_M = 0.4;
+/** A shorter break in what runs beside, or a shorter piece of it, is the measuring and not the road, metres. */
+const BESIDE_RUN_M = 5;
+/**
+ * Whether another deck goes on beside this one at a point of its edge: no railing stands between the two. Each carriageway
+ * of a viaduct is a deck of its own, and each drew its inner railing: two together down the middle (Daalwijkdreef 52.3256, 4.9623).
+ * Asked just outside the edge: the next piece of the same road touches the edge too, at its end, and the railing goes on there (Basisweg 52.3918, 4.8184).
+ */
+export function besideDecks(deck: DeckSurface, others: readonly DeckSurface[]): (x: number, y: number) => boolean {
+  const own = deck.profile, [x0, y0, x1, y1] = own.bbox;
+  const near = others.filter(o => { const b = o.profile.bbox; return o.profile.id !== own.id && b[0] <= x1 + BESIDE_M && b[2] >= x0 - BESIDE_M && b[1] <= y1 + BESIDE_M && b[3] >= y0 - BESIDE_M; });
+  if (!near.length) return () => false;
+  const at = (p: DeckSurface['profile'], x: number, y: number) => { let k = 0, best = Infinity; for (let i = 0; i < p.x.length; i++) { const d = (p.x[i] - x) ** 2 + (p.y[i] - y) ** 2; if (d < best) { best = d; k = i; } } return k; };
+  const beside = (x: number, y: number, z: number) => near.some(o => {
+    const p = o.profile, i = at(p, x, y), [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
+    if (p.s[i] < p.deck[0] || p.s[i] > p.deck[1]) return false;
+    const off = ((x - p.x[i]) * -dy + (y - p.y[i]) * dx) / l, along = Math.abs((x - p.x[i]) * dx + (y - p.y[i]) * dy) / l, [left, right] = sideWidths(p, i);
+    return along < 1 && (off > 0 ? off < left : -off < right) && Math.abs(o.z[i] - z) < BESIDE_DZ_M;
+  });
+  // Per side, station by station: two decks whose gap wavers round BESIDE_M would leave bits of railing between them, or holes in one.
+  const n = own.x.length, sides = [1, -1].map(side => {
+    const hit = Array.from({ length: n }, (_, k) => {
+      const [ax, ay] = axisAt(own, k), l = Math.hypot(ax, ay) || 1, w = (sideWidths(own, k)[side > 0 ? 0 : 1] + BESIDE_M) * side;
+      return beside(own.x[k] - ay / l * w, own.y[k] + ax / l * w, deck.z[k]);
+    });
+    for (const now of [false, true]) for (let i = 0; i < n;) {
+      let j = i; while (j < n && hit[j] === hit[i]) j++;
+      if (hit[i] === now && i > 0 && j < n && own.s[j] - own.s[i] < BESIDE_RUN_M) hit.fill(!now, i, j);
+      i = j;
+    }
+    return hit;
+  });
+  return (x, y) => {
+    const k = at(own, x, y), [ax, ay] = axisAt(own, k);
+    return sides[(x - own.x[k]) * -ay + (y - own.y[k]) * ax >= 0 ? 0 : 1][k];
+  };
+}
+
+/** Two decks that share a side line meet there, a touch past it: each slab stopped up to this far short and the sky showed between them from below (52.309934, 4.762210). */
+const SEAM_SHORT_M = 0.6, SEAM_PAST_M = 0.05;
+/** The slab's width on one side at station `i`: out to a declared side line right beside it (DeckProfile.leans). */
+export function toSeam(p: Pick<DeckProfile, 'leans'>, i: number, side: 'left' | 'right', w: number): number {
+  const q = p.leans?.[side], d = q?.d[i] ?? 0;
+  return q?.met?.[i] && w < d + SEAM_PAST_M && d - w < SEAM_SHORT_M ? d + SEAM_PAST_M : w;
+}
+
+/**
+ * Up to this much water with no surveyed pillar is crossed in one span, m. In the city's photos from the water 11 of 13 such
+ * bridges stand clear; all five longer ones have piers the survey left out, so those keep the kit's.
+ */
+const CLEAR_SPAN_M = 35;
+/** A deck's outline that turns in further than this past its end leaves the quay for good, m. */
+const PINCH_MAX_M = 2.5;
+/** The edge goes straight on for this far past the parapet's end at most, m. */
+const STRAIGHT_ON_M = 4;
+/** The water is no further off than this, m, where the edge past the parapet's end keeps the deck's own level. */
+const WET_TO_M = 0.5;
 
 /**
  * One measured deck. `ground` is the relief without decks (for burying the
@@ -275,26 +398,48 @@ export interface DeckBuildInfo { id: string; kind: BridgeKind; triangles: number
  * deck top and the tops of the side faces follow it exactly). `detail` false
  * is the far ring (LOD 1): the kit's far budget, no railings.
  */
-export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: { left: Float64Array; right: Float64Array }, crossing?: CrossingTest, plein?: WaterTest, trial: { beltArches?: boolean; classicSpan?: boolean } = {}): MeshArrays {
+export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater: WaterTest, waterZ: number, height?: HeightFn, info?: DeckBuildInfo[], detail = true, reach?: [number, number], widths?: Widths, crossing?: CrossingTest, plein?: WaterTest, trial: { beltArches?: boolean; classicSpan?: boolean; wings?: boolean; surveyedPiers?: 'some' | 'none' } = {}): MeshArrays {
   const p = deck.profile, [r0, r1] = reach ?? [p.deck[0], p.deck[1]];
   const idx: number[] = [];
   for (let i = 0; i < p.s.length; i++) if (p.s[i] >= r0 - 0.5 && p.s[i] <= r1 + 0.5) idx.push(i);
   if (idx.length < 2) return emptyMesh(true);
+  const widthAt = (i: number) => (widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i)) as [number, number];
+  // A deck with a road or path under it too ends in lanes and not at a quay: there the railing keeps its own end (Ringweg-Noord, OSM7376770).
+  const wings = trial.wings && !p.under?.length;
+  // Past the parapet's own end the edge goes straight on over the water to the quay, where the outline turns in or out a little:
+  // the railing goes with it (wings), and half a metre of kink stood at 64 bridges' corners.
+  const sides = widths ? parapetRuns(deck, widths) : undefined;
+  const ends = wings ? [0, 1].map(side => { const [a, b] = sides?.[side] ?? p.deck, on = idx.filter(i => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6); return on.length ? [on[0], on[on.length - 1]] : null; }) : [];
   const rows: KitRow[] = idx.map(i => {
     const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1;
-    const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], [hl, hr] = widths ? [widths.left[i], widths.right[i]] : sideWidths(p, i);
+    const n: Vec2 = [-dy / l, dx / l], hw = p.halfWidth[i], own = widthAt(i).map((w, k) => toSeam(p, i, k ? 'right' : 'left', w)) as [number, number];
+    const [hl, hr] = own.map((o, side) => {
+      const e = ends[side], end = !e ? -1 : i < e[0] ? e[0] : i > e[1] ? e[1] : -1;
+      if (end < 0) return o;
+      const w = widthAt(end)[side], off = side ? -w : w;
+      return Math.abs(p.s[i] - p.s[end]) <= STRAIGHT_ON_M && Math.abs(w - o) < PINCH_MAX_M && (w < o || Math.abs(w - o) < 1 || overWater(p.x[i] + n[0] * off, p.y[i] + n[1] * off)) ? w : o;
+    });
     const L: Vec2 = [p.x[i] + n[0] * hl, p.y[i] + n[1] * hl], R: Vec2 = [p.x[i] - n[0] * hr, p.y[i] - n[1] * hr];
     const z = deck.z[i];
+    // A line laid inside the walk's edge (deckLine.ts) is no nearer to the bank: the water is asked for from the wider of the
+    // two, or the railing stopped where the edge drew back from it (BRU0039's south side).
+    const out = widths?.walked, el = Math.max(hl, out?.left[i] ?? 0), er = Math.max(hr, out?.right[i] ?? 0);
+    const oL: Vec2 = [p.x[i] + n[0] * el, p.y[i] + n[1] * el], oR: Vec2 = [p.x[i] - n[0] * er, p.y[i] - n[1] * er];
     // Past the road's half-width (an outline wider than the road, DeckProfile.sides) the surface there is the canal: the deck's own level.
-    const zAt = (q: Vec2, w: number) => (!height ? z : w > hw + 0.01 ? Math.max(z, height(q[0], q[1])) : height(q[0], q[1]));
-    return { s: p.s[i], c: [p.x[i], p.y[i]], n, L, R, z, zL: zAt(L, hl), zR: zAt(R, hr),
+    // Past the parapet's end it is the street beside the bridge once the water is behind: the deck's side stood up through the pavement there (BRU0069, note 01e0bffd).
+    const onStreet = (q: Vec2, side: number) => {
+      const e = ends[side], end = !e ? -1 : i < e[0] ? e[0] : i > e[1] ? e[1] : -1, d = end < 0 ? 1 : Math.hypot(p.x[end] - p.x[i], p.y[end] - p.y[i]) || 1;
+      return end >= 0 && ![0, 0.5, 1].some(b => overWater(q[0] + (p.x[end] - p.x[i]) / d * b * WET_TO_M, q[1] + (p.y[end] - p.y[i]) / d * b * WET_TO_M));
+    };
+    const zAt = (q: Vec2, w: number, side: number) => (!height ? z : w > hw + 0.01 && !onStreet(q, side) ? Math.max(z, height(q[0], q[1])) : height(q[0], q[1]));
+    return { s: p.s[i], c: [p.x[i], p.y[i]], n, L, R, z, zL: zAt(L, hl, 0), zR: zAt(R, hr, 1),
       water: overWater(p.x[i], p.y[i]), wL: overWater(L[0], L[1]), wR: overWater(R[0], R[1]), gL: ground(L[0], L[1]), gR: ground(R[0], R[1]),
       // Over a hole past a way deck's water (wayDecks.ts HOLE_M: an underpass, its ramps) or a dry overpass
       // (dryOverpasses.ts), an edge with a drop outside it takes a parapet, as over the water; an edge beside
       // another deck at its level does not.
       ...((isDryOverpass(p.id) || p.under?.some(([a, b]) => p.s[i] >= a - 1e-6 && p.s[i] <= b + 1e-6)) && height
-        ? { oL: height(L[0] + n[0] * HOLE_DROP_PROBE_M, L[1] + n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M, oR: height(R[0] - n[0] * HOLE_DROP_PROBE_M, R[1] - n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M }
-        : waterOutside(L, R, n, overWater, plein)) };
+        ? { oL: height(oL[0] + n[0] * HOLE_DROP_PROBE_M, oL[1] + n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M, oR: height(oR[0] - n[0] * HOLE_DROP_PROBE_M, oR[1] - n[1] * HOLE_DROP_PROBE_M) < z - HOLE_M }
+        : waterOutside(oL, oR, n, overWater, plein)) };
   });
   // Water spans: the profile's measured water (the pipeline's AHN water) where it has one, else the mask's runs along the centre.
   const runs: [number, number][] = [];
@@ -304,6 +449,8 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
     if (last && k > 0 && rows[k - 1].water) last[1] = rows[k].s; else runs.push([rows[k].s, rows[k].s]);
   }
   let spans: [number, number][] = p.water ? [[Math.max(p.water[0], rows[0].s), Math.min(p.water[1], rows[rows.length - 1].s)]] : runs;
+  // The measured water runs on over the quay heads the bridge rests on (wetGround.ts): the span ends where they begin.
+  if (p.water && runs.length && trial.wings) spans = spans.flatMap(([a, b]) => { const own = runs.map(([c, d]): [number, number] => [Math.max(a, c), Math.min(b, d)]).filter(([c, d]) => d > c); return own.length ? own : [[a, b] as [number, number]]; });
   let floorZ = waterZ;
   // A dry way deck over streets (wayDecks.ts passesUnder, or a registered road deck over lowered streets): a slab open
   // over its whole length, no guessed piers or solid ends. A street may pass under its edge where the centre line is
@@ -312,7 +459,9 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   const drySlabOnly = p.family === DRY_WAY_DECK && !!p.under?.length;
   const slabOnly = drySlabOnly || (p.family === 'way-deck' && !!p.under?.length);
   if (drySlabOnly) {
-    spans = [[rows[0].s, rows[rows.length - 1].s]];
+    // Past both ends: the kit asks for stations strictly inside a span, and an end row outside it left the slab without an
+    // underside over its last 0.5 m: a slot of sky 1 m wide between two pieces of a motorway (Basisweg, 2026-12-26).
+    spans = [[rows[0].s - SLAB_PAST_M, rows[rows.length - 1].s + SLAB_PAST_M]];
     floorZ = Math.min(waterZ, ...rows.map(r => Math.min(r.gL, r.gR)));
   } else if (!spans.length && p.under?.length) {
     spans = p.under.map(([a, b]): [number, number] => [Math.max(a, rows[0].s), Math.min(b, rows[rows.length - 1].s)]).filter(([a, b]) => b > a);
@@ -347,23 +496,46 @@ export function measuredDeckBody(deck: DeckSurface, ground: HeightFn, overWater:
   const flush = isFlushDeck(deck, onSpan), material = materialOf(p.family, hint);
   const mouth = !isDryOverpass(p.id) && canalMouth(deck, flush, width, hint, widths);
   const baseFacts = dryOverpassFacts(p.id) ?? bridgeFacts(p.id);
-  const facts = mouth ? mouthFacts(baseFacts, material === 'masonry', waterM) : baseFacts;
+  const read = mouth ? mouthFacts(baseFacts, material === 'masonry', waterM) : baseFacts;
   // beltArches (bridgeBelt.ts, feedback fd835ca9 Hennetjesbrug): the classic-deck arch rule holds inside the belt only.
   const mid = rows[rows.length >> 1].c;
-  const kind = measuredKind(p.family, width, hump, waterM, hint, facts, trial.beltArches ? insideBelt(mid[0], mid[1]) : undefined);
-  const sides = widths ? parapetRuns(deck, widths) : undefined;
+  const kind = measuredKind(p.family, width, hump, waterM, hint, read, trial.beltArches ? insideBelt(mid[0], mid[1]) : undefined);
+  const facts = kind === 'arch' ? steelFacts(read, material, waterM) : read;
   // classicSpan (lane street-leftovers-20261211, feedback fd835ca9): a classic deck the belt rule turned from an arch into a
   // girder spans its water in one, as the 19th/early-20th-century steel decks outside the belt do (the Hennetjesbrug BRU0179).
-  const oneSpan = !!trial.classicSpan && kind === 'girder' && waterM <= CLASSIC_ONE_SPAN_M && measuredKind(p.family, width, hump, waterM, hint, facts) === 'arch';
+  // surveyedPiers: a beam bridge stands on the pillars the survey has in the water (viaductPillars.ts). Where it has none the
+  // canal is crossed in one: a pier for every 12 m of water stood in the Muntsluis and in more than 200 others.
+  const oneSpan = (!!trial.surveyedPiers && (kind === 'girder' || kind === 'footbridge') && (trial.surveyedPiers === 'some' || waterM <= CLEAR_SPAN_M)) || !!trial.classicSpan && kind === 'girder' && waterM <= CLASSIC_ONE_SPAN_M && measuredKind(p.family, width, hump, waterM, hint, read) === 'arch';
   // A dry overpass: one deck over all of it, its columns on the land side of each water edge, at either side's own station.
   const dry = isDryOverpass(p.id) && p.under?.length ? { columns: ([1, -1] as const).flatMap((end): [number, number][] => {
     const edge = (k: 'wL' | 'wR') => { const w = rows.filter(r => r[k] && spans.some(([a, b]) => r.s > a && r.s < b)); return w.length ? (end > 0 ? w[0].s - 0.8 : w[w.length - 1].s + 0.8) : null; };
     const l = edge('wL'), r = edge('wR');
     return l === null || r === null ? [] : [[l, r]];
   }) } : undefined;
-  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), ...(p.heldEnds ? { keepSoffit: true } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
-  info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}) });
+  const { mesh, info: k } = buildKit({ id: p.id, kind, material, rows, ...(dry ? { dry } : {}), ...(slabOnly ? { slabOnly } : {}), ...(p.heldEnds ? { keepSoffit: true } : {}), parapet: [p.deck[0], p.deck[1]], spans, waterZ: floorZ, lod: detail ? 0 : 1, facts, ...(oneSpan ? { oneSpan } : {}), ...(wings ? { wings: true, openWater: overWater } : {}), ...(flush ? { flush } : {}), ...(sides ? { parapetSides: sides } : {}), ...(crossing ? { crossing } : {}) });
+  info?.push({ id: p.id, kind, triangles: k.triangles, level: k.level, railingPosts: k.railingPosts, piers: k.piers, arches: k.arches, abutments: k.abutments, lamps: k.lamps, topRows: idx.length, ...(mouth ? { mouth } : {}), ...(sides ? { parapetSides: sides } : {}), ...(k.feet ? { feet: k.feet } : {}) });
+  if (drySlabOnly) for (const end of [0, 1] as const) {
+    const r = rows[end ? rows.length - 1 : 0], i = end ? p.s.length - 1 : 0;
+    if (idx[end ? idx.length - 1 : 0] !== i) continue;
+    const w = joinWedge(p, end, [Math.hypot(r.L[0] - r.c[0], r.L[1] - r.c[1]), Math.hypot(r.R[0] - r.c[0], r.R[1] - r.c[1])]); if (!w) continue;
+    const at = mesh.positions.length / 3, z = r.z - slabThickness(kind, material);
+    for (const [x, y] of w) vertex(mesh, x, y, z, KIT_COLOURS.soffit);
+    mesh.indices.push(at, at + 2, at + 1);
+  }
   return mesh;
+}
+
+/** How far past its end rows a dry slab counts as open underneath, metres: enough for `>` and `<`, too little to see. */
+const SLAB_PAST_M = 0.01;
+
+/** This piece's half of the wedge that opens on the outside of a bend between two pieces (DeckProfile.joinTurns), counter-clockwise
+ *  from above; none at a straight joint or an end that joins nothing. `widths`: how far the deck reaches left and right there. */
+export function joinWedge(p: DeckProfile, end: 0 | 1, widths: readonly [number, number]): [Vec2, Vec2, Vec2] | null {
+  const turn = p.joinTurns?.[end] ?? 0, i = end ? p.s.length - 1 : 0;
+  if (Math.abs(turn) < 1e-3 || !p.heldEnds?.[end] || !p.joinedEnds?.[end]) return null;
+  const [dx, dy] = axisAt(p, i), l = Math.hypot(dx, dy) || 1, along = end ? 1 : -1, sg = turn > 0 ? 1 : -1, w = widths[turn > 0 ? 0 : 1];
+  const c: Vec2 = [p.x[i], p.y[i]], e: Vec2 = [c[0] - dy / l * sg * w, c[1] + dx / l * sg * w], on = along * w * Math.abs(turn), o: Vec2 = [e[0] + dx / l * on, e[1] + dy / l * on];
+  return sg * along > 0 ? [c, o, e] : [c, e, o];
 }
 
 /**
@@ -415,6 +587,14 @@ export function measuredDeckTop(deck: DeckSurface, height: HeightFn, across = 4,
   for (let r = 0; r + 1 < idx.length; r++) for (let j = 0; j < J; j++) {
     const a = base + r * (J + 1) + j, b = a + 1, c = a + J + 2, d = a + J + 1;
     quad(m, a, b, c, d);
+  }
+  // At a bend between two pieces each draws its half of the wedge on the outside (DeckProfile.joinTurns).
+  for (const end of [0, 1] as const) {
+    if (idx[end ? idx.length - 1 : 0] !== (end ? p.s.length - 1 : 0)) continue;
+    const i = end ? p.s.length - 1 : 0, w = joinWedge(p, end, W(i)); if (!w) continue;
+    const z = height(p.x[i], p.y[i]) + DECK_TOP_LIFT, k = m.positions.length / 3;
+    for (const [x, y] of w) vertex(m, x, y, z, DECK_TOP);
+    m.indices.push(k, k + 1, k + 2);
   }
   return m;
 }

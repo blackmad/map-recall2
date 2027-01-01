@@ -1,10 +1,60 @@
 {
   "_doc": "Installed ordinary GLBs held out of the game (src/canalRecall/landmarks/ordinaryHolds.ts). The catalogue entry and its GLB stay; the game neither draws the model nor hides the pand, so the pand draws through the generic mesher with its published house spec. Written by scripts/building-recipes/hold-installs.ts; after a change rebuild covers.json, the touched world cells and the signature-placement bundle (the script prints the commands). Release = remove the id.",
   "held": {
+    "ordinary-0363100012081533": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012084332": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
+    },
     "ordinary-0363100012084999": {
       "reason": "Superseded by the bespoke landmark reade-overtoom-283 (feedback 4c7e50dc 2026-12-11): the recipe's three wall groups kept different storey counts and bay grids, its other walls were blank.",
       "heldAt": "2026-12-11",
       "by": "custom-models-20261211"
+    },
+    "ordinary-0363100012091729": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012093853": {
+      "reason": "replaced by a hand-made landmark model (louise-wentstraat-230, van-beuningenstraat-48)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-3",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012097106": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012100677": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012106960": {
+      "reason": "Drawn by the hand-made model haarlemmerweg-63-89 (photographs of 2021 and 2022: glazed stairwells, balconies, doors)",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012111773": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
+    },
+    "ordinary-0363100012131644": {
+      "reason": "Drawn by the new model haarlemmerweg-91-109",
+      "heldAt": "2026-12-25",
+      "batch": "kits-to-models-3"
     },
     "ordinary-0363100012165073": {
       "heldAt": "2026-11-13",
@@ -13,6 +63,12 @@
         "review"
       ],
       "batch": "belt-20261113"
+    },
+    "ordinary-0363100012165821": {
+      "reason": "replaced by a hand-made landmark model (louise-wentstraat-230, van-beuningenstraat-48)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-3",
+      "by": "landmarks"
     },
     "ordinary-0363100012167709": {
       "heldAt": "2026-11-13",
@@ -69,6 +125,12 @@
       "heldAt": "2026-12-23",
       "batch": "monument-rows-3"
     },
+    "ordinary-0363100012169387": {
+      "reason": "replaced by a hand-made landmark model (nieuwmarkt-14, herengracht-245a, keizersgracht-248)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-20261226",
+      "by": "landmarks"
+    },
     "ordinary-0363100012169539": {
       "heldAt": "2026-11-13",
       "reason": "Haarlemmerdijk 143: rejected by the user ('gable looks bad'); square frame after the plot fix: low bell cap where the photo has a tall neck gable with arched window and hoist beam; 2 bays / 2 flat rows vs 3 bays and an arched balcony storey",
@@ -91,6 +153,18 @@
       "heldAt": "2026-12-22",
       "batch": "monument-rows",
       "by": "monument-rows"
+    },
+    "ordinary-0363100012171160": {
+      "reason": "replaced by the hand-made row kloveniersburgwal-105-115",
+      "heldAt": "2026-12-25",
+      "batch": "kloveniersburgwal-105-115",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012171161": {
+      "reason": "replaced by the hand-made row kloveniersburgwal-105-115",
+      "heldAt": "2026-12-25",
+      "batch": "kloveniersburgwal-105-115",
+      "by": "landmarks"
     },
     "ordinary-0363100012171186": {
       "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
@@ -143,6 +217,18 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012175754": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012176004": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
+    },
     "ordinary-0363100012176280": {
       "heldAt": "2026-11-13",
       "reason": "Haarlemmerdijk 50: install audit 2026-11-13 failed outside 0.69 m2; protrusion 0.59 m (5f5c57_brick,e6e2d8_frame,2a3a42_glass,55524f_door,e8e4d8_stone_measured)",
@@ -183,6 +269,12 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012177515": {
+      "reason": "replaced by a hand-made landmark model (nieuwmarkt-14, herengracht-245a, keizersgracht-248)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-20261226",
+      "by": "landmarks"
+    },
     "ordinary-0363100012177535": {
       "heldAt": "2026-11-13",
       "reason": "Keizersgracht 92: install audit 2026-11-13 failed protrusion 0.39 m (8e8073_brick,e6e2d8_frame,ebe8df_stone_measured)",
@@ -200,6 +292,12 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012177826": {
+      "reason": "replaced by the hand-made row kloveniersburgwal-105-115",
+      "heldAt": "2026-12-25",
+      "batch": "kloveniersburgwal-105-115",
+      "by": "landmarks"
+    },
     "ordinary-0363100012177857": {
       "heldAt": "2026-11-13",
       "reason": "Kloveniersburgwal 109: install audit 2026-11-13 failed crown: flat front drawn with a 1.47 m crown",
@@ -207,6 +305,12 @@
         "crown"
       ],
       "batch": "belt-20261113"
+    },
+    "ordinary-0363100012177858": {
+      "reason": "replaced by the hand-made row kloveniersburgwal-105-115",
+      "heldAt": "2026-12-25",
+      "batch": "kloveniersburgwal-105-115",
+      "by": "landmarks"
     },
     "ordinary-0363100012177984": {
       "heldAt": "2026-11-13",
@@ -276,10 +380,28 @@
       ],
       "batch": "belt-20261113"
     },
+    "ordinary-0363100012182776": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
+    },
+    "ordinary-0363100012182848": {
+      "reason": "replaced by a hand-made landmark model (nieuwmarkt-14, herengracht-245a, keizersgracht-248)",
+      "heldAt": "2026-12-26",
+      "batch": "corner-houses-20261226",
+      "by": "landmarks"
+    },
     "ordinary-0363100012571643": {
       "reason": "Drawn by the new row models kloveniersburgwal-77-85 and -91-97",
       "heldAt": "2026-12-23",
       "batch": "monument-rows-3"
+    },
+    "ordinary-0363100012571679": {
+      "reason": "replaced by a hand-made landmark model (spuistraat-242-250, herengracht-149, kloveniersburgwal-17, kloveniersburgwal-21)",
+      "heldAt": "2026-12-26",
+      "batch": "older-models-20261226b",
+      "by": "landmarks"
     }
   }
 }

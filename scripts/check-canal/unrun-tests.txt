@@ -10,3 +10,6 @@ functions/test/emulator.test.mjs  # not tried: mentions a browser, the network, 
 scripts/collection/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
 scripts/feedback/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
 scripts/route-history/rules.test.mjs  # not tried: mentions a browser, the network, a server or the emulator
+
+# Needs the Firestore emulator (Java and a download): run by hand when firestore.rules changes; the command is in its first line.
+scripts/phone-test/rules.test.mjs

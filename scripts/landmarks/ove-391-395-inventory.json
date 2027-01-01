@@ -1,0 +1,76 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-391-395",
+ "pand": "0363100012571427",
+ "brief": "scripts/landmarks/overtoom-391-builder.ts",
+ "signature": [
+  "wooden-bay",
+  "white-cornices",
+  "hoist-dormers"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 338,
+   "lengthM": 15.1,
+   "centre": [
+    4.8620847,
+    52.3593315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00168",
+   "capturedAt": "2025-06-30T05:21:31Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "wooden-bay",
+     "kind": "other",
+     "where": "pale wooden bay over two floors",
+     "approxSizeM": [
+      2.4,
+      6
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00168",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00168",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00168",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00168",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

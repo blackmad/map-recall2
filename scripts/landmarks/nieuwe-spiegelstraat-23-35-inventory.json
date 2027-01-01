@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-23-35",
+ "pand": "0363100012176069",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-23-35-brief.md",
+ "signature": [
+  "h29",
+  "h31",
+  "h23"
+ ],
+ "walls": [
+  {
+   "tag": "w01-103",
+   "bearing": 103,
+   "lengthM": 9.5,
+   "centre": [
+    4.889376,
+    52.3638935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-298",
+   "bearing": 298,
+   "lengthM": 8.6,
+   "centre": [
+    4.8892315,
+    52.363946
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00375",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h29",
+     "kind": "other",
+     "where": "29: step gable with corbelled arches and white bands over a dark granite gallery front",
+     "approxSizeM": [
+      6.4,
+      14.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "gableFace, archBand"
+    },
+    {
+     "id": "h31",
+     "kind": "other",
+     "where": "31: oak shop front with stained glass lights and an iron lattice",
+     "approxSizeM": [
+      6.3,
+      5.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "shopBay, slab"
+    },
+    {
+     "id": "h23",
+     "kind": "other",
+     "where": "23: black front with a white balcony window under a curved pediment, deep white cornice",
+     "approxSizeM": [
+      8.4,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "dormer, entablature"
+    }
+   ]
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 6.7,
+   "centre": [
+    4.8893185,
+    52.363867
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

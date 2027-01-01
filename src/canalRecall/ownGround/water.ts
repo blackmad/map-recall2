@@ -62,6 +62,26 @@ export function waterZAt(geos: readonly WaterGeometry[], x: number, y: number, f
   return fallback;
 }
 
+/** How far off its polygon a shore's water is looked for, m. */
+const BESIDE_M = [0.5, 1, 2, 4] as const;
+/**
+ * The level of the water at or beside a point of a wall. The walls at a bridge stand on the water's edge or a little inland of
+ * it, where `waterZAt` finds no polygon: in the polders they were then built down to the canals' level, up to 3 m over their
+ * own water, or not at all, and one saw in under the land (11 of the 29 bridges with a gap, 2026-12-26).
+ */
+export function waterBesideZ(geos: readonly WaterGeometry[], fallback: number): (x: number, y: number) => number {
+  const known = new Map<string, number>();
+  return (x, y) => {
+    const key = `${Math.round(x * 4)},${Math.round(y * 4)}`, had = known.get(key);
+    if (had !== undefined) return had;
+    let z = waterZAt(geos, x, y, NaN);
+    for (const r of BESIDE_M) for (let k = 0; k < 8 && Number.isNaN(z); k++) z = waterZAt(geos, x + r * Math.cos(k * Math.PI / 4), y + r * Math.sin(k * Math.PI / 4), NaN);
+    if (Number.isNaN(z)) z = fallback;
+    known.set(key, z);
+    return z;
+  };
+}
+
 type PolygonTest = { box: readonly [number, number, number, number]; inside?: (x: number, y: number) => boolean };
 const POLYGON_TESTS = new WeakMap<readonly (readonly (readonly Vec2[])[])[], PolygonTest[]>();
 function polygonTests(polygons: readonly (readonly (readonly Vec2[])[])[]): PolygonTest[] {
@@ -250,8 +270,35 @@ function bends(z: readonly number[], from = 0, to = z.length - 1): number[] {
   return at < 0 ? [] : [...bends(z, from, at), at, ...bends(z, at, to)];
 }
 
+/** Per point of a shore the way inland (right of the line), as long as it takes for the two edges beside it to meet at 1 m. */
+function cornersInland(pts: readonly Vec2[]): Vec2[] {
+  const n = pts.length, closed = Math.hypot(pts[0][0] - pts[n - 1][0], pts[0][1] - pts[n - 1][1]) < 1e-6;
+  const normal = (i: number, step: 1 | -1): Vec2 | null => {
+    for (let k = i, left = n; left > 0; left--) {
+      const j = k + step;
+      if (j < 0 || j >= n) { if (!closed) return null; k = j < 0 ? n - 1 : 0; continue; }
+      const [p, q] = step > 0 ? [pts[k], pts[j]] : [pts[j], pts[k]], len = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (len >= 1e-3) return [(q[1] - p[1]) / len, -(q[0] - p[0]) / len];
+      k = j;
+    }
+    return null;
+  };
+  return pts.map((_, i) => {
+    const before = normal(i, -1), after = normal(i, 1), one = after ?? before ?? [0, 0];
+    if (!before || !after) return one;
+    const x = before[0] + after[0], y = before[1] + after[1], len = Math.hypot(x, y), cos = len / 2;
+    return cos < MITRE_MIN_COS ? one : [x / len / cos, y / len / cos];
+  });
+}
+
 /** Where the coping asks what lies under it: along the shore (m) and across its width (a share of it). */
 const COPING_ALONG_M = [-0.25, 0, 0.25], COPING_ACROSS = [0.1, 0.5, 1];
+/** Between two of the coping's points the pavement is asked for every this far, m. */
+const OVER_STONE_STEP_M = 0.125;
+/** How far (m) the coping's inland edge goes down under a green that lies on it: the stone draws over what is level with it (gameGround.ts OFFSET), so a level one would show through the grass from some metres off. */
+const COPING_SUNK_M = 0.15;
+/** Two pieces of coping meet in one mitred corner up to this turn (the cosine of half of it). */
+const MITRE_MIN_COS = 0.6;
 /** How far under the street a wall ends where a street runs over it, m (`crossed`). */
 const UNDER_STREET_M = 0.03;
 /**
@@ -261,8 +308,10 @@ const UNDER_STREET_M = 0.03;
  * without a coping; it drew a pale line across the road at both ends of a bridge (Lijnbaansgracht 52.37525,4.87778, feedback 70271a7e).
  * `kept(x, y, nx, ny)`: drawn although `skip` holds (the bank a beam bridge lands on, decks.ts bankUnderDeck).
  * `base(x, y)`: the height of what is drawn along the bank (quayCap.ts copingBase): the coping lies on that, not only on the relief.
+ * `wing`: beside a bridge the coping comes down from the bridge's own stone edge (bridgeWings.ts wingLift), and every piece drawn is told.
  */
-export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number, nx: number, ny: number) => boolean | 'under', crossed?: (x: number, y: number, nx: number, ny: number) => boolean, kept?: (x: number, y: number, nx: number, ny: number) => boolean, base?: CopingBase, deckTop: HeightFn = relief): MeshArrays {
+export interface QuayWing { lift(x: number, y: number, z: number): number; drawn(piece: { a: [number, number, number]; b: [number, number, number]; in: Vec2 }): void }
+export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ: number, step = 2, capM = 0, skip?: (x: number, y: number, nx: number, ny: number) => boolean | 'under', crossed?: (x: number, y: number, nx: number, ny: number) => boolean, kept?: (x: number, y: number, nx: number, ny: number) => boolean, base?: CopingBase, deckTop: HeightFn = relief, wing?: QuayWing): MeshArrays {
   const m = emptyMesh(true);
   // Neighbouring pieces ask for the same points; a height of the relief is dear (a third of a far cell's build, 2026-12-25).
   const known = new Map<number, Map<number, number>>();
@@ -290,8 +339,15 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
         const mid: Vec2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], tm = topAt(mid, nx, ny);
         // Nor may a segment half under a bridge be left out, or drawn, whole.
         if (Math.abs(ta - tb) > 0.08 || Math.abs(tm - (ta + tb) / 2) > 0.03 || (skip && (skip(a[0], a[1], nx, ny) !== skip(b[0], b[1], nx, ny) || skip(a[0], a[1], nx, ny) !== skip(mid[0], mid[1], nx, ny))) || (crossed && new Set([a, mid, b].map(p => crossed(p[0], p[1], nx, ny))).size > 1)) {
-          const n = Math.ceil(len / 0.5);
-          for (let k = 1; k < n; k++) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
+          // Cut at its half metres, but only where the bank bends or what is drawn changes: a bank that merely slopes is
+          // one piece (every half metre of it took 1.2 million of the quays' 1.9 million vertices round the Prinsengracht).
+          const n = Math.ceil(len / 0.5), at = (k: number): Vec2 => [a[0] + dx * k / n, a[1] + dy * k / n];
+          const z: number[] = [], left: unknown[] = [], over: unknown[] = [];
+          for (let k = 0; k <= n; k++) { const p = at(k); z.push(topAt(p, nx, ny)); left.push(skip?.(p[0], p[1], nx, ny)); over.push(crossed?.(p[0], p[1], nx, ny)); }
+          const cuts = new Set(bends(z));
+          for (let k = 1; k <= n; k++) if (left[k] !== left[k - 1] || over[k] !== over[k - 1]) { cuts.add(k - 1); cuts.add(k); }
+          // A wall under a deck ends at the deck's underside, which these heights say nothing about: all of its half metres.
+          for (let k = 1; k < n; k++) if (cuts.has(k) || left[k] === 'under') pts.push(at(k));
         }
       }
       pts.push(b);
@@ -305,9 +361,40 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy), n = Math.ceil(len / 0.5);
       if (len <= 0.6) continue;
       const nx = dy / len, ny = -dx / len, z: number[] = [];
-      for (let k = 0; k <= n; k++) { const p: Vec2 = [a[0] + dx * k / n, a[1] + dy * k / n]; z.push(baseAt(p, nx, ny, topAt(p, nx, ny))); }
+      for (let k = 0; k <= n; k++) { const p: Vec2 = [a[0] + dx * k / n, a[1] + dy * k / n]; const t = baseAt(p, nx, ny, topAt(p, nx, ny)); z.push(wing ? wing.lift(p[0], p[1], t) : t); }
       for (const k of bends(z)) pts.push([a[0] + dx * k / n, a[1] + dy * k / n]);
     }
+    // Neighbouring pieces share their corners: each took its own inland direction, and a hairline of pavement showed at every bend.
+    const inland = pts.length > 1 ? cornersInland(pts) : [];
+    /** The coping's height at a shore point, the same for the pieces on either side of it: over what lies inland of each, and of their corner. */
+    const crest = (i: number): number => {
+      const p = pts[i], ways = [inland[i]]; let z = -Infinity;
+      // A ring's first and last point are one corner.
+      const last = pts.length - 1, ring = (i === 0 || i === last) && Math.hypot(pts[0][0] - pts[last][0], pts[0][1] - pts[last][1]) < 1e-6;
+      for (const k of ring ? [last - 1, 0] : [i - 1, i]) if (k >= 0 && k + 1 < pts.length) { const dx = pts[k + 1][0] - pts[k][0], dy = pts[k + 1][1] - pts[k][1], len = Math.hypot(dx, dy); if (len >= 1e-3) ways.push([dy / len, -dx / len]); }
+      ways.forEach(([x, y], k) => { if (!ways.slice(0, k).some(w => Math.hypot(w[0] - x, w[1] - y) < 0.05)) z = Math.max(z, baseAt(p, x, y, topAt(p, x, y))); });
+      return wing ? wing.lift(p[0], p[1], z) : z;
+    };
+    const crests: number[] = [], over: number[] = [], last = pts.length - 1;
+    const closed = last > 0 && Math.hypot(pts[0][0] - pts[last][0], pts[0][1] - pts[last][1]) < 1e-6;
+    const crestAt = (i: number): number => (crests[i] ??= crest(i));
+    /** How far what is drawn stands over the straight stone from point i to the next: a paving highest between two points lay over it (52.37710, 4.90126). */
+    const overStone = (i: number): number => {
+      if (over[i] !== undefined) return over[i];
+      const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      if (!base || len < 1e-3) return (over[i] = 0);
+      const nx = dy / len, ny = -dx / len, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      if (skip?.(mx, my, nx, ny) || crossed?.(mx, my, nx, ny)) return (over[i] = 0);
+      const n = Math.max(2, Math.ceil(len / OVER_STONE_STEP_M)), za = crestAt(i), zb = crestAt(i + 1);
+      let most = 0;
+      for (let k = 1; k < n; k++) {
+        const t = k / n, z = za + (zb - za) * t;
+        most = Math.max(most, base.highest(COPING_ACROSS.map((o): Vec2 => [a[0] + dx * t + nx * capM * o, a[1] + dy * t + ny * capM * o]), z) - z);
+      }
+      return (over[i] = most);
+    };
+    /** The stone's height at a point: raised as far as the pieces on both sides of it need, and no further, so on a slope it follows the bank. */
+    const stoneAt = (i: number): number => crestAt(i) + Math.max(i > 0 ? overStone(i - 1) : closed ? overStone(last - 1) : 0, i < last ? overStone(i) : closed ? overStone(0) : 0);
     for (let i = 0; i + 1 < pts.length; i++) {
       const a = pts[i], b = pts[i + 1], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
       if (len < 1e-3) continue;
@@ -320,7 +407,7 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       if (Math.max(ta, tb) < waterZ + 0.15) continue;
       const ditch = waterZ < defaultWaterZ - 0.1 && Math.max(ta, tb) < waterZ + DITCH_BANK_M;
       const cap = ditch ? DITCH.grass : QUAY.coping;
-      if (base && !under && !below && !ditch) { ta = baseAt(a, nx, ny, ta); tb = baseAt(b, nx, ny, tb); }
+      if (base && !under && !below && !ditch) { ta = stoneAt(i); tb = stoneAt(i + 1); }
       const rows = (t: number) => {
         const coping = Math.max(t - 0.25, waterZ + 0.36), algae = waterZ + 0.35;
         return [t, Math.min(t, coping), Math.min(t, algae), waterZ - 0.25];
@@ -331,10 +418,13 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
       // wall top that showed the clear colour through it (phones, DPR 1.5);
       // the cap covers that seam with real geometry, smooth at any zoom.
       if (capM > 0 && !under && !below) {
-        const ia: Vec2 = [a[0] + nx * capM, a[1] + ny * capM], ib: Vec2 = [b[0] + nx * capM, b[1] + ny * capM];
-        const lies = (p: Vec2) => Math.max(ground(p[0], p[1]), base && !ditch ? base(p[0] + nx * 0.02, p[1] + ny * 0.02) : -Infinity);
-        const gia = lies(ia), gib = lies(ib);
-        const za = Math.max(ta, gia) + 0.012, zb = Math.max(tb, gib) + 0.012;
+        const [ma, mb] = [inland[i], inland[i + 1]];
+        const ia: Vec2 = [a[0] + ma[0] * capM, a[1] + ma[1] * capM], ib: Vec2 = [b[0] + mb[0] * capM, b[1] + mb[1] * capM];
+        const lies = (p: Vec2, n: Vec2) => Math.max(ground(p[0], p[1]), base && !ditch ? base(p[0] + n[0] * 0.02, p[1] + n[1] * 0.02) : -Infinity);
+        const gia = lies(ia, ma), gib = lies(ib, mb);
+        const sunk = !!base && !ditch && [a, b].every((p, e) => COPING_ACROSS.every(o => { const m = e ? mb : ma; return base.green(p[0] + m[0] * capM * o, p[1] + m[1] * capM * o); }));
+        const za = sunk ? ta - COPING_SUNK_M : Math.max(ta, gia) + 0.012, zb = sunk ? tb - COPING_SUNK_M : Math.max(tb, gib) + 0.012;
+        if (wing && base && !ditch && !sunk) wing.drawn({ a: [a[0], a[1], ta + 0.012], b: [b[0], b[1], tb + 0.012], in: [nx, ny] });
         const c0 = vertex(m, a[0], a[1], ta + 0.012, cap), c1 = vertex(m, b[0], b[1], tb + 0.012, cap);
         const c2 = vertex(m, ib[0], ib[1], zb, cap), c3 = vertex(m, ia[0], ia[1], za, cap);
         // Facing up: land (and the cap) lies right of a→b, so a, b, ib, ia runs clockwise from above.
@@ -345,8 +435,8 @@ export function quayWallMesh(geo: WaterGeometry, relief: HeightFn, defaultWaterZ
           const ba = Math.min(gia, ta) - 0.15, bb = Math.min(gib, tb) - 0.15;
           const s0 = vertex(m, ia[0], ia[1], za, cap), s1 = vertex(m, ib[0], ib[1], zb, cap);
           const s2 = vertex(m, ib[0], ib[1], bb, cap), s3 = vertex(m, ia[0], ia[1], ba, cap);
-          // Facing inland (right of a→b).
-          m.indices.push(s0, s1, s2, s0, s2, s3);
+          // Facing inland (right of a→b). It faced the canal until 2026-12-26: from the pavement one saw under the stone to the water (Atlas Maiorbrug, f13db3ca).
+          m.indices.push(s0, s2, s1, s0, s3, s2);
         }
       }
       const ra = rows(ta + (capM > 0 && !below ? 0.012 : 0)), rb = rows(tb + (capM > 0 && !below ? 0.012 : 0)), colours = ditch ? [DITCH.grass, DITCH.earth, DITCH.timber] : [QUAY.coping, QUAY.brick, QUAY.algae];

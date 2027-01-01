@@ -1,0 +1,41 @@
+{
+ "id": "nieuwe-spiegelstraat-70-74",
+ "name": "Nieuwe Spiegelstraat 70-74",
+ "heightMetres": 11.6,
+ "galleryView": {
+  "yawDeg": 120,
+  "pitchDeg": 10
+ },
+ "bagYear": 1900,
+ "surveyedSource": "BAG pand 0363100012170890 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012170890 Nieuwe Spiegelstraat 74; 0363100012170891 Nieuwe Spiegelstraat 72; 0363100012167603 Nieuwe Spiegelstraat 70 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#a9674c",
+  "bronze": "#b07a5c",
+  "brick": "#8c4d3a",
+  "greyBrick": "#26292b",
+  "ochre": "#e4ddcc",
+  "green": "#24302d",
+  "copper": "#8c4f3d",
+  "gold": "#b9974f"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 70-74",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  29,
+  209
+ ]
+}

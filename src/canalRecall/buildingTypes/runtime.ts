@@ -34,7 +34,9 @@ export interface RuntimeInstance {
   alsoSuppress?: string[];
 }
 
-export interface Nominal { L0: number; W0: number; E0: number; R0?: number }
+export interface Nominal { L0: number; W0: number; E0: number; R0?: number;
+  /** What the far form shows on its walls: [wall (0 front, 1 right, -1 left as the viewer sees the front), 0 glass or 1 white, middle along the wall, width, foot, top]. */
+  far?: [number, number, number, number, number, number][] }
 
 const EARTH_CIRCUMFERENCE = 2 * Math.PI * 6378137;
 /** Mercator 0..1 coordinates, the same as maplibregl.MercatorCoordinate.fromLngLat. */
@@ -86,9 +88,10 @@ export function suppressionIds(instances: readonly RuntimeInstance[]): string[] 
 
 /** Far LOD geometry: wall box plus gable prism (ridge along x) or flat slab; metre UVs like the unit mesh. */
 export interface RawMesh { positions: number[]; normals: number[]; uvs: number[]; index: number[] }
-export function farMassing(n: Nominal): {walls: RawMesh; roof: RawMesh} {
+export function farMassing(n: Nominal): {walls: RawMesh; roof: RawMesh; glass: RawMesh; white: RawMesh} {
   const hl = n.L0 / 2, hw = n.W0 / 2, e = n.E0;
   const walls: RawMesh = {positions: [], normals: [], uvs: [], index: []}, roof: RawMesh = {positions: [], normals: [], uvs: [], index: []};
+  const glass: RawMesh = {positions: [], normals: [], uvs: [], index: []}, white: RawMesh = {positions: [], normals: [], uvs: [], index: []};
   const quad = (m: RawMesh, a: number[], b: number[], c: number[], d: number[], normal: number[], uv: (p: number[]) => [number, number]) => {
     const base = m.positions.length / 3;
     for (const p of [a, b, c, d]) { m.positions.push(...p); m.normals.push(...normal); m.uvs.push(...uv(p)); }
@@ -113,7 +116,13 @@ export function farMassing(n: Nominal): {walls: RawMesh; roof: RawMesh} {
     };
     gable(hl, 1, false); gable(-hl, -1, true);
   }
-  return {walls, roof};
+  // Windows and white courses lie just before the wall, the glass before the white (its frame).
+  for (const [side, kind, t, w, y0, y1] of n.far ?? []) {
+    const m = kind ? white : glass, o = kind ? 0.05 : 0.1, a = t - w / 2, z = t + w / 2;
+    if (!side) quad(m, [a, y0, hw + o], [z, y0, hw + o], [z, y1, hw + o], [a, y1, hw + o], [0, 0, 1], uvXY);
+    else { const x = side * (hl + o), [p, q] = side > 0 ? [-a, -z] : [-z, -a]; quad(m, [x, y0, p], [x, y0, q], [x, y1, q], [x, y1, p], [side, 0, 0], uvZY); }
+  }
+  return {walls, roof, glass, white};
 }
 
 export interface Partition { near: number[]; far: number[]; culled: number }
@@ -360,7 +369,7 @@ export function instancedMaterial(THREE: any, material: any, cache: Map<any, any
   return m;
 }
 
-const WALL_SLOTS = new Set(['brick', 'stucco', 'stone']), ROOF_SLOTS = new Set(['roofTile', 'slate', 'bitumen']);
+const WALL_SLOTS = new Set(['brick', 'stucco', 'stone']), ROOF_SLOTS = new Set(['roofTile', 'slate', 'bitumen']), GLASS_SLOTS = new Set(['glass']), WHITE_SLOTS = new Set(['paint']);
 
 export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly RuntimeInstance[]): Promise<BuildingTypesArea> {
   const {THREE} = deps, nearM = deps.nearMetres ?? NEAR_METRES, cullM = deps.cullMetres ?? CULL_METRES;
@@ -372,7 +381,12 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
   const radiusMetres = Math.max(50, ...points.map(p => Math.hypot(p.x, p.z))) + 30;
   const materialCache = new Map<any, any>();
   const byUnit = new Map<string, number[]>();
-  instances.forEach((inst, i) => byUnit.set(inst.unit, [...(byUnit.get(inst.unit) ?? []), i]));
+  for (let i = 0; i < instances.length; i++) {
+    const u = instances[i].unit;
+    let list = byUnit.get(u);
+    if (!list) byUnit.set(u, list = []);
+    list.push(i);
+  }
 
   interface Layer { mesh: any; indices: number[]; local: any; far: boolean; triangles: number }
   const layers: Layer[] = [];
@@ -392,8 +406,11 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
     && Math.abs(m.map.repeat.x - m.map.repeat.y) < 1e-9 && !m.map.offset.x && !m.map.offset.y && !m.map.rotation);
   let litOk = true;
   const mergeable = (m: any) => isRecipe(m) || isCity(m) || (litOk && isLit(m));
-  for (const [unit, indices] of byUnit) {
-    const scene = await deps.loadUnit(unit);
+  const unitEntries = [...byUnit.entries()];
+  const unitScenes = await Promise.all(unitEntries.map(([unit]) => deps.loadUnit(unit)));
+  for (let ui = 0; ui < unitEntries.length; ui++) {
+    const [unit, indices] = unitEntries[ui];
+    const scene = unitScenes[ui];
     scene.updateMatrixWorld(true);
     let nominal: Nominal | undefined;
     scene.traverse((o: any) => { if (o.userData?.nominal) nominal = o.userData.nominal; });
@@ -451,13 +468,19 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
     g.setAttribute(kind === 'city' ? 'layer' : kind === 'lit' ? 'btTex' : 'aTex', new THREE.BufferAttribute(mm.textures, 1));
     g.setAttribute(kind === 'city' ? 'tint' : kind === 'lit' ? 'btTint' : 'aTint', new THREE.BufferAttribute(mm.tints, 3));
     g.setIndex(new THREE.BufferAttribute(mm.index, 1));
+    g.computeBoundingSphere(); g.computeBoundingBox();
     geometries.push(g);
     return g;
   };
-  // Through the accessor: GLB attributes may be interleaved or normalised, so `.array` is not the values.
-  const readAttribute = (a: any, size: number): number[] => {
-    const out: number[] = [];
-    for (let i = 0; i < a.count; i++) { out.push(a.getX(i)); if (size > 1) out.push(a.getY(i)); if (size > 2) out.push(a.getZ(i)); }
+  // Through the accessor: GLB attributes may be interleaved or normalised, so `.array` is not always the values.
+  const readAttribute = (a: any, size: number): ArrayLike<number> => {
+    if (!a.isInterleavedBufferAttribute && !a.normalized && a.array instanceof Float32Array && a.itemSize === size && a.array.length === a.count * size) return a.array;
+    const out = new Float32Array(a.count * size);
+    for (let i = 0, o = 0; i < a.count; i++, o += size) {
+      out[o] = a.getX(i);
+      if (size > 1) out[o + 1] = a.getY(i);
+      if (size > 2) out[o + 2] = a.getZ(i);
+    }
     return out;
   };
   const identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
@@ -467,6 +490,8 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
       const geo = m.geometry;
       if (!mergeable(m.material)) {
         // Anything that is not a recipe-look material keeps its own instanced draw.
+        if (!geo.boundingSphere) geo.computeBoundingSphere();
+        if (!geo.boundingBox) geo.computeBoundingBox();
         const mesh = new THREE.InstancedMesh(geo, instancedMaterial(THREE, m.material, materialCache), indices.length);
         mesh.name = `${unit}/near/${m.name}`; mesh.userData.layer = 'near';
         layers.push({mesh, indices, local: m.matrixWorld.clone(), far: false, triangles: (geo.index?.count ?? geo.attributes.position.count) / 3});
@@ -481,19 +506,20 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
       // Far LOD from the unit's nominal size: wall box + roof in the unit's own wall and roof materials, one draw.
       const slotOf = (m: any) => (isCity(m.material) ? m.userData?.citySlot?.slot : m.material?.userData?.materialSlot);
       const pick = (slots: Set<string>) => meshes.filter(m => mergeable(m.material) && slots.has(slotOf(m))).sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count)[0];
-      const wall = pick(WALL_SLOTS), roofMesh = pick(ROOF_SLOTS), raw = farMassing(nominal);
+      const wall = pick(WALL_SLOTS), roofMesh = pick(ROOF_SLOTS), glassMesh = pick(GLASS_SLOTS), whiteMesh = pick(WHITE_SLOTS), raw = farMassing(nominal);
       if (!wall) {
         // Not mergeable (the shared frame's lit recipe look is MeshLambertMaterial): the far box still draws, one
         // instanced mesh each for walls and roof in the unit's own wall/roof material, so a far instance is never a hole.
         const own = (slots: Set<string>) => meshes.filter(m => slots.has(m.material?.userData?.materialSlot)).sort((a, b) => b.geometry.attributes.position.count - a.geometry.attributes.position.count)[0];
-        const ownWall = own(WALL_SLOTS), ownRoof = own(ROOF_SLOTS) ?? ownWall;
-        for (const [source, data, part] of [[ownWall, raw.walls, 'walls'], [ownRoof, raw.roof, 'roof']] as const) {
+        const ownWall = own(WALL_SLOTS), ownRoof = own(ROOF_SLOTS) ?? ownWall, ownGlass = own(GLASS_SLOTS), ownWhite = own(WHITE_SLOTS);
+        for (const [source, data, part] of [[ownWall, raw.walls, 'walls'], [ownRoof, raw.roof, 'roof'], [ownGlass, raw.glass, 'glass'], [ownWhite, raw.white, 'white']] as const) {
           if (!source || !data.index.length) continue;
           const g = new THREE.BufferGeometry();
           g.setAttribute('position', new THREE.Float32BufferAttribute(data.positions, 3));
           g.setAttribute('normal', new THREE.Float32BufferAttribute(data.normals, 3));
           g.setAttribute('uv', new THREE.Float32BufferAttribute(data.uvs, 2));
           g.setIndex(data.index);
+          g.computeBoundingSphere(); g.computeBoundingBox();
           geometries.push(g);
           const mesh = new THREE.InstancedMesh(g, instancedMaterial(THREE, source.material, materialCache), indices.length);
           mesh.name = `${unit}/far/${part}`; mesh.userData.layer = 'far';
@@ -501,7 +527,7 @@ export async function createBuildingTypes(deps: RuntimeDeps, instances: readonly
           group.add(mesh);
         }
       }
-      for (const [source, data] of [[wall, raw.walls], [roofMesh, raw.roof]] as const) {
+      for (const [source, data] of [[wall, raw.walls], [roofMesh, raw.roof], [glassMesh, raw.glass], [whiteMesh, raw.white]] as const) {
         if (!source || !data.index.length) continue;
         const side = source.material.side;
         sources.set(side, source.material);

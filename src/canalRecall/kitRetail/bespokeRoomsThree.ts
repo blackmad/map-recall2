@@ -6,6 +6,7 @@
  * per-pand ground lift moves them with their house). The kit dress that runs after it finds the dropped glass degenerate
  * and leaves it alone. Returns a report; changes nothing when no pand of the chunk has a record.
  */
+import { positionsOf } from '../rendererShared/fastBounds.ts';
 import { shopFacings, type PandRange } from './kitDress.ts';
 import {
   BESPOKE_ROOM, bakedRoomBehind, bespokeRoomOf, dropTriangles, cutWallTriangle, facadeColourToLocal, facadeTri, glassStreaks, leafShare, logoBackings,
@@ -16,14 +17,13 @@ export type BespokeFurnish = (shop: BespokeRoomShop, s0: number, s1: number, y0:
 
 export interface BespokeRoomsReport { pands: number; openings: number; skipped: { pand: string; why: string }[]; wallTris: number; glassTris: number; roomTris: number }
 
-/** A mesh's positions in the scene root's frame (metres), as kitDressThree.ts reads them. */
+/** A mesh's positions in the scene root's frame (metres), as kitDressThree.ts reads them; `root`'s matrices are up to date. */
 function flat(mesh: any, root: any): Float32Array {
   const attr = mesh.geometry.getAttribute('position');
-  root.updateMatrixWorld(true);
   const m = mesh.matrixWorld.clone().premultiply(root.matrixWorld.clone().invert()), e = m.elements;
-  const out = new Float32Array(attr.count * 3);
+  const out = new Float32Array(attr.count * 3), p = positionsOf(attr);
   for (let i = 0; i < attr.count; i++) {
-    const x = attr.getX(i), y = attr.getY(i), z = attr.getZ(i);
+    const x = p[i * 3], y = p[i * 3 + 1], z = p[i * 3 + 2];
     out[i * 3] = e[0] * x + e[4] * y + e[8] * z + e[12];
     out[i * 3 + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
     out[i * 3 + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
@@ -94,32 +94,40 @@ function cutPrim(THREE: any, prim: Prim, cuts: Map<number, V3[][]>): number {
 }
 
 /** World-box uvs in metres (scripts/canalhouse-recipes/export-glb.ts metreBoxUvs), as the baked rooms carry. */
-function boxUvs(pos: readonly number[]): number[] {
-  const uv: number[] = [];
-  for (let i = 0; i < pos.length; i += 9) {
-    const a = [pos[i], pos[i + 1], pos[i + 2]], b = [pos[i + 3], pos[i + 4], pos[i + 5]], c = [pos[i + 6], pos[i + 7], pos[i + 8]];
-    const e1 = b.map((v, k) => v - a[k]), e2 = c.map((v, k) => v - a[k]);
-    const n = [Math.abs(e1[1] * e2[2] - e1[2] * e2[1]), Math.abs(e1[2] * e2[0] - e1[0] * e2[2]), Math.abs(e1[0] * e2[1] - e1[1] * e2[0])];
-    for (const p of [a, b, c]) {
-      if (n[1] >= n[0] && n[1] >= n[2]) uv.push(p[0], p[2]); else if (n[0] >= n[2]) uv.push(p[2], p[1]); else uv.push(p[0], p[1]);
-    }
+function boxUvs(pos: Float32Array | Float64Array): Float32Array {
+  const uv = new Float32Array(pos.length / 3 * 2);
+  for (let i = 0, o = 0; i < pos.length; i += 9) {
+    const ux = pos[i + 3] - pos[i], uy = pos[i + 4] - pos[i + 1], uz = pos[i + 5] - pos[i + 2], vx = pos[i + 6] - pos[i], vy = pos[i + 7] - pos[i + 1], vz = pos[i + 8] - pos[i + 2];
+    const nx = Math.abs(uy * vz - uz * vy), ny = Math.abs(uz * vx - ux * vz), nz = Math.abs(ux * vy - uy * vx);
+    const flat = ny >= nx && ny >= nz, u = !flat && nx >= nz ? 2 : 0, v = flat ? 2 : 1;
+    for (let k = i; k < i + 9; k += 3) { uv[o++] = pos[k + u]; uv[o++] = pos[k + v]; }
   }
   return uv;
 }
 
-export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: readonly { buildingId?: string }[], furnish: BespokeFurnish | null | undefined, pace?: () => Promise<void>): Promise<BespokeRoomsReport> {
+export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: readonly { buildingId?: string }[], furnish: BespokeFurnish | null | undefined, pace?: (since: number) => Promise<void>): Promise<BespokeRoomsReport> {
   const report: BespokeRoomsReport = { pands: 0, openings: 0, skipped: [], wallTris: 0, glassTris: 0, roomTris: 0 };
   if (!furnish) return report;
   const shops = new Map<number, BespokeRoomShop>();
   chunkPands.forEach((p, i) => { const s = bespokeRoomOf(p?.buildingId); if (s) shops.set(i, s); });
   if (!shops.size) return report;
-  const prims: Prim[] = [];
+  // The frame is handed back whenever the work since the last time took BESPOKE_ROOM.sliceMs. Nothing of the chunk changes
+  // before every room is ready.
+  let since = performance.now();
+  const breathe = async () => { if (pace && performance.now() - since > BESPOKE_ROOM.sliceMs) { await pace(since); since = performance.now(); } };
+  const prims: Prim[] = [], meshes: any[] = [];
+  scene.updateMatrixWorld(true);
   scene.traverse((o: any) => {
     if (!o.isMesh || Array.isArray(o.material)) return;
-    const ranges = o.geometry?.userData?.pandRanges as PandRange[] | undefined, ud = o.material?.userData ?? {};
+    const ranges = o.geometry?.userData?.pandRanges as PandRange[] | undefined;
     if (!ranges?.length || !ranges.some(r => shops.has(r[0]))) return;
-    prims.push({ mesh: o, pos: flat(o, scene), index: o.geometry.getIndex()?.array ?? null, ranges, surface: String(ud.canalhouseSurface ?? ''), slot: String(ud.materialSlot ?? '') });
+    meshes.push(o);
   });
+  for (const o of meshes) {
+    const ud = o.material?.userData ?? {};
+    prims.push({ mesh: o, pos: flat(o, scene), index: o.geometry.getIndex()?.array ?? null, ranges: o.geometry.userData.pandRanges, surface: String(ud.canalhouseSurface ?? ''), slot: String(ud.materialSlot ?? '') });
+    await breathe();
+  }
   const glass = prims.filter(p => p.slot === 'glass'), shop = prims.filter(p => p.surface === 'shop');
   if (!glass.length) return report;
   const facings = shopFacings(shop.map(p => ({ positions: p.pos, index: p.index, ranges: p.ranges })));
@@ -135,7 +143,9 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     }
   }
   const centre = (pand: number) => { const c = centres.get(pand); return c?.[2] ? [c[0] / c[2], c[1] / c[2]] as const : null; };
+  await breathe();
   const all = planBespokeOpenings(glass.map(p => ({ positions: p.pos, index: p.index, ranges: p.ranges })), p => shops.has(p), facings, centre);
+  await breathe();
   // Every triangle of a pand in the opening's frame, per primitive kind.
   const trisOf = (o: BespokeOpening, kinds: (p: Prim) => boolean) => {
     const out: { prim: Prim; t: number; f: FacadeTri }[] = [];
@@ -159,6 +169,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     const walls = trisOf(o, p => p.surface === 'wall').filter(x => wallCutCandidate(o, x.f));
     const backings = logoBackings(o, trisOf(o, p => p.surface === 'sign' || p.slot === 'signLogo').map(x => x.f));
     openings.push({ o, walls, backings });
+    await breathe();
   }
   if (!openings.length) return report;
   // The rooms and the glass's reflections, per colour, grouped by pand.
@@ -172,20 +183,19 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     }
   };
   const done = new Set<number>();
-  let slice = performance.now();
   for (const { o, walls, backings } of openings) {
     const shopRec = shops.get(o.pand)!, id = String(chunkPands[o.pand]?.buildingId ?? o.pand).split('.').pop();
     const seed = `${id}:${Math.round(o.s0 * 10)}:${Math.round(o.y0 * 10)}`;
     const tFront = roomFront(o, walls.map(w => w.f));
     for (const r of roomParts(o.s0, o.s1)) {
       put(o.pand, placeRoom(o, tFront, furnish(shopRec, r.s0, r.s1, o.y0, o.y1, seed, r.part.index || r.part.openRight ? r.part : undefined)));
-      // A part is some 10-80 ms of props: hand the frame back between parts, before anything of the chunk changes.
-      if (pace && performance.now() - slice > BESPOKE_ROOM.sliceMs) { await pace(); slice = performance.now(); }
+      await breathe();
     }
     const glassHex = String(glass[o.glass].mesh.material?.userData?.tint ?? '#2a3a42');
     put(o.pand, placeRoom(o, 0, facadeColourToLocal(glassStreaks(o, seed, glassHex, backings))));
     report.openings++; done.add(o.pand);
   }
+  await breathe();
   // Only now change the chunk: every room is ready.
   // Cut the walls: per primitive, every candidate triangle less every outline of its pand's openings.
   const cutsBy = new Map<Prim, Map<number, V3[][]>>();
@@ -196,8 +206,9 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     const mine = openings.filter(x => x.o.pand === o.pand && x.o.facade.nx * o.facade.nx + x.o.facade.nz * o.facade.nz > 0.98).map(x => x.o);
     const pieces = cutWallTriangle([at(w.prim, corner(w.prim, w.t, 0)), at(w.prim, corner(w.prim, w.t, 1)), at(w.prim, corner(w.prim, w.t, 2))], mine);
     if (pieces) m.set(w.t, pieces);
+    await breathe();
   }
-  for (const [prim, cuts] of cutsBy) if (cuts.size) { cutPrim(THREE, prim, cuts); report.wallTris += cuts.size; }
+  for (const [prim, cuts] of cutsBy) if (cuts.size) { cutPrim(THREE, prim, cuts); report.wallTris += cuts.size; await breathe(); }
   // Drop the glass (the kit dress then finds no run there).
   const glassDrop = new Map<Prim, Set<number>>();
   for (const { o } of openings) {
@@ -210,16 +221,16 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
   for (const [p, d] of glassDrop) dropTris(THREE, p, d);
   report.pands = done.size;
   for (const [hex, m] of [...byHex.entries()].sort(([a], [b]) => a.localeCompare(b))) {
-    const pos: number[] = [], nrm: number[] = [], ranges: [number, number, number][] = [];
-    for (const [pand, e] of [...m.entries()].sort(([a], [b]) => a - b)) {
-      ranges.push([pand, pos.length / 9, e.pos.length / 9]);
-      pos.push(...e.pos); nrm.push(...e.nrm);
-    }
+    const pands = [...m.entries()].sort(([a], [b]) => a - b), ranges: [number, number, number][] = [];
+    const n = pands.reduce((sum, [, e]) => sum + e.pos.length, 0), pos = new Float64Array(n), nrm = new Float32Array(n), index = n / 3 > 65535 ? new Uint32Array(n / 3) : new Uint16Array(n / 3);
+    let end = 0;
+    for (const [pand, e] of pands) { ranges.push([pand, end / 9, e.pos.length / 9]); pos.set(e.pos, end); nrm.set(e.nrm, end); end += e.pos.length; }
+    for (let i = 0; i < index.length; i++) index[i] = i;
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(pos), 3));
-    g.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(nrm), 3));
-    g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(boxUvs(pos)), 2));
-    g.setIndex(Array.from({ length: pos.length / 3 }, (_, i) => i));
+    g.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
+    g.setAttribute('uv', new THREE.BufferAttribute(boxUvs(pos), 2));
+    g.setIndex(new THREE.BufferAttribute(index, 1));
     // liftOnly: the per-pand ground lift moves these with their house but never measures the relief under a room floor.
     g.userData = { pandRanges: ranges, liftOnly: true };
     const material = new THREE.MeshStandardMaterial({ color: hex, roughness: 0.9 });
@@ -229,6 +240,7 @@ export async function dressBespokeRooms(THREE: any, scene: any, chunkPands: read
     mesh.name = `bespoke-room ${hex}`;
     scene.add(mesh);
     report.roomTris += pos.length / 9;
+    await breathe();
   }
   return report;
 }

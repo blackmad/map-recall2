@@ -1,0 +1,112 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-202-206",
+ "pand": "0363100012169580",
+ "brief": "scripts/landmarks/keizersgracht-202-206-brief.md",
+ "signature": [
+  "k202-head",
+  "k206-lijst"
+ ],
+ "walls": [
+  {
+   "tag": "w01-94",
+   "bearing": 94,
+   "lengthM": 17.3,
+   "centre": [
+    4.88464,
+    52.3737015
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00677",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k206-lijst",
+     "kind": "crest",
+     "where": "206: white lijst with three lying lights",
+     "approxSizeM": [
+      6.1,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000218",
+     "how": "cornice, ringSlab"
+    },
+    {
+     "id": "k204-lijst",
+     "kind": "crest",
+     "where": "204: white lijst over a dark band",
+     "approxSizeM": [
+      5.7,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000218",
+     "how": "cornice, slabs"
+    },
+    {
+     "id": "k202-head",
+     "kind": "crest",
+     "where": "202: lijst swelling into an arched head over a black hoist light",
+     "approxSizeM": [
+      5.4,
+      2.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000219",
+     "how": "poly, volute, crest"
+    },
+    {
+     "id": "k202-door",
+     "kind": "other",
+     "where": "202: white door case with a canopy",
+     "approxSizeM": [
+      1.9,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000219",
+     "how": "slabs, ringSlab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-4",
+   "bearing": 4,
+   "lengthM": 4.9,
+   "centre": [
+    4.8842299,
+    52.3736898
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-273",
+   "bearing": 273,
+   "lengthM": 4.5,
+   "centre": [
+    4.8842245,
+    52.373658
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

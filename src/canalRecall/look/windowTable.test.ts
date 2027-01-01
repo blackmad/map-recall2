@@ -75,20 +75,20 @@ test('every photo bay layer with windows: the table panes are the painted glass,
   releaseBayTextures();
   assert.ok(checked > 150, `windows checked: ${checked}`);
   // Glass the table leaves to the painted cell: the side-entry door's fanlight glazing (its leaf is painted over the
-  // lower half), the raised-plain basement lights and the glazed entrance leaves beside a ribbon front's band. Nothing else.
+  // lower half), the raised-plain basement lights and the door leaves and fanlights beside a door cell's window. Nothing else.
   for (const [layer, n] of Object.entries(unclaimedByLayer)) {
     const e = BAY_ENTRIES[Number(layer)], v = bayVariant(e);
-    const allowed = (v.groundAssembly === 'tall-side-entry' && e.kind === 'ground') || (v.entranceAssembly === 'raised-plain' && e.kind === 'ground') || ribbonDoor(e);
+    const allowed = (v.groundAssembly === 'tall-side-entry' && e.kind === 'ground') || (v.entranceAssembly === 'raised-plain' && e.kind === 'ground') || e.kind === 'groundDoor';
     assert.ok(allowed, `layer ${layer} ${e.archetype}/${e.style}/${e.kind}: ${n} glass texels no table window claims`);
   }
 });
 
-test('door (but a ribbon front\'s), shop, plain and masonry cells carry no analytic windows; upper cells do', () => {
+test('shop, plain and masonry cells carry no analytic windows; upper cells do', () => {
   const rows = lookWindowLayers('photo');
   for (const entry of BAY_ENTRIES) {
     const row = rows[entry.layer];
     if (ribbonDoor(entry)) assert.equal(row.windows.length, 1, `layer ${entry.layer}: the band beside the entrance`);
-    else if (entry.originalMasonry || entry.kind === 'plain' || entry.kind === 'groundDoor' || (SHOP_KINDS as readonly string[]).includes(entry.kind)) assert.equal(row.windows.length, 0, `layer ${entry.layer} ${entry.kind}`);
+    else if (entry.originalMasonry || entry.kind === 'plain' || (SHOP_KINDS as readonly string[]).includes(entry.kind)) assert.equal(row.windows.length, 0, `layer ${entry.layer} ${entry.kind}`);
     else if (entry.kind === 'upper') assert.ok(row.windows.length > 0, `layer ${entry.layer} upper has windows`);
   }
   // Roofs and the glass-block cell are not bay cells.

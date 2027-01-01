@@ -1,0 +1,211 @@
+{
+ "schemaVersion": 1,
+ "id": "wognumerplantsoen-2",
+ "pand": "0363100012145699",
+ "brief": "scripts/landmarks/wognumerplantsoen-2-brief.md",
+ "signature": [
+  "white-strip",
+  "pier-windows",
+  "slit-windows",
+  "towers-chimneys",
+  "canopies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-342",
+   "bearing": 342,
+   "lengthM": 31.1,
+   "centre": [
+    4.948793,
+    52.387444
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00299",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "pier-windows",
+     "kind": "window-shape",
+     "where": "row of small white windows between short brick piers with dark caps, five tall ones in the middle",
+     "approxSizeM": [
+      30,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00299",
+     "how": "cut openings, piers, sill course"
+    },
+    {
+     "id": "towers-chimneys",
+     "kind": "tower",
+     "where": "stepped brick towers with a chimney at both ends",
+     "approxSizeM": [
+      4,
+      16.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00299",
+     "how": "closed bodies with copings, chimneys with open tops"
+    }
+   ]
+  },
+  {
+   "tag": "w02-161",
+   "bearing": 161,
+   "lengthM": 29.7,
+   "centre": [
+    4.948739,
+    52.38732
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-161",
+   "bearing": 161,
+   "lengthM": 14.9,
+   "centre": [
+    4.949181,
+    52.387392
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w04-342",
+   "bearing": 342,
+   "lengthM": 13.6,
+   "centre": [
+    4.9491145,
+    52.3874895
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_14-13-19_00294",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-strip",
+     "kind": "window-shape",
+     "where": "continuous white strip of small windows upstairs that turns the corner at the entrance",
+     "approxSizeM": [
+      14,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00294",
+     "how": "white cladding with cut openings"
+    },
+    {
+     "id": "canopies",
+     "kind": "other",
+     "where": "weathered concrete canopies over the entrance and the corner balcony",
+     "approxSizeM": [
+      3.7,
+      0.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_14-13-19_00294",
+     "how": "overhanging slabs"
+    }
+   ]
+  },
+  {
+   "tag": "w05-161",
+   "bearing": 161,
+   "lengthM": 8.8,
+   "centre": [
+    4.949026,
+    52.387341
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-254",
+   "bearing": 254,
+   "lengthM": 8.2,
+   "centre": [
+    4.9484775,
+    52.3873675
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-70",
+   "bearing": 70,
+   "lengthM": 6.8,
+   "centre": [
+    4.949314,
+    52.3874545
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-24_13-13-47_00539",
+   "capturedAt": "2025-09-24",
+   "checked": true,
+   "items": [
+    {
+     "id": "slit-windows",
+     "kind": "window-shape",
+     "where": "tall narrow white window in the east tower and a wider one in the west block",
+     "approxSizeM": [
+      0.8,
+      6.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-24_13-13-47_00539",
+     "how": "one opening with sixteen small panes"
+    }
+   ]
+  },
+  {
+   "tag": "w08-251",
+   "bearing": 251,
+   "lengthM": 6.7,
+   "centre": [
+    4.9485165,
+    52.3873045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-252",
+   "bearing": 252,
+   "lengthM": 4.2,
+   "centre": [
+    4.948955,
+    52.387346
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

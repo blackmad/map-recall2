@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { NodeIO, type Document } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
-import { lowTriangles } from '../../src/canalRecall/terraces/clearModels.ts';
+import { lowTriangles, withDecks } from '../../src/canalRecall/terraces/clearModels.ts';
 import { toLocal, type Vec2 } from '../../src/canalRecall/terraces/extract.ts';
 import { soupFromDocument } from '../lib/glbSoup.ts';
 import { allSpecs, ROOT } from '../lib/placedFootprints.ts';
@@ -26,9 +26,10 @@ export function turn(s: Placed): (x: number, z: number) => Vec2 {
   const xv = basis ? [basis.x[0], -basis.x[1]] : [c, -n], zv = basis ? [-basis.y[0], basis.y[1]] : [-n, -c];
   return (x, z) => [xv[0] * x * m + zv[0] * z, xv[1] * x * m + zv[1] * z];
 }
-/** A model's steps, landings and decks as flat triangles (x, y three times). */
+/** A model's steps, landings and decks as flat triangles (x, y three times, height, whether it is a deck: withDecks). */
 export function lowParts(s: Placed, doc: Document): number[][] {
-  const { positions: p, indices } = soupFromDocument(doc), low = lowTriangles(p, indices), at = toLocal(...s.surveyed.anchor), t = turn(s), out: number[][] = [];
+  const { positions: p, indices } = soupFromDocument(doc), low = lowTriangles(p, indices), heights: number[] = [], at = toLocal(...s.surveyed.anchor), t = turn(s), out: number[][] = [];
+  for (let i = 0; i < low.length; i += 3) heights.push(Math.max(p[low[i] * 3 + 1], p[low[i + 1] * 3 + 1], p[low[i + 2] * 3 + 1]));
   for (let i = 0; i < low.length; i += 3) out.push([0, 1, 2].flatMap(k => { const q = t(p[low[i + k] * 3], p[low[i + k] * 3 + 2]); return [at[0] + q[0], at[1] + q[1]]; }));
-  return out;
+  return withDecks(out, heights);
 }

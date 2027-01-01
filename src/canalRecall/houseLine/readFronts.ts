@@ -10,18 +10,35 @@
  * the roof planner's own `roofDormer`. It is composed into gameTileEnricher.ts, so live tiles and baked cells agree.
  */
 import { unpackIds } from '../look/packedIds.js';
+import { streetFrontText, type StreetFronts } from '../postwarKit/readStreet.js';
+import { PANE_CELLS, type PaneCells } from '../look/smallPanes.js';
 
 export const READ_FRONTS_FILE = 'read-fronts.json';
 export const READ_FRONTS_DEFAULT: boolean = true;
 
 /** Rows with balconies (0 = ground, [] = seen, none; null = not read), whether the roof shows a dormer, and a bay window. */
-export type ReadFront = { b: number[] | null; d: boolean | null; e?: boolean };
+export type ReadFront = { b: number[] | null; d: boolean | null; e?: boolean; /** Upper windows: small panes in a grid, or large ones. */ w?: 'small' | 'large' };
 /**
  * Whole rows of 1870-1944 read by eye, one photograph a row (scripts/look/prewar-fronts.ts): their homes by what the
  * front carries, as packed ids (look/packedIds.ts). `bare` is as good as the others: seen, and nothing there.
  */
 export interface ReadRows { bays: string; balconies: string; both: string; bare: string }
-export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows }
+export interface ReadFrontsTable { version: 1; source: string; ids: Record<string, ReadFront>; rows?: ReadRows;
+  /** Packed ids of houses whose gable carries carving: `rich` a crest and vases (the monuments register names it), `crest` a carved attic over a cornice (seen on a photo). */
+  carving?: { rich: string; crest: string };
+  /** Packed ids by the gable a photo shows, where the register says nothing or names one that is gone (scripts/look/gables-seen.json). */
+  gables?: Partial<Record<ReadGable, string>>;
+  /** Packed ids by the panes counted in one upper window (look/smallPanes.ts); beats `w`. */
+  panes?: Partial<Record<PaneCells, string>>;
+  /** Packed ids by the panes of the higher floors (look/smallPanes.ts highPanesOf: `nine1`). */
+  panesHigh?: Record<string, string>;
+  /** Free end walls of post-war rows and flats by 16-digit pand: windows and doors as a photo shows them (postwarKit/endWalls.ts parseReadEnd). */
+  ends?: Record<string, string>;
+  /** Street fronts of post-war flats: windows, doors, balconies and stair glass as a photo shows them. */
+  streets?: StreetFronts }
+/** The gable shapes a photo reading names: roof planner shapes. */
+export const READ_GABLES = ['neck', 'bell', 'spout', 'step', 'plain', 'cornice'] as const;
+export type ReadGable = typeof READ_GABLES[number];
 /** Every storey over the ground; the wall's own storeys cut it (balconyStoreys). */
 const UPPER_ROWS = [1, 2, 3, 4, 5, 6];
 const ROW_FRONTS: Record<keyof ReadRows, ReadFront> = {
@@ -36,6 +53,33 @@ function rowFront(rows: ReadRows, id: string): ReadFront | undefined {
     unpacked.set(rows, fronts);
   }
   return fronts.get(id.slice(-16));
+}
+type Carving = NonNullable<ReadFrontsTable['carving']>;
+const carvings = new WeakMap<Carving, Map<string, keyof Carving>>();
+function carvingRead(table: Carving, id: string): keyof Carving | undefined {
+  let of = carvings.get(table);
+  if (!of) { of = new Map(); for (const kind of ['rich', 'crest'] as const) for (const pand of unpackIds(table[kind] ?? '')) of.set(pand, kind); carvings.set(table, of); }
+  return of.get(id.slice(-16));
+}
+
+const gablesOf = new WeakMap<object, Map<string, ReadGable>>();
+function gableRead(table: NonNullable<ReadFrontsTable['gables']>, id: string): ReadGable | undefined {
+  let of = gablesOf.get(table);
+  if (!of) { of = new Map(); for (const shape of READ_GABLES) for (const pand of unpackIds(table[shape] ?? '')) of.set(pand, shape); gablesOf.set(table, of); }
+  return of.get(id.slice(-16));
+}
+const highs = new WeakMap<Record<string, string>, Map<string, string>>();
+function panesHigh(table: Record<string, string>, id: string): string | undefined {
+  let of = highs.get(table);
+  if (!of) { of = new Map(); for (const [key, ids] of Object.entries(table)) for (const pand of unpackIds(ids)) of.set(pand, key); highs.set(table, of); }
+  return of.get(id.slice(-16));
+}
+type Panes = NonNullable<ReadFrontsTable['panes']>;
+const counted = new WeakMap<Panes, Map<string, PaneCells>>();
+function panesCounted(table: Panes, id: string): PaneCells | undefined {
+  let of = counted.get(table);
+  if (!of) { of = new Map(); for (const cells of PANE_CELLS) for (const pand of unpackIds(table[cells] ?? '')) of.set(pand, cells); counted.set(table, of); }
+  return of.get(id.slice(-16));
 }
 
 type FlagGlobals = { __canalRecallReadFronts?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -57,12 +101,25 @@ interface Feature { properties: Record<string, unknown> }
 export function applyReadFronts(features: Feature[], table: ReadFrontsTable): number {
   let n = 0;
   for (const f of features) {
-    const id = String(f.properties?.id ?? ''), own = table.ids[id], row = table.rows && rowFront(table.rows, id);
+    const id = String(f.properties?.id ?? ''), carving = table.carving && carvingRead(table.carving, id);
+    if (carving) f.properties.readCarving = carving;
+    const gable = table.gables && gableRead(table.gables, id);
+    if (gable) f.properties.readGable = gable;
+    const cells = table.panes && panesCounted(table.panes, id);
+    if (cells) f.properties.readPaneCells = cells;
+    const high = cells && table.panesHigh && panesHigh(table.panesHigh, id);
+    if (high) f.properties.readPanesHigh = high;
+    const end = table.ends?.[id.slice(-16)];
+    if (end) f.properties.readEnd = end;
+    const front = table.streets && streetFrontText(table.streets, id.slice(-16));
+    if (front) f.properties.readStreet = front;
+    const own = table.ids[id], row = table.rows && rowFront(table.rows, id);
     if (!own && !row) continue;
     // A house's own reading beats its row's; only the row reading says anything of bay windows.
     const read: ReadFront = { b: own?.b ?? row?.b ?? null, d: own?.d ?? null, e: row?.e };
     if (read.e !== undefined) f.properties.readBay = read.e;
     if (read.b) f.properties.readBalconies = read.b;
+    if (own?.w) f.properties.readPanes = own.w;
     if (read.d !== null) f.properties.roofDormer = read.d;
     n++;
   }

@@ -1,5 +1,6 @@
 // The strip of house left beside a shop front read off a photo (David's ride note e5fc0d82, "half-window", beside Brut
 // de Mer): never a slice of the window grid behind it.
+import './storefrontRelief.testenv.js';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { STOREFRONT_BY_SLUG } from './landmarkFrontData.js';

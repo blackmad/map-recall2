@@ -159,6 +159,17 @@ test('a tram set into a street meets its bridge at one height, or both keep thei
   assert.ok(Math.max(...apart) > 29, 'and over the bridge');
 });
 
+test('where the street dips just before a set-in bridge, only the dip gets a bed, rising from the bridge\'s rails (Cornelis Lelylaan, 52.35782, 4.84213)', () => {
+  const ways = [way([[-60, 0], [-9, 0], [-4, 0], [0, 0]], false, 'tram'), way([[0, 0], [50, 0]], true, 'tram')], dip = (x: number) => (x > -7 && x < -1 ? -0.8 : 0);
+  const m = railMeshes({ ways, inCell: () => true, height: dip, paved: () => true, pavedDeck: x => dip(x), levels: new Map([[ways[0], { s: [0, 60], z: [0, 0] }], [ways[1], { s: [0, 50], z: [0, 0] }]]) });
+  const xs = [...new Set(m.ballast.indices)].map(i => m.ballast.positions[i * 3]);
+  assert.ok(xs.length, 'the dip has a bed');
+  assert.ok(Math.max(...xs) < 0.01, `none on the bridge: ${Math.max(...xs)}`);
+  assert.ok(Math.min(...xs) > -16, `and none far down the street: ${Math.min(...xs)}`);
+  const headAt = (side: 1 | -1) => Math.max(...[...new Set(m.track.indices)].filter(i => Math.abs(m.track.positions[i * 3]) < 0.01 && m.track.positions[i * 3 + 1] * side > 0).map(i => m.track.positions[i * 3 + 2]));
+  for (const side of [1, -1] as const) assert.ok(Math.abs(headAt(side) - PAVED_RAIL.head) < 0.02, `the rails meet at the bridge: ${headAt(side)}`);
+});
+
 test('a tram in the street under a road bridge keeps its rails under it (52.33656, 4.89007)', () => {
   const m = railMeshes({ ways: [way([[-30, 0], [30, 0]], false, 'tram')], inCell: () => true, height: () => 0, paved: () => true, pavedDeck: x => (Math.abs(x) < 8 ? 6 : 0) });
   const top = Math.max(...m.track.positions.filter((_, i) => i % 3 === 2));

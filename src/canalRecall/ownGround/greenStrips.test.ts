@@ -58,3 +58,11 @@ test('a strip keeps under the greens and the road at its sides, and stays at the
   const { positions: p } = splitGreenStrips(row(1), 5, field(1.5, 3.5, 4.5)).strips!;
   for (let i = 0; i < p.length; i += 3) assert.equal(p[i + 2], p[i] < 1.5 || p[i] > 3.5 ? 0.85 : 1);
 });
+
+test('under bare earth a strip stays land: nothing left out, and no grass under the sand', () => {
+  const t = field(5.5, 7), all = splitGreenStrips(row(4), 5, t), some = splitGreenStrips(row(4), 5, { ...t, soil: x => x >= 7.4 });
+  const m2 = (m: { positions: ArrayLike<number>; indices: ArrayLike<number> } | null) => { let s = 0; for (let k = 0; m && k < m.indices.length; k += 3) { const [a, b, c] = [0, 1, 2].map(i => m.indices[k + i] * 3), p = m.positions; s += ((p[b] - p[a]) * (p[c + 1] - p[a + 1]) - (p[b + 1] - p[a + 1]) * (p[c] - p[a])) / 2; } return s; };
+  assert.equal(all.buried, null);
+  assert.ok(m2(some.buried) > 11, `${m2(some.buried)} m2 of the 13 under the sand`);
+  assert.ok(Math.abs(m2(some.strips) + m2(some.buried) - m2(all.strips)) < 1e-6);
+});

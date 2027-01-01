@@ -2,6 +2,7 @@
  * Goods and fittings the kit's modules are put together from. Each is modelled once at life size, standing on z = 0 with
  * its front to +y, and takes its colours as paints, so a shelf of boots is one boot in many coats.
  */
+import { bake } from './bread.js';
 import { KitMesh, paint, type Lod, type Paint, type V3 } from './mesh.js';
 
 const TAU = Math.PI * 2;
@@ -169,11 +170,7 @@ export function cup(m: KitMesh, x: number, y: number, z: number, c: Paint, o: { 
   if (m.lod === 0) t.tube([[0.037, 0, 0.052], [0.058, 0, 0.05], [0.058, 0, 0.026], [0.035, 0, 0.022]], 0.0042, c, { seg: 5 });
   m.add(t, { at: [x, y, z], s, yaw: o.yaw ?? 0.6 });
 }
-export function croissant(lod: Lod): KitMesh {
-  const m = new KitMesh(lod), k = [9, 5, 3][lod], path: V3[] = [], rs: number[] = [];
-  for (let i = 0; i <= k * 2; i++) { const t = i / (k * 2) - 0.5, a = t * 2.5; path.push([Math.sin(a) * 0.066, -Math.cos(a) * 0.05 + 0.03, 0.026]); rs.push(Math.max(0.005, 0.031 * (1 - (Math.abs(t) * 2) ** 2.2) + (i % 2 ? 0 : 0.0035))); }
-  return m.loft(new KitMesh(0).tube(path, rs, WHITE, { seg: [8, 5, 4][lod] }).ringsOf(path.length), (i) => (i % 2 ? paint('#d8923f') : paint('#b9692a')));
-}
+export const croissant = (lod: Lod): KitMesh => new KitMesh(lod).add(bake(lod, 'croissant'), { yaw: Math.PI / 2, s: 0.85 });
 export function muffin(m: KitMesh, x: number, y: number, z: number, top: Paint, wrap: Paint): void {
   m.lathe(x, y, [[0.024, z], [0.033, z + 0.036]], wrap, { cap1: false });
   m.lathe(x, y, [[0.033, z + 0.034], [0.042, z + 0.045], [0.034, z + 0.062], [0.014, z + 0.072]], top);

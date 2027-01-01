@@ -7,6 +7,7 @@
 //   - c264913e: art cafes (Artsy Avenue, Atelier Café, Art Bar) classify as coffeeBar, never office or brownBar
 //   - 992744af: Japanese restaurants (Manoto, Akitsu, ramen/sushi/izakaya/yakitori/matcha/tokyo/kyoto/osaka/udon/bento)
 //   - 73f8f0bc: car dealerships (shop=car -> garage, not generic famGoods)
+import { SANS_PAGE } from '../retailLogos.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { doorHead, FRONT, groundFloorFrontTris, retailFrontTris, retailPuiTop, retailWindowBays, type WallFrame } from '../retailFront.js';
@@ -79,7 +80,7 @@ test('no duplicate inner transom or glass signboards when main fascia already di
     sign: { kind: 'fascia' },
   };
   const outTris = groundFloorFrontTris({ template: 'eatery', seed: 'dup-check', word: 'FUOCO VIVO', letters: 99 }, gfOutside, wall, 0, 6, 0, 3.6);
-  const letterTris = outTris.filter(t => t.layer === 99);
+  const letterTris = outTris.filter(t => t.layer === 99 + SANS_PAGE);
   assert.ok(letterTris.length > 0, 'outside fascia draws shop name');
   assert.ok(letterTris.every(t => t.p.every(q => q[1] > 0)), 'no duplicate inner opening/transom letters when outside fascia fits');
 
@@ -89,13 +90,13 @@ test('no duplicate inner transom or glass signboards when main fascia already di
     openings: [{ a0: 0.08, a1: 0.92, sillM: 0.3, headM: 2.4, head: 'flat', kind: 'shop' }],
   };
   const tightTris = groundFloorFrontTris({ template: 'eatery', seed: 'tight-check', word: 'BURRITO', letters: 99 }, gfTight, wall, 0, 6, 0, 2.6);
-  const tightLetters = tightTris.filter(t => t.layer === 99);
+  const tightLetters = tightTris.filter(t => t.layer === 99 + SANS_PAGE);
   assert.ok(tightLetters.length > 0, 'tight ground floor draws in-opening board');
   assert.ok(tightLetters.every(t => t.p.every(q => q[1] < 0)), 'only one sign plane (inside opening), never duplicated on outside fascia');
 
   // Standard retailFrontTris: lettering stays strictly in the fascia band, never duplicated on glass
   const stdTris = retailFrontTris({ template: 'eatery', seed: 'std-dup', word: 'MANOTO', letters: 99 }, wall, 0, 6, 0, 3.6);
-  const stdLetters = stdTris.filter(t => t.layer === 99);
+  const stdLetters = stdTris.filter(t => t.layer === 99 + SANS_PAGE);
   assert.ok(stdLetters.length > 0, 'standard front draws fascia letters');
   assert.ok(stdLetters.every(t => t.p.every(q => q[2] >= 2.7)), 'all lettering sits on the fascia board, none duplicated in transom/glass');
 });
@@ -137,7 +138,7 @@ test('49443449: daycare / kinderopvang archetype matches Partou and Dutch chains
   // Exterior storefront renders light fascia + playful colourful window art decals
   const front = retailFrontTris({ template: 'daycare', seed: 'partou-clercq', word: 'PARTOU', letters: 50, shopRoom: 200 }, wall, 0, 6, 0, 3.6);
   const hexes = new Set(front.map(t => t.hex));
-  assert.ok(hexes.has('#e45a48') || hexes.has('#f4c430') || hexes.has('#4aa0d8'), 'daycare front includes colourful window art decals');
+  assert.ok(hexes.has('#dc4a3d') && hexes.has('#f5cb45') && hexes.has('#4a93cf'), 'a paper rainbow on the daycare glass');
 });
 
 test('d3235533, c264913e, 992744af, 73f8f0bc: piano stores, art cafes, Japanese restaurants, and car dealerships classify accurately', () => {

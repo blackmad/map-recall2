@@ -1,0 +1,18 @@
+{
+ "pair": "wn-kerbs-saltetstraat",
+ "sheet": "three-panel sheet: street photo, then the two frames shuffled; reviewer (Opus, not the builder) saw only the picture",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "the kerb is one continuous line that sits on the road; in the before a loose dark sliver and a notch show at the corner (left in both: the paving changes along a hard diagonal, the kerb is higher than the photo's)",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "d62ef2e11156b293b13f58be6a571fdd9084535b",
+   "after": "2d1df14ad561c801957a786e4104839893d7343c"
+  }
+ ],
+ "answer": "winner: 1"
+}

@@ -505,6 +505,7 @@ export class BuildingTileStreamer {
       this.preloadBounds = null;
       this.preloadSignature = '';
       this.lastFollowSignature = '';
+      this.lastFollowGate = null;
       if (this.flushDirty) this.scheduleFlush();
       this.followCamera();
     }
@@ -552,20 +553,50 @@ export class BuildingTileStreamer {
   private lookAheadOn: boolean | undefined;
   private lookAhead: Bounds[] = [];
 
+  private readonly fastCityFollow: boolean = (() => {
+    try {
+      const g = globalThis as { __canalRecallFastCityFollow?: boolean; location?: { search?: string } };
+      if (g.__canalRecallFastCityFollow === false) return false;
+      return new URLSearchParams(g.location?.search ?? '').get('fastCityFollow') !== '0';
+    } catch { return true; }
+  })();
+  private lastFollowGate: { at: number; lng: number; lat: number; zoomBucket: number; bearing: number; pitch: number; bw: number; bh: number } | null = null;
+
   followCamera(): void {
     if (this.suspended) return;
     // The caller replaces its GeoJSON source after probing and loading priors.
     // Loading before attach would populate the old source, then leave the new
     // source empty while the cache/signature incorrectly say it is current.
     if (!this.available || !this.attached || this.disposed) return;
+    const wasAimed = this.aimed;
     this.aimed = true;
     const centre = this.camera.center();
-    const tile = tileFor(centre.lng, centre.lat, this.zoom);
     const zoomBucket = Math.round(this.camera.zoom() * 2) / 2;
+    const viewBounds = this.bounds();
+    const bw = Math.max(0, viewBounds.east - viewBounds.west), bh = Math.max(0, viewBounds.north - viewBounds.south);
+    if (this.fastCityFollow && wasAimed && !this.preloadBounds && this.lastFollowSignature && this.lastFollowGate) {
+      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      const g = this.lastFollowGate;
+      let bearing = 0, pitch = 0;
+      try { bearing = this.camera.bearing(); pitch = this.camera.pitch(); } catch { /* shim without bearing/pitch */ }
+      const sameSpan = Math.abs(bw - g.bw) <= Math.max(1e-6, g.bw * 0.05) && Math.abs(bh - g.bh) <= Math.max(1e-6, g.bh * 0.05);
+      if (sameSpan && now - g.at < 100 && zoomBucket === g.zoomBucket && Math.abs(pitch - g.pitch) < 4 && Math.abs(((bearing - g.bearing + 540) % 360) - 180) < 12) {
+        const kx = 111_320 * Math.cos(centre.lat * Math.PI / 180), ky = 110_540;
+        const dx = (centre.lng - g.lng) * kx, dy = (centre.lat - g.lat) * ky;
+        if (dx * dx + dy * dy < 144) return;
+      }
+      this.lastFollowGate = { at: now, lng: centre.lng, lat: centre.lat, zoomBucket, bearing, pitch, bw, bh };
+    } else if (this.fastCityFollow) {
+      const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      let bearing = 0, pitch = 0;
+      try { bearing = this.camera.bearing(); pitch = this.camera.pitch(); } catch { /* shim without bearing/pitch */ }
+      this.lastFollowGate = { at: now, lng: centre.lng, lat: centre.lat, zoomBucket, bearing, pitch, bw, bh };
+    }
+    const tile = tileFor(centre.lng, centre.lat, this.zoom);
     // The tiles the view needs, not just the centre: tilting or turning the
     // camera widens the visible ground without moving the centre tile or the
     // zoom bucket, and those tiles used to stay unrequested (bare patches).
-    const needed = tilesCovering(this.bounds(), this.zoom, 0).map(tileKey).join(',');
+    const needed = tilesCovering(viewBounds, this.zoom, 0).map(tileKey).join(',');
     const ahead = this.lookAhead.flatMap(area => tilesCovering(area, this.zoom, 0).map(tileKey)).join(',');
     // The ring follows the rider (worldRing.ts ringSignature): its cells change inside one z14 tile.
     const ring = this.world ? ringSignature(this.planRing()) : '';
@@ -911,7 +942,7 @@ export class BuildingTileStreamer {
         const raw = tile[i];
         if (this.decorated.has(raw)) continue;
         this.styled(raw);
-        if ((++styledCount & 15) === 0 && performance.now() > deadline) {
+        if ((++styledCount & 3) === 0 && performance.now() > deadline) {
           if (i + 1 < tile.length) { this.styleTile = tile; this.styleTileAt = i + 1; return false; }
           this.fullyStyled.add(tile); this.styleTile = null;
           return false;
@@ -1117,12 +1148,17 @@ export class BuildingTileStreamer {
   private styleVersion=0;
 
   status(): { tiles: number; budget: number; features: number; styledFeatures:number; contextualFeatures:number; contextualGrounds:number; contextualRoofs:number; inFlight: number; available: boolean; queued: number; styling: boolean } {
-    this.refreshCounts();
+    // Counted only when they are read: the ride asks only whether anything is still coming, and counting styles every
+    // resident building at once (a pause of its own, and what the flush slices on purpose).
+    const counted = () => { this.refreshCounts(); return this; };
     return {
       tiles: this.cache.size,
       budget: this.tileBudget,
       features: this.cache.collection().features.length,
-      styledFeatures:this.styledFeatures,contextualFeatures:this.contextualFeatures,contextualGrounds:this.contextualGrounds,contextualRoofs:this.contextualRoofs,
+      get styledFeatures() { return counted().styledFeatures; },
+      get contextualFeatures() { return counted().contextualFeatures; },
+      get contextualGrounds() { return counted().contextualGrounds; },
+      get contextualRoofs() { return counted().contextualRoofs; },
       inFlight: this.inFlight,
       available: this.available,
       queued: this.queue.length,

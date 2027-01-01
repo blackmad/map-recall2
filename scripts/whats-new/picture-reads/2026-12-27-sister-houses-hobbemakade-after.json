@@ -1,0 +1,38 @@
+{
+  "pic": "2026-12-27-sister-houses-hobbemakade-after",
+  "sha": "aeddd140ce3cb68c",
+  "at": "52.352757,4.886212,296",
+  "photo": "2025, 0 m away",
+  "faults": [
+    {
+      "kind": "off centre",
+      "where": "pink-house-2 (30-52 % from the left)",
+      "what": "18 % of the front is wall left of the windows, 3 % right; the photo has them centred",
+      "answer": "not a fault: the porch takes the rest of the front, as on the photo"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "pink-house-3 (52-69 % from the left)",
+      "what": "porch shows only a sliver of door at its edge (photo does not show it)",
+      "answer": "not a fault: the door is there, on the back wall of the porch; from this angle the side wall hides it"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "pink-house-4 (69-82 % from the left)",
+      "what": "porch steps end in a recess with no door visible (photo does not show it)",
+      "answer": "not a fault: the door is there, on the back wall of the porch; from this angle the side wall hides it"
+    },
+    {
+      "kind": "off centre",
+      "where": "brown-banded-house (82-96 % from the left)",
+      "what": "16 % of the front is wall left of the windows, 0 % right; the photo has them centred",
+      "answer": "known: not one of the sister houses, an older drawing this change leaves alone (next groups, scripts/twins)"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "brown-banded-house (82-96 % from the left)",
+      "what": "dark brown brick with cream bands, unlike the plain brick house the photo seems to show in this place",
+      "answer": "known: not one of the sister houses, an older drawing this change leaves alone (next groups, scripts/twins)"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-441-447",
+ "pand": "0363100012166521",
+ "brief": "scripts/landmarks/overtoom-429-builder.ts",
+ "signature": [
+  "white-box-bays",
+  "corner-stones",
+  "iron-balconies",
+  "round-hoist-dormers",
+  "flat-roof-edge"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 337,
+   "lengthM": 30.1,
+   "centre": [
+    4.8597515,
+    52.358719
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-30_05-16-46_00134",
+   "capturedAt": "2025-06-30T05:21:10Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "white-box-bays",
+     "kind": "other",
+     "where": "white wooden box bays on the first floor",
+     "approxSizeM": [
+      1.7,
+      3.2
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00134",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "corner-stones",
+     "kind": "other",
+     "where": "white blocks up the corners of the front",
+     "approxSizeM": [
+      0.4,
+      9
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00134",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00134",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "round-hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a round top",
+     "approxSizeM": [
+      1.9,
+      2
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00134",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "flat-roof-edge",
+     "kind": "other",
+     "where": "wide flat roof edge of no. 441",
+     "approxSizeM": [
+      10,
+      0.4
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00134",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-06-30_05-16-46_00134",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

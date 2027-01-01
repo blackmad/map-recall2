@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-3",
+ "pand": "0363100012129144",
+ "brief": "scripts/landmarks/danzigerkade-3-brief.md",
+ "signature": [
+  "dk3-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-256",
+   "bearing": 256,
+   "lengthM": 9.6,
+   "centre": [
+    4.878023,
+    52.3964925
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_11_11_01_00092",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-74",
+   "bearing": 74,
+   "lengthM": 9.5,
+   "centre": [
+    4.8782925,
+    52.396539
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00683",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk3-balconies",
+     "kind": "other",
+     "where": "a concrete balcony on every storey",
+     "approxSizeM": [
+      9,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00733",
+     "how": "boxes between two side walls"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

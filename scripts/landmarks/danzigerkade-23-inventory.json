@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "danzigerkade-23",
+ "pand": "0363100012241048",
+ "brief": "scripts/landmarks/danzigerkade-23-brief.md",
+ "signature": [
+  "dk23-corners"
+ ],
+ "walls": [
+  {
+   "tag": "w01-165",
+   "bearing": 165,
+   "lengthM": 60,
+   "centre": [
+    4.8761245,
+    52.399952
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-345",
+   "bearing": 345,
+   "lengthM": 59.2,
+   "centre": [
+    4.876034,
+    52.400136
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-255",
+   "bearing": 255,
+   "lengthM": 17.6,
+   "centre": [
+    4.87563,
+    52.3999665
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00877",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-75",
+   "bearing": 75,
+   "lengthM": 17.6,
+   "centre": [
+    4.876533,
+    52.400122
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00837",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "dk23-corners",
+     "kind": "other",
+     "where": "glass ends that turn the rounded corners behind fins",
+     "approxSizeM": [
+      20.9,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_10_02_10_23_36_00842",
+     "how": "rounded ring with fins"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

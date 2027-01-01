@@ -32,6 +32,24 @@ export function onTriangles(p: Vec2, tris: readonly (readonly number[])[]): bool
   });
 }
 
+/** A level part this large (m2) is a raised square or cafe deck that terraces stand on, not a step or a landing. */
+export const DECK_MIN_M2 = 40;
+
+/** Marks a model's low parts with their height: [x, y three times, height over the model's ground, 1 when it is a deck]. Parts
+ *  at one height (to 5 cm) count together. Papillon's permit (Republica, Papaverweg) lies on a square 1.65 m over the street. */
+export function withDecks(tris: readonly (readonly number[])[], heights: readonly number[]): number[][] {
+  const area = new Map<number, number>(), key = (h: number) => Math.round(h * 20);
+  tris.forEach(([ax, ay, bx, by, cx, cy], i) => area.set(key(heights[i]), (area.get(key(heights[i])) ?? 0) + Math.abs((bx - ax) * (cy - ay) - (by - ay) * (cx - ax)) / 2));
+  return tris.map((t, i) => [...t.slice(0, 6), heights[i], area.get(key(heights[i]))! >= DECK_MIN_M2 ? 1 : 0]);
+}
+
+/** The height (cm) of the deck a unit stands on with all its points, or 0: a unit half on it, or on a step of it, is in the way. */
+export function deckOf(points: readonly Vec2[], tris: readonly (readonly number[])[]): number {
+  const tops = points.map(p => tris.reduce((m, t) => t[6] > m && onTriangles(p, [t]) ? t[6] : m, 0));
+  const on = tops.every(h => h > 0 && Math.abs(h - tops[0]) < 0.05) && points.every(p => tris.some(t => t[7] === 1 && Math.abs(t[6] - tops[0]) < 0.05 && onTriangles(p, [t])));
+  return on ? Math.round(tops[0] * 100) : 0;
+}
+
 /** The points a unit stands on, in decimetres off the terrace's anchor: its middle, then the middles of its four sides. */
 export function unitPoints(row: UnitRow, model: string): Vec2[] {
   const [, x, y, yawDeg] = row, size = UNIT_SIZE[model as keyof typeof UNIT_SIZE], a = yawDeg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);

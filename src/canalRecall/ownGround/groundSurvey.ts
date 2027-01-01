@@ -7,18 +7,21 @@
 // street, a bridge without its deck. What the survey itself gets wrong only the aerial shows (AERIAL below).
 //
 //   mismatch   the class on top is not the survey's, nor the survey's class of a neighbouring sample (EDGE tolerance)
-//   deckless   a raised survey surface over a street or water-free ground-level one, with nothing raised drawn there
+//   deckless   a raised survey surface over a street or water-free ground-level one, with nothing raised drawn there, and not the end of a deck that stands
 //   steep      paving on a sustained slope of STEEP_DEG or more, outside mapped steps
 //   cut        a layer showing through one that belongs over it (SURFACE_RANK), 2 cm to 1 m apart: two layers crossing
-import { CUT_CHANNEL, DRAW_RANK, GROUND_LAYERS, maskChannelAt, type BuiltCell, type CellInput, type GroundLayer } from './groundCell.js';
+import earcut from 'earcut';
+import { onRailway } from './underStanding.js';
+import { CUT_CHANNEL, DRAW_RANK, GROUND_LAYERS, maskChannelAt, type BuiltCell, type CellInput, type GroundLayer, type PackedMesh } from './groundCell.js';
 import { RAIL_ON_DECK, STREET_OVER_TOP_M, SURFACE_RANK } from './groundAudit.js';
-import { decodeLine, SURFACE_LAYER } from './parks.js';
+import { decodeLine, flatten, SURFACE_LAYER } from './parks.js';
 import { OPEN_GROUND_LAYER } from './groundSurface.js';
 import { decodeRoadCell } from './roadCells.js';
 import { ASPHALT_SQUARE_MIN_M2, RoadIndex, ringAreaM2, surfaceLayer } from './roadSurfaces.js';
 import { darkLanes } from './darkLanes.js';
 import type { OsmWay } from './osmGround.js';
 import { prepareWays } from './streets.js';
+import { GroundSurface } from './surface.js';
 
 type Vec2 = [number, number];
 
@@ -30,6 +33,8 @@ export const RAISED_M = 2, RAISED_OVER_RELIEF_M = 1.5;
 const TIE_M = 0.02;
 /** Layers further apart than this are two levels, not two layers crossing. */
 const CUT_MAX_M = 1;
+/** A verge on a deck is drawn at least this far above the deck's hidden top. Nearer, the two are crossing. */
+export const VERGE_OVER_TOP_M = 0.1;
 /** Mapped steps are steep by design: samples this close to their line are left out. */
 export const STEPS_HALF_M = 3;
 
@@ -84,15 +89,20 @@ export interface SurveyRaster {
   soft: Uint8Array;
 }
 /** What the survey says lies on top at every sample. A polygon is drawn whole by the cell of its interior point (roadCells.ts). */
-export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'> & Partial<Pick<CellInput, 'osm' | 'osmAround' | 'project'>>, r: Raster): SurveyRaster {
+export function surveyRaster(input: Pick<CellInput, 'key' | 'waterAround' | 'parksAround' | 'courtyardsAround' | 'openGroundAround' | 'roadsAround'> & Partial<Pick<CellInput, 'osm' | 'osmAround' | 'project' | 'railsAround' | 'decks'>>, r: Raster): SurveyRaster {
   const cls = new Uint8Array(r.w * r.h), low = new Uint8Array(r.w * r.h), stack = new Uint8Array(r.w * r.h), other = new Uint8Array(r.w * r.h), raw = new Uint8Array(r.w * r.h), soft = new Uint8Array(r.w * r.h);
   const paint = (rings: readonly (readonly Vec2[])[], c: SurveyClass, key = input.key) => { const o = key === input.key ? 0 : 1; fillRings(r, rings, k => { cls[k] = C[c]; other[k] = o; raw[k] = 0; soft[k] = c === 'water' ? 0 : 1; }); };
   for (const g of input.waterAround) for (const rings of g.polygons) paint(rings, 'water');
+  const raw0 = Uint8Array.from(cls, c => (c === C.water ? 1 : 0));
   for (const c of input.openGroundAround ?? []) for (const a of c?.areas ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[OPEN_GROUND_LAYER[a.k]]!, c!.key);
   for (const c of input.courtyardsAround ?? []) for (const a of c?.areas ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[SURFACE_LAYER[a.k]]!, c!.key);
   for (const c of input.parksAround ?? []) for (const a of c?.surfaces ?? []) paint(a.r.map(decodeLine), LAYER_CLASS[SURFACE_LAYER[a.k]]!, c!.key);
   const roads = (input.roadsAround ?? []).flatMap(c => (c ? decodeRoadCell(c).surfaces.map(q => ({ ...q, o: c.key === input.key ? 0 : 1 })) : [])).sort((a, b) => a.h - b.h);
+  // Paths up on a railway bridge are no surface of the street's (underStanding.ts): what lies below them is what should be drawn.
+  const railway = onRailway(input.railsAround ?? []), carried = (x: number, y: number) => (input.decks ?? []).some(d => { const at = GroundSurface.locate(d, x, y); return at.d !== Infinity && at.lateral <= at.halfWidth; });
+  const wet = (x: number, y: number) => { const i = Math.floor((x - r.x0) / r.res), j = Math.floor((y - r.y0) / r.res); return i >= 0 && j >= 0 && i < r.w && j < r.h && raw0[j * r.w + i] === 1; };
   for (const s of roads) {
+    if (s.h >= 1 && input.railsAround?.length) { const f = flatten(s.rings as Vec2[][]); if (railway(f.flat, earcut(f.flat, f.holes), carried, wet)) continue; }
     const own = C[s.k === 'grass' ? 'grass' : LAYER_CLASS[s.k]!], layer = s.c === 'square' && s.k === 'asphalt' && ringAreaM2(s.rings[0]) >= ASPHALT_SQUARE_MIN_M2 ? 'asphalt' : surfaceLayer(s.c, s.k), c = C[LAYER_CLASS[layer as GroundLayer]!];
     fillRings(r, s.rings, k => { cls[k] = c; other[k] = s.o || (s.h >= 1 && (s.c === 'square' || s.c === 'parking') ? 2 : 0); raw[k] = own === c ? 0 : own; soft[k] = 0; if (s.h >= 1) { if (low[k]) stack[k] = 1; } else low[k] = 1; });
   }
@@ -115,6 +125,10 @@ export interface DrawnRaster {
   z: Float32Array; low: Float32Array;
   /** Index of the layer that belongs on top here but lies under the seen one; 255: none. */
   under: Uint8Array;
+  /** How far that layer lies under the seen one, metres (the nearest, where it is there twice); 0 where there is none. */
+  gap: Float32Array;
+  /** Height of the highest deck top this cell draws here, seen or hidden; -Infinity: none. */
+  deck: Float32Array;
 }
 /** Every sample of a drawn triangle: k, z. */
 function eachSample(r: Raster, P: ArrayLike<number>, I: ArrayLike<number>, put: (k: number, z: number) => void): void {
@@ -133,13 +147,18 @@ function eachSample(r: Raster, P: ArrayLike<number>, I: ArrayLike<number>, put: 
   }
 }
 
-export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster): DrawnRaster {
-  const n = r.w * r.h, top = new Float32Array(n).fill(-Infinity), low = new Float32Array(n).fill(Infinity), layer = new Uint8Array(n).fill(255), z = new Float32Array(n).fill(NaN), under = new Uint8Array(n).fill(255);
+/**
+ * What the cell draws, from above. `neighbourDecks`: the deck tops the cells round it draw (a bridge is built whole by one cell). They
+ * count only where they pass RAISED_M or more over this cell's own ground. Where such a deck lies level with this cell's street the two
+ * can cross at the cells' edge; that is a fault of its own, which these counters do not hold.
+ */
+export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster, neighbourDecks: readonly PackedMesh[] = []): DrawnRaster {
+  const n = r.w * r.h, top = new Float32Array(n).fill(-Infinity), low = new Float32Array(n).fill(Infinity), layer = new Uint8Array(n).fill(255), z = new Float32Array(n).fill(NaN), under = new Uint8Array(n).fill(255), gaps = new Float32Array(n), deck = new Float32Array(n).fill(-Infinity);
   // The water cut per channel, as the shader discards it: read where a layer it cuts is drawn, once a sample (1 kept, 2 cut).
   const mask = cell.mask, cut = [new Uint8Array(n), new Uint8Array(n)];
   const cutAt = (k: number, ch: 0 | 1): boolean => (cut[ch][k] ||= maskChannelAt(mask!, r.x0 + (k % r.w + 0.5) * r.res, r.y0 + (Math.floor(k / r.w) + 0.5) * r.res, ch) < 0.5 ? 2 : 1) === 2;
   const drawn = GROUND_LAYERS.flatMap((l, li) => { const m = cell.layers[l], ch = CUT_CHANNEL[l]; return m?.indices && LAYER_CLASS[l] ? [{ l, li, m, gone: ch === undefined || !mask ? null : (k: number) => cutAt(k, ch) }] : []; });
-  for (const { l, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => { if (gone?.(k)) return; if (h > top[k]) top[k] = h; if (l !== 'water' && h < low[k]) low[k] = h; });
+  for (const { l, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => { if (gone?.(k)) return; if (h > top[k]) top[k] = h; if (l !== 'water' && h < low[k]) low[k] = h; if (l === 'deckTop' && h > deck[k]) deck[k] = h; });
   // Of the layers level with the top, the highest draw rank is seen.
   for (const { l, li, m, gone } of drawn) eachSample(r, m.positions, m.indices, (k, h) => {
     if (h < top[k] - TIE_M || gone?.(k)) return;
@@ -154,10 +173,33 @@ export function drawnRaster(cell: Pick<BuiltCell, 'layers' | 'mask'>, r: Raster)
       if (gap <= TIE_M || gap > CUT_MAX_M || layer[k] === 255 || gone?.(k)) return;
       const seen = GROUND_LAYERS[layer[k]], had = SURFACE_RANK[seen];
       if (had === undefined || had >= rank || (l === 'gravel' && RAIL_ON_DECK.has(seen)) || (l === 'deckTop' && (RAIL_ON_DECK.has(seen) || (PAVED.has(seen) && gap <= STREET_OVER_TOP_M)))) return;
-      if (under[k] === 255 || rank > SURFACE_RANK[GROUND_LAYERS[under[k]]]!) under[k] = li;
+      if (under[k] === 255 || rank > SURFACE_RANK[GROUND_LAYERS[under[k]]]!) { under[k] = li; gaps[k] = gap; } else if (under[k] === li && gap < gaps[k]) gaps[k] = gap;
     });
   }
-  return { layer, z, low, under };
+  // A bridge passing well over what this cell draws is what is seen from above.
+  const deckTop = GROUND_LAYERS.indexOf('deckTop');
+  for (const m of neighbourDecks) eachSample(r, m.positions, m.indices, (k, h) => { if (layer[k] !== 255 && h >= z[k] + RAISED_M) { layer[k] = deckTop; z[k] = h; under[k] = 255; } });
+  return { layer, z, low, under, gap: gaps, deck };
+}
+
+/**
+ * The cell as seen with its neighbours' ground over it: each part of `over` is a neighbour drawn on a small raster of the same
+ * grid. Where it is level with this cell's ground or above it, it is what a rider sees, and it is held against the survey.
+ */
+export function underNeighbours(r: Raster, s: Pick<SurveyRaster, 'cls'>, d: DrawnRaster, drawn: Uint8Array, wrong: Uint8Array, over: readonly { r: Raster; d: DrawnRaster }[]): { d: DrawnRaster; drawn: Uint8Array; wrong: Uint8Array } {
+  const out = { d: { ...d, layer: d.layer.slice(), z: d.z.slice() }, drawn: drawn.slice(), wrong: wrong.slice() };
+  for (const o of over) {
+    const di = Math.round((o.r.x0 - r.x0) / r.res), dj = Math.round((o.r.y0 - r.y0) / r.res);
+    for (let j = 0; j < o.r.h; j++) for (let i = 0; i < o.r.w; i++) {
+      const x = i + di, y = j + dj, q = j * o.r.w + i, k = y * r.w + x;
+      if (x < 0 || y < 0 || x >= r.w || y >= r.h || o.d.layer[q] === 255 || (out.d.layer[k] !== 255 && o.d.z[q] < out.d.z[k] - TIE_M)) continue;
+      const c = C[LAYER_CLASS[GROUND_LAYERS[o.d.layer[q]]]!];
+      if (c === C.none) continue;
+      out.d.layer[k] = o.d.layer[q]; out.d.z[k] = o.d.z[q]; out.drawn[k] = c;
+      if (c === s.cls[k]) out.wrong[k] = 0;
+    }
+  }
+  return out;
 }
 
 /** Samples within `half` of a line. */
@@ -192,6 +234,48 @@ export interface Judged {
   m2: Record<Fault, number>;
 }
 
+/**
+ * Samples of a surveyed verge that lies on a deck, clear above its hidden top all over: the grass between two carriageways (Daalwijkdreef,
+ * 52.325633, 4.962258, 14 cm). A patch of grass that anywhere comes down to the top, or under it, crosses it and counts whole.
+ */
+function vergeOnDeck(r: Raster, s: SurveyRaster, d: DrawnRaster, drawn: Uint8Array): Uint8Array {
+  const n = r.w * r.h, top = GROUND_LAYERS.indexOf('deckTop'), out = new Uint8Array(n), seen = new Uint8Array(n);
+  const over = (k: number) => drawn[k] === C.grass && d.under[k] === top;
+  // A steep bank goes from clear above the top to level with it or under it between two samples: the patch stops at `m`, beside `k`, and its slope leads into the top there.
+  const into = (k: number, m: number) => !over(m) && over(2 * k - m) && 2 * d.gap[k] - d.gap[2 * k - m] <= TIE_M;
+  for (let start = 0; start < n; start++) {
+    if (seen[start] || !over(start)) continue;
+    const patch = [start]; let clear = true; seen[start] = 1;
+    for (let q = 0; q < patch.length; q++) {
+      const k = patch[q], i = k % r.w;
+      if (d.gap[k] < VERGE_OVER_TOP_M) clear = false;
+      for (const m of [i > 0 ? k - 1 : -1, i < r.w - 1 ? k + 1 : -1, k - r.w, k + r.w]) {
+        if (m < 0 || m >= n) continue;
+        if (into(k, m)) clear = false;
+        if (!seen[m] && over(m)) { seen[m] = 1; patch.push(m); }
+      }
+    }
+    // Only the survey's own verge, from its road polygons: a park or a garden laid over a deck is not one.
+    if (clear) for (const k of patch) if (s.cls[k] === C.grass && !s.soft[k] && d.gap[k] <= STREET_OVER_TOP_M) out[k] = 1;
+  }
+  return out;
+}
+
+/**
+ * Samples that lie on a deck that stands: its top is drawn within STREET_OVER_TOP_M under them, and it goes on, unbroken, to where RAISED_M or more is
+ * open below it. The end of such a bridge comes down to the ground (52.350616, 4.766749: 1.2 m over it, the rest 7.6 m) and has its deck all the
+ * same. A deck that nowhere rises off the street it should cross is not one: that bridge is pressed flat.
+ */
+function onStandingDeck(r: Raster, d: DrawnRaster): Uint8Array {
+  const n = r.w * r.h, out = new Uint8Array(n), on = (k: number) => d.layer[k] !== 255 && Math.abs(d.z[k] - d.deck[k]) <= STREET_OVER_TOP_M, queue: number[] = [];
+  for (let k = 0; k < n; k++) if (on(k) && d.z[k] - d.low[k] >= RAISED_M) { out[k] = 1; queue.push(k); }
+  for (let q = 0; q < queue.length; q++) {
+    const k = queue[q], i = k % r.w;
+    for (const m of [i > 0 ? k - 1 : -1, i < r.w - 1 ? k + 1 : -1, k - r.w, k + r.w]) if (m >= 0 && m < n && !out[m] && on(m)) { out[m] = 1; queue.push(m); }
+  }
+  return out;
+}
+
 /** The two rasters compared. `relief`: the ground's own height at a sample; `steps`: samples on mapped stairs. */
 export function judge(r: Raster, s: SurveyRaster, d: DrawnRaster, relief: (x: number, y: number) => number, steps?: Uint8Array): Judged {
   const n = r.w * r.h, a = r.res * r.res, fault: Judged['fault'] = { mismatch: new Uint8Array(n), deckless: new Uint8Array(n), steep: new Uint8Array(n), cut: new Uint8Array(n) }, drawn = new Uint8Array(n);
@@ -202,12 +286,13 @@ export function judge(r: Raster, s: SurveyRaster, d: DrawnRaster, relief: (x: nu
   /** The slope along one axis where it goes on past a step: the smaller of the two sides' when both go the same way. */
   const along = (k: number, off: number) => { const f = (d.z[k + off] - d.z[k]) / span, b = (d.z[k] - d.z[k - off]) / span; return f * b > 0 ? Math.min(Math.abs(f), Math.abs(b)) : 0; };
   for (let k = 0; k < n; k++) drawn[k] = d.layer[k] === 255 ? C.none : C[LAYER_CLASS[GROUND_LAYERS[d.layer[k]]]!];
+  const verge = vergeOnDeck(r, s, d, drawn), decked = onStandingDeck(r, d);
   for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) {
     const k = j * r.w + i, seen = d.layer[k] === 255 ? null : GROUND_LAYERS[d.layer[k]], want = s.cls[k], has = drawn[k];
     const overLow = d.z[k] - d.low[k] >= RAISED_M;
     const roof = s.other[k] === 2 && has === C.none;
     if (roof) roofs += a;
-    if (s.stack[k] && s.other[k] !== 1 && !roof && has !== C.deck && !overLow && !(d.z[k] - relief(r.x0 + (i + 0.5) * r.res, r.y0 + (j + 0.5) * r.res) >= RAISED_OVER_RELIEF_M)) flag('deckless', k);
+    if (s.stack[k] && s.other[k] !== 1 && !roof && has !== C.deck && !overLow && !decked[k] && !(d.z[k] - relief(r.x0 + (i + 0.5) * r.res, r.y0 + (j + 0.5) * r.res) >= RAISED_OVER_RELIEF_M)) flag('deckless', k);
     if (want !== C.none && s.other[k] !== 1 && !roof) {
       const name = SURVEY_CLASSES[want]; surveyed[name] = (surveyed[name] ?? 0) + a;
       if (s.raw[k] && has === want) { const p = `${SURVEY_CLASSES[s.raw[k]]}>${name}`; byRule[p] = (byRule[p] ?? 0) + a; }
@@ -220,7 +305,7 @@ export function judge(r: Raster, s: SurveyRaster, d: DrawnRaster, relief: (x: nu
       }
     }
     if (seen && PAVED.has(seen) && !steps?.[k] && i >= reach && j >= reach && i < r.w - reach && j < r.h - reach && Math.hypot(along(k, 1 * reach), along(k, r.w * reach)) >= steep) flag('steep', k);
-    if (d.under[k] !== 255) flag('cut', k);
+    if (d.under[k] !== 255 && !verge[k]) flag('cut', k);
   }
   return { fault, drawn, surveyed, pairs, byRule, disputed, roofs, m2 };
 }

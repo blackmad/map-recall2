@@ -2,8 +2,8 @@
  * A trade's modules as one file (`<trade>.bin`): baked vertices at three levels, 12 bytes each, and 16-bit indices.
  *   u32 magic, u32 header bytes, header JSON (padded to 4), then each level's vertices and indices.
  * A vertex: int16 x, y, z in 1/4096 m; int8 normal x, y (z from them, its sign in the slot byte's top bit); rgb the
- * light-times-albedo as the square root of its share of LIGHT_MAX; u8 slot (palette column, 16 gloss, 32 glow, 128 the
- * normal points down).
+ * light-times-albedo as the square root of its share of LIGHT_MAX; u8 slot (palette column, 16 gloss, 32 glow, 64 a label
+ * whose rgb is then its light and its u and v on the shared sheet (labels.ts), 128 the normal points down).
  */
 export const PACK_MAGIC = 0x314b4d52, UNITS_PER_M = 4096, LIGHT_MAX = 1.8, VERTEX_BYTES = 12;
 export type PackLevel = { /** Byte offsets into the file, and counts. */ v: number; vn: number; i: number; in: number };

@@ -61,7 +61,7 @@
       },
       "dormers": 1,
       "doorBay": 3,
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "bands": "both",
       "retailSlot": {
        "paint": "white",
@@ -71,7 +71,14 @@
        ],
        "evidence": "pano 2023-01-12 + OSM node 11381117868"
       },
-      "dormerStyle": "pediment"
+      "dormerStyle": "pediment",
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -146,13 +153,20 @@
       "bays": 3,
       "dormers": 1,
       "doorBay": null,
-      "windows": "sash",
+      "windows": "plain",
       "bands": "both",
       "retailSlot": {
        "paint": "dark-brown",
        "evidence": "pano 2023-01-12 + OSM node 11381139492"
       },
-      "dormerStyle": "pediment"
+      "dormerStyle": "pediment",
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

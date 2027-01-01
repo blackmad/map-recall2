@@ -125,7 +125,7 @@ export function tradedTemplate(published: string, trade: string | undefined, on 
 export const FULL_MAX = 22;
 /** Kind words a name may carry after its own name ("Miuz Gelato Artigianale"); dropped when the whole will not fit. */
 const KIND_WORDS = /^(GELATO|GELATERIA|ARTIGIANALE|IJSSALON|IJS|LUNCHROOM|SNACKBAR|CAFETARIA|EETHUIS|EETCAFE|BISTRO|BRASSERIE|TRATTORIA|PIZZERIA|RISTORANTE|BAR|KITCHEN|STORE|STUDIO|SALON|SUPPLIES|BIKES|FIETSEN|NEDERLAND|NL|BV|VOF)$/;
-const fold = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ');
+const fold = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().replace(/[^A-Z0-9 ]+/g, ' ');
 const GENERIC = /^(COFFEESHOP|COFFEE|SHOP|CAFE|EETCAFE|AMSTERDAM|BV|THE|DE|HET)$/;
 /**
  * The lettering for a business's full name: as signWord (block alphabet, accents folded, generic words dropped) but up

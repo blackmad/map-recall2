@@ -1,0 +1,39 @@
+{
+ "id": "montessori-lyceum-hobbemakade",
+ "name": "Montessori Lyceum Amsterdam, Hobbemakade 51",
+ "heightMetres": 31.2,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1912,
+ "surveyedSource": "BAG pand 0363100012087825 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012087825 Montessori Lyceum Amsterdam (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#665850",
+  "slate": "#54555b",
+  "white": "#e4e1d8",
+  "frame": "#e4e1d8",
+  "glass": "#56656d",
+  "dark": "#2b2d2e",
+  "stone": "#b9b2a4",
+  "bronze": "#8a5733",
+  "green": "#86a896",
+  "ochre": "#a08c6c",
+  "red": "#8a463a",
+  "concrete": "#7f8280",
+  "sandstone": "#e4e1d8"
+ },
+ "attribution": {
+  "title": "Montessori Lyceum Amsterdam, Hobbemakade 51",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.886324,
+  52.355315
+ ]
+}

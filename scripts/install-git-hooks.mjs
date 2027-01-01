@@ -27,11 +27,24 @@ npm run lint
   'pre-push': `#!/bin/sh
 # Canal Recall — catch blank-boot regressions before they leave the machine.
 # main takes only a commit the local gate has judged (scripts/gate/land.ts).
+head_sha=$(git rev-parse HEAD 2>/dev/null || true)
+saw_push=0
+all_judged_head=1
 while read -r _ sha ref _; do
-  [ "$ref" = refs/heads/main ] || continue
-  npm run --silent gate:land -- "--commit=$sha" </dev/null || exit 1
+  [ -n "$ref" ] || continue
+  saw_push=1
+  if [ "$ref" = refs/heads/main ]; then
+    npm run --silent gate:land -- "--commit=$sha" </dev/null || exit 1
+    [ "$sha" = "$head_sha" ] || all_judged_head=0
+  else
+    all_judged_head=0
+  fi
 done
 npm run lint || exit 1
+if [ "$saw_push" = 1 ] && [ "$all_judged_head" = 1 ] && [ -n "$head_sha" ] && [ -z "$(git status --porcelain 2>/dev/null)" ]; then
+  echo "pre-push: gate:land passed for clean HEAD; skipping redundant test:e2e:smoke"
+  exit 0
+fi
 npm run test:e2e:smoke || exit 1
 `,
 };

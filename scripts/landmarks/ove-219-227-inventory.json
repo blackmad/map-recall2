@@ -1,0 +1,89 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-219-227",
+ "pand": "0363100012159893",
+ "brief": "scripts/landmarks/overtoom-219-builder.ts",
+ "signature": [
+  "blue-side-wall",
+  "hoist-dormers",
+  "white-cornices",
+  "white-stone-blocks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 337,
+   "lengthM": 25.6,
+   "centre": [
+    4.8692053,
+    52.3610212
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0006_000286",
+   "capturedAt": "2023-01-10T09:47:06.481960Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "blue-side-wall",
+     "kind": "other",
+     "where": "side wall painted blue over white plaster",
+     "approxSizeM": [
+      8,
+      9
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000286",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000286",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-cornices",
+     "kind": "other",
+     "where": "deep white wooden cornices with small blocks",
+     "approxSizeM": [
+      6,
+      0.9
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000286",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stone-blocks",
+     "kind": "other",
+     "where": "white key stones and corner blocks over the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000286",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000286",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

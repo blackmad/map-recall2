@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "id": "haarlemmerweg-91-109",
+ "pand": "0363100012111773",
+ "brief": "scripts/landmarks/haarlemmerweg-91-109-brief.md",
+ "signature": [
+  "hw-bays",
+  "hw-strip",
+  "hw-loggias"
+ ],
+ "walls": [
+  {
+   "tag": "w01-359",
+   "bearing": 359,
+   "lengthM": 17.5,
+   "centre": [
+    4.8745135,
+    52.3853625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-18_07-44-47_03324",
+   "capturedAt": "2025-06-18",
+   "checked": true,
+   "items": [
+    {
+     "id": "hw-bays",
+     "kind": "window-shape",
+     "where": "glazed bays with a wedge-shaped plan over three storeys, one side deeper than the other",
+     "approxSizeM": [
+      2.6,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002554_pano_0000_008148",
+     "how": "Haarlemmerweg front"
+    },
+    {
+     "id": "hw-strip",
+     "kind": "window-shape",
+     "where": "one tall narrow strip of stair windows in seven panes for every stairwell",
+     "approxSizeM": [
+      0.8,
+      6.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002554_pano_0000_008148",
+     "how": "Haarlemmerweg front"
+    },
+    {
+     "id": "hw-loggias",
+     "kind": "other",
+     "where": "loggias in the brick with a half-round parapet on the second and third floor",
+     "approxSizeM": [
+      2.1,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002554_pano_0000_008148",
+     "how": "Van Limburg Stirumstraat"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -5,7 +5,7 @@
 // ShopCard, because its links must be links. Which shop a click means is decided in shopDirectory/pick.ts, what the
 // card says in shopDirectory/card.ts.
 import { articleCard } from '../buildingArticles';
-import { describeBuilding, saysNothingKnown } from '../buildingFacts';
+import { describeBuilding, saysNothingKnown } from '../buildingCard';
 import { factsIdOf } from '../engine/labelPand';
 import { shopCardModel, type ShopCardModel } from '../shopDirectory/card';
 import { inDutch } from '../shopDirectory/dutch';
@@ -88,9 +88,13 @@ export class GameShopRuntime {
    * the player has been told or knows here is named. Free Ride asks nothing.
    */
   _shopHeld(entry: ShopEntry, withheld: readonly string[]): ShopCardModel['held'] {
+    return this._streetHeld(entry.address.replace(/\s+\d.*$/, ''), entry.at, withheld);
+  }
+
+  _streetHeld(street: string, lngLat: readonly [number, number], withheld: readonly string[]): ShopCardModel['held'] {
     if ((this as { _delivery?: unknown })._delivery) return 'delivery';
     if (this.freeRide) return '';
-    const street = entry.address.replace(/\s+\d.*$/, ''), at = (this.osmLoader as { latLngToWorld?(lat: number, lng: number): { x: number; y: number } } | undefined)?.latLngToWorld?.(entry.at[1], entry.at[0]);
+    const at = (this.osmLoader as { latLngToWorld?(lat: number, lng: number): { x: number; y: number } } | undefined)?.latLngToWorld?.(lngLat[1], lngLat[0]);
     if (!street || textSpoils(street, withheld)) return 'street';
     const onPlaque = (this as { _lastPlaqueName?: string })._lastPlaqueName === street;
     return onPlaque || this._mapLabelNames?.has(street) || (at && this._isPlaceKnown?.(street, at.x, at.y)) ? '' : 'street';
@@ -111,7 +115,7 @@ export class GameShopRuntime {
     const pand = building?.poi ? building.pand : building;
     if (!pand || pand.id == null) return null;
     const id = String(pand.id), mark = this.landmarks.find(l => l.id === id || l.id === (building as BuildingHit).landmarkId || manualPoiBuildingIds(l.id, l.buildingIds ?? []).includes(id));
-    const facts = describeBuilding(this._buildingFacts?.lookup(factsIdOf(building!)) ?? null, pand.height);
+    const facts = describeBuilding(this._buildingFacts?.lookup(factsIdOf(building!)) ?? null);
     const own = saysNothingKnown(facts.detail) ? '' : facts.detail;
     if (mark?.detail) return { text: `${mark.name}. ${mark.detail}`, href: mark.wikipediaUrl || '' };
     const article = this._buildingFacts?.article?.(pand.id);

@@ -17,6 +17,8 @@ export const STRIP_REACH_M = 3;
 const PROBE = 1.1;
 /** A strip's triangle is cut in this many parts a side (a 5 m square: 2.5 m pieces). */
 const STRIP_SPLIT = 2;
+/** A part on the edge of bare earth is halved this often: 2.5 m to 15 cm. */
+const SOIL_SPLITS = 4;
 const AXES: readonly (readonly [number, number])[] = [[1, 0], [0, 1], [0.7071, 0.7071], [0.7071, -0.7071]];
 
 export interface StripTests {
@@ -26,6 +28,8 @@ export interface StripTests {
   covered(x: number, y: number): boolean;
   /** Lies (x, y) on paving at pavement height (a sidewalk, a square)? A bare sliver beside that is a bed's edge in a street. */
   raised?(x: number, y: number): boolean;
+  /** Lies (x, y) under a fill of bare earth or sand? A part of a strip wholly under one stays land: nobody sees it, and it is no grass. */
+  soil?(x: number, y: number): boolean;
   /** May a green's edge run through the box? A square without one is never a strip. */
   edge(x0: number, y0: number, x1: number, y1: number): boolean;
   /** The height a strip's corner keeps under the surface that covers it, so the two never lie in one plane (the Cornelis Lelylaan's meadows). */
@@ -54,8 +58,11 @@ export function isGreenStrip(x: number, y: number, size: number, t: StripTests):
   return greens > 0;
 }
 
-/** The land grid's triangles in strips, and the rest. The vertices are shared; `strips` is null when there is none. */
-export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTests): { land: MeshArrays; strips: MeshArrays | null } {
+/**
+ * The land grid's triangles in strips, and the rest. The vertices are shared; `strips` is null when there is none, `buried`
+ * (land: the strips' parts under bare earth or sand, laid as low as the strips) when no strip runs under any.
+ */
+export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTests): { land: MeshArrays; strips: MeshArrays | null; buried: MeshArrays | null } {
   const p = land.positions, idx = land.indices, keep: number[] = [], green: number[] = [], known = new Map<string, boolean>();
   for (let t = 0; t < idx.length; t += 3) {
     const a = idx[t] * 3, b = idx[t + 1] * 3, c = idx[t + 2] * 3;
@@ -64,8 +71,9 @@ export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTes
     if (strip === undefined) known.set(k, strip = isGreenStrip((i + 0.5) * size, (j + 0.5) * size, size, tests));
     (strip ? green : keep).push(idx[t], idx[t + 1], idx[t + 2]);
   }
-  if (!green.length) return { land, strips: null };
-  return { land: { ...land, indices: keep }, strips: sunkParts(p, green, tests) };
+  if (!green.length) return { land, strips: null, buried: null };
+  const { grass, soil } = sunkParts(p, green, tests);
+  return { land: { ...land, indices: keep }, strips: grass.indices.length ? grass : null, buried: soil.indices.length ? soil : null };
 }
 
 /**
@@ -74,21 +82,33 @@ export function splitGreenStrips(land: MeshArrays, size: number, tests: StripTes
  * not drawn whole near a bridge, nor a green beside a railway, and leaving out what they cover opened the floor
  * (Naaldwijkstraat 52.34587, 4.84188: 16 m2; the metro bank at 52.32582, 4.97092: 62 m2; both 2026-12-22).
  */
-function sunkParts(p: ArrayLike<number>, green: readonly number[], tests: StripTests): MeshArrays {
-  const out = emptyMesh(), n = STRIP_SPLIT, at = new Map<string, number>();
-  const corner = (x: number, y: number, z: number): number => {
+function sunkParts(p: ArrayLike<number>, green: readonly number[], tests: StripTests): { grass: MeshArrays; soil: MeshArrays } {
+  const grass = emptyMesh(), soil = emptyMesh(), n = STRIP_SPLIT, known = new Map([[grass, new Map<string, number>()], [soil, new Map<string, number>()]]);
+  const corner = (out: MeshArrays, [x, y, z]: readonly number[]): number => {
     const key = `${x.toFixed(3)} ${y.toFixed(3)} ${z.toFixed(3)}`;
-    let v = at.get(key);
-    if (v === undefined) at.set(key, v = vertex(out, x, y, tests.green(x, y) || tests.covered(x, y) ? Math.min(z, tests.under(x, y)) : z));
+    const at = known.get(out)!; let v = at.get(key);
+    if (v === undefined) at.set(key, v = vertex(out, x, y, z));
     return v;
+  };
+  const buried = (v: readonly number[]) => !!tests.soil?.(v[0], v[1]);
+  const part = (q: readonly (readonly number[])[], depth: number): void => {
+    const mid = (u: readonly number[], v: readonly number[]) => [0, 1, 2].map(k => (u[k] + v[k]) / 2), under = [...q, mid(mid(q[0], q[1]), q[2])].filter(buried).length;
+    // Along the soil's edge the part is cut finer, its new corners on its own plane: the sheet stays as it was and only its colour changes.
+    if (under > 0 && under < 4 && depth < SOIL_SPLITS) {
+      const [a, b, c] = q, ab = mid(a, b), bc = mid(b, c), ca = mid(c, a);
+      for (const r of [[a, ab, ca], [ab, b, bc], [ca, bc, c], [ab, bc, ca]]) part(r, depth + 1);
+      return;
+    }
+    const out = under === 4 ? soil : grass;
+    out.indices.push(...q.map(v => corner(out, v)));
   };
   for (let t = 0; t < green.length; t += 3) {
     const a = green[t] * 3, b = green[t + 1] * 3, c = green[t + 2] * 3;
-    const point = (i: number, j: number) => { const [x, y, z] = [0, 1, 2].map(k => p[a + k] + (p[b + k] - p[a + k]) * i / n + (p[c + k] - p[a + k]) * j / n); return corner(x, y, z); };
+    const point = (i: number, j: number) => { const [x, y, z] = [0, 1, 2].map(k => p[a + k] + (p[b + k] - p[a + k]) * i / n + (p[c + k] - p[a + k]) * j / n); return [x, y, tests.green(x, y) || tests.covered(x, y) ? Math.min(z, tests.under(x, y)) : z]; };
     for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) {
-      out.indices.push(point(i, j), point(i + 1, j), point(i, j + 1));
-      if (i + j <= n - 2) out.indices.push(point(i + 1, j), point(i + 1, j + 1), point(i, j + 1));
+      part([point(i, j), point(i + 1, j), point(i, j + 1)], 0);
+      if (i + j <= n - 2) part([point(i + 1, j), point(i + 1, j + 1), point(i, j + 1)], 0);
     }
   }
-  return out;
+  return { grass, soil };
 }

@@ -689,3 +689,174 @@ test('setStreetHighlights: showDestination=false clears and hides the ground des
   assert.equal(fake.destinationKey, '');
   assert.equal(calls.at(-1), null);
 });
+
+test('touch MSAA and shadow-caster defaults preserve notch-0 visual parity while honoring query overrides', async () => {
+  const { defaultAntialias, resolveShadowCasterM } = await import('./ownWorldView');
+  const { SHADOW_CASTER_M } = await import('./frameBudget');
+  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: true }), true, 'keeps MSAA on by default at DPR 1.0');
+  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: true }), true);
+  assert.equal(defaultAntialias({ deviceMemory: 2, coarse: true }), false);
+  assert.equal(defaultAntialias({ deviceMemory: undefined, coarse: false }), true, 'desktop Safari keeps MSAA');
+  assert.equal(defaultAntialias({ deviceMemory: 8, coarse: false }), true);
+  assert.equal(defaultAntialias({ deviceMemory: 2, coarse: false }), false);
+
+  assert.equal(resolveShadowCasterM(null, '', true), SHADOW_CASTER_M, 'touch caps horizontal shadow casters to 150 m at notch 0');
+  assert.equal(resolveShadowCasterM(110, '', true), 110, 'stricter notch cap still wins');
+  assert.equal(resolveShadowCasterM(null, '', false), null, 'desktop keeps full shadow box at notch 0');
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=0', true), null, '?shadowCasterM=0 disables cap');
+  assert.equal(resolveShadowCasterM(SHADOW_CASTER_M, '?shadowCasterM=off', true), null);
+  assert.equal(resolveShadowCasterM(null, '?shadowCasterM=120', true), 120);
+});
+
+test('street-level ground base refresh slices across frames and preserves unbudgeted aerial fallback', async () => {
+  const { OwnWorldView } = await import('./ownWorldView');
+  const budgets: Array<{ ms: number; restart: boolean } | 'unbudgeted'> = [];
+  let extrasRebases = 0, remainingSlices = 2;
+  const fake: any = {
+    _ownGround: { ready: true, surfaceRevision: 1, reliefTiles: 0 },
+    _threeBuildings: {
+      refreshGroundBases(budget?: { ms: number; restart: boolean; done?: boolean }) {
+        if (!budget) { budgets.push('unbudgeted'); return 1; }
+        budgets.push({ ms: budget.ms, restart: budget.restart });
+        budget.done = --remainingSlices <= 0;
+        return 1;
+      },
+    },
+    groundHooked: new WeakSet(),
+    extras: { hookGround() {}, refreshGroundBases() { extrasRebases++; } },
+    extrasRebaseDue: false,
+    stagedGroundHook: false,
+    groundBasesAerialOn: true,
+    groundBasesStreetOn: true,
+    streetBasesSlicing: false,
+    groundRevision: 0,
+    groundRefreshAt: 0,
+    baseSliceMs: () => 2,
+    syncGroundBasesAerial: () => false,
+    liftArrivedRelief() {},
+  };
+  fake.groundHooked.add(fake._threeBuildings);
+
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, false, [4.89, 52.37]);
+  assert.deepEqual(budgets, [{ ms: 2, restart: true }]);
+  assert.equal(fake.streetBasesSlicing, true);
+  assert.equal(extrasRebases, 0, 'waits until building slices finish');
+
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, false, [4.89, 52.37]);
+  assert.deepEqual(budgets, [{ ms: 2, restart: true }, { ms: 2, restart: false }]);
+  assert.equal(fake.streetBasesSlicing, false);
+  assert.equal(extrasRebases, 1);
+
+  // Aerial with groundBasesAerial=0 keeps the unbudgeted fallback expected by aerial-ground-bases.spec.ts.
+  fake.groundBasesAerialOn = false;
+  fake._ownGround.surfaceRevision = 2;
+  fake.groundRefreshAt = 0;
+  (OwnWorldView.prototype as any).syncGroundConsumers.call(fake, undefined, true, [4.89, 52.37]);
+  assert.equal(budgets.at(-1), 'unbudgeted');
+});
+
+test('marketSignScaleFromSearch defaults to 0.5 (512x1328 under 2K) and accepts ?marketSignScale override', async () => {
+  const { marketSignScaleFromSearch } = await import('./marketLayer');
+  assert.equal(marketSignScaleFromSearch(''), 0.5);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=1'), 1);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=0.75'), 0.75);
+  assert.equal(marketSignScaleFromSearch('?marketSignScale=bad'), 0.5);
+});
+
+test('shadowFilterFromSearch defaults to PCFShadowMap and accepts ?shadowFilter=basic|pcfsoft', async () => {
+  const { shadowFilterFromSearch } = await import('./frameHost');
+  const fakeThree = { BasicShadowMap: 0, PCFShadowMap: 1, PCFSoftShadowMap: 2 };
+  assert.equal(shadowFilterFromSearch(fakeThree, ''), 1);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=basic'), 0);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=BASIC'), 0);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=pcfsoft'), 2);
+  assert.equal(shadowFilterFromSearch(fakeThree, '?shadowFilter=unknown'), 1);
+});
+
+test('OwnWorldView.sync() empties riderLevelCache so a road first queried 25 m away is answered afresh within 20 m', async () => {
+  const { OwnWorldView } = await import('./ownWorldView');
+  const { RiderLevel, sameLevel } = await import('../ownGround/riderLevel');
+  const { toLocal } = await import('../ownGround/groundStore');
+  const { worldToLngLat } = await import('./gameCamera');
+
+  // Loader frame where 3 world px = 1 m around central Amsterdam (4.89, 52.37).
+  const loader = { _lastCenterLng: 4.89, _lastCenterLat: 52.37, _lastOffsetX: 0, _lastOffsetY: 0 };
+  const [roadLocalX, roadLocalY] = toLocal(...worldToLngLat(0, 0, loader));
+  const riderLevel = new RiderLevel();
+  const bridgeDeckZ = 4.5;
+  let groundCalls = 0;
+
+  // Rider starts on the lower street (z = 0) 25 m south of the elevated bridge road (> LEVEL_NEAR_M = 20 m).
+  riderLevel.settle(roadLocalX, roadLocalY - 25, 0);
+
+  const fake: any = {
+    ready: true,
+    fastRiderLevel: true,
+    riderLevelCache: new Map<string, boolean>(),
+    riderLevelSurfaceRev: undefined,
+    riderSurface: () => fake._ownGround,
+    _ownGround: {
+      ready: true,
+      surfaceRevision: 1,
+      update() {},
+      setHeading() {},
+      setEyeAtRider() {},
+      wayOnRiderLevel(lngLat: [number, number], _bridge: boolean): boolean {
+        groundCalls++;
+        const [wx, wy] = toLocal(lngLat[0], lngLat[1]);
+        return sameLevel(bridgeDeckZ, riderLevel.zNear(wx, wy));
+      },
+    },
+    solver: {
+      request: () => ({ lngLat: [4.89, 52.37] as [number, number], subject: [4.89, 52.37] as [number, number], zoom: 17, bearing: 0, pitch: 45, introFlat: 0, detached: false, needsClearance: false }),
+      applyClearance: (v: { pitch: number }) => v.pitch,
+    },
+    pitchForViewMode: () => 45,
+    zoomOffsetForViewMode: () => 0,
+    above: false,
+    revealSurface: { shouldPrime: () => false },
+    riderSurfaceM: 0,
+    fps: false,
+    follow: false,
+    fpsDrawn: false,
+    clearEyeFor: (v: { zoom: number }, pitch: number) => ({ pitch, zoom: v.zoom }),
+    groundView: true,
+    groundBasesAerialOn: false,
+    syncGroundConsumers() {},
+    updateFarShells() {},
+    cameraMap: { camera: { maxPitch: 75, maxZoom: 22 }, jumpTo() {} },
+    fpsLensSet: false,
+    updateViewPriority() {},
+    host: { maxFps: 60 },
+    fpsCapQuery: '',
+    extras: { tick() {}, setSuspended() {} },
+    prewarmLabelOcclusion() {},
+    prewarmClearance() {},
+    updateRiderCover() {},
+    recordMotion() {},
+    projectWorld: () => [0, 0],
+  };
+
+  // Frame 1: at 25 m away (> 20 m), zNear is null so unknown height passes (true), and sub-steps hit the per-frame cache.
+  assert.equal((OwnWorldView.prototype as any).wayOnRiderLevel.call(fake, 0, 0, true, loader), true);
+  assert.equal((OwnWorldView.prototype as any).wayOnRiderLevel.call(fake, 0, 0, true, loader), true);
+  assert.equal(groundCalls, 1, 'cached across sub-steps within the same frame');
+  assert.equal(fake.riderLevelCache.size, 1);
+
+  // Frame 2: sync() runs and the rider advances to 15 m away (within LEVEL_NEAR_M = 20 m), still at z = 0.
+  const g = globalThis as { CANVAS_W?: number };
+  const prevCanvasW = g.CANVAS_W;
+  g.CANVAS_W = 1200;
+  try {
+    const cam: any = { viewMode: 'chase' };
+    const canvas: any = { getBoundingClientRect: () => ({ width: 1200, height: 800 }) };
+    (OwnWorldView.prototype as any).sync.call(fake, cam, loader, canvas);
+  } finally {
+    if (prevCanvasW === undefined) delete g.CANVAS_W; else g.CANVAS_W = prevCanvasW;
+  }
+  assert.equal(fake.riderLevelCache.size, 0, 'OwnWorldView.sync() emptied riderLevelCache');
+
+  riderLevel.settle(roadLocalX, roadLocalY - 15, 0);
+  assert.equal((OwnWorldView.prototype as any).wayOnRiderLevel.call(fake, 0, 0, true, loader), false, 're-queried afresh within 20 m: elevated bridge road is rejected');
+  assert.equal(groundCalls, 2);
+});

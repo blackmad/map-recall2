@@ -1,0 +1,266 @@
+{
+ "schemaVersion": 1,
+ "id": "gunters-meuser",
+ "pand": "0363100012172993",
+ "brief": "scripts/landmarks/gunters-meuser-brief.md",
+ "signature": [
+  "name",
+  "trade",
+  "pointed-large",
+  "hoist-strips",
+  "shop"
+ ],
+ "walls": [
+  {
+   "tag": "w01-341",
+   "bearing": 341,
+   "lengthM": 0.49,
+   "centre": [
+    4.884557,
+    52.376959
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w02-341",
+   "bearing": 341,
+   "lengthM": 6.44,
+   "centre": [
+    4.884509,
+    52.376949
+   ],
+   "evidence": "inferred",
+   "note": "wall to the courtyard, no street photo shows it; plain windows on the floors of the front",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w03-251",
+   "bearing": 251,
+   "lengthM": 1.35,
+   "centre": [
+    4.884467,
+    52.376934
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w04-330",
+   "bearing": 330,
+   "lengthM": 1.69,
+   "centre": [
+    4.884459,
+    52.376924
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w05-340",
+   "bearing": 340,
+   "lengthM": 4.79,
+   "centre": [
+    4.884415,
+    52.376913
+   ],
+   "evidence": "inferred",
+   "note": "wall to the courtyard, no street photo shows it; plain windows on the floors of the front",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w06-251",
+   "bearing": 251,
+   "lengthM": 6.01,
+   "centre": [
+    4.884396,
+    52.37688
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w07-251",
+   "bearing": 251,
+   "lengthM": 9.6,
+   "centre": [
+    4.884433,
+    52.376813
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w08-162",
+   "bearing": 162,
+   "lengthM": 13.39,
+   "centre": [
+    4.88455,
+    52.376791
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_01926",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "name",
+     "kind": "lettering",
+     "where": "GUNTERS & MEUSER in bent iron rod on two dark rails under the roof edge",
+     "approxSizeM": [
+      8.7,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "ironWord(), two rods a line"
+    },
+    {
+     "id": "trade",
+     "kind": "lettering",
+     "where": "HANDEL IN IJZERWAREN in bent iron over the shop, on a black iron shelf",
+     "approxSizeM": [
+      7.7,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "ironWord()"
+    },
+    {
+     "id": "board",
+     "kind": "lettering",
+     "where": "GUNTERS & MEUSER in black on the white board over the shop windows",
+     "approxSizeM": [
+      4.1,
+      0.34
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "ironWord()"
+    },
+    {
+     "id": "top",
+     "kind": "other",
+     "where": "stepped top that rises a little to the middle, standing out over a moulding, dark coping",
+     "approxSizeM": [
+      13.4,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "front()"
+    },
+    {
+     "id": "pointed-small",
+     "kind": "window-shape",
+     "where": "eleven small white windows that come to a point, on folded brick",
+     "approxSizeM": [
+      7.9,
+      0.83
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "pointed(), prow()"
+    },
+    {
+     "id": "pointed-large",
+     "kind": "window-shape",
+     "where": "two rows of seven white pointed windows, folded brick under them and stepped ribs between",
+     "approxSizeM": [
+      7.3,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "pointed(), prow()"
+    },
+    {
+     "id": "hoist-strips",
+     "kind": "other",
+     "where": "a strip of three loading doors with white blinds and one barred window on either side, iron rods running down it",
+     "approxSizeM": [
+      1.2,
+      11.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "strip()"
+    },
+    {
+     "id": "beam-houses",
+     "kind": "other",
+     "where": "black pointed beam houses with ANNO 1917 on both sides, a floodlight on a pole over each",
+     "approxSizeM": [
+      1.3,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "strip(), ironWord()"
+    },
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "two black double doors under a slanted white light divided in points",
+     "approxSizeM": [
+      1.7,
+      3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "strip()"
+    },
+    {
+     "id": "shop",
+     "kind": "other",
+     "where": "white shop: long window of sixteen lights, name board, two windows with an open grille, white double door with black bars",
+     "approxSizeM": [
+      7.7,
+      5.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "shop()"
+    },
+    {
+     "id": "foot",
+     "kind": "other",
+     "where": "granite foot with six cellar gratings",
+     "approxSizeM": [
+      13.4,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_03-46-32_01926",
+     "how": "front()"
+    }
+   ]
+  },
+  {
+   "tag": "w09-71",
+   "bearing": 71,
+   "lengthM": 17.58,
+   "centre": [
+    4.884602,
+    52.376884
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  }
+ ]
+}

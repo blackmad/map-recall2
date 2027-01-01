@@ -4,11 +4,15 @@
  * JSON by scripts/pano-facades/add-silhouette.ts), and the geometry must be finite.
  */
 import fs from 'node:fs';
-import { FRONTS, STOREFRONT_BY_SLUG, STOREFRONT_FRONTS } from '../src/canalRecall/landmarkFrontData.ts';
 import { STOREFRONT_SPECS } from '../src/canalRecall/storefrontSpecs.ts';
 import { textPixels } from '../src/canalRecall/pixelFont.ts';
 import { STOREFRONT_WALLS } from '../src/canalRecall/storefrontWalls.generated.ts';
 import { frontTriangles } from '../src/canalRecall/landmarkFronts.ts';
+import { LIVE_FRONTS } from '../src/canalRecall/storefrontLive.generated.ts';
+// Most specs now only colour their pand's live shop front (storefrontLive.ts) and build no relief in the game. Their boxes are still
+// what `?specLive=0` and a held-back front draw, so every spec is built here, with the live fronts off while the table loads.
+(globalThis as { __canalRecallSpecLive?: boolean }).__canalRecallSpecLive = false;
+const { FRONTS, STOREFRONT_BY_SLUG, STOREFRONT_FRONTS } = await import('../src/canalRecall/landmarkFrontData.ts');
 
 const outlineAt = (outline: [number, number][], x: number) => {
   for (let i = 1; i < outline.length; i++) {
@@ -52,8 +56,10 @@ for (const [name, front] of Object.entries(FRONTS)) {
   const bojo = STOREFRONT_BY_SLUG.get('bojo-68561')!.outline, registered = bojo[0][0] === 0 && Math.abs(bojo[1][0] - STOREFRONT_WALLS['bojo-68561'].lengthM) < 1e-6;
   // Whole facades: Buiten is a teal steel shed, so its spec is a full front that recolours the building, not a shop row.
   const buiten = STOREFRONT_BY_SLUG.get('buiten-amsterdam-48608')!, facade = !buiten.storefront && buiten.hex === '#3f7f80' && Math.max(...buiten.outline.map(p => p[1])) > 6.5;
-  const ok = unplaced.length === 0 && offWall.length === 0 && STOREFRONT_FRONTS.length >= 280 && font && lettered && registered && facade;
+  // A live front takes its colours from a spec that exists and stands on that pand.
+  const live = Object.entries(LIVE_FRONTS), stray = live.filter(([pand, l]) => !STOREFRONT_BY_SLUG.has(l.slug) || STOREFRONT_WALLS[l.slug]?.pand !== pand).map(([, l]) => l.slug);
+  const ok = unplaced.length === 0 && stray.length === 0 && offWall.length === 0 && STOREFRONT_FRONTS.length >= 280 && font && lettered && registered && facade;
   failed ||= !ok;
-  console.log(`${ok ? 'ok  ' : 'FAIL'} storefronts: ${STOREFRONT_FRONTS.length} built of ${specs.length} specs${unplaced.length ? `; no wall for ${unplaced.join(', ')}` : ''}${offWall.length ? `; off their wall: ${offWall.join(', ')}` : ''}${font && lettered ? '' : '; lettering missing'}${registered ? '' : '; Bojo not registered to its wall'}${facade ? '' : '; Buiten lost its whole facade'}`);
+  console.log(`${ok ? 'ok  ' : 'FAIL'} storefronts: ${STOREFRONT_FRONTS.length} built of ${specs.length} specs, ${live.length} of them live fronts in the game${stray.length ? `; live without a spec on its wall: ${stray.join(', ')}` : ''}${unplaced.length ? `; no wall for ${unplaced.join(', ')}` : ''}${offWall.length ? `; off their wall: ${offWall.join(', ')}` : ''}${font && lettered ? '' : '; lettering missing'}${registered ? '' : '; Bojo not registered to its wall'}${facade ? '' : '; Buiten lost its whole facade'}`);
 }
 if (failed) process.exit(1);

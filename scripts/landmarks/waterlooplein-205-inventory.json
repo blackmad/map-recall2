@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "waterlooplein-205",
+ "pand": "0363100012171989",
+ "brief": "scripts/landmarks/waterlooplein-205-brief.md",
+ "signature": [
+  "w205-bands",
+  "w205-porch"
+ ],
+ "walls": [
+  {
+   "tag": "w01-34",
+   "bearing": 34,
+   "lengthM": 11.4,
+   "centre": [
+    4.9031895,
+    52.3685915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [
+    {
+     "id": "w205-porch",
+     "kind": "other",
+     "where": "entrance porch one storey up behind a rail, gate below, louvred vents, steel air box on the parapet",
+     "approxSizeM": [
+      3,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track16_Sphere_00030",
+     "how": "rim, blind, box"
+    }
+   ],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-124",
+   "bearing": 124,
+   "lengthM": 9,
+   "centre": [
+    4.90297,
+    52.3682645
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-214",
+   "bearing": 214,
+   "lengthM": 8,
+   "centre": [
+    4.9028845,
+    52.368251
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_03-28-47_04219",
+   "capturedAt": "2025-06-19",
+   "checked": true,
+   "items": [
+    {
+     "id": "w205-bands",
+     "kind": "window-shape",
+     "where": "bands of tall windows of uneven width between narrow brick piers",
+     "approxSizeM": [
+      7.9,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track18_Sphere_00035",
+     "how": "pierced"
+    },
+    {
+     "id": "w205-door",
+     "kind": "other",
+     "where": "glass door with a tall light over it",
+     "approxSizeM": [
+      1.06,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250108_1041_Track18_Sphere_00035",
+     "how": "glaze"
+    }
+   ]
+  },
+  {
+   "tag": "w04-124",
+   "bearing": 124,
+   "lengthM": 4.7,
+   "centre": [
+    4.903022,
+    52.3683495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-214",
+   "bearing": 214,
+   "lengthM": 4.6,
+   "centre": [
+    4.903069,
+    52.3683555
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-124",
+   "bearing": 124,
+   "lengthM": 4.3,
+   "centre": [
+    4.9032415,
+    52.368547
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

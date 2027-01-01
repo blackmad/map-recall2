@@ -1,0 +1,38 @@
+{
+ "id": "nieuwendammerdijk-437",
+ "name": "Nieuwendammerdijk 437, former church",
+ "heightMetres": 26.5,
+ "galleryView": {
+  "yawDeg": 150,
+  "pitchDeg": 10
+ },
+ "bagYear": 1921,
+ "surveyedSource": "BAG pand 0363100012208081 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012208081 Nieuwendammerdijk 437 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#5f534b",
+  "bronze": "#7a5644",
+  "copper": "#6a4a3e",
+  "green": "#8dbb9e",
+  "stone": "#9d958a",
+  "white": "#e3e1d8",
+  "frame": "#3e4648",
+  "dark": "#25292a",
+  "glass": "#54666f"
+ },
+ "attribution": {
+  "title": "Nieuwendammerdijk 437, former church",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  322
+ ],
+ "zeroAt": [
+  4.944986,
+  52.389154
+ ]
+}

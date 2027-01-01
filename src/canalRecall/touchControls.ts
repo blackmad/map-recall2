@@ -17,14 +17,20 @@ import { HUD_MAX_WIDTH_COMPACT, HUD_MAX_WIDTH_DESKTOP } from './viewport.ts';
 
 export type DpadRect = { x: number; y: number; width: number; height: number };
 
+export type StreetPadButton = 'left' | 'right' | 'back';
+/** `back` is null until the bike has set off: a new rider sees two arrows and one line that says what they do. */
+export type StreetPadRects = Readonly<{ left: DpadRect; right: DpadRect; back: DpadRect | null }>;
+
 export type DpadLayout = {
-  /** The pad's bounding square, in logical canvas units. */
+  /** The box the controls take, in logical canvas units: the stick's square, or the box round the turn buttons. */
   bounds: DpadRect;
   /** Centre of the pad. */
   cx: number;
   cy: number;
   /** Width/height of one of the nine cells. */
   cell: number;
+  /** The round turn buttons of street following (`viewport.streetPad`); null for the stick. */
+  buttons: StreetPadRects | null;
 };
 
 export type DirectionKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight';
@@ -36,6 +42,15 @@ const PAD_FRACTION = 0.42;
 const PAD_MIN = 132;
 const PAD_MAX = 190;
 const PAD_MARGIN = 16;
+
+/** Turn buttons of street following: round, a comfortable thumb wide. Turning round is rarer, so it is smaller. */
+export const TURN_BUTTON = 76;
+export const BACK_BUTTON = 52;
+const BUTTON_GAP = 10;
+/** The strip along the bottom of an upright phone where the fact card and the question stand; the thumbs rest above it. */
+export const CARD_STRIP = 168;
+/** A press this far outside a button still counts. */
+const BUTTON_SLOP = 10;
 
 type Band = { x: number; width: number; height: number };
 
@@ -52,6 +67,7 @@ function chromeBand(viewport: Viewport): Band {
 /** No pad on a mouse-driven desktop: it would only cover the map. */
 export function dpadLayout(viewport: Viewport, band: Band = chromeBand(viewport)): DpadLayout | null {
   if (!viewport.touch || viewport.mode !== 'compact') return null;
+  if (viewport.streetPad) return turnButtonLayout(viewport, band);
   const size = Math.round(
     Math.min(PAD_MAX, Math.max(PAD_MIN, Math.min(band.width, band.height) * PAD_FRACTION)),
   );
@@ -67,6 +83,36 @@ export function dpadLayout(viewport: Viewport, band: Band = chromeBand(viewport)
     cx,
     cy,
     cell: size / 3,
+    buttons: null,
+  };
+}
+
+/**
+ * The turn buttons. Upright, one at each side of the bike, just above the strip where the fact card and the question
+ * stand (CARD_STRIP), so that a thumb never lands on a card and nothing moves when one comes up. Only a long story, whose card
+ * is higher than the strip, lifts them. Turning round is small, above the right one. On its side the phone has cards along the right, so the three sit together at the
+ * left hand.
+ */
+function turnButtonLayout(viewport: Viewport, band: Band): DpadLayout {
+  const upright = viewport.orientation === 'portrait';
+  const bottom = band.height - viewport.safeBottom - (upright ? Math.max(CARD_STRIP, (viewport.cardHeight ?? 0) - viewport.safeBottom) + BUTTON_GAP : PAD_MARGIN);
+  const x = Math.round(band.x + PAD_MARGIN);
+  const width = upright ? Math.round(band.width - PAD_MARGIN * 2) : TURN_BUTTON * 2 + BUTTON_GAP;
+  const parked = !!viewport.parked;
+  const height = TURN_BUTTON + (parked ? 0 : BUTTON_GAP + BACK_BUTTON);
+  const y = Math.round(bottom - height);
+  const turnY = Math.round(bottom - TURN_BUTTON);
+  const cx = x + width / 2;
+  return {
+    bounds: { x, y, width, height },
+    cx,
+    cy: y + height / 2,
+    cell: TURN_BUTTON / 3,
+    buttons: {
+      left: { x, y: turnY, width: TURN_BUTTON, height: TURN_BUTTON },
+      right: { x: x + width - TURN_BUTTON, y: turnY, width: TURN_BUTTON, height: TURN_BUTTON },
+      back: parked ? null : { x: upright ? x + width - (TURN_BUTTON + BACK_BUTTON) / 2 : cx - BACK_BUTTON / 2, y, width: BACK_BUTTON, height: BACK_BUTTON },
+    },
   };
 }
 
@@ -74,8 +120,23 @@ export function noKeys(): DpadKeys {
   return { ArrowUp: false, ArrowDown: false, ArrowLeft: false, ArrowRight: false };
 }
 
+/** How far a point lies outside a round button; negative inside it. */
+function awayFrom(point: TouchPoint, rect: DpadRect): number {
+  return Math.hypot(point.x - rect.x - rect.width / 2, point.y - rect.y - rect.height / 2) - rect.width / 2;
+}
+
+/** The button a press belongs to: the nearest one, so a thumb that wandered off its button still holds one. */
+export function streetPadButtonAt(point: TouchPoint, layout: DpadLayout): StreetPadButton | null {
+  if (!layout.buttons) return null;
+  const { left, right, back } = layout.buttons;
+  const side: StreetPadButton = awayFrom(point, right) < awayFrom(point, left) ? 'right' : 'left';
+  return back && awayFrom(point, back) < awayFrom(point, layout.buttons[side]!) ? 'back' : side;
+}
+
 export function isInsideDpad(point: TouchPoint, layout: DpadLayout | null): boolean {
   if (!layout) return false;
+  // The map between the turn buttons is still the map: it can be tapped and dragged.
+  if (layout.buttons) return Object.values(layout.buttons).some(rect => !!rect && awayFrom(point, rect) <= BUTTON_SLOP);
   const { x, y, width, height } = layout.bounds;
   return point.x >= x && point.x <= x + width && point.y >= y && point.y <= y + height;
 }

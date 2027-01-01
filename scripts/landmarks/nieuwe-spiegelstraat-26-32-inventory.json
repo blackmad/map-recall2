@@ -1,0 +1,70 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-26-32",
+ "pand": "0363100012176073",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-26-32-brief.md",
+ "signature": [
+  "h32",
+  "h26"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 6.6,
+   "centre": [
+    4.888996,
+    52.363858
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00371",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h32",
+     "kind": "other",
+     "where": "32: yellow brick with a white bay two floors high under a balcony, between brick arches",
+     "approxSizeM": [
+      6.5,
+      12.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "slab, archBand"
+    },
+    {
+     "id": "h26",
+     "kind": "other",
+     "where": "26: dark corner house, sashes between white tapered key blocks, arched windows in white stone, a cut corner with an awning",
+     "approxSizeM": [
+      11,
+      16
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "poly, archBand, prisms"
+    },
+    {
+     "id": "h28",
+     "kind": "other",
+     "where": "28: two low floors under a tiled roof with a black front of three rows of glass",
+     "approxSizeM": [
+      6.6,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-21-55",
+     "how": "lightRow"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -116,3 +116,15 @@ test('a moved view before the first explicit followCamera (a restore\'s resize) 
   streamer.dispose();
   delete (globalThis as { __canalRecallViewChangeHz?: number }).__canalRecallViewChangeHz;
 });
+
+test('asking whether buildings are still coming styles none of them; reading a count does', () => {
+  const streamer = new BuildingTileStreamer(fakeMap().map as never, 'buildings', '/data');
+  const internals = streamer as unknown as { cache: { adopt(key: string, features: unknown[]): void }; styled(f: unknown): unknown; countsDirty: boolean };
+  internals.cache.adopt('14/8414/5383', [structuredClone(building)]); internals.countsDirty = true;
+  let styled = 0; const was = internals.styled.bind(streamer);
+  internals.styled = f => { styled++; return was(f); };
+  const s = streamer.status();
+  assert.deepEqual([s.inFlight, s.queued, s.styling, s.features, styled], [0, 0, false, 1, 0]);
+  assert.equal(typeof s.styledFeatures, 'number');
+  assert.equal(styled, 1);
+});

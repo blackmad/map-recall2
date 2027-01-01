@@ -1,0 +1,131 @@
+{
+ "schemaVersion": 1,
+ "id": "ransdorp-church",
+ "pand": "0363100012161358",
+ "brief": "scripts/landmarks/ransdorp-church-brief.md",
+ "signature": [
+  "rd-tower",
+  "rd-portal",
+  "rd-nave"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 7.3,
+   "centre": [
+    4.9935061,
+    52.392899
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-253",
+   "bearing": 253,
+   "lengthM": 7.3,
+   "centre": [
+    4.9934112,
+    52.3929296
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_10-15-58_00652",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "rd-tower",
+     "kind": "tower",
+     "where": "blunt unfinished tower with corner buttresses, blind arches, a stone gallery and a belfry with open clocks",
+     "approxSizeM": [
+      10.3,
+      33.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002564_pano_0002_005931",
+     "how": "Tower"
+    },
+    {
+     "id": "rd-portal",
+     "kind": "window-shape",
+     "where": "deep pointed arch over the west door and its tall window, edged with stone blocks",
+     "approxSizeM": [
+      3.7,
+      11.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002564_pano_0002_005931",
+     "how": "West portal"
+    },
+    {
+     "id": "rd-nave",
+     "kind": "window-shape",
+     "where": "round-arched white windows of many panes between buttresses",
+     "approxSizeM": [
+      1.6,
+      3.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002564_pano_0002_005931",
+     "how": "Church"
+    }
+   ]
+  },
+  {
+   "tag": "w03-342",
+   "bearing": 342,
+   "lengthM": 5,
+   "centre": [
+    4.9934464,
+    52.392985
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 4.3,
+   "centre": [
+    4.9938408,
+    52.3929579
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-343",
+   "bearing": 343,
+   "lengthM": 4.2,
+   "centre": [
+    4.993791,
+    52.3930559
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

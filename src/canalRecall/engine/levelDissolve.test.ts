@@ -3,7 +3,7 @@ import test from 'node:test';
 import { DissolveWarmth, LEVEL_DISSOLVE_MS, LevelDissolves, NO_LEVEL, dissolveClone as dissolveCloneTyped, injectDissolve, landmarkDissolveFlag, landmarkYieldFlag, warmKey as warmKeyTyped } from './levelDissolve.ts';
 // The fakes are not three materials: call through `any`.
 const dissolveClone = dissolveCloneTyped as (m: any, band: any) => any;
-const warmKey = warmKeyTyped as (m: any, rs: boolean) => string;
+const warmKey = warmKeyTyped as (m: any, rs: boolean, g?: any) => string;
 import { DEPTH_FADE_LIMIT_ONLY, drawLimitFogFragment, landmarkHazeFlag } from './drawLimit.ts';
 import { DEPTH_FADE_OPT_OUT, depthFadeOptOutMaterial, isDepthFadeOptOut, optOutFog } from '../look/depthFade.ts';
 
@@ -106,6 +106,18 @@ test('warmth: cold keys compile once, then the swap may dissolve', async () => {
   const other = new FakeMaterial(); other.vertexColors = false;
   assert.notEqual(warmKey(other, true), warmKey(new FakeMaterial(), true));
   assert.notEqual(warmKey(new FakeMaterial(), false), warmKey(new FakeMaterial(), true));
+  assert.notEqual(
+    warmKey(new FakeMaterial(), true, { attributes: { color: { itemSize: 3 }, normal: {} } }),
+    warmKey(new FakeMaterial(), true, { attributes: { color: { itemSize: 4 }, normal: {} } }),
+    'RGB vs RGBA vertex color geometries compile distinct WebGL programs (USE_COLOR vs USE_COLOR_ALPHA)',
+  );
+  const wAlpha = new DissolveWarmth();
+  const sharedMat = new FakeMaterial();
+  const coldAlpha = wAlpha.cold([root(
+    { isMesh: true, material: sharedMat, receiveShadow: true, geometry: { attributes: { color: { itemSize: 3 } } } },
+    { isMesh: true, material: sharedMat, receiveShadow: true, geometry: { attributes: { color: { itemSize: 4 } } } },
+  )]);
+  assert.equal(coldAlpha.size, 2, 'DissolveWarmth warms both RGB and RGBA dissolve program variants');
 });
 
 test('flags: landmarkDissolve on by default, off with =0 or popFade=0', () => {
@@ -184,4 +196,20 @@ test('landmarkYield: progress follows the arrival band (the held building yields
   const g = globalThis as any;
   g.__canalRecallLandmarkYield = false; assert.equal(landmarkYieldFlag(), false, '?landmarkYield=0 restores the hold-then-cut');
   delete g.__canalRecallLandmarkYield; assert.equal(landmarkYieldFlag(), true);
+});
+
+test('step(now, maxFinishes) paces completed dissolve callbacks one per frame while holding finished fades at full coverage', () => {
+  const a = new FakeMaterial(), b = new FakeMaterial();
+  const m1 = mesh(a), m2 = mesh(b);
+  const fades = new LevelDissolves<string>(LEVEL_DISSOLVE_MS);
+  let done = 0;
+  fades.start('1', root(m1), NO_LEVEL as any, () => done++, 0);
+  fades.start('2', root(m2), NO_LEVEL as any, () => done++, 0);
+  assert.equal(fades.step(LEVEL_DISSOLVE_MS, 1), true);
+  assert.equal(done, 1, 'only first fade finishes on frame 1');
+  const sh2 = { uniforms: {} as any, fragmentShader: 'void main() {}' };
+  (m2.material as any).onBeforeCompile(sh2);
+  assert.equal(sh2.uniforms.lodDissolveHi.value, 2);
+  assert.equal(fades.step(LEVEL_DISSOLVE_MS + 16, 1), false);
+  assert.equal(done, 2, 'second fade finishes on frame 2');
 });

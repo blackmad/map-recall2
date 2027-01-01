@@ -289,6 +289,12 @@ const STROKES: Record<string, P2[][]> = {
   d: [[[1, 1], [1, 0]], [[1, 0.52], [0.8, 0.68], [0.2, 0.68], [0, 0.5], [0, 0.18], [0.2, 0], [0.8, 0], [1, 0.16]]], e: [[[0, 0.36], [1, 0.36], [1, 0.5], [0.8, 0.68], [0.2, 0.68], [0, 0.5], [0, 0.18], [0.2, 0], [0.95, 0.02]]],
   m: [[[0, 0], [0, 0.68]], [[0, 0.55], [0.18, 0.68], [0.38, 0.68], [0.5, 0.55], [0.5, 0]], [[0.5, 0.55], [0.65, 0.68], [0.88, 0.68], [1, 0.55], [1, 0]]], o: [[[0.2, 0], [0, 0.18], [0, 0.5], [0.2, 0.68], [0.8, 0.68], [1, 0.5], [1, 0.18], [0.8, 0], [0.2, 0]]],
   s: [[[0.95, 0.6], [0.75, 0.68], [0.2, 0.68], [0, 0.52], [0.2, 0.37], [0.8, 0.32], [1, 0.17], [0.8, 0], [0.2, 0], [0, 0.08]]], u: [[[0, 0.68], [0, 0.18], [0.2, 0], [0.8, 0], [1, 0.16]], [[1, 0.68], [1, 0]]],
+  a: [[[1, 0.68], [1, 0]], [[1, 0.5], [0.8, 0.68], [0.2, 0.68], [0, 0.5], [0, 0.18], [0.2, 0], [0.8, 0], [1, 0.16]]], c: [[[0.95, 0.55], [0.8, 0.68], [0.2, 0.68], [0, 0.5], [0, 0.18], [0.2, 0], [0.8, 0], [0.95, 0.12]]],
+  i: [[[0.5, 0], [0.5, 0.68]], [[0.5, 0.88], [0.5, 1]]], n: [[[0, 0], [0, 0.68]], [[0, 0.5], [0.25, 0.68], [0.75, 0.68], [1, 0.5], [1, 0]]], t: [[[0.4, 0.95], [0.4, 0.15], [0.55, 0], [0.9, 0]], [[0.1, 0.68], [0.85, 0.68]]], y: [[[0, 0.68], [0.5, 0]], [[1, 0.68], [0.3, -0.3]]],
+  1: [[[0.25, 0.8], [0.55, 1], [0.55, 0]]],
+  8: [[[0.25, 0.53], [0.08, 0.75], [0.25, 1], [0.75, 1], [0.92, 0.75], [0.75, 0.53], [0.25, 0.53], [0, 0.28], [0.25, 0], [0.75, 0], [1, 0.28], [0.75, 0.53]]],
+  g: [[[1, 0.68], [1, -0.15], [0.8, -0.3], [0.1, -0.3]], [[1, 0.52], [0.8, 0.68], [0.2, 0.68], [0, 0.5], [0, 0.18], [0.2, 0], [0.8, 0], [1, 0.16]]],
+  h: [[[0, 0], [0, 1]], [[0, 0.52], [0.25, 0.68], [0.8, 0.68], [1, 0.5], [1, 0]]],
   '&': [[[1, 0], [0.2, 0.75], [0.25, 1], [0.6, 1], [0.65, 0.75], [0, 0.3], [0.2, 0], [0.6, 0], [1, 0.4]]],
 };
 
@@ -307,12 +313,13 @@ export function strokeLetters(f: Front, text: string, t: number, y: number, o: n
 }
 
 /** An open retail bay in a front whose wall already carries the hole: the lined void from t0 to t1 and its sidecar record (hand-block-kit
- * `faceRetailBay` for a `Front`); the live shop layer draws the tenant's front in it. */
-export function openShop(f: Front, t0: number, t1: number, [y0, y1]: [number, number], wallCol: Col, depth = RETAIL_BAY_DEPTH_M) {
+ * `faceRetailBay` for a `Front`); the live shop layer draws the tenant's front in it.
+ * `more` adds to the record: signs on a beam, a set-back behind an arcade. */
+export function openShop(f: Front, t0: number, t1: number, [y0, y1]: [number, number], wallCol: Col, depth = RETAIL_BAY_DEPTH_M, more: Partial<Parameters<typeof declareRetailBay>[0]> = {}) {
   const v: Col = 'voidLining', d = -depth;
   f.patch(t0, t1, y0, y1, d, v);
   f.quad([t0, y0, d], [t0, y0, 0], [t0, y1, 0], [t0, y1, d], v); f.quad([t1, y0, 0], [t1, y0, d], [t1, y1, d], [t1, y1, 0], v);
   f.quad([t0, y0, 0], [t0, y0, d], [t1, y0, d], [t1, y0, 0], v); f.quad([t0, y1, d], [t0, y1, 0], [t1, y1, 0], [t1, y1, d], v);
   const a = f.at(t0), b = f.at(t1), o = f.at(t0, 1);
-  declareRetailBay({front: null, s: [t0, t1], a, b, n: [o[0] - a[0], o[1] - a[1]], y0, y1, depthM: depth, askedDepthM: depth, wallCol});
+  declareRetailBay({front: null, s: [t0, t1], a, b, n: [o[0] - a[0], o[1] - a[1]], y0, y1, depthM: depth, askedDepthM: depth, wallCol, ...more});
 }

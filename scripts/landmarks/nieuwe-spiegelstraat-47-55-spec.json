@@ -1,0 +1,42 @@
+{
+ "id": "nieuwe-spiegelstraat-47-55",
+ "name": "Nieuwe Spiegelstraat 47-55",
+ "heightMetres": 15.4,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012177263 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 6 panden",
+ "identity": {
+  "addresses": "panden 0363100012177263 Nieuwe Spiegelstraat corner / Kerkstraat 146; 0363100012177260 Nieuwe Spiegelstraat 47; 0363100012177259 Nieuwe Spiegelstraat 49; 0363100012177258 Nieuwe Spiegelstraat 51; 0363100012167604 Nieuwe Spiegelstraat 53; 0363100012167599 Nieuwe Spiegelstraat 55 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "greyBrick": "#34373d",
+  "bronze": "#6b5548",
+  "red": "#b5613f",
+  "pink": "#7d1f2b",
+  "green": "#24302d",
+  "copper": "#8c4f3d",
+  "sandstone": "#7a675a",
+  "ochre": "#ddd0ae",
+  "gold": "#b9974f",
+  "brick": "#6b4a3f"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 47-55",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  209
+ ]
+}

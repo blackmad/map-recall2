@@ -3,6 +3,7 @@ import type {BuildingTools} from './cultural-builders';
 import {addShell, type Surface} from './worship-shell';
 import {disc, getSink, letters, ledgeStrip, poly, put, ringFrame, ringSlab, setSink, slab, type Frame} from './nearbar-kit';
 import {stripedAwningOn} from './striped-awning-kit';
+import {markWindowBox, PETALS} from './plant-marks';
 import source from './hans-en-grietje-spiegelgracht-footprints.json';
 
 /**
@@ -63,9 +64,9 @@ function win(b: BuildingTools, f: Frame, c: number, y0: number, y1: number, w: n
   for (let k = 1; k < rows; k++) slab(b, f, c, y0 + (h * k) / rows, w, 0.04, 0.22, 'dark');
   slab(b, f, c, y0 - 0.14, w + 0.3, 0.1, 0.3, 'white');
   if (box) {
-    // the flower boxes on the sill (2025 views): dark trough, red and white flowers as a strip
+    // the flower boxes on the sill (2025 views): dark trough, red and white flowers
     slab(b, f, c, y0 - 0.04, w - 0.05, 0.2, 0.46, 'dark');
-    slab(b, f, c, y0 + 0.16, w - 0.15, 0.1, 0.36, 'red', 0.04);
+    for (const e of [-1, 1]) markWindowBox(f, c + e * (w - 0.1) / 4, y0 + 0.14, (w - 0.1) / 2, 0.42, e < 0 ? PETALS.red : PETALS.white);
   }
 }
 

@@ -112,8 +112,10 @@ for (const id of ['w266555535', 'w266604450']) for (const boat of [byId.get(id)!
   assert(!g.tris.some(t => t.hex === flagRed), `${id}: hullbox flies no flag`);
   const inside = ([x, y]: readonly number[]) => { let c = false; for (let i = 0, j = f.pts.length - 1; i < f.pts.length; j = i++) { const [xi, yi] = f.pts[i], [xj, yj] = f.pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
   // Walls, windows and doors: the roof's edge stands out over them, over the water at the ends (houseboatLook.ts, 2026-12-23).
-  const eaves = Math.min(3.5, ...g.tris.filter(t => t.hex === roofUnderside).flatMap(t => t.p.map(p => p[2]))) - 1e-6;
-  const cabin = g.tris.filter(t => Math.max(...t.p.map(p => p[2])) > 1.2 && Math.min(...t.p.map(p => p[2])) < eaves).flatMap(t => t.p);
+  // A low cabin's thin roof has no underside of its own: its edge starts at most 0.3 m under its top.
+  const eaves = Math.min(Math.max(...g.tris.filter(t => t.n[2] > 0.9 && t.p.some((p, k) => Math.hypot(p[0] - t.p[(k + 1) % 3][0], p[1] - t.p[(k + 1) % 3][1]) > 4)).flatMap(t => t.p.map(p => p[2]))) - 0.3, ...g.tris.filter(t => t.hex === roofUnderside).flatMap(t => t.p.map(p => p[2]))) - 1e-6;
+  // Over 1.6 m: a ship's bow rises that high (houseboats.ts, 2026-12-25).
+  const cabin = g.tris.filter(t => Math.max(...t.p.map(p => p[2])) > 1.6 && Math.min(...t.p.map(p => p[2])) < eaves).flatMap(t => t.p);
   assert(cabin.length > 0 && cabin.filter(p => inside(p)).length / cabin.length > 0.97, `${id}: cabin stands inside the hull outline`);
 }
 {

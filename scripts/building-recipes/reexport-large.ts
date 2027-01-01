@@ -14,7 +14,7 @@
 import {largeRetailHooks} from './large-retail-shops.ts';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import {createHash} from 'node:crypto';
+import {resolveInstall} from '../landmarks/resolve-file.ts';
 import {canalhouseGroupToGlb} from '../canalhouse-recipes/export-glb.ts';
 import {compileBuilding} from '../../src/canalRecall/buildingRecipe/compile.ts';
 import {compileLargeBuilding} from '../../src/canalRecall/buildingRecipe/largeCompile.ts';
@@ -63,17 +63,16 @@ for (const id of ids) {
     const failed = evaluateLargeGates(await decodeTriangles(glb.bytes), built).gates.filter(g => !g.pass);
     if (failed.length) { console.log(`${id}: REFUSED, ${failed.map(g => `${g.id} ${JSON.stringify(g.value)}`).join('; ')}`); refused++; continue; }
   }
-  const installed = new Uint8Array(await fs.readFile(file));
-  const sha256 = createHash('sha256').update(glb.bytes).digest('hex');
-  if (sha256 === entry.sha256 && Buffer.compare(Buffer.from(installed), Buffer.from(glb.bytes)) === 0) { console.log(`${id}: identical`); identical++; continue; }
-  const before = new Set(materialNames(installed)), after = new Set(materialNames(glb.bytes));
-  console.log(`${id}: materials -[${[...before].filter(m => !after.has(m)).join(', ')}] +[${[...after].filter(m => !before.has(m)).join(', ')}], ${installed.length} -> ${glb.bytes.length} bytes, ${entry.triangles} -> ${glb.triangles} tris`);
+  const installed = new Uint8Array(await fs.readFile(file)), shipped = await resolveInstall(entry.id, glb.bytes, glb.triangles), {sha256} = shipped.entry;
+  if (sha256 === entry.sha256 && Buffer.compare(Buffer.from(installed), Buffer.from(shipped.bytes)) === 0) { console.log(`${id}: identical`); identical++; continue; }
+  const before = new Set(materialNames(installed)), after = new Set(materialNames(shipped.bytes));
+  console.log(`${id}: materials -[${[...before].filter(m => !after.has(m)).join(', ')}] +[${[...after].filter(m => !before.has(m)).join(', ')}], ${installed.length} -> ${shipped.bytes.length} bytes, ${entry.triangles} -> ${shipped.entry.triangles} tris`);
   changed++;
   if (!write) continue;
-  await fs.writeFile(file, glb.bytes);
+  await fs.writeFile(file, shipped.bytes);
   if (meshHash !== expected) { if (entry.meshHash) entry.meshHash = meshHash; if (golden[id]) golden[id] = meshHash; }
   if (facts.photoWindows) entry.plainMeshHash = plain; // the reviewed house under its photo windows: more of them may be added later
-  Object.assign(entry, {hash: sha256, sha256, bytes: glb.bytes.length, materials: glb.materials, triangles: glb.triangles, updatedAt: new Date().toISOString()});
+  Object.assign(entry, {...shipped.entry, materials: glb.materials, updatedAt: new Date().toISOString()});
 }
 if (write && changed) { await fs.writeFile(CATALOGUE, JSON.stringify(catalogue, null, 2) + '\n'); await fs.writeFile(GOLDEN, JSON.stringify(golden, null, 1) + '\n'); }
 console.log(`${changed} changed${write ? ' (written)' : ''}, ${identical} identical, ${refused} refused`);

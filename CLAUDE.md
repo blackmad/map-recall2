@@ -20,6 +20,8 @@ working behavior, and leave it easier for the next session to continue.
   change can be seen. Screenshots go to the separate
   `blackmad/map-recall2-screenshots` repository (its README has the layout)
   and are linked from the note's `images`; never add them to this repository.
+- Before publishing a What's New picture of a street, `npm run picture:read -- --pic after.jpg --at lat,lng,heading` lays it beside the
+  street photo and says how to have a fresh Sonnet read it. Look at each fault it names, answer it, and fix the clear ones first.
 - Make periodic, coherent commits after verification. Do not accumulate an
   entire long session into one opaque commit.
 - Integrate completed branches back into `main` regularly. Before merging,
@@ -89,6 +91,11 @@ working behavior, and leave it easier for the next session to continue.
 - `npm run gate:report` lists recent gate runs, lint hits, the units that cannot
   be cached and who holds the machine's slots (`CANAL_SLOTS`, shared by every
   gate and type-check on the machine).
+- How early detail appears on a phone ride: `npm run perf:popin` (40 s); compare two versions on one machine.
+- Adding something the ride draws: `npm run perf:quick` (4 min, no graphics card) counts triangles, draws, programs, shaders
+  built inside a frame, graphics memory and files at four views against `tests/perf/quick-counts.json`; the gate runs it. Heavier on
+  purpose: `-- --record "<why>"`. Precompile only through `SharedFrame.compile`/`compileAsync`, never `renderer.compile`.
+- A browser test that reads no pixels runs with `NO_DRAW=1` (`npm run test:e2e:state -- <spec>`), several times faster in the cloud.
 - Use Storybook for deterministic visual states that are expensive to reach by
   driving. `npm run storybook` serves the workbench and
   `npm run build-storybook` verifies it compiles. Add desktop and mobile states
@@ -104,6 +111,8 @@ The disk is shared by every lane and has hit 99 % full. Rules:
 - Create lane worktrees with `scripts/worktrees/new.sh`; it links `node_modules` and `.cache`.
 - Archive sources through a sparse source-data worktree,
   `scripts/worktrees/new-source-data.sh <branch> <dir-in-repo>`, never a full checkout (20 GB each).
+  Commit there only what cannot be made again: verdicts, labels, notes, manifests, web originals. Photos, strips,
+  crops and downloads stay on the SSD, uncommitted (David, 2026-12-26; `docs/landmark-building-recipe.md`).
 - Screenshot copies are worktrees of `~/Code/map-recall2-screenshots`, not new clones.
 - Stop your dev server by its port's PID when the lane ends; an orphaned server keeps its worktree alive.
 - Cleanup is automatic: user-level hooks in `~/.claude/hooks/map-recall2/` run `sweep.sh` after every push to

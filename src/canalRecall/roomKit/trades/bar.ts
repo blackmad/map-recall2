@@ -2,6 +2,8 @@
 import { ACC, ACC2, FIX, g, GLOW, SOFT, type Module } from '../common.js';
 import { dice, KitMesh, paint, type Lod } from '../mesh.js';
 import { BLACK, board, DARK } from '../pieces.js';
+import { POSTER } from '../shopArt.js';
+import { poster } from './posters.js';
 import { chair } from './restaurant.js';
 
 const WOOD = paint(2, { gloss: true }), BRASS = paint('#cda04c', { gloss: true }), BEER = paint('#e8a92e', { gloss: true }), FOAM = paint('#fdf6e4'), CHINA = paint('#f7f4ec', { gloss: true }), MIRROR = paint('#c9d1c8', { gloss: true });
@@ -46,7 +48,7 @@ export const BAR: Module[] = [
     m.box(-0.6, 0.6, 0, 0.3, 2.02, 2.08, FIX, { r: 0.01, skip: '-y' }); for (const z of [1.02, 1.36, 1.7]) { board(m, -0.54, 0.54, 0.03, 0.22, z, FIX, GLOW); for (let i = 0; i < 11; i++) { if (roll() < 0.1) continue; const x = -0.48 + i * 0.096, s = 0.75 + roll() * 0.2, c = g(Math.floor(roll() * 8), { gloss: true }); m.lathe(x, 0.13, [[0.036 * s, z], [0.037 * s, z + 0.17 * s], [0.014 * s, z + 0.225 * s], [0.014 * s, z + 0.29 * s]], c, lod === 2 ? { seg: 4 } : {}); if (lod === 0) m.lathe(x, 0.13, [[0.0385 * s, z + 0.05], [0.0385 * s, z + 0.11]], CHINA, { cap0: false, cap1: false }); } }
     for (const x of [-0.38, 0, 0.38]) { m.tube([[x, 0.02, 2.2], [x, 0.14, 2.2], [x, 0.26, 2.2]], [0.1, 0.12, 0.1], WOOD, { caps: true }); if (lod < 2) { m.tube([[x, 0.06, 2.2], [x, 0.075, 2.2]], 0.117, BRASS); m.tube([[x, 0.2, 2.2], [x, 0.215, 2.2]], 0.117, BRASS); m.ball(x, 0.265, 2.14, 0.018, BRASS); } } return m;
   }),
-  mod('prints', 'wall', 1.2, 0.08, 2.3, lod => { const m = new KitMesh(lod); wainscot(m); picture(m, -0.32, 1.4, 0.44, 0.36, 1); picture(m, 0.1, 1.36, 0.3, 0.4, 3, BLACK); picture(m, 0.43, 1.44, 0.26, 0.34, 5); picture(m, -0.4, 1.84, 0.28, 0.3, 6, BLACK); picture(m, 0.0, 1.84, 0.4, 0.28, 2); return m; }),
+  mod('prints', 'wall', 1.2, 0.08, 2.3, lod => { const m = new KitMesh(lod); wainscot(m); poster(m, -0.33, 1.36, 0.38, POSTER.jazz, g(1), BLACK); poster(m, 0.08, 1.4, 0.32, POSTER.wijn, g(3)); poster(m, 0.41, 1.36, 0.26, POSTER.theater, g(5), BLACK); picture(m, 0.38, 1.84, 0.36, 0.28, 2); return m; }),
   mod('clock', 'wall', 1.2, 0.2, 2.3, lod => {
     // An enamel beer sign, a wall clock and a row of coats.
     const m = new KitMesh(lod); wainscot(m); m.box(-0.5, 0.06, 0.012, 0.04, 1.72, 2.08, ACC2, { r: 0.012, skip: '-y' }); m.box(-0.46, 0.02, 0.04, 0.043, 1.76, 2.04, ACC, { skip: '-y' }); beer(m, -0.22, 0.07, 1.8); m.box(-0.5, 0.06, 0.012, 0.04, 1.5, 1.6, FIX, { r: 0.006, skip: '-y' });

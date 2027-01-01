@@ -327,7 +327,8 @@ function v(m: MeshArrays, x: number, y: number, z: number, u: number, w: number,
 
 /** The tracks' meshes for one cell. */
 /** What a build notes about a tram way's end: the height of its rail heads there, and of the ones set into a street within SET_IN_JOIN.reachM. */
-interface TramEnd { head: number; /** The rails at the end itself are set in. */ sunk: boolean; setIn: { d: number; head: number }[]; bridge: boolean }
+interface TramBed { /** Metres of the street's way. */ m: number; /** The bridge keeps its bed too. */ both: boolean; /** The level of the bridge's own set-in rails there. */ level?: number }
+interface TramEnd { head: number; /** The rails at the end itself are set in. */ sunk: boolean; setIn: { d: number; head: number }[]; bridge: boolean; length: number }
 const pointKey = (p: Vec2): string => `${Math.round(p[0] * 10)},${Math.round(p[1] * 10)}`;
 /** The map leaves up to this much between a tram bridge's end and the track it goes on in (52.35633, 4.79080: 2.2 m). */
 const SPLIT_END_M = 2.5;
@@ -345,40 +346,52 @@ function tramEndKeys(ways: readonly RailWay[]): (p: Vec2) => string {
 }
 /**
  * Rails set into the street may stand this much off a bridge's where the two meet, and `grade` more per metre before it,
- * looked at over `reachM`. Else both keep their bed, the street's as far as a tram climbs the difference at its grade.
+ * looked at over `reachM`. Else the street keeps its bed past the last rail that does; if both must, as far as a tram climbs the difference at its grade.
  */
-export const SET_IN_JOIN = { stepM: 0.12, grade: 0.05, reachM: 20, leastM: 6 } as const;
+export const SET_IN_JOIN = { stepM: 0.12, grade: 0.05, reachM: 20, leastM: 6, shortM: 10 } as const;
 
 /**
  * The rail meshes of a cell. Where a tram's rails set into a paved street would meet a bridge's at another height (the
  * street is drawn 0.4-0.9 m under the tram's own deck: Cornelis Lelylaan, 52.35815, 4.84286), that join keeps its bed
- * on both sides, which the profile brings together (unless a stub of bed on the street's side makes the step: that goes,
+ * on the street's side, rising from the bridge's rails; only where they still do not meet, on the bridge too, which
+ * covers its street with gravel from end to end (200 m² at that bridge, 2026-12-25). The profile brings the two beds together (unless a stub of bed on the street's side makes the step: that goes,
  * 52.37815, 4.90476); the ways are then built again, at most a few times.
  */
 export function railMeshes(input: RailBuildInput): RailMeshes {
-  const keepBed = new Map<string, number>(), closed = new Set<string>(), endKey = tramEndKeys(input.ways);
+  const keepBed = new Map<string, TramBed>(), closed = new Set<string>(), endKey = tramEndKeys(input.ways);
   const meets = !!(input.paved || input.pavedDeck) && input.ways.some(w => w.kind === 'tram' && w.bridge);
   for (let pass = 0; ; pass++) {
     // Only the tram ways' ends are looked at until nothing changes any more; the meshes are built once, last.
     const ends = new Map<string, TramEnd[]>(), before = keepBed.size + closed.size;
-    if (pass < 5 && meets) buildRailMeshes(input, keepBed, closed, endKey, ends);
+    let widened = false;
+    if (pass < 7 && meets) buildRailMeshes(input, keepBed, closed, endKey, ends);
     for (const [k, list] of ends) {
       if (list.length < 2 || !list.some(e => e.bridge)) continue;
-      const apart = list.some(e => e.setIn.some(q => list.some(o => o !== e && Math.abs(q.head - o.head) > SET_IN_JOIN.stepM + SET_IN_JOIN.grade * q.d)))
+      const far = (q: { d: number; head: number }, o: TramEnd) => Math.abs(q.head - o.head) > SET_IN_JOIN.stepM + SET_IN_JOIN.grade * q.d;
+      const apart = list.some(e => e.setIn.some(q => list.some(o => o !== e && far(q, o))))
         || (list.some(e => e.setIn.length) && Math.max(...list.map(e => e.head)) - Math.min(...list.map(e => e.head)) > SET_IN_JOIN.stepM);
       if (!apart) continue;
       // First the cheap way: a bridge set in on its side makes a stub of bed on the other a gap between two set-in stretches.
-      if (!closed.has(k) && list.some(e => e.bridge && e.sunk) && list.some(e => !e.sunk)) closed.add(k); else if (!keepBed.has(k)) {
-        const heads = list.flatMap(e => [e.head, ...e.setIn.map(q => q.head)]);
-        keepBed.set(k, Math.min(SET_IN_JOIN.reachM, Math.max(SET_IN_JOIN.leastM, (Math.max(...heads) - Math.min(...heads)) / RAIL_GRADE.tram)));
+      if (!closed.has(k) && list.some(e => e.bridge && e.sunk) && list.some(e => !e.sunk)) closed.add(k); else if (!keepBed.get(k)?.both) {
+        const had = keepBed.get(k), on = list.find(e => e.bridge && e.sunk);
+        // A bridge too short for a bed to come down to its rails at both ends keeps its own, as before (52.35478, 4.99605: 8 m).
+        if (had || list.some(e => e.bridge && e.length < SET_IN_JOIN.shortM)) {
+          const heads = list.flatMap(e => [e.head, ...e.setIn.map(q => q.head)]);
+          keepBed.set(k, { m: Math.min(SET_IN_JOIN.reachM, Math.max(SET_IN_JOIN.leastM, (Math.max(...heads) - Math.min(...heads)) / RAIL_GRADE.tram)), both: true });
+        } else {
+          // Past the last rail in the street that the bridge's cannot be reached from, and no farther: the rest stays paved.
+          const off = list.filter(e => !e.bridge).flatMap(e => e.setIn.filter(q => list.some(o => o.bridge && far(q, o))).map(q => q.d));
+          keepBed.set(k, { m: Math.min(SET_IN_JOIN.reachM, Math.max(SET_IN_JOIN.leastM, ...off.map(d => d + 0.1))), both: false, ...(on ? { level: on.head - PAVED_RAIL.head } : {}) });
+        }
+        widened ||= !!had;
       }
     }
-    if (keepBed.size + closed.size === before) return buildRailMeshes(input, keepBed, closed, endKey);
+    if (keepBed.size + closed.size === before && !widened) return buildRailMeshes(input, keepBed, closed, endKey);
   }
 }
 
 /** The meshes; with `ends` only the tram ways' ends are worked out, into it, and nothing is drawn. */
-function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, number>, closed: ReadonlySet<string>, endKey: (p: Vec2) => string, ends?: Map<string, TramEnd[]>): RailMeshes {
+function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, TramBed>, closed: ReadonlySet<string>, endKey: (p: Vec2) => string, ends?: Map<string, TramEnd[]>): RailMeshes {
   const S = RAIL_SECTION;
   const ballast = emptyMesh(), track = emptyMesh(), slab = emptyMesh(true), structure = emptyMesh(true);
   const stats: RailBuildStats = { ways: 0, metres: 0, bridgeMetres: 0, levelCrossingMetres: 0, byKind: {} };
@@ -475,8 +488,8 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
     const inStreet = pts.map(() => false), onDeck = pts.map(() => false);
     const maxRise = (i: number) => (nearDeck(i) ? PAVED_RAIL.maxEnd : PAVED_RAIL.maxRise);
     // An end where the street and the bridge do not meet (SET_IN_JOIN) keeps its bed for a stretch.
-    const bedEnds = way.kind === 'tram' && keepBed.size ? [0, n - 1].filter(e => keepBed.has(endKey(pts[e]))) : [];
-    const keepsBed = (i: number) => bedEnds.some(e => Math.min(Math.abs(along[i] - along[e]), Math.abs(along[i + 1] - along[e])) < keepBed.get(endKey(pts[e]))!);
+    const bedEnds = way.kind === 'tram' && keepBed.size ? [0, n - 1].filter(e => (way.bridge ? keepBed.get(endKey(pts[e]))?.both : keepBed.has(endKey(pts[e])))) : [];
+    const keepsBed = (i: number) => bedEnds.some(e => Math.min(Math.abs(along[i] - along[e]), Math.abs(along[i + 1] - along[e])) < keepBed.get(endKey(pts[e]))!.m);
     const setIn = (i: number) => {
       inStreet[i] = flat[i] = flat[i + 1] = true;
     };
@@ -520,13 +533,16 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
       }
     }
     /** Is this station's rail set into a street, on either side of it? */
-    const sunk = (i: number) => inStreet[i] || (i > 0 && inStreet[i - 1]);
+    // An end whose bed rises from the rails set into the bridge it meets (TramBed.level).
+    const fromBridge = (i: number) => (way.bridge || (i !== 0 && i !== n - 1) || !bedEnds.includes(i) ? undefined : keepBed.get(endKey(pts[i]))!.level);
+    const sunk = (i: number) => inStreet[i] || (i > 0 && inStreet[i - 1]) || fromBridge(i) !== undefined;
     // Set into the street means at the street's drawn height, not at the level a deck's end lent the station (`streetLevel`).
     // A deck far over the track is a road bridge it passes under (52.33656, 4.89007: the rails lay on that bridge, 6 m up).
     if (!way.bridge) for (let i = 0; i < n; i++) if (sunk(i)) {
       const deck = input.pavedDeck?.(pts[i][0], pts[i][1]) ?? null;
       flatZ[i] = deck !== null && deck - Math.max(z[i], ground[i]) <= PAVED_RAIL.maxBridge ? deck : ground[i];
     }
+    for (const e of bedEnds) { const l = fromBridge(e); if (l !== undefined) { flat[e] = true; flatZ[e] = l; } }
     if (onSpan) for (let i = 0; i < n; i++) if (onSpan[i]) flat[i] = false;
     // Crossing ramps (lane rails-uncover 2026-11-10): a level crossing pulls the bed onto the street (`flat`); the pieces
     // either side come down to it at the track's grade (RAIL_GRADE) instead of in one 6 m piece, which drew a V up to
@@ -552,7 +568,7 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
     if (ends) for (const e of [0, n - 1]) {
       const k = endKey(pts[e]), headAt = (i: number) => (sunk(i) ? (way.bridge ? z[i] : flatZ[i]) + PAVED_RAIL.head : z[i] + S.topLift + S.railHeight);
       const setIn = pts.map((_, i) => ({ i, d: Math.abs(along[i] - along[e]) })).filter(q => sunk(q.i) && q.d < SET_IN_JOIN.reachM).map(q => ({ d: q.d, head: headAt(q.i) }));
-      ends.set(k, [...(ends.get(k) ?? []), { head: headAt(e), sunk: sunk(e), setIn, bridge: way.bridge }]);
+      ends.set(k, [...(ends.get(k) ?? []), { head: headAt(e), sunk: sunk(e), setIn, bridge: way.bridge, length: total }]);
     }
     if (ends) continue;
     const needed = (i: number) => (i > 0 && own[i - 1]) || (i < n - 1 && own[i]);
@@ -581,7 +597,7 @@ function buildRailMeshes(input: RailBuildInput, keepBed: ReadonlyMap<string, num
     const base = (i: number) => (input.legacy ? zb(i) : input.floor === false ? ridge(i) : zb(i) + raise[i]);
     // A flat end meeting a bridge's deck keeps the bed's full lift (lane R2-A): the deck's bed stands topLift over its
     // floor, and the two beds meet at one top instead of a 0.27 m lip.
-    const deckEnd = (i: number) => !way.bridge && (i === 0 || i === n - 1) && !!input.bridgeEnd?.(pts[i]);
+    const deckEnd = (i: number) => !way.bridge && fromBridge(i) === undefined && (i === 0 || i === n - 1) && !!input.bridgeEnd?.(pts[i]);
     const lift = (i: number) => (flat[i] && !deckEnd(i) ? S.flatLift : S.topLift - (way.service ? S.serviceDrop : 0));
     const top = (i: number) => base(i) + lift(i);
     // On a slab: a bridge, or a track lifted clear of the land across its bed (an approach over the fill's dip).

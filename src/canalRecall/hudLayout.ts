@@ -101,7 +101,7 @@ const MARGIN = 12;
 const GAP = 8;
 /** Room the touch hint strip takes over the d-pad: hud.js drawTouchHint draws
  *  it 22 px tall, its top 30 px above the pad. */
-export const TOUCH_HINT_ROOM = 30;
+export const TOUCH_HINT_ROOM = 38;
 
 // Compact row heights, measured against the type sizes hud.js draws.
 const COMPACT_RECALL_H = 40;
@@ -158,9 +158,7 @@ function compactLandscapeCardWidth(
 export function landmarkCardWidth(viewport: Viewport, desired = 480): number {
   if (viewport.mode !== 'compact') return desired;
   const band = hudBand(viewport);
-  if (viewport.orientation === 'portrait') {
-    return Math.min(desired, band.width - MARGIN * 2);
-  }
+  if (viewport.orientation === 'portrait') return band.width;
   return Math.min(desired, compactLandscapeCardWidth(band, dpadLayout(viewport, band)));
 }
 
@@ -221,15 +219,16 @@ export function hudLayout({
         height: rideCards ? rideCards.here + rideCards.goal + (rideCards.here && rideCards.goal ? GAP : 0) : PORTRAIT_PLAQUE_H + extraLines * PORTRAIT_PLAQUE_LINE_H,
       }, left);
       const topBottom = recall.y + recall.height;
-      // Compass top-right and the city overview top-left, one row under the
-      // plaque: out of the vehicle's row, where the overview used to sit.
+      // The signs stand top left, as wide as what they say, and the map top right beside them (css/ride-hud.css keeps
+      // that corner free). Without the signs the overview is one row under the plaque, left.
+      const mapBeside = !!rideCards && radar && minimapVisible;
       const compass = offsetRect({
         x: width - MARGIN - COMPASS_SIZE_COMPACT,
-        y: topBottom + GAP,
+        y: (mapBeside ? Math.max(topBottom, recall.y + RADAR_PORTRAIT) : topBottom) + GAP,
         width: COMPASS_SIZE_COMPACT, height: COMPASS_SIZE_COMPACT,
       }, left);
       const minimap = offsetRect({
-        x: MARGIN, y: topBottom + GAP,
+        x: mapBeside ? width - MARGIN - RADAR_PORTRAIT : MARGIN, y: mapBeside ? recall.y : topBottom + GAP,
         width: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_W, height: radar ? RADAR_PORTRAIT : PORTRAIT_MINIMAP_H,
       }, left);
       const upperBottom = Math.max(
@@ -240,9 +239,10 @@ export function hudLayout({
       // The bottom stack is built upwards from the d-pad, so the controls are
       // always reachable and everything else yields to them.
       const cardHeight = clampHeight(landmarkHeight, controlsTop - GAP - (upperBottom + GAP));
-      const cardWidth = Math.min(landmarkWidth, rowWidth);
+      // The fact card stands on the bottom edge of the screen, from side to side; the turn buttons are above that strip.
+      const strip = !!dpad?.buttons;
       const landmark = offsetRect(
-        { x: MARGIN, y: controlsTop - GAP - cardHeight, width: cardWidth, height: cardHeight },
+        { x: 0, y: strip ? height - cardHeight : controlsTop - GAP - cardHeight, width, height: cardHeight },
         left,
       );
       const postcardH = clampHeight(postcardHeight, controlsTop - GAP - (upperBottom + GAP));
@@ -282,7 +282,7 @@ export function hudLayout({
     }, left);
     const compass = {
       x: destination.x + destination.width - COMPASS_SIZE_COMPACT,
-      y: destination.y + destination.height + GAP,
+      y: destination.y + destination.height + GAP + (radar && minimapVisible ? RADAR_LANDSCAPE + GAP : 0),
       width: COMPASS_SIZE_COMPACT,
       height: COMPASS_SIZE_COMPACT,
     };
@@ -297,7 +297,8 @@ export function hudLayout({
       width: cardWidth, height: cardHeight,
     }, left);
     const minimap = offsetRect({
-      x: width - MARGIN - mapW, y: landmark.y - GAP - mapH,
+      // The card's own height is only known on the page, so the map holds on to the goal above it.
+      x: width - MARGIN - mapW, y: radar ? destination.y + destination.height + GAP : landmark.y - GAP - mapH,
       width: mapW, height: mapH,
     }, left);
     const postcardH = clampHeight(postcardHeight, height - viewport.safeBottom - MARGIN - cardTop);

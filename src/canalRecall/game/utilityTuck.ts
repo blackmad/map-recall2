@@ -12,18 +12,21 @@
 /** Same numbers as game.js `GameState`. */
 export const UTILITY_STATES = { MENU: 0, MAP_SELECT: 1, LOADING: 2, RACING: 4, FINISHED: 5, PAUSED: 6 } as const;
 
-export type UtilityVisibility = 'none' | 'tuckable' | 'shown';
+export type UtilityVisibility = 'none' | 'tuckable' | 'shown' | 'pause-button';
 
 export interface UtilityInput {
   state: number;
   /** Settings, help or another utility panel the cluster opened is up. */
   utilityOpen: boolean;
+  /** A phone: a ride shows one pause button, and the pause card holds the rest (pauseCard.ts `more`). */
+  phone?: boolean;
 }
 
-export function utilityVisibility({ state, utilityOpen }: UtilityInput): UtilityVisibility {
+export function utilityVisibility({ state, utilityOpen, phone = false }: UtilityInput): UtilityVisibility {
   if (state === UTILITY_STATES.FINISHED || state === UTILITY_STATES.LOADING) return 'none';
+  if (phone && state === UTILITY_STATES.PAUSED) return 'none';
   if (utilityOpen) return 'shown';
-  if (state === UTILITY_STATES.RACING) return 'tuckable';
+  if (state === UTILITY_STATES.RACING) return phone ? 'pause-button' : 'tuckable';
   return 'shown';
 }
 

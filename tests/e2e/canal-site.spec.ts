@@ -32,7 +32,12 @@ test('landing page leads to the ride and the quiz on the same origin', async ({ 
   }
 
   await page.getByRole('link', { name: 'Start a ride' }).first().click();
+  // It rides at once: the `ride=go` is spent on the way in, and route setup stays shut.
   await expect(page).toHaveURL(`${origin}/ride`);
+  await expect.poll(() => page.evaluate(() => (window as { canalRecallGame?: { state?: number } }).canalRecallGame?.state ?? 0), { timeout: 60_000 }).toBeGreaterThan(0);
+  await expect(page.locator('#route-setup')).toBeHidden();
+  // The header's Ride opens route setup.
+  await page.goto(`${site}/ride`);
   await expect.poll(() => page.evaluate(() => Boolean((window as { canalRecallGame?: unknown }).canalRecallGame)), { timeout: 60_000 }).toBe(true);
   await expect(page.locator('#setup-site-switch a[data-site="quiz"]')).toHaveAttribute('href', '/quiz/');
   await expect(page.locator('#setup-site-switch a[data-site="explore"]')).toHaveAttribute('href', '/explore');

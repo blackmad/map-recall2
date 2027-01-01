@@ -35,7 +35,7 @@ export function buildHaarlemmerdijk125131(_w: number, _d: number, b: BuildingToo
   // ---- 125
   const H125 = q.house(rings[0], X[0], X[1]), b125 = [1.0, 2.46, 3.92], y125 = [pair(4.24, 6.24), pair(7.3, 9.24), pair(10.32, 12.2)];
   const f125 = front('n43', H125.L, [[3.72, C.rose], [99, C.b125]], [...cells(b125, 0.94, y125, SASHM(1, 2)), at(0.86, 1.08, [0.1, 2.56], DOORD(2.3)), shopBay(1.56, 4.6, [0.55, 2.52], [2.57, 2.79])], (t, F) => {
-    slab(t, F.f, 3.08, 0.04, 3.16, 0.48, 0.07, C.iron, 0); for (const s of [1.5, 4.66]) slab(t, F.f, s, 0.5, 0.09, 2.06, 0.1, C.rose, 0); slab(t, F.f, 3.08, 0.5, 3.2, 0.07, 0.12, C.rose, 0); longBand(t, F, 0.02, F.len - 0.02, 2.82, 2.9, 0.12, C.white); lightRow(t, F, 0.24, 4.74, 2.96, 3.3, 6, {frame: C.rose, light: C.dark}, 0.03); longBand(t, F, 0, F.len, 3.62, 3.74, 0.12, C.rose); longBand(t, F, 0, F.len, 3.74, 3.84, 0.26, C.iron);
+    slab(t, F.f, 3.08, 0.04, 3.16, 0.48, 0.07, C.iron, 0); for (const s of [1.5, 4.66]) slab(t, F.f, s, 0.5, 0.09, 2.06, 0.1, C.rose, 0); slab(t, F.f, 3.08, 0.5, 3.2, 0.07, 0.12, C.rose, 0); longBand(t, F, 0.02, F.len - 0.02, 2.82, 2.9, 0.12, C.white); lightRow(t, F, 0.24, 4.74, 2.96, 3.3, 6, {frame: C.rose, light: 'glass'}, 0.03); longBand(t, F, 0, F.len, 3.62, 3.74, 0.12, C.rose); longBand(t, F, 0, F.len, 3.74, 3.84, 0.26, C.iron);
     for (const s of b125) for (const [k, y] of y125.entries()) {
       surround(t, F, s, 0.94, y, C.white); slab(t, F.f, s, y[0] - 0.16, 1.14, 0.08, 0.16, C.iron, 0); for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.42, y[0] + 0.32, 0.06, 0.06, 0.12, C.white, 0); ironRail(t, F, s, 0.94, y[0] + 0.3, 0.12, C.white, 0.1);
       // white and dark tiles in the arch

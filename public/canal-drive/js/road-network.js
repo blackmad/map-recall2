@@ -16,17 +16,25 @@
 const SURFACE = window.CanalRecallRoadSurface;
 const GRAPH = window.CanalRecallRoadGraph;
 // `?offViewPins=0`: names behind the eye are drawn (mirrored) as before (game/offView.ts, feedback 6297869b).
-const offViewPinsOn = () => { try { return new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { return false; } };
+// Read once: it is asked for every name of every frame.
+let offViewPins = null;
+const offViewPinsOn = () => {
+  if (offViewPins === null) { try { offViewPins = new URLSearchParams(location.search).get('offViewPins') === '0'; } catch (_) { offViewPins = false; } }
+  return offViewPins;
+};
 if (!SURFACE || !GRAPH) {
   throw new Error('road-network.js needs road-surface.bundle.js and road-graph.bundle.js');
 }
 
 // A walk-the-bike link (walkBridges.ts) costs the planner walkLinkCostScale x its length: 3 for a level footbridge,
 // 6 for steps the bike is carried up or a park's bicycle=no paths (stale bundle: 3 for all).
-const routingSegmentsOf = segments => segments.map((segment, segmentIndex) => ({
+// The graph keeps `metadata` for the whole ride and only its name is read (_edgeNames): one record per name, not per segment.
+const routingNames = new Map();
+const routingName = name => routingNames.get(name) || (routingNames.set(name, { name }), routingNames.get(name));
+const routingSegmentsOf = segments => segments.map(segment => ({
   points: segment.points,
   width: segment.width || 0,
-  metadata: { segmentIndex, name: segment.name || '', wayId: segment.wayId || '' },
+  metadata: routingName(segment.name || ''),
   ...(segment.walkBike ? { costScale: SURFACE.walkLinkCostScale ? SURFACE.walkLinkCostScale(segment) : (SURFACE.WALK_LINK_COST_SCALE || 3) } : {}),
 }));
 
@@ -127,7 +135,7 @@ class RoadNetwork {
 
   constructor(segments, startPoint, finishPoint, tiles, routingGraph = null, surfaceIndex = null) {
     this.isOpenTrack = true;
-    this.segments = segments; // [{points, width, type, bounds}]
+    this.segments = segments; // [{points, width, type}]
     this.tiles = tiles || []; // [{img, gameX, gameY, gameW, gameH}]
     this.startPoint = { ...startPoint };
     this.finishPoint = { ...finishPoint };
@@ -141,7 +149,6 @@ class RoadNetwork {
     this._homeBias = null;
     this._preferredCorridorName = null;
 
-    this._computeSegmentGeometry();
     if (!surfaceIndex) this._buildGrid();
     this._computeBounds();
     this._buildLabels();
@@ -171,21 +178,11 @@ class RoadNetwork {
     this._computeEndpointAngles();
   }
 
-  // Only the per-segment box stays resident. The per-point normals and edge
+  // Nothing per segment stays resident. The per-point normals and edge
   // polylines (three {x,y} objects per OSM point, ~47 MB of heap on a phone
   // at ride start, 2026-10-23) were read only by preRender, which the ride
   // never calls (the network is an open track); it derives them on demand.
-  _computeSegmentGeometry() {
-    for (const seg of this.segments) {
-      seg.bounds = { minX: Infinity, minY: Infinity, maxX: -Infinity, maxY: -Infinity };
-      for (const p of seg.points) {
-        seg.bounds.minX = Math.min(seg.bounds.minX, p.x - seg.width);
-        seg.bounds.minY = Math.min(seg.bounds.minY, p.y - seg.width);
-        seg.bounds.maxX = Math.max(seg.bounds.maxX, p.x + seg.width);
-        seg.bounds.maxY = Math.max(seg.bounds.maxY, p.y + seg.width);
-      }
-    }
-  }
+  // The boxes (5.6 MB) had no reader at all (2026-12-26).
 
   /** Per-point unit normals and the two edge polylines of one segment (for preRender). */
   _segmentEdges(seg) {
@@ -309,9 +306,12 @@ class RoadNetwork {
 
   /** Every corridor around a point, for street following (streetFollow.ts):
    *  the same 5x5 ring as getNearestRoad, so the cross street at a junction
-   *  is among them. */
+   *  is among them. Only those near enough to follow (FOLLOW_REACH_PX). */
   getRoadContacts(x, y) {
-    const contacts = this._levelContacts(x, y, 2);
+    const scratch = this._roadScratch;
+    const contacts = scratch
+      ? SURFACE.contactsWithin(scratch.contacts, this._onLevel(scratch.contacts, x, y, SURFACE.nearbyContacts(this.roadIndex, x, y, 2, scratch)), SURFACE.FOLLOW_REACH_PX)
+      : this._levelContacts(x, y, 2);
     // Named, so a gentle split between two ways of one street is not a fork.
     for (const contact of contacts) contact.name = (this.segments[contact.segIdx] && this.segments[contact.segIdx].name) || '';
     return contacts;
@@ -348,7 +348,8 @@ class RoadNetwork {
     for (let i = 0; i < count; i++) {
       const c = contacts[i];
       if (c.segIdx !== this.riddenSeg && c.dist < c.width + LEVEL_REACH_PX) {
-        const key = `l:${c.segIdx}:${Math.round(c.x / 5)},${Math.round(c.y / 5)}`;
+        // One number (the cache's other keys are texts): asked for every contact, some dozens of times a frame.
+        const key = (c.segIdx * 131072 + Math.round(c.x / 5) + 65536) * 131072 + Math.round(c.y / 5) + 65536;
         let ok = this._frameCache.get(key);
         if (ok === undefined) { ok = test(c.x, c.y, !!this.segments[c.segIdx].bridge); this._frameCache.set(key, ok); }
         if (!ok) continue;

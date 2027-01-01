@@ -31,17 +31,24 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "doorBay": 0,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bands": "lintel",
       "windowSurround": "keystone",
       "retailSlot": {
        "paint": "dark-blue",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "strip 2024-11-29 rows 700-835: light-blue fascia with a painted travel mural (no legible name), white street door at the left (residential entrance), one dark display opening; OSM node 11411974200 RA travel (travel_agency)"
-      }
+       "evidence": "strip 2024-11-29 rows 700-835: light-blue fascia with a painted travel mural (no legible name), white street door at the left (residential entrance), one dark display opening; OSM node 11411974200 RA travel (travel_agency)",
+       "residentialDoor": {
+        "side": "left"
+       }
+      },
+      "windowShare": 0.57,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -115,16 +122,22 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "doorBay": 2,
-      "windows": "sash",
+      "windows": "sash-1-over-1",
       "bands": "none",
       "retailSlot": {
        "paint": "#e8b4b0",
-       "bays": [
-        0,
-        1
-       ],
-       "evidence": "strip 2024-11-29 rows 760-835: pink-painted shop front with a yellow fascia board, one large window at the left, black street door at the right"
-      }
+       "evidence": "strip 2024-11-29 rows 760-835: pink-painted shop front with a yellow fascia board, one large window at the left, black street door at the right",
+       "residentialDoor": {
+        "side": "right"
+       }
+      },
+      "windowShare": 0.63,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {
@@ -193,15 +206,21 @@
       "dormers": 1,
       "dormerStyle": "pediment",
       "doorBay": 0,
-      "windows": "sash",
+      "windows": "plain",
       "retailSlot": {
        "paint": "dark-blue",
-       "bays": [
-        1,
-        2
-       ],
-       "evidence": "strip 2024-11-29 rows 690-835: black street door in a white surround at the left; navy fascia DE JAPANNER over two navy-framed windows on white-painted walls"
-      }
+       "evidence": "strip 2024-11-29 rows 690-835: black street door in a white surround at the left; navy fascia DE JAPANNER over two navy-framed windows on white-painted walls",
+       "residentialDoor": {
+        "side": "left"
+       }
+      },
+      "windowShare": 0.5,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "roof": {

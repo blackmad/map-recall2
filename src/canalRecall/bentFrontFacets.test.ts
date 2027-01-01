@@ -3,7 +3,7 @@
 // natural width, or plain wall.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { bentFrontFacet, straightPieces, windowlessFacet, facetSpan, facetU, flattenRecesses, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
+import { bentFrontFacet, straightPieces, stripsBesideParty, windowlessFacet, facetSpan, facetU, flattenRecesses, mergeSteppedRuns, shellCurveCells, FACET_MAX_M, FACET_PIER_M } from './bentFrontFacets.js';
 import { wallRuns } from './threeBuildingMesh.js';
 import { presetOpenings } from './facadeOpenings.js';
 import { STYLE_DIMS } from './facadeCells.js';
@@ -116,6 +116,17 @@ test('straightPieces: a flat front traced in pieces keeps its windows; a chamfer
   assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [8.1, 0.04]]), 2, row)], [0, 1]);
   assert.deepEqual([...straightPieces(wall([[0, 0], [7, 0], [7.8, 0.8]]), 2, row)], []);
   assert.equal(straightPieces(wall([[0, 0], [7, 0]]), 2, row).size, 0, 'one piece is judged by straightPieces, windowlessFacet');
+});
+
+// Ride note 0c70aa89 (Lauriergracht): a house 1.1 m forward of its neighbour showed half a window on that strip.
+test('stripsBesideParty: the narrow strip beside a covered party wall is bare; beside an open wall it is not', () => {
+  const row = { axes: [0.5], width: 0.5, sill: 0.2, head: 0.9 } as unknown as Parameters<typeof stripsBesideParty>[2];
+  const wall = (pts: [number, number][]) => pts.slice(1).map(([x1, y1], i) => ({ x0: pts[i][0], y0: pts[i][1], x1, y1, len: Math.hypot(x1 - pts[i][0], y1 - pts[i][1]) }));
+  const strip = wall([[0, 0], [4.5, 0], [5.6, 0.02]]);
+  assert.deepEqual([...stripsBesideParty(strip, 2.8, row, k => k === 0)], [1]);
+  assert.deepEqual([...stripsBesideParty(strip, 2.8, row, () => false)], [], 'no neighbour: straightPieces decides');
+  assert.deepEqual([...stripsBesideParty(wall([[0, 0], [4.5, 0], [5.3, 0.8]]), 2.8, row, k => k === 0)], [], 'a corner is not a strip');
+  assert.deepEqual([...stripsBesideParty(wall([[0, 0], [4.5, 0], [9, 0]]), 2.8, row, k => k === 0)], [], 'room for a window');
 });
 
 test('a window band is cut by a narrow facet, never blanked', () => {

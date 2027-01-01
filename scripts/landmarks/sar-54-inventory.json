@@ -1,0 +1,77 @@
+{
+ "schemaVersion": 1,
+ "id": "sar-54",
+ "pand": "0363100012181698",
+ "brief": "scripts/landmarks/sarphatistraat-43-builder.ts",
+ "signature": [
+  "stepped-cornice",
+  "white-timber-windows",
+  "dormer",
+  "basement-windows"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 342,
+   "lengthM": 7.2,
+   "centre": [
+    4.9085764,
+    52.3611477
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-19_04-38-42_03099",
+   "capturedAt": "2025-06-19T05:46:54Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "stepped-cornice",
+     "kind": "other",
+     "where": "white cornice that steps forward over two bays",
+     "approxSizeM": [
+      7.2,
+      1.1
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03099",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "white-timber-windows",
+     "kind": "other",
+     "where": "three tall windows a floor in white timber, a transom under the top light",
+     "approxSizeM": [
+      1.2,
+      2.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03099",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "dormer",
+     "kind": "other",
+     "where": "wide white dormer in a slate roof",
+     "approxSizeM": [
+      1.7,
+      1.4
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03099",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    },
+    {
+     "id": "basement-windows",
+     "kind": "other",
+     "where": "barred basement windows in a grey stone plinth",
+     "approxSizeM": [
+      1.05,
+      0.8
+     ],
+     "seenIn": "recording_2025-06-19_04-38-42_03099",
+     "plan": "modelled",
+     "how": "amsterdam-plaster-row.ts"
+    }
+   ]
+  }
+ ]
+}

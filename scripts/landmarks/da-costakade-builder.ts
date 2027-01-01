@@ -84,6 +84,9 @@ export function buildDaCostakade83Row(_w: number, _d: number, b: BuildingTools) 
     {S: storeys([7.2, 10.8, 14.25], [4.9, 8.5, 12.2]), e: 17.55, gutter: 'coping', heads: ['arch', 'arch', 'field'], bays: balconies(1.0, 2.95, 4.85), lucarnes: [{t: 2.85, w: 1.4}], more: cornice(17.55), g: {windows: tall(1.0, 2.95), doors: doors(4.05, 2, WOOD, 0.8)}},
     {S: storeys([7.1, 10.5, 14.0], [4.8, 8.2, 11.8]), e: 15.25, heads: ROUND, bays: arcs(4.3, 1.45), tops: [point(4.4, 1.1, 17.3, 18.7, [15.25, 16.6])], pipe: 2.5, g: {windows: [win(4.3, 2.7, 1.2, 3.6)], doors: doors(0.7, 2, WOOD, 0.75)}},
   ]);
+  // the low link to the next block, on the side street
+  anyFront(b, [5.17, -5.15], [1.35, -3.63],
+    {S: [{sill: 4.8, head: 6.9, floor: 4.5}], slope: {eaves: 8.4, roof: 8.5, lean: 0.4}, band: null, foot: 4.2, gutter: 'coping', deep: 5, heads: ['flat'], bays: [{t: 1.45, w: 1.1}, {t: 3.0, w: 1.1}], g: {street: 'Allard Piersonstraat', windows: [win(0.95, 0.95, 1.1, 3.3), win(2.3, 0.95, 1.1, 3.3)], doors: doors(3.2, 1, 'dark', 0.75)}});
 }
 
 export function buildDaCostakade91Row(_w: number, _d: number, b: BuildingTools) {

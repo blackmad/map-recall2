@@ -1,6 +1,7 @@
 /** Hair, skin and nails: styling places before lit mirrors, wash basins, product shelves, a nail table, a treatment bed. */
 import { ACC, ACC2, backPanel, FIX, g, GLOW, SOFT, type Module } from '../common.js';
 import { dice, KitMesh, paint } from '../mesh.js';
+import { LABEL } from '../labels.js';
 import { BLACK, board, CHROME, DARK, plant, WHITE } from '../pieces.js';
 
 const mod = (id: string, at: Module['at'], w: number, d: number, h: number, build: Module['build']): Module => ({ id: `salon-${id}`, trade: 'salon', w, d, h, at, build });
@@ -8,10 +9,15 @@ const MIRROR = paint('#c5d4d6', { gloss: true }), LEATHER = paint(3, { gloss: tr
 
 /** Bottles, tubes and jars along a shelf. */
 export function bottles(m: KitMesh, x0: number, x1: number, y: number, z: number, roll: () => number, step = 0.1, s = 1.08): void {
-  const n = Math.floor((x1 - x0) / step); let c = Math.floor(roll() * 8);
-  for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * (x1 - x0) / n, h = (0.12 + (Math.floor(i / 3) % 3) * 0.035) * s; if (i % 3 === 0) c++; const p = g(c, { gloss: true });
+  // Five or so of one bottle, then five of another: two colours a shelf, one height each.
+  const n = Math.floor((x1 - x0) / step), c = Math.floor(roll() * 8), run = Math.max(3, Math.ceil(n / Math.max(1, Math.round(n / 5))));
+  for (let i = 0; i < n; i++) {
+    const x = x0 + (i + 0.5) * (x1 - x0) / n, k = Math.floor(i / run), h = (0.16 + (k % 2) * 0.03) * s, p = g(c + (k % 2) * 3, { gloss: true });
     if (m.lod === 2) { m.box(x - 0.028 * s, x + 0.028 * s, y - 0.02, y + 0.028, z, z + h, p, { skip: '-y-z' }); continue; }
-    m.lathe(x, y, [[0.028 * s, z], [0.03 * s, z + h * 0.74], [0.012 * s, z + h * 0.8], [0.013 * s, z + h]], p, { seg: m.lod ? 4 : 7 }); if (m.lod === 0) { m.lathe(x, y, [[0.0315 * s, z + h * 0.2], [0.0315 * s, z + h * 0.55]], CHINA, { cap0: false, cap1: false, seg: 7 }); m.lathe(x, y, [[0.015 * s, z + h * 0.82], [0.015 * s, z + h * 1.01]], i % 2 ? GOLD : DARK, { seg: 5, cap0: false }); } }
+    m.lathe(x, y, [[0.03 * s, z], [0.032 * s, z + h * 0.74], [0.012 * s, z + h * 0.8], [0.013 * s, z + h]], p, { seg: m.lod ? 4 : 7 });
+    m.label([x + 0.028 * s, y + 0.0325 * s, z + h * 0.06], [-0.056 * s, 0, 0], [0, 0, h * 0.64], [LABEL.shampoo, LABEL.douche, LABEL.zeep][(c + k) % 3].cell, p);
+    if (m.lod === 0) m.lathe(x, y, [[0.015 * s, z + h * 0.82], [0.015 * s, z + h * 1.01]], k % 2 ? GOLD : DARK, { seg: 5, cap0: false });
+  }
 }
 /** A hydraulic chair facing -y (the mirror), its foot at the origin. */
 function barberChair(m: KitMesh, y: number): void {
@@ -40,8 +46,14 @@ export const SALON: Module[] = [
     m.lathe(0.36, 0.5, [[0.07, 0.745], [0.06, 0.76]], CHROME); m.tube([[0.36, 0.5, 0.76], [0.36, 0.5, 1.1], [0.18, 0.6, 1.16]], 0.01, CHROME, { seg: 5 }); m.box(0.02, 0.22, 0.56, 0.66, 1.13, 1.16, WHITE, { r: 0.01 }); m.box(0.03, 0.21, 0.57, 0.65, 1.125, 1.131, GLOW); for (const y of [0.16, 1.12]) { m.lathe(0, y, [[0.16, 0.42], [0.18, 0.45], [0.175, 0.5], [0.1, 0.515]], LEATHER); m.tube([[0, y, 0.05], [0, y, 0.42]], 0.02, CHROME); m.lathe(0, y, [[0.18, 0.02], [0.03, 0.06]], CHROME, { seg: 5 }); } return m;
   }),
   mod('bed', 'floor', 1.9, 0.75, 1.2, lod => {
-    const m = new KitMesh(lod), P = paint(14); m.box(-0.85, 0.85, 0.05, 0.7, 0.52, 0.64, LEATHER, { r: 0.04 }); m.box(-0.5, 0.86, 0.03, 0.72, 0.6, 0.665, P, { r: 0.03 }); m.box(-0.82, -0.52, 0.14, 0.6, 0.64, 0.74, WHITE, { r: 0.045 }); m.box(0.2, 0.62, 0.02, 0.73, 0.66, 0.69, ACC2, { r: 0.014 }); for (const x of [-0.7, 0.7]) for (const y of [0.12, 0.62]) m.tube([[x, y, 0], [x, y, 0.52]], 0.025, FIX, { seg: 6 }); m.box(-0.72, 0.72, 0.1, 0.64, 0.16, 0.19, FIX, { r: 0.008 });
-    for (let i = 0; i < 5; i++) m.tube([[-0.4 + i * 0.12, 0.16, 0.25], [-0.4 + i * 0.12, 0.56, 0.25]], 0.055, i % 2 ? ACC2 : WHITE, { caps: true }); return m;
+    // A massage table, high enough to be seen over the things at the glass: a pale sheet, a face ring, rolled towels, hot stones.
+    const m = new KitMesh(lod), P = paint(14); m.box(-0.86, 0.86, 0.04, 0.71, 0.66, 0.77, LEATHER, { r: 0.045 }); m.box(-0.56, 0.87, 0.02, 0.73, 0.74, 0.79, P, { r: 0.025 }); m.box(0.12, 0.6, 0.015, 0.735, 0.785, 0.815, ACC, { r: 0.014 }); m.box(0.4, 0.88, 0.735, 0.745, 0.5, 0.79, P);
+    const n = lod ? 8 : 16; m.tube(Array.from({ length: n + 1 }, (_, k) => { const a = k / n * Math.PI * 2; return [-0.72 + Math.cos(a) * 0.11, 0.375 + Math.sin(a) * 0.13, 0.815] as [number, number, number]; }), 0.05, WHITE, { seg: lod ? 5 : 8 });
+    for (const x of [-0.7, 0.7]) for (const y of [0.12, 0.62]) m.box(x - 0.03, x + 0.03, y - 0.03, y + 0.03, 0, 0.66, FIX, { r: 0.006 }); m.box(-0.72, 0.72, 0.1, 0.64, 0.2, 0.23, FIX, { r: 0.008 }); for (let i = 0; i < 5; i++) m.tube([[-0.4 + i * 0.13, 0.14, 0.292], [-0.4 + i * 0.13, 0.58, 0.292]], 0.06, i % 2 ? ACC2 : WHITE, { caps: true }); for (let i = 0; i < 2; i++) m.tube([[-0.3 + i * 0.13, 0.22, 0.845], [-0.3 + i * 0.13, 0.54, 0.845]], 0.055, i ? ACC2 : WHITE, { caps: true }); if (lod < 2) for (let i = 0; i < 4; i++) m.ball(0.2 + i * 0.1, 0.36, 0.83, 0.034, DARK, { sz: 0.5 }); return m;
+  }),
+  mod('window-low', 'window', 1.6, 0.5, 0.6, lod => {
+    // Low things only, so that the room behind them can be seen: a tray of bottles, a bowl, a small plant to one side.
+    const m = new KitMesh(lod), roll = dice(48); m.box(-0.34, 0.3, 0.12, 0.42, 0, 0.16, WHITE, { r: 0.014, skip: '-z' }); bottles(m, -0.3, 0.02, 0.27, 0.16, roll, 0.1, 1.1); m.lathe(0.16, 0.27, [[0.05, 0.16], [0.1, 0.22], [0.105, 0.225], [0.085, 0.21]], ACC2, { seg: [14, 8, 5][lod] }); m.add(plant(lod, 0.5, ACC, roll), { at: [0.62, 0.26, 0] }); return m;
   }),
   mod('window', 'window', 1.6, 0.5, 1.3, lod => {
     // At the glass: a low plinth of products between two plants.

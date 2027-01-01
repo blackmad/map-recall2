@@ -30,16 +30,18 @@ test('whats-new Shopfronts button opens the gallery', async ({ page }) => {
 });
 
 type ShopfrontsPage = { ready: boolean; renderThumb(i: number): Promise<string | null> };
-test('cards show the 3D thumb, fall back to the flat one, and renderThumb leaves the preview alone', async ({ page }) => {
-  // No 3D file reachable: every card must still show its flat drawing.
-  await page.route(/\/3d\//, r => r.abort());
+test('a card whose stored picture is missing is drawn on the page; renderThumb leaves the preview alone', async ({ page, hasTouch }) => {
+  test.skip(!!hasTouch, 'a touch device keeps the stored pictures');
+  test.setTimeout(120_000);
+  await page.route(/\/3d\/|local-shopfronts-thumbs/, r => r.abort());
   await page.goto('/canal-drive/shopfronts.html');
   await page.waitForFunction(() => (window as unknown as { shopfrontsPage: ShopfrontsPage }).shopfrontsPage.ready);
-  await page.waitForFunction(() => { const i = document.querySelector('article img') as HTMLImageElement; return i.complete && i.naturalWidth > 0 && !i.currentSrc.includes('/3d/'); });
+  await page.waitForFunction(() => { const i = document.querySelector('article img') as HTMLImageElement; return i.complete && i.naturalWidth === 960 && i.src.startsWith('data:'); }, null, { timeout: 90_000 });
   const png = await page.evaluate(() => (window as unknown as { shopfrontsPage: ShopfrontsPage }).shopfrontsPage.renderThumb(0));
   expect(png).toMatch(/^data:image\/png;base64,/);
   const dims = await page.evaluate(async (u: string) => { const i = new Image(); i.src = u; await i.decode(); return [i.width, i.height]; }, png!);
   expect(dims).toEqual([960, 594]);
   await page.locator('button[data-preview]').first().click();
+  await expect(page.locator('#mcanvas')).toHaveAttribute('data-drawn', /./, { timeout: 60_000 });
   expect(await page.evaluate(() => { const c = document.getElementById('mcanvas') as HTMLCanvasElement; return c.width !== 960 || c.height !== 594; })).toBe(true);
 });

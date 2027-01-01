@@ -1,0 +1,185 @@
+{
+ "schemaVersion": 1,
+ "id": "willem-witsenstraat-14",
+ "pand": "0363100012083302",
+ "brief": "scripts/landmarks/willem-witsenstraat-14-brief.md",
+ "signature": [
+  "stair-windows",
+  "classroom-bays",
+  "red-awnings",
+  "roof-screen"
+ ],
+ "walls": [
+  {
+   "tag": "w01-357",
+   "bearing": 357,
+   "lengthM": 22.9,
+   "centre": [
+    4.8702685,
+    52.3509875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w02-177",
+   "bearing": 177,
+   "lengthM": 15.1,
+   "centre": [
+    4.870364,
+    52.3508215
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_02233",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "stair-windows",
+     "kind": "window-shape",
+     "where": "white frames that step down with the stairs above a sloping concrete underside",
+     "approxSizeM": [
+      5.8,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_12-06-07_02233",
+     "how": "seven openings of different lengths over a stepped sill"
+    }
+   ]
+  },
+  {
+   "tag": "w03-177",
+   "bearing": 177,
+   "lengthM": 9.3,
+   "centre": [
+    4.870186,
+    52.3508135
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_02235",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-267",
+   "bearing": 267,
+   "lengthM": 7.7,
+   "centre": [
+    4.8701145,
+    52.3508455
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-29_12-06-07_02241",
+   "capturedAt": "2025-07-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "classroom-bays",
+     "kind": "window-shape",
+     "where": "white window bays hanging out on concrete floors and consoles, one above the other",
+     "approxSizeM": [
+      7.5,
+      3.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-29_12-06-07_02241",
+     "how": "bays with side windows, vent strip, lintel and consoles"
+    }
+   ]
+  },
+  {
+   "tag": "w05-86",
+   "bearing": 86,
+   "lengthM": 7.5,
+   "centre": [
+    4.870461,
+    52.3509625
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01237",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "roof-screen",
+     "kind": "other",
+     "where": "white and glass screen on the roof edge at the north-east corner",
+     "approxSizeM": [
+      5.7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-15_08-32-06_01237",
+     "how": "framed wall with panes"
+    }
+   ]
+  },
+  {
+   "tag": "w06-87",
+   "bearing": 87,
+   "lengthM": 7.5,
+   "centre": [
+    4.8704715,
+    52.3508585
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01239",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": [
+    {
+     "id": "red-awnings",
+     "kind": "other",
+     "where": "red sloping awnings over the bays and the ground-floor windows",
+     "approxSizeM": [
+      7.5,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002457_pano_0000_000935",
+     "how": "sloping slabs with a short front flap"
+    }
+   ]
+  },
+  {
+   "tag": "w07-267",
+   "bearing": 267,
+   "lengthM": 7.2,
+   "centre": [
+    4.870104,
+    52.3509495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-88",
+   "bearing": 88,
+   "lengthM": 4.1,
+   "centre": [
+    4.8704525,
+    52.3509095
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-15_08-32-06_01238",
+   "capturedAt": "2025-07-15",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

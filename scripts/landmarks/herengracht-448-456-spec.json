@@ -1,0 +1,39 @@
+{
+ "id": "herengracht-448-456",
+ "name": "Herengracht 448-456",
+ "heightMetres": 21.5,
+ "galleryView": {
+  "yawDeg": 47,
+  "pitchDeg": 10
+ },
+ "bagYear": 1665,
+ "surveyedSource": "BAG pand 0363100012165047 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012165047 Herengracht 448, 450, 452, 454 and 456, joined into one",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "pink": "#b8b2a7",
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#4b4644",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6d615b",
+  "ochre": "#75594c",
+  "copper": "#a99f8c",
+  "green": "#aba598"
+ },
+ "attribution": {
+  "title": "Herengracht 448-456",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  133,
+  223,
+  224,
+  313
+ ]
+}

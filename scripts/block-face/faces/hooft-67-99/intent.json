@@ -1803,7 +1803,8 @@
     ]
    },
    "returns": {
-    "partSpan": "3DBAG: the 13.5 m main block (eaves 11.4 m) stands on the Van Baerlestraat-side flank ahead of a 4.3 m rear wing; feedback 428d7b28 (a tall windowless cream wall). Panorama 2025-07-30 (recording 09-59-09, frame 01301): the upper flank is behind a tree, the window rows are not read"
+    "partSpan": "3DBAG: the 13.5 m main block (eaves 11.4 m) stands on the Van Baerlestraat-side flank ahead of a 4.3 m rear wing; feedback 428d7b28 (a tall windowless cream wall). The openings are in wall-windows.json",
+    "upper": [{"read": "blank", "evidence": {"source": "panorama", "pano": "b_20241211_0838_Track07_Sphere_00146", "capturedAt": "2024-12-11", "readBy": "Claude (feedback 428d7b28)", "read": "leafless tree: no rows of windows, one window high in the wall, placed in wall-windows.json"}}]
    }
   }
  ]

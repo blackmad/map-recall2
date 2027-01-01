@@ -32,6 +32,13 @@ export const FACT_KINDS: readonly FactKind[] = [
   'naming', 'history', 'people', 'design', 'culture', 'surprise',
 ];
 
+/**
+ * How much a sentence is worth telling, as its editor judged it (`factEdits.ts`):
+ * 3 you would retell it, 2 it tells a rider something real, 1 a plain record
+ * ("designed by X in 1931") for a reader who asked for more. Absent counts as 2.
+ */
+export type FactInterest = 1 | 2 | 3;
+
 /** Human-readable label for the card's kind chip. */
 export const FACT_KIND_LABELS: Readonly<Record<FactKind, string>> = {
   naming: 'Name',
@@ -71,14 +78,21 @@ export function factSourceLabel(fact: Pick<Fact, 'textNl'>): string {
 }
 
 export interface Fact {
-  /** One self-contained sentence, display length, no markup (English). */
+  /** One to three short sentences a visitor follows without the article, the point first; no markup (English). */
   text: string;
   /**
-   * The same claim in the source article's own Dutch sentence, when the article
-   * was Dutch (`scripts/add-dutch-facts.ts`). Dutch mode prints this instead of
-   * `text`; it is a quote, not a translation of the English summary.
+   * The same claim in Dutch, which Dutch mode prints instead of `text`. Written
+   * for Amsterdam; elsewhere it may still be the Dutch article's own sentence
+   * (`scripts/add-dutch-facts.ts`).
    */
   textNl?: string;
+  /** Two or three sentences of background for a reader who asks for more. The ride fetches these apart (`rideMore.ts`). */
+  more?: string;
+  moreNl?: string;
+  /** The passage `more` rests on. */
+  moreQuote?: string;
+  /** A second source that corrects `sourceQuote`; `text` follows this one where they differ. */
+  correctedByUrl?: string;
   /** The exact Dutch evidence sentence `textNl` was written from. */
   textNlEvidence?: string;
   /** The Dutch article that evidence came from. */
@@ -88,6 +102,13 @@ export interface Fact {
   /** The independent pass that checked it; only `grounded` may be shown. */
   textNlVerification?: 'grounded';
   kind: FactKind;
+  interest?: FactInterest;
+  /** About the person the street or bridge is named after, so it explains the name as well as the register's line does. */
+  namesake?: true;
+  /** Its place among the stories of this place, 1 the best: compared with each other (`factOrder.ts`), where `interest` is a grade given alone. */
+  rank?: number;
+  /** A better story than the register's line about the name, so it is told before that line. */
+  beforeName?: true;
   /** Article heading the source passage came from; `''` for the lede. */
   section: string;
   /** Exact Wikipedia passage that supports the locally written fact. */
@@ -98,6 +119,8 @@ export interface Fact {
   sourceUrl: string;
   /** Licence of the source text, carried per statement and never merged away. */
   license: string;
+  /** The article version that was read, where it is known. */
+  sourceRevision?: number;
   /** ISO date the source article was retrieved. */
   retrievedAt: string;
   /** Language of the exact evidence. `text` is English; `textNl` quotes Dutch evidence. */
@@ -123,11 +146,16 @@ export interface FeatureFacts {
    * Shown ahead of a rotated trivia sentence so a people or history punchline
    * is not orphaned — e.g. who Nicolaas Beems was, then a second detail from
    * the article. Optional on older catalogs; the runtime falls back to the
-   * feature's published encyclopedia lede when this is absent.
+   * feature's published encyclopedia lede when this is absent. '' is an
+   * editor's answer: the heading already says it (a -gracht is a canal), so the
+   * card goes straight to the fact.
    */
   opening?: string;
   /** The Dutch article's first lede sentence, when there is a Dutch fact. */
   openingNl?: string;
+  /** Landmark ids that are this same building: hand-made models, whose cards
+   *  carry our own description and name no article to find the facts by. */
+  alsoFor?: string[];
   facts: Fact[];
 }
 

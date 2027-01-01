@@ -35,3 +35,12 @@ test('roomPieces: a bay over a shallow step is cut piece by piece; a deep step o
   assert.ok(ROOM_STEP_MAX_M < 0.452);
   assert.equal(roomPieces([{ t0: 0, t1: 3, backM: 0 }, { t0: 3.4, t1: 8, backM: 0 }], 1, 6), null, 'a gap in the run');
 });
+
+// Named regression: LOS, Reguliersbreestraat (NL.IMBAG.Pand.0363100012179632). The wall behind the first 1.8 m of its
+// window lies 0.51 m back, so no room was cut and the whole window showed a flat, blurry picture.
+test('roomPieces: a room of the shared kit may stand behind a wall that lies further back', async () => {
+  const { roomPieces, KIT_ROOM_STEP_MAX_M } = await import('../../threeBuildingMesh.js');
+  const los = [[0, 1.76, 0.509], [1.75, 1.97, 0.229], [1.94, 9.85, 0]].map(([t0, t1, backM]) => ({ t0, t1, backM }));
+  assert.equal(roomPieces(los, 0.52, 8.27), null);
+  assert.equal(roomPieces(los, 0.52, 8.27, KIT_ROOM_STEP_MAX_M)?.length, 3);
+});

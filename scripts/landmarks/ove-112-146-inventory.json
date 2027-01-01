@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-112-146",
+ "pand": "0363100012166362",
+ "brief": "scripts/landmarks/overtoom-10-builder.ts",
+ "signature": [
+  "street-gables",
+  "stepped-gable",
+  "yellow-bands",
+  "raised-doors",
+  "stone-door-case",
+  "iron-balconies"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 157,
+   "lengthM": 64.1,
+   "centre": [
+    4.8741249,
+    52.3626175
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-31_07-49-05_00026",
+   "capturedAt": "2025-07-31T07:49:29Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "round-topped gables with a white arch over two windows",
+     "approxSizeM": [
+      5.9,
+      3.8
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "stepped-gable",
+     "kind": "other",
+     "where": "stepped gable with blind arches",
+     "approxSizeM": [
+      6.6,
+      4.4
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "yellow-bands",
+     "kind": "other",
+     "where": "yellow brick bands across the front",
+     "approxSizeM": [
+      5.9,
+      0.14
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "raised-doors",
+     "kind": "other",
+     "where": "front doors up a stone stair",
+     "approxSizeM": [
+      1.2,
+      3.8
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "stone-door-case",
+     "kind": "other",
+     "where": "white stone relief on a blind strip of brick at no. 112",
+     "approxSizeM": [
+      1.5,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "simplified",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "iron-balconies",
+     "kind": "other",
+     "where": "black iron balconies on stone slabs with double doors",
+     "approxSizeM": [
+      2.0,
+      0.9
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "simplified",
+     "how": "pieces.ts balcony and balconyDoors; straight bars without the wrought scrolls"
+    },
+    {
+     "id": "hoist-dormers",
+     "kind": "other",
+     "where": "white hoist dormers with a pediment or a round top",
+     "approxSizeM": [
+      1.75,
+      2.6
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "recording_2025-07-31_07-49-05_00026",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

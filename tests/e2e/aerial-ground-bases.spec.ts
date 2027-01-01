@@ -33,6 +33,8 @@ async function flyAndLand(page: Page, qs: string): Promise<{ calls: Calls; stats
     };
     (window as any).__home = { zoom: cam.zoom, tilt: vm._cameraTilt ?? 0, rotation: cam.rotation };
   });
+  // The ground workers are done with the first cells here, so what they build next is for the view from the air.
+  await page.waitForFunction(() => (window as any).canalRecallGame.vectorMap._ownGround.surfaceRevision > 0, null, { timeout: 180_000 });
   // Up to the S4 pose and across the Zuidas for 12 s (the ground streams in under the moving view).
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame, l = g.osmLoader, ppm = (0, eval)('PIXELS_PER_METER'), cam = g.camera, vm = g.vectorMap;
@@ -40,7 +42,9 @@ async function flyAndLand(page: Page, qs: string): Promise<{ calls: Calls; stats
     const a = world([4.8926, 52.3731]), b = world([4.8775, 52.3385]);
     cam.pan(1, 0);
     const t0 = performance.now();
+    (window as any).__aerialRevision = null;
     const step = (now: number) => {
+      if (vm.labelAerial) (window as any).__aerialRevision ??= vm._ownGround.surfaceRevision;
       const f = Math.min(1, (now - t0) / 12_000);
       cam.detached = true; cam.anchorX = a.x + (b.x - a.x) * f; cam.anchorY = a.y + (b.y - a.y) * f;
       cam.zoom = 0.25; vm.setCameraTilt?.(15); vm._cameraTilt = 15; cam.rotation = 0;
@@ -51,6 +55,8 @@ async function flyAndLand(page: Page, qs: string): Promise<{ calls: Calls; stats
   await page.waitForTimeout(13_000);
   const aerial = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.labelAerial);
   expect(aerial, 'the S4 pose is aerial (rendererShared/aerialView.ts)').toBe(true);
+  // A slow machine takes longer than the pan to bring the first cell in: stay up until the ground has changed.
+  await page.waitForFunction(() => { const w = window as any; return w.canalRecallGame.vectorMap._ownGround.surfaceRevision > w.__aerialRevision; }, null, { timeout: 240_000 });
   // Back down to the rider at street level.
   await page.evaluate(() => {
     const g = (window as any).canalRecallGame, cam = g.camera, vm = g.vectorMap, home = (window as any).__home;
@@ -69,7 +75,7 @@ test.describe('aerial ground bases', () => {
 
   test('Zuidas from the air (4.8775, 52.3385): no re-base on aerial frames; a sliced catch-up on landing', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'one camera is enough');
-    test.setTimeout(300_000);
+    test.setTimeout(600_000);
     const run = await flyAndLand(page, '');
     const worst = Math.max(0, ...run.calls.sliced);
     console.log(`held ${JSON.stringify(run.stats)}; sync while aerial ${run.calls.aerialSync}, at street level ${run.calls.streetSync}; sliced calls ${run.calls.sliced.length}, worst ${worst.toFixed(1)} ms`);
@@ -84,10 +90,11 @@ test.describe('aerial ground bases', () => {
 
   test('A/B (?groundBasesAerial=0): the old path re-bases on aerial frames', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'one camera is enough');
-    test.setTimeout(300_000);
+    test.setTimeout(600_000);
     const run = await flyAndLand(page, '&groundBasesAerial=0');
     console.log(`flag off: sync while aerial ${run.calls.aerialSync}, sliced ${run.calls.sliced.length}`);
     expect(run.calls.aerialSync, 'the pin discriminates: the old path re-bases from the air').toBeGreaterThan(0);
-    expect(run.calls.sliced.length).toBe(0);
+    // The relief lifts houses in slices as its tiles arrive, with the flag on or off (`liftArrivedRelief`): counted here is the catch-up.
+    expect(run.stats.slices, 'no sliced catch-up').toBe(0);
   });
 });

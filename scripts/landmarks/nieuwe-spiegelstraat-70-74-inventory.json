@@ -1,0 +1,58 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-70-74",
+ "pand": "0363100012170890",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-70-74-brief.md",
+ "signature": [
+  "h72",
+  "h70"
+ ],
+ "walls": [
+  {
+   "tag": "w01-119",
+   "bearing": 119,
+   "lengthM": 4.2,
+   "centre": [
+    4.888264,
+    52.3630365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_02615",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h72",
+     "kind": "other",
+     "where": "72 and 74: twin pointed brick gables with white copings and stone blocks at the top, striped awnings over black shop fronts",
+     "approxSizeM": [
+      4.2,
+      9.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "gableFace, awning"
+    },
+    {
+     "id": "h70",
+     "kind": "other",
+     "where": "70: light orange brick with two iron balconies between narrow sashes under round arches, a white cornice",
+     "approxSizeM": [
+      4.3,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241211_0954_Track17",
+     "how": "balcony"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -5,6 +5,8 @@
 import { ACC, ACC2, backPanel, FIX, g, GLOW, SOFT, type Module } from '../common.js';
 import { dice, KitMesh, paint, type Lod, type Paint } from '../mesh.js';
 import { BLACK, board, CHROME, DARK, plant, WHITE } from '../pieces.js';
+import { POSTER } from '../shopArt.js';
+import { poster } from './posters.js';
 
 const CHINA = paint('#f7f4ec', { gloss: true }), CRYSTAL = paint('#d5e1e0', { gloss: true }), WINE = paint('#7d1f2f', { gloss: true }), LEAF = paint('#5f8f4a');
 const BRASS = paint('#c79a4a', { gloss: true }), FLAME = paint('#ffd48a', { glow: true }), MIRROR = paint('#c3cfcd', { gloss: true }), STEEL = paint('#b9bec0', { gloss: true });
@@ -95,8 +97,8 @@ const mod = (id: string, at: Module['at'], w: number, d: number, h: number, buil
 export const RESTAURANT: Module[] = [
   mod('bench-mirror', 'wall', 1.2, 0.55, 2.3, lod => { const m = new KitMesh(lod); wall(m); banquette(m, 1.2, ACC); framed(m, 0.12, 1.18, 0.8, 0.86, (x, z, w, h) => { sheet(m, x, z, w, h, MIRROR); if (lod < 2) sheet(m, x + 0.05, z + 0.08, 0.05, h - 0.16, WHITE, 0.0475); }); sconce(m, -0.45, 1.58); return m; }),
   mod('bench-prints', 'wall', 1.2, 0.55, 2.3, lod => {
-    const m = new KitMesh(lod); wall(m); banquette(m, 1.2, ACC);
-    for (const [x, z, w, h, c] of [[-0.36, 1.2, 0.4, 0.54, 1], [0.06, 1.28, 0.32, 0.38, 4], [0.4, 1.16, 0.26, 0.32, 2], [0.36, 1.58, 0.36, 0.44, 5], [-0.02, 1.76, 0.3, 0.26, 3]] as const) framed(m, x, z, w, h, (x0, z0, ww, hh) => {
+    const m = new KitMesh(lod); wall(m); banquette(m, 1.2, ACC); poster(m, -0.36, 1.2, 0.42, POSTER.sea, g(1)); poster(m, 0.36, 1.3, 0.4, POSTER.bloemen, g(2));
+    for (const [x, z, w, h, c] of [[0.02, 1.34, 0.24, 0.3, 4]] as const) framed(m, x, z, w, h, (x0, z0, ww, hh) => {
       sheet(m, x0, z0, ww, hh, CHINA); sheet(m, x0 + 0.03, z0 + 0.03, ww - 0.06, (hh - 0.06) * 0.45, g(c), 0.048); sheet(m, x0 + 0.03, z0 + 0.03 + (hh - 0.06) * 0.45, ww - 0.06, (hh - 0.06) * 0.55, g(c + 3), 0.048);
       if (lod === 0) m.ball(x0 + ww * 0.62, 0.048, z0 + hh * 0.62, 0.045, g(c + 1), { sy: 0.03 });
     });

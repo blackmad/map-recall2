@@ -1,0 +1,118 @@
+{
+ "schemaVersion": 1,
+ "id": "montessori-lyceum-hobbemakade",
+ "pand": "0363100012087825",
+ "brief": "scripts/landmarks/montessori-lyceum-hobbemakade-brief.md",
+ "signature": [
+  "ml-lantern",
+  "ml-bay"
+ ],
+ "walls": [
+  {
+   "tag": "w01-87",
+   "bearing": 87,
+   "lengthM": 38.4,
+   "centre": [
+    4.8862215,
+    52.3553285
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-30_09-27-21_00278",
+   "capturedAt": "2025-07-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "ml-lantern",
+     "kind": "tower",
+     "where": "slate turret with an open copper lantern over the hall",
+     "approxSizeM": [
+      4.4,
+      11.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001967_pano_0000_000598",
+     "how": "ring8"
+    },
+    {
+     "id": "ml-bay",
+     "kind": "window-shape",
+     "where": "two-storey bay window under the pediment on the canal",
+     "approxSizeM": [
+      4.8,
+      8.6
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001967_pano_0000_000598",
+     "how": "bay"
+    }
+   ]
+  },
+  {
+   "tag": "w02-268",
+   "bearing": 268,
+   "lengthM": 35.1,
+   "centre": [
+    4.885998,
+    52.3551085
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-268",
+   "bearing": 268,
+   "lengthM": 25.6,
+   "centre": [
+    4.8860235,
+    52.355382
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-87",
+   "bearing": 87,
+   "lengthM": 19.1,
+   "centre": [
+    4.8862455,
+    52.3550525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-178",
+   "bearing": 178,
+   "lengthM": 16.1,
+   "centre": [
+    4.886138,
+    52.354956
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

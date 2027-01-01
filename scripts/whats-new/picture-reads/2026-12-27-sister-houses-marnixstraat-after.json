@@ -1,0 +1,32 @@
+{
+  "pic": "2026-12-27-sister-houses-marnixstraat-after",
+  "sha": "d2d92d4e98cc9763",
+  "at": "52.381525,4.881099,138",
+  "photo": "2025, 0 m away",
+  "faults": [
+    {
+      "kind": "broken or missing",
+      "where": "red-porch-103 (36-66 % from the left)",
+      "what": "porch steps end in a recess with no door visible (photo does not show it)",
+      "answer": "not a fault: the door is there, on the back wall of the porch; from this angle the side wall hides it"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "red-porch-105 (66-81 % from the left)",
+      "what": "porch steps end in a recess with no door visible (photo does not show it)",
+      "answer": "not a fault: the door is there, on the back wall of the porch; from this angle the side wall hides it"
+    },
+    {
+      "kind": "off centre",
+      "where": "greybrown-house (81-94 % from the left)",
+      "what": "25 % of the front is wall left of the windows, 6 % right; the photo has them centred",
+      "answer": "known: not one of the sister houses, an older drawing this change leaves alone (next groups, scripts/twins)"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "greybrown-house (81-94 % from the left)",
+      "what": "doors are two very narrow, very tall black slits at pavement level",
+      "answer": "known: not one of the sister houses, an older drawing this change leaves alone (next groups, scripts/twins)"
+    }
+  ]
+}

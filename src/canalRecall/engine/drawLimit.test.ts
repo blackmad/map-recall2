@@ -1,7 +1,7 @@
 // Draw limit and pop fade (lane P2, #325). Run: node --import tsx --test src/canalRecall/engine/drawLimit.test.ts
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { clampToDrawLimit, drawLimitColour, drawLimitFlag, drawLimitFogFragment, drawLimitFogRange, drawLimitM, drawLimitWeights, highView, packFogFar, unpackFogFar, DRAW_LIMIT_STREET_M } from './drawLimit.js';
+import { clampToDrawLimit, drawLimitClearRange, drawLimitColour, drawLimitFlag, drawLimitFogFragment, drawLimitFogRange, drawLimitM, drawLimitWeights, highView, packFogFar, unpackFogFar, DRAW_LIMIT_STREET_M } from './drawLimit.js';
 import { LeavingFades, popFadeFlag } from './popFade.js';
 import { keepReachM, pastMinDwell, RESIDENCY_MIN_DWELL_MS } from '../landmarks/landmarkResidency.js';
 import { DEPTH_FADE_DETAIL_GLSL, depthFadeColour, depthFadeRange, DEPTH_FADE_DESATURATE, DEPTH_FADE_HAZE } from '../look/depthFade.js';
@@ -65,6 +65,18 @@ test('?hazeV2=0 restores legacy 180 m near, 2000 m limit, and 45 % ramp', () => 
     assert.equal(drawLimitWeights(899, r.near, r.far).opaque, 0);
     assert.ok(drawLimitWeights(1200, r.near, r.far).opaque > 0);
   });
+});
+
+test('the "Distance haze" switch off: clear air up to the horizon, which stays', () => {
+  const r = drawLimitClearRange(2800);
+  for (const dist of [450, 1000, 1400, 2000]) {
+    const w = drawLimitWeights(dist, r.near, r.far);
+    assert.equal(w.gentle + w.opaque, 0, `${dist} m is clear`);
+    const on = drawLimitFogRange(depthFadeRange(120), 2800, false);
+    if (dist >= 1000) assert.ok(drawLimitWeights(dist, on.near, on.far).gentle > 0, `${dist} m is hazy with the switch on`);
+  }
+  for (const dist of [2100, 2400, 2700]) assert.equal(drawLimitWeights(dist, r.near, r.far).gentle, 0, 'no ring where the ramp starts');
+  assert.equal(drawLimitWeights(2800, r.near, r.far).opaque, 1, 'nothing past the limit draws');
 });
 
 test('aerial: the depth fade range is kept, the limit packed on top', () => {

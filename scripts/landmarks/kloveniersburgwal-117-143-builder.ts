@@ -8,6 +8,7 @@ import {snapAcrossPands, splitSteppedWalls} from './multi-pand-shell-prepare';
 import {houseShells, isParty, scaleRows} from './canal-ensemble-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import source from './kloveniersburgwal-117-143-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Kloveniersburgwal 117-143 + Staalstraat corner block (9 panden anchored at Rijksmonument 3008 / BAG 0363100012171159).
@@ -47,7 +48,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols: number, rows: number, sill: Col | false = false): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, sill});
+const SASH = (cols: number, rows: number, sill: Col | false = false): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, ...slimSash(cols, rows), sill});
 const DOOR = (back: Col = C.dark, transom?: number): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, back, ...(transom ? {bars: [transom]} : {})});
 const SHOP = (cols = 3, frame: Col = C.frame): OpenOpts => ({depth: 0.26, edge: 0.08, bar: 0.06, frame, cols, bars: [2.3]});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

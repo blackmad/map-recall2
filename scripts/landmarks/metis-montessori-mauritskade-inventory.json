@@ -1,0 +1,238 @@
+{
+ "schemaVersion": 1,
+ "id": "metis-montessori-mauritskade",
+ "pand": "0363100012155611",
+ "brief": "scripts/landmarks/metis-montessori-mauritskade-brief.md",
+ "signature": [
+  "mm-corner",
+  "mm-gables"
+ ],
+ "walls": [
+  {
+   "tag": "w01-342",
+   "bearing": 342,
+   "lengthM": 33.2,
+   "centre": [
+    4.918411,
+    52.361878
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-30_11-08-39_00136",
+   "capturedAt": "2025-09-30",
+   "checked": true,
+   "items": [
+    {
+     "id": "mm-corner",
+     "kind": "tower",
+     "where": "bevelled entrance corner with a porch, a three-sided bay and a tall gable",
+     "approxSizeM": [
+      7.2,
+      23
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002330_pano_0000_000022",
+     "how": "corner"
+    },
+    {
+     "id": "mm-gables",
+     "kind": "window-shape",
+     "where": "four gabled pavilions with three arched windows a storey and a half-round window on top",
+     "approxSizeM": [
+      7.8,
+      23.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002330_pano_0000_000022",
+     "how": "pavilion"
+    }
+   ]
+  },
+  {
+   "tag": "w02-246",
+   "bearing": 246,
+   "lengthM": 26.1,
+   "centre": [
+    4.918261,
+    52.361543
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-156",
+   "bearing": 156,
+   "lengthM": 18.2,
+   "centre": [
+    4.9184605,
+    52.36147
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-72",
+   "bearing": 72,
+   "lengthM": 17.9,
+   "centre": [
+    4.918683,
+    52.3618495
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-66",
+   "bearing": 66,
+   "lengthM": 11.7,
+   "centre": [
+    4.918341,
+    52.361655
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-247",
+   "bearing": 247,
+   "lengthM": 11.4,
+   "centre": [
+    4.9181475,
+    52.361696
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-162",
+   "bearing": 162,
+   "lengthM": 9.3,
+   "centre": [
+    4.918425,
+    52.361782
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-295",
+   "bearing": 295,
+   "lengthM": 7.3,
+   "centre": [
+    4.918121,
+    52.361793
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-162",
+   "bearing": 162,
+   "lengthM": 7.1,
+   "centre": [
+    4.9186745,
+    52.361763
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-67",
+   "bearing": 67,
+   "lengthM": 5.8,
+   "centre": [
+    4.918487,
+    52.36159
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-162",
+   "bearing": 162,
+   "lengthM": 5.7,
+   "centre": [
+    4.9185735,
+    52.361766
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-338",
+   "bearing": 338,
+   "lengthM": 4.4,
+   "centre": [
+    4.9184055,
+    52.3616145
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-116",
+   "bearing": 116,
+   "lengthM": 4.1,
+   "centre": [
+    4.918368,
+    52.3617235
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

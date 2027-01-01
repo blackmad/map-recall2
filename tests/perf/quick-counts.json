@@ -1,0 +1,242 @@
+{
+ "views": {
+  "desktop westerkerk": {
+   "triangles": 3692919,
+   "draws": 349,
+   "programs": 100,
+   "linksInFrame": 35,
+   "gpuMB": 612.5,
+   "loadMB": 248.7
+  },
+  "phone westerkerk": {
+   "triangles": 1038436,
+   "draws": 302,
+   "programs": 61,
+   "linksInFrame": 19,
+   "gpuMB": 208.4,
+   "loadMB": 151.9
+  },
+  "desktop belt-36s": {
+   "triangles": 3717621,
+   "draws": 386,
+   "programs": 94,
+   "linksInFrame": 34,
+   "gpuMB": 788.8,
+   "loadMB": 261.7
+  },
+  "phone belt-36s": {
+   "triangles": 1225268,
+   "draws": 297,
+   "programs": 66,
+   "linksInFrame": 20,
+   "gpuMB": 213.6,
+   "loadMB": 159.9
+  }
+ },
+ "history": [
+  {
+   "date": "2026-12-25",
+   "why": "First record of the quick check, with the precompile fix in",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3126926,
+     "draws": 354,
+     "programs": 78,
+     "linksInFrame": 39,
+     "gpuMB": 614.2,
+     "loadMB": 233.5
+    },
+    "phone westerkerk": {
+     "triangles": 985386,
+     "draws": 291,
+     "programs": 57,
+     "linksInFrame": 28,
+     "gpuMB": 226.5,
+     "loadMB": 142.1
+    },
+    "desktop belt-36s": {
+     "triangles": 3317476,
+     "draws": 427,
+     "programs": 82,
+     "linksInFrame": 43,
+     "gpuMB": 735.4,
+     "loadMB": 252.3
+    },
+    "phone belt-36s": {
+     "triangles": 1201748,
+     "draws": 318,
+     "programs": 60,
+     "linksInFrame": 31,
+     "gpuMB": 227.7,
+     "loadMB": 165.1
+    }
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "why": "Group 14: free plants (756) +178,000 triangles and 3 shaders; water (762) and birds (767) 6 shaders; bridges and ground (741, 747, 758, 763) +23,000; landmarks (749, 753, 761) +9,000; gables (769) and boat windows (768) about +20,000",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3362094,
+     "draws": 375,
+     "programs": 89,
+     "linksInFrame": 47,
+     "gpuMB": 620.7,
+     "loadMB": 240.3
+    },
+    "phone westerkerk": {
+     "triangles": 1067955,
+     "draws": 302,
+     "programs": 60,
+     "linksInFrame": 31,
+     "gpuMB": 234.9,
+     "loadMB": 144.6
+    },
+    "desktop belt-36s": {
+     "triangles": 3606018,
+     "draws": 444,
+     "programs": 94,
+     "linksInFrame": 52,
+     "gpuMB": 777.8,
+     "loadMB": 259.1
+    },
+    "phone belt-36s": {
+     "triangles": 1309569,
+     "draws": 334,
+     "programs": 65,
+     "linksInFrame": 34,
+     "gpuMB": 245.8,
+     "loadMB": 168.6
+    }
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "why": "Group 18 (David's card, 26 Dec 15:54 UTC): PR 884's 1,381 trivia facts and name origins (+3.3 MB unpacked on phones), PR 879's teach-first highlights (+3 desktop shader programs), and main's drift since group 14",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3335650,
+     "draws": 338,
+     "programs": 90,
+     "linksInFrame": 48,
+     "gpuMB": 627.8,
+     "loadMB": 249.6
+    },
+    "phone westerkerk": {
+     "triangles": 1044916,
+     "draws": 287,
+     "programs": 61,
+     "linksInFrame": 31,
+     "gpuMB": 221.2,
+     "loadMB": 154.9
+    },
+    "desktop belt-36s": {
+     "triangles": 3793916,
+     "draws": 388,
+     "programs": 96,
+     "linksInFrame": 54,
+     "gpuMB": 815.8,
+     "loadMB": 273
+    },
+    "phone belt-36s": {
+     "triangles": 1287870,
+     "draws": 311,
+     "programs": 63,
+     "linksInFrame": 32,
+     "gpuMB": 229.2,
+     "loadMB": 177.9
+    }
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "why": "Group 19 (David's card, 26 Dec 19:10 UTC): PR 929 builds the highlight and route-line shaders at the start of the ride instead of mid-ride (+3-4 programs held, fewer built inside a frame); PR 916 loads the stories after the first view",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3440296,
+     "draws": 338,
+     "programs": 94,
+     "linksInFrame": 46,
+     "gpuMB": 642.8,
+     "loadMB": 246.2
+    },
+    "phone westerkerk": {
+     "triangles": 1064382,
+     "draws": 278,
+     "programs": 65,
+     "linksInFrame": 29,
+     "gpuMB": 221.3,
+     "loadMB": 149.2
+    },
+    "desktop belt-36s": {
+     "triangles": 3717621,
+     "draws": 386,
+     "programs": 97,
+     "linksInFrame": 49,
+     "gpuMB": 811.9,
+     "loadMB": 268.2
+    },
+    "phone belt-36s": {
+     "triangles": 1331806,
+     "draws": 313,
+     "programs": 67,
+     "linksInFrame": 30,
+     "gpuMB": 230.5,
+     "loadMB": 174
+    }
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "why": "Sister houses placed as building types (scripts/twins) now stand in the centre: four shader programs, the same four for every twin, built ahead of the frame",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3412632,
+     "draws": 337,
+     "programs": 98,
+     "linksInFrame": 46,
+     "gpuMB": 624.5,
+     "loadMB": 247.7
+    }
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "why": "The 338 hand-made canal houses near the Westerkerk (PR 776); David accepted the heavier view on a card, 29 December 2026",
+   "views": {
+    "desktop westerkerk": {
+     "triangles": 3692919,
+     "draws": 349,
+     "programs": 100,
+     "linksInFrame": 35,
+     "gpuMB": 612.5,
+     "loadMB": 248.7
+    },
+    "phone westerkerk": {
+     "triangles": 1038436,
+     "draws": 302,
+     "programs": 61,
+     "linksInFrame": 19,
+     "gpuMB": 208.4,
+     "loadMB": 151.9
+    },
+    "desktop belt-36s": {
+     "triangles": 3872145,
+     "draws": 386,
+     "programs": 94,
+     "linksInFrame": 34,
+     "gpuMB": 788.8,
+     "loadMB": 261.7
+    },
+    "phone belt-36s": {
+     "triangles": 1225268,
+     "draws": 297,
+     "programs": 66,
+     "linksInFrame": 20,
+     "gpuMB": 213.6,
+     "loadMB": 159.9
+    }
+   }
+  }
+ ]
+}

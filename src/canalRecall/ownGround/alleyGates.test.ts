@@ -37,3 +37,10 @@ test('the gate stands on the ground, reaches into both houses and keeps its pain
 test('Lauriergracht: the alley of note 0019fa3d has its gate', () => {
   assert.ok(readAlleyGates().some(g => g.k === 'gate' && Math.abs(g.line[0][0] - 4.88238) < 3e-5 && Math.abs(g.line[0][1] - 52.37196) < 2e-5));
 });
+test('gate colours are screen colours (sRGB): none is so dark that it draws black', () => {
+  for (const kind of ['gate', 'bars'] as const) for (const id of ['a', 'b', 'c', 'd']) {
+    const m = emptyMesh(true);
+    alleyGate(m, [0, 0], [2.4, 0], kind, id, () => 0);
+    for (let i = 0; i < m.colors!.length; i += 3) assert.ok(Math.max(m.colors![i], m.colors![i + 1], m.colors![i + 2]) >= 0.15, `${kind} ${id}`);
+  }
+});

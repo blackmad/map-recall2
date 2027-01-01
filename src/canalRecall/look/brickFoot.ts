@@ -65,6 +65,8 @@ export function measureFoot(parts: readonly FootPart[]): FootMeasure {
     const n = p.index ? p.index.length : p.y.length;
     for (let t = 0; t + 2 < n; t += 3) {
       const a = p.index ? p.index[t] : t, b = p.index ? p.index[t + 1] : t + 1, c = p.index ? p.index[t + 2] : t + 2;
+      // Most of a house is above both cuts.
+      if (p.y[a] > CUT_HIGH_M && p.y[b] > CUT_HIGH_M && p.y[c] > CUT_HIGH_M) continue;
       const lo = Math.min(p.y[a], p.y[b], p.y[c]), hi = Math.max(p.y[a], p.y[b], p.y[c]);
       if (lo > CUT_HIGH_M || hi < CUT_LOW_M) continue;
       if (p.kind === 'brick') brickHigh += cut(p, a, b, c, CUT_HIGH_M);

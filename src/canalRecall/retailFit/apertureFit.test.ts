@@ -204,3 +204,32 @@ test('a chain shop in a model\'s glass draws its own board in the top of each pa
   const plain = buildApertureGeometry([{ op: o, template: 'ah' }], 251);
   assert.equal(g.triangles, plain.triangles + 2, 'one band quad');
 });
+
+test('Hidden shops: a pand point tenant fills only the panes near its point, not a whole one-pand block', () => {
+  const table: ApertureShopTemplateTable = {
+    source: 'test',
+    templates: ['chemist'],
+    buildings: { 'NL.IMBAG.Pand.0363100012130580': [0, 2, 0] },
+  };
+  const ops: ShopAperture[] = [0, 4, 8, 12, 30, 60].map(x => baseOp('flat', { id: `p${x}`, base: [x, 0.4, 0], widthM: 2.4, pand: 0 }));
+  const items = matchLiveTenants(ops, ['NL.IMBAG.Pand.0363100012130580'], (x, z) => [x, z], table);
+  assert.deepEqual(items.map(i => i.op.id), ['p0', 'p4', 'p8']);
+});
+
+test('a shop name hangs before the glazing bars of the model, on a board (Mister B, note 5c36d8ac)', async () => {
+  const { barsInFront } = await import('./barsInFront.js');
+  const op = baseOp('flat');
+  // one upright bar, 6 cm wide, its face 9 cm before the glass, and the wall round the window, which is no bar
+  const bar = { positions: [-0.03, 0.4, 0.09, 0.03, 0.4, 0.09, 0.03, 3.2, 0.09, -0.03, 0.4, 0.09, 0.03, 3.2, 0.09, -0.03, 3.2, 0.09] };
+  const wall = { positions: [-3, 0, 0.2, -1.2, 0, 0.2, -1.2, 4, 0.2] };
+  assert.ok(Math.abs(barsInFront(op, [bar, wall]) - 0.09) < 1e-6);
+  assert.equal(barsInFront(op, [wall]), 0);
+  const names = buildApertureGeometry([{ op: { ...op, barOutM: 0.09 }, template: 'boutique', sign: { name: 'MISTER B', isPrimary: true } }], 251, undefined, 4);
+  const bare = buildApertureGeometry([{ op, template: 'boutique', sign: { name: 'MISTER B', isPrimary: true } }], 251, undefined, 4);
+  const front = (g: typeof names) => Math.max(...Array.from(g.positions).filter((_, i) => i % 3 === 2));
+  assert.ok(front(names) > 0.11 && front(names) < 0.13, `letters at ${front(names)}`);
+  assert.ok(front(bare) < 0.04);
+  const small = { ...op, crownM: 2.4, barOutM: 0.09 };
+  assert.equal(chooseApertureSign(small, { name: 'AMIGO', isPrimary: true }).kind, 'interior-hung');
+  assert.equal(chooseApertureSign({ ...small, barOutM: undefined }, { name: 'AMIGO', isPrimary: true }).kind, 'glass-letters');
+});

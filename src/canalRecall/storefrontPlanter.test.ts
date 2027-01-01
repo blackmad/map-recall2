@@ -1,3 +1,4 @@
+import './storefrontRelief.testenv.js';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { STOREFRONT_PLANTER_TRIS, storefrontPlanter } from './storefrontPlanter.js';

@@ -7,6 +7,7 @@ import {Bow, Front as Wall, outline, rect, round, roof, openShop, strokeLetters,
 import {clipSlab, houseShells, isParty, type HouseShell} from './canal-ensemble-kit';
 import {frontOnLine} from './herengracht-174-184-builder';
 import source from './raadhuisstraat-38-50-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /** An open retail bay from s0 to s1 (live retail, 2D sweep 2026-12-17): one void per shop opening; stone piers, sills and
  *  doors stay. */
@@ -55,7 +56,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 const line = (a: P2, b: P2): {a: P2; b: P2; n: P2} => { const L = Math.hypot(b[0] - a[0], b[1] - a[1]); return {a, b, n: [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]}; };
-const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows});
+const SASH = (cols = 2, rows = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows, ...slimSash(cols, rows)});
 const DOOR = (back: Col = C.dark): OpenOpts => ({depth: 0.26, edge: 0.07, bar: 0.05, frame: C.frame, back});
 const cells = (ss: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => ss.map(s => ({s, w, y, o})));
 const hole = (t: number, w: number, y0: number, y1: number, rise = 0): Hole => ({t, w, y0, y1, rise});

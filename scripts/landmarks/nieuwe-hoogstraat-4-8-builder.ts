@@ -42,7 +42,7 @@ export function buildNieuweHoogstraat48(_w: number, _d: number, b: BuildingTools
   // ---- 6
   const H6 = q.house(rings[1], X[1], X[2]), b6 = [0.98, 2.67, 4.34], y6 = [pair(4.36, 6.52), pair(7.62, 9.5), pair(10.58, 11.94)];
   const f6 = front('n23', H6.L, [[4.06, C.wood], [99, C.b6]], [...cells(b6, 1.08, y6, SASH(1, 2)), shopBay(0.54, 3.0, [0.12, 2.12], [3.3, 3.62], 0.12), at(3.54, 0.8, [0.1, 3.0], DOORD(2.2)), at(4.54, 0.8, [0.1, 3.0], DOORD(2.2))], (t, F) => {
-    lightRow(t, F, 0.5, 3.04, 2.22, 3.04, 4, {frame: C.wood, light: C.dark}, 0.02); for (const s of [0.18, 3.1, 4.04, F.len - 0.18]) slab(t, F.f, s, 0.03, 0.16, 3.05, 0.1, C.wood, 0);
+    lightRow(t, F, 0.5, 3.04, 2.22, 3.04, 4, {frame: C.wood, light: 'glass'}, 0.02); for (const s of [0.18, 3.1, 4.04, F.len - 0.18]) slab(t, F.f, s, 0.03, 0.16, 3.05, 0.1, C.wood, 0);
     longBand(t, F, 0, F.len, 3.14, 3.24, 0.12, C.wood); longBand(t, F, 0, F.len, 3.84, 4.02, 0.26, C.white); for (const s of [0.18, F.len - 0.18]) { slab(t, F.f, s, 3.2, 0.3, 0.72, 0.24, C.wood, 0); urn(t, F, s, 4.02, 0.4, 0.13, C.wood, 0.12); }
     for (const s of b6) for (const y of y6) { surround(t, F, s, 1.08, y, C.white); fan(t, F, s, y[1] + 0.12, 1.24, C.b6, 0.24); } slab(t, F.f, 0.1, 4.1, 0.09, 8.4, 0.09, C.iron, 0);
     // the cornice in two halves on carved brackets, the hoist dormer between them
@@ -54,7 +54,7 @@ export function buildNieuweHoogstraat48(_w: number, _d: number, b: BuildingTools
   // ---- 4
   const H4 = q.house(rings[0], X[2], X[3]), e4 = H4.L.L - 0.03, a4 = 2.2, b4 = [1.27, 3.08], y4 = [pair(3.52, 5.12), pair(6.5, 8.12)];
   const f4 = front('n23', H4.L, [[2.86, C.oak], [99, C.b4]], [...cells(b4, 1.08, y4, SASH(3, 4)), at(2.18, 1.02, [9.78, 11.06], SASH(2, 3)), shopBay(0.3, 2.82, [0.12, 2.0], [2.5, 2.76], 0.1), at(3.5, 0.9, [0.1, 2.4], DOORD(2.0))], (t, F) => {
-    lightRow(t, F, 0.28, 3.96, 2.06, 2.42, 7, {frame: C.oak, light: C.dark}, 0.03); for (const s of [0.13, 2.94, F.len - 0.14]) slab(t, F.f, s, 0.03, 0.2, 2.0, 0.09, C.oak, 0); longBand(t, F, 0, F.len, 2.86, 3.0, 0.24, C.oak);
+    lightRow(t, F, 0.28, 3.96, 2.06, 2.42, 7, {frame: C.oak, light: 'glass'}, 0.03); for (const s of [0.13, 2.94, F.len - 0.14]) slab(t, F.f, s, 0.03, 0.2, 2.0, 0.09, C.oak, 0); longBand(t, F, 0, F.len, 2.86, 3.0, 0.24, C.oak);
     for (const [s, w, y] of [...b4.flatMap(s => y4.map(y => [s, 1.08, y] as [number, number, [number, number]])), [2.18, 1.02, [9.78, 11.06]] as [number, number, [number, number]]]) { surround(t, F, s, w, y, C.white); fan(t, F, s, y[1] + 0.12, w + 0.14, C.b4, 0.2); }
     const g: V2[] = [[0.03, 11.2], [e4, 11.2], [e4, 11.46], [e4 - 0.32, 11.5], [a4 + 0.36, 14.0], [a4 + 0.36, 14.5], [a4 - 0.36, 14.5], [a4 - 0.36, 14.0], [0.35, 11.5], [0.03, 11.46]];
     gableFace(t, F.f, g, 0.35, C.b4, 0.05, []); slab(t, F.f, a4, 14.5, 0.84, 0.1, 0.5, C.hard, -0.38); for (const s of [0.2, e4 - 0.17]) slab(t, F.f, s, 11.48, 0.38, 0.1, 0.5, C.hard, -0.38); slab(t, F.f, a4, 11.9, 0.36, 0.24, 0.1, C.iron, 0.05); drawHoistBeam(t, F, a4, 12.1, {c: C.iron, reach: 1.4, out: 0.06});

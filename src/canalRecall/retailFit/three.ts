@@ -14,6 +14,7 @@ import { shopRoomBase } from '../retailPages.js';
 import { liveShopOf, pandKey, type LiveShop, type ShopTemplateTable } from '../kitRetail/kitRetail.js';
 import { RETAIL_CHAINS } from '../retailChains.js';
 import { TEMPLATE_LOOKS, type RetailTemplate } from '../retailTemplates.js';
+import { retailPilotOn } from './curatedTenants.js';
 
 type UnitSpanRow = readonly [number, number, number, number, number, string?];
 export type ApertureShopTemplateTable = ShopTemplateTable & {
@@ -60,6 +61,8 @@ type TenantMatch = {
   mid: [number, number];
   pandIdx: number;
   seg?: [[number, number], [number, number]];
+  /** Curated tenants: openings averaged into `mid` so far. */
+  n?: number;
 };
 
 export const APERTURE_FIT_LIMITS = {
@@ -94,7 +97,31 @@ export function selectAutoRetailApertures(
 ): ShopAperture[] {
   if (spec.chunkPands || spec.id.startsWith('chunk-face-')) return [];
   const scoped = spec.retailApertures ? ops : ops.filter(op => op.isShopGlass === true);
-  return scoped.filter(isShopApertureEligible);
+  // A pilot (allow entry without `approved`) stays the model's glass unless the page asks for pilots.
+  const shown = scoped.some(op => op.pilot) && !retailPilotOn() ? scoped.filter(op => !op.pilot) : scoped;
+  return shown.filter(isShopApertureEligible);
+}
+
+/**
+ * A pand point tenant (one shop on the pand, no unit spans) fills only the panes near it: those within
+ * POINT_TENANT_REACH_M of the pane closest to its point. A block that is one pand (Heinekenplein, Plein '40-'45)
+ * would otherwise letter one chemist into all 24 windows of a 70 m front (hidden shops plan, 2026-12-25).
+ */
+export const POINT_TENANT_REACH_M = 9;
+
+function pruneToPointReach(assignments: Array<{ op: ShopAperture; tenant: TenantMatch }>): void {
+  const nearest = new Map<TenantMatch, ShopAperture>();
+  for (const a of assignments) {
+    if (a.tenant.seg) continue;
+    const prev = nearest.get(a.tenant);
+    const d = (o: ShopAperture) => Math.hypot(a.tenant.mid[0] - o.base[0], a.tenant.mid[1] - o.base[2]);
+    if (!prev || d(a.op) < d(prev)) nearest.set(a.tenant, a.op);
+  }
+  for (let i = assignments.length - 1; i >= 0; i--) {
+    const { op, tenant } = assignments[i];
+    const c = nearest.get(tenant);
+    if (c && Math.hypot(op.base[0] - c.base[0], op.base[2] - c.base[2]) > POINT_TENANT_REACH_M) assignments.splice(i, 1);
+  }
 }
 
 /** Match each custom-geometry opening to its live tenant on `suppressOsmIds` (unit spans first, then pand points). */
@@ -105,13 +132,21 @@ export function matchLiveTenants(
   table: ApertureShopTemplateTable | null = liveShopTable,
 ): ApertureItem[] {
   const eligibleOps = ops.filter(isShopApertureEligible);
-  if (!table || !suppressOsmIds?.length || !eligibleOps.length) return [];
+  // Hand-named tenants (curatedTenants.ts) need no live table: one tenant per name, its middle at its openings' middle.
+  const curated = new Map<string, TenantMatch>();
+  for (const op of eligibleOps) {
+    if (!op.tenant) continue;
+    const key = `curated:${op.tenant.name}`, c = curated.get(key);
+    if (c) { c.n = (c.n ?? 1) + 1; c.mid = [c.mid[0] + (op.base[0] - c.mid[0]) / c.n, c.mid[1] + (op.base[2] - c.mid[1]) / c.n]; }
+    else curated.set(key, { key, template: op.tenant.template, word: op.tenant.name, mid: [op.base[0], op.base[2]], pandIdx: op.pand ?? -1, n: 1 });
+  }
+  if (!curated.size && (!table || !suppressOsmIds?.length || !eligibleOps.length)) return [];
 
   const byPandIdx = new Map<number, TenantMatch>();
   const unitTenants: TenantMatch[] = [];
   const pointTenants: TenantMatch[] = [];
 
-  for (let i = 0; i < suppressOsmIds.length; i++) {
+  for (let i = 0; table && suppressOsmIds && i < suppressOsmIds.length; i++) {
     const key = pandKey(suppressOsmIds[i]);
     const unitRows = table.units?.[key];
     if (unitRows && unitRows.length > 0) {
@@ -151,13 +186,13 @@ export function matchLiveTenants(
     byPandIdx.set(i, t);
     pointTenants.push(t);
   }
-  if (!unitTenants.length && !pointTenants.length) return [];
+  if (!unitTenants.length && !pointTenants.length && !curated.size) return [];
 
   // Assign each opening to its matching unit span (within 6.5 m, same pand when known) or its own pand's shop.
   const assignments: Array<{ op: ShopAperture; tenant: TenantMatch }> = [];
   for (const op of eligibleOps) {
-    let hit: TenantMatch | undefined;
-    if (unitTenants.length) {
+    let hit: TenantMatch | undefined = op.tenant ? curated.get(`curated:${op.tenant.name}`) : undefined;
+    if (!hit && unitTenants.length) {
       let bestD = 6.5;
       for (const u of unitTenants) {
         if (op.pand !== undefined && op.pand !== u.pandIdx) continue;
@@ -170,6 +205,8 @@ export function matchLiveTenants(
     if (!hit && op.pand !== undefined) hit = byPandIdx.get(op.pand);
     if (hit) assignments.push({ op, tenant: hit });
   }
+  if (!assignments.length) return [];
+  pruneToPointReach(assignments);
   if (!assignments.length) return [];
 
   // Pick one primary bay per tenant (closest to the tenant midpoint among its street-facing bays, preferring wider bays).

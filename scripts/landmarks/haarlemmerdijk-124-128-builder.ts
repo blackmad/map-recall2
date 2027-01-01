@@ -37,8 +37,8 @@ export function buildHaarlemmerdijk124128(_w: number, _d: number, b: BuildingToo
     // the white shop front: pilasters on blue-grey feet, the pointed tracery over the window
     longBand(t, F, 0.02, F.len - 0.02, 3.98, 4.1, 0.24, C.white); longBand(t, F, 0, F.len, 4.44, 4.56, 0.3, C.iron); for (const s of [0.17, F.len - 0.17]) { slab(t, F.f, s, 0.02, 0.32, 0.92, 0.2, C.foot, 0); slab(t, F.f, s, 0.94, 0.26, 3.04, 0.14, C.white, 0); slab(t, F.f, s, 4.1, 0.24, 1.0, 0.2, C.hard, 0); }
     slab(t, F.f, 1.21, 0.04, 1.7, 0.36, 0.2, C.white, 0); slab(t, F.f, 1.21, 0.4, 1.66, 0.22, 0.08, C.foot, 0); slab(t, F.f, 1.21, 0.64, 1.74, 0.08, 0.16, C.white, 0); slab(t, F.f, 2.22, 0.03, 0.16, 3.95, 0.12, C.white, 0); slab(t, F.f, 1.21, 2.46, 1.72, 0.1, 0.14, C.white, 0);
-    lightRow(t, F, 0.42, 2.1, 2.56, 3.44, 6, {frame: C.white, light: C.dark}); lightRow(t, F, 0.42, 2.1, 3.48, 3.94, 2, {frame: C.white, light: C.dark}); for (const sg of [-1, 1]) archBand(t, F, 1.26 + sg * 0.42, 2.9, 0.84, 0.46, C.white, 0.07, 0.07, 0.1);
-    for (const y of [2.5, 3.66]) slab(t, F.f, 2.95, y, 1.24, 0.1, 0.12, C.white, 0); lightRow(t, F, 2.4, 3.5, 3.76, 3.96, 1, {frame: C.white, light: C.dark});
+    lightRow(t, F, 0.42, 2.1, 2.56, 3.44, 6, {frame: C.white, light: 'glass'}); lightRow(t, F, 0.42, 2.1, 3.48, 3.94, 2, {frame: C.white, light: 'glass'}); for (const sg of [-1, 1]) archBand(t, F, 1.26 + sg * 0.42, 2.9, 0.84, 0.46, C.white, 0.07, 0.07, 0.1);
+    for (const y of [2.5, 3.66]) slab(t, F.f, 2.95, y, 1.24, 0.1, 0.12, C.white, 0); lightRow(t, F, 2.4, 3.5, 3.76, 3.96, 1, {frame: C.white, light: 'glass'});
     // stone heads with ears, sills, balconies
     for (const [y0, y1] of low128) { longBand(t, F, 0.12, F.len - 0.14, y1 + 0.1, y1 + 0.26, 0.06, C.hard); for (const [s, w] of [[0.45, 0.56], [2.22, 0.56], [3.24, 0.9]]) slab(t, F.f, s, y0 - 0.1, w, 0.1, 0.13, C.hard, 0); }
     for (const y of [4.72, 7.72, 10.72]) balcony(t, F, 1.3, 1.24, y);

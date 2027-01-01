@@ -1,0 +1,41 @@
+{
+ "id": "nieuwe-spiegelstraat-37-45",
+ "name": "Nieuwe Spiegelstraat 37-45",
+ "heightMetres": 15.7,
+ "galleryView": {
+  "yawDeg": 300,
+  "pitchDeg": 10
+ },
+ "bagYear": 1727,
+ "surveyedSource": "BAG pand 0363100012176072 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012176072 Nieuwe Spiegelstraat 37; 0363100012176071 Nieuwe Spiegelstraat 39; 0363100012176075 Nieuwe Spiegelstraat 41 / Kerkstraat; 0363100012167616 Nieuwe Spiegelstraat 43-45 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "bronze": "#6e5348",
+  "ochre": "#cdc9c1",
+  "greyBrick": "#433c3b",
+  "blue": "#525863",
+  "red": "#7a1f2b",
+  "gold": "#a9672f",
+  "pink": "#96202c",
+  "copper": "#7f4b3c",
+  "green": "#26292b"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 37-45",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  29
+ ]
+}

@@ -43,10 +43,12 @@ export function buildVijzelgracht5163(_w: number, _d: number, b: BuildingTools) 
 
   // ---- 59
   const w59 = [at(2.0, 2.34, [6.72, 8.18], SASH(3, 1)), at(2.0, 2.34, [9.44, 10.94], SASH(3, 1)), at(2.0, 1.52, [4.0, 5.5], SASH(2, 1))];
-  const f59 = front('s300b', L(1), [[3.5, C.white], [99, C.h59]], [...w59, shopBay(0.55, 1.5, [0.5, 2.32], [2.94, 3.2]), at(2.02, 0.76, [0.12, 2.3], SASH(1, 1)), shopBay(2.55, 3.5, [0.5, 2.32])], (t, F) => {
+  // the awning hangs high (its valance ends near 2.6 m), the name is on the glass under it
+  const f59 = front('s300b', L(1), [[3.5, C.white], [99, C.h59]], [...w59, shopBay(0.55, 1.5, [0.5, 2.32]), at(2.02, 0.76, [0.12, 2.3], SASH(1, 1)), shopBay(2.55, 3.5, [0.5, 2.32])], (t, F) => {
     const s = S(t, F); for (const w of w59) { s(w.s, w.y[0] - 0.1, w.w + 0.24, 0.1, 0.12, C.iron); s(w.s, w.y[1], w.w + 0.12, 0.07, 0.07, C.white); const n = w.w > 2 ? 3 : 2; for (let k = 0; k < n; k++) if (n === 2 || k === 1) s(w.s + (k - (n - 1) / 2) * w.w / n, w.y[1] - 0.3, w.w / n - 0.18, 0.24, 0.05, C.block, -0.12); }
     for (const [q, w] of [[0.26, 0.46], [F.len - 0.42, 0.46]] as V2[]) for (let k = 0; k < 14; k++) s(q, 3.96 + k * 0.62, w, 0.3, 0.035, C.block); longBand(t, F, 0.4, F.len - 0.4, 11.72, 11.84, 0.12, C.block); for (const q of [0.62, 2.04, 3.46]) s(q, 11.9, 0.3, 0.36, 0.05, C.dark); longBand(t, F, 0, F.len, 12.42, 12.62, 0.16, C.h61); drawHoistBeam(t, F, 2.0, 12.72, {c: C.block, reach: 1.4, out: 0.06});
-    stripedAwningOn(t, F.f, {head: [[0.3, 0.12], [3.95, 0.12]], yHead: 3.26, drop: 1.0, proj: 1.5, stripe: 0.24, valance: 0.24, scallop: 0.12, cheeks: true, colours: [C.stripe, C.white]}); for (const q of [0.3, F.len - 0.46]) { s(q, 0.5, 0.34, 1.6, 0.06, C.stripe); for (let k = 0; k < 4; k++) lump(t, F, q, 0.75 + k * 0.38, 0.12, 0.09, 0.05, C.white, 0.06); } for (const q of [1.58, 2.48]) s(q, 0.04, 0.1, 2.4, 0.08, C.white); longBand(t, F, 0, F.len, 3.4, 3.54, 0.18, C.white);
+    s(2.12, 3.2, 3.68, 0.14, 0.15, C.white);
+    stripedAwningOn(t, F.f, {head: [[0.3, 0.12], [3.95, 0.12]], yHead: 3.26, drop: 0.5, proj: 1.5, stripe: 0.24, valance: 0.24, scallop: 0.12, cheeks: true, colours: [C.stripe, C.white]}); for (const q of [0.3, F.len - 0.46]) { s(q, 0.5, 0.34, 1.6, 0.06, C.stripe); for (let k = 0; k < 4; k++) lump(t, F, q, 0.75 + k * 0.38, 0.12, 0.09, 0.05, C.white, 0.06); } for (const q of [1.58, 2.48]) s(q, 0.04, 0.1, 2.4, 0.08, C.white); longBand(t, F, 0, F.len, 3.4, 3.54, 0.18, C.white);
   });
 
   // ---- 61

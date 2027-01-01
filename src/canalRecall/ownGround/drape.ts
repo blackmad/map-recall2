@@ -94,20 +94,38 @@ export function densifyOnRelief(pts: readonly Vec2[], height: HeightFn, tol: num
 
 /** A line this steep that rises this far between two of its points follows a jump in the ground, not a slope. */
 export const JUMP_GRADE = 0.6, JUMP_M = 1;
+/** The stretch between two points, read every half metre, that rises over JUMP_M at more than JUMP_GRADE: its two ends, or null. */
+function stepBetween(a: Vec2, za: number, b: Vec2, height: HeightFn): [Vec2, Vec2] | null {
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(len / 0.5), at = (k: number): Vec2 => (k === n ? b : [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]);
+  const z = Array.from({ length: n + 1 }, (_, k) => (k ? height(...at(k)) : za)), way = (k: number) => (Math.abs(z[k] - z[k - 1]) > JUMP_GRADE * len / n ? Math.sign(z[k] - z[k - 1]) : 0);
+  for (let k = 1, from = 1; k <= n; k++) {
+    if (!way(k) || way(k) !== way(from)) from = k;
+    if ((k === n || way(k + 1) !== way(from)) && Math.abs(z[k] - z[from - 1]) > JUMP_M) return [at(from - 1), at(k)];
+  }
+  return null;
+}
 /**
  * The pieces of a draped line without the segments that jump between two levels: a street that clips the corner of a
  * bridge's lift had one kerb point 4 m up, drawn as a spike (the canal bridge at the Provincialeweg, 52.33191, 4.97540).
  */
 export function withoutJumps(line: Vec2[], height: HeightFn): Vec2[][] {
   const out: Vec2[][] = [];
-  let from = 0, za = line.length ? height(line[0][0], line[0][1]) : 0;
+  let piece: Vec2[] = line.slice(0, 1), cut = false, za = line.length ? height(line[0][0], line[0][1]) : 0;
+  const end = () => { cut = true; if (piece.length > 1) out.push(piece); };
   for (let i = 1; i < line.length; i++) {
-    const zb = height(line[i][0], line[i][1]), rise = Math.abs(zb - za);
-    if (rise > JUMP_M && rise > JUMP_GRADE * Math.hypot(line[i][0] - line[i - 1][0], line[i][1] - line[i - 1][1])) { if (i - from > 1) out.push(line.slice(from, i)); from = i; }
+    const a = line[i - 1], b = line[i], zb = height(b[0], b[1]), rise = Math.abs(zb - za);
+    if (rise > JUMP_M) {
+      if (rise > JUMP_GRADE * Math.hypot(b[0] - a[0], b[1] - a[1])) { end(); piece = []; } else {
+        // The points lie far apart, so the line between them looks like a ramp: up to the step, and on from it.
+        const step = stepBetween(a, za, b, height);
+        if (step) { if (step[0][0] !== a[0] || step[0][1] !== a[1]) piece.push(step[0]); end(); piece = step[1][0] !== b[0] || step[1][1] !== b[1] ? [step[1]] : []; }
+      }
+    }
+    piece.push(b);
     za = zb;
   }
-  if (from === 0) return [line];
-  if (line.length - from > 1) out.push(line.slice(from));
+  if (!cut) return [line];
+  if (piece.length > 1) out.push(piece);
   return out;
 }
 
@@ -135,6 +153,8 @@ export function vertexNormals(pts: readonly Vec2[], miterLimit = 2.5): [number, 
 }
 
 export interface RibbonOptions {
+  /** edgeWall: the colour of the wall's foot (`colour` at its top). */
+  footColour?: [number, number, number];
   /** Max segment length along the ribbon before draping, metres. */
   step?: number;
   /** Extra vertices across (for wide bands on cambered/sloped ground). */
@@ -184,7 +204,7 @@ export function edgeWall(m: MeshArrays, pts: readonly Vec2[], offset: number, he
   for (let i = 0; i < dense.length; i++) {
     const [nx, ny, k] = normals[i];
     const x = dense[i][0] + nx * offset * k, y = dense[i][1] + ny * offset * k, h = height(x, y);
-    const t = vertex(m, x, y, h + top, opts.colour), b = vertex(m, x, y, h + bottom, opts.colour);
+    const t = vertex(m, x, y, h + top, opts.colour), b = vertex(m, x, y, h + bottom, opts.footColour ?? opts.colour);
     if (prev) {
       if (facing === 1) m.indices.push(prev[0], b, prev[1], prev[0], t, b);
       else m.indices.push(prev[0], prev[1], b, prev[0], b, t);
@@ -436,4 +456,18 @@ export function floatBoundGrid(height: HeightFn, step: number, tol: number): Flo
     return m;
   };
   return { height: h, mesh, splits: () => nSplit };
+}
+
+/** The triangles of `m` in a box that `touches` cut to pieces of at most 0.9 m and laid on `height`, the others as they are. */
+export function refineMesh(m: MeshArrays, touches: (x0: number, y0: number, x1: number, y1: number) => boolean, height: HeightFn): MeshArrays {
+  const p = m.positions, indices: number[] = [], out: MeshArrays = { positions: [...p], uvs: [...m.uvs], indices };
+  for (let t = 0; t < m.indices.length; t += 3) {
+    const [a, b, c] = [m.indices[t] * 3, m.indices[t + 1] * 3, m.indices[t + 2] * 3];
+    const ax = p[a], ay = p[a + 1], bx = p[b], by = p[b + 1], cx = p[c], cy = p[c + 1];
+    if (!touches(Math.min(ax, bx, cx), Math.min(ay, by, cy), Math.max(ax, bx, cx), Math.max(ay, by, cy))) { indices.push(m.indices[t], m.indices[t + 1], m.indices[t + 2]); continue; }
+    const n = 2 ** Math.ceil(Math.log2(Math.max(Math.hypot(bx - ax, by - ay), Math.hypot(cx - bx, cy - by), Math.hypot(ax - cx, ay - cy)) / 0.9)), ids: number[][] = [];
+    for (let i = 0; i <= n; i++) { ids.push([]); for (let j = 0; j <= n - i; j++) { const x = ax + ((bx - ax) * i + (cx - ax) * j) / n, y = ay + ((by - ay) * i + (cy - ay) * j) / n; ids[i].push(vertex(out, x, y, height(x, y))); } }
+    for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) { indices.push(ids[i][j], ids[i + 1][j], ids[i][j + 1]); if (j < n - i - 1) indices.push(ids[i + 1][j], ids[i + 1][j + 1], ids[i][j + 1]); }
+  }
+  return out;
 }

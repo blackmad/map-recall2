@@ -1,0 +1,146 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-247-263",
+ "pand": "0363100012172182",
+ "brief": "scripts/landmarks/keizersgracht-247-263-brief.md",
+ "signature": [
+  "neck-247",
+  "motto-251",
+  "crown-263"
+ ],
+ "walls": [
+  {
+   "tag": "w01-183",
+   "bearing": 183,
+   "lengthM": 31.4,
+   "centre": [
+    4.885402,
+    52.3716045
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-273",
+   "bearing": 273,
+   "lengthM": 22.9,
+   "centre": [
+    4.885196,
+    52.3718435
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_00943",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "neck-247",
+     "kind": "crest",
+     "where": "247: neck gable between carved wings, a vase on its crown",
+     "approxSizeM": [
+      5.1,
+      4.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000198",
+     "how": "scrollNeckGable, urn"
+    },
+    {
+     "id": "motto-251",
+     "kind": "sign",
+     "where": "251: SI DEUS PRO NOBIS QUIS CONTRA NOS on the frieze",
+     "approxSizeM": [
+      4.6,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000197",
+     "how": "letters"
+    },
+    {
+     "id": "crown-263",
+     "kind": "crest",
+     "where": "263: scrolled crown with a round-headed loft light",
+     "approxSizeM": [
+      4.2,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000193",
+     "how": "poly"
+    }
+   ]
+  },
+  {
+   "tag": "w03-93",
+   "bearing": 93,
+   "lengthM": 12.3,
+   "centre": [
+    4.8855621,
+    52.3718778
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w04-274",
+   "bearing": 274,
+   "lengthM": 8.8,
+   "centre": [
+    4.8851805,
+    52.3716775
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w05-94",
+   "bearing": 94,
+   "lengthM": 5.7,
+   "centre": [
+    4.8856015,
+    52.3717516
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w06-94",
+   "bearing": 94,
+   "lengthM": 4.5,
+   "centre": [
+    4.885601,
+    52.371639
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

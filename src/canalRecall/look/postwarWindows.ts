@@ -57,7 +57,7 @@ export const POSTWAR_PRESETS: Readonly<Record<number, Preset>> = {
 /** Share of blocks on the wide-and-narrow window; the rest take equal lights (37 and 33 of the 106 read fronts). */
 export const WIDE_NARROW_SHARE = 37 / 70;
 
-export type PostwarGrid = { /** Window axis pitch (m). */ pitchM: number; /** The block's seed, for the rest of its front (postwarKit/fronts.ts). */ seed: string; /** A house from before the war, rebuilt inside in 1985-2004: nothing of a new front is drawn on it. */ old?: true; /** The cell is the wide light beside a narrow casement (preset 4). */ casement?: true };
+export type PostwarGrid = { /** Window axis pitch (m). */ pitchM: number; /** The block's seed, for the rest of its front (postwarKit/fronts.ts). */ seed: string; /** A house from before the war, rebuilt inside in 1985-2004: nothing of a new front is drawn on it. */ old?: true; /** The cell is the wide light beside a narrow casement (preset 4). */ casement?: true; /** The roof's measured ridge (degrees ccw from east), where it is a plain saddle. */ ridgeDeg?: number };
 /** Pitches a block draws from (m): the middle half of the measured spacings. */
 const PITCHES = [2.6, 2.85, 3.05] as const;
 /** 1985-2004, off 45 straightened fronts: windows 1.65 m wide and 1.3 m high in low rows, 1.8 by 1.5 m in flats. */

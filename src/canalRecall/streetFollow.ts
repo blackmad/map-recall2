@@ -18,7 +18,7 @@
 // player applies it with `turnToward`, so the heading — and the camera that
 // follows it — only ever changes smoothly.
 
-import { normalizeAngle, TURN_AROUND_MAX_SPEED, type DpadLayout, type TouchPoint } from './touchControls.ts';
+import { normalizeAngle, TURN_AROUND_MAX_SPEED } from './touchControls.ts';
 
 export type FollowContact = Readonly<{
   /** Undirected tangent of the span. */
@@ -226,8 +226,9 @@ export function streetChoices(contacts: readonly FollowContact[], heading: numbe
     const known = contact.length != null && contact.along != null;
     const ahead = known ? contact.length! - contact.along! : Infinity;
     const behind = known ? contact.along! : Infinity;
-    for (const [direction, room] of [[contact.angle, ahead], [contact.angle + Math.PI, behind]] as const) {
-      if (room < SPAN_END_LEAD) continue;
+    for (let way = 0; way < 2; way++) {
+      const direction = way ? contact.angle + Math.PI : contact.angle;
+      if ((way ? behind : ahead) < SPAN_END_LEAD) continue;
       const turn = normalizeAngle(direction - heading);
       if (Math.abs(turn) > MAX_TURN) continue;
       choices.push({ heading: normalizeAngle(direction), turn, dist: contact.dist, width: contact.width, segIdx: contact.segIdx, name: contact.name, x: contact.x, y: contact.y });
@@ -491,40 +492,9 @@ export function stepStreetFollow(
   return { state, command };
 }
 
-// ---------------------------------------------------------------------------
-// The touch pad for street following. It reuses the stick's zone (the HUD
-// budgets around that rectangle): the upper two thirds split into a left and a
-// right turn button, the bottom third is back — tap to turn round, hold to
-// stop. Several thumbs may be down at once; a thumb that slides across the
-// split changes button, and one that leaves the zone keeps its last button
-// until it lifts, so a turn is not dropped by a wandering thumb.
-// ---------------------------------------------------------------------------
-
-export type StreetPadButton = 'left' | 'right' | 'back';
-
-export type StreetPadRects = Readonly<Record<StreetPadButton, { x: number; y: number; width: number; height: number }>>;
-
-/** Gap between the drawn buttons, logical px. */
-const PAD_GAP = 6;
-
-export function streetPadRects(layout: DpadLayout): StreetPadRects {
-  const { x, y, width, height } = layout.bounds;
-  const top = Math.round(height * 0.64);
-  const half = (width - PAD_GAP) / 2;
-  return {
-    left: { x, y, width: half, height: top - PAD_GAP / 2 },
-    right: { x: x + half + PAD_GAP, y, width: half, height: top - PAD_GAP / 2 },
-    back: { x, y: y + top + PAD_GAP / 2, width, height: height - top - PAD_GAP / 2 },
-  };
-}
-
-/** Which button a point presses. Inside the zone it is the button under it;
- *  outside, the nearest one (used for a captured thumb that has wandered). */
-export function streetPadButtonAt(point: TouchPoint, layout: DpadLayout): StreetPadButton {
-  const { y, height } = layout.bounds;
-  if (point.y >= y + height * 0.64) return 'back';
-  return point.x < layout.cx ? 'left' : 'right';
-}
+// The touch buttons for street following are laid out in touchControls.ts (turnButtonLayout): left, right and back, where
+// a tap on back turns round and holding it stops. Several thumbs may be down at once; one that slides to another button
+// changes button, and one that wanders off keeps the nearest until it lifts, so a turn is not dropped.
 
 export function noStreetButtons(): { left: boolean; right: boolean; back: boolean } {
   return { left: false, right: false, back: false };

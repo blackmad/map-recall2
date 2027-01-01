@@ -3,6 +3,7 @@
  *
  *   node --import tsx scripts/look/blank-walls-census.ts --pands <id,...> [--verbose]     per-wall report for named pands
  *   node --import tsx scripts/look/blank-walls-census.ts --tile <x/y> [--tsv <out>] [--limit n]   one z14 tile
+ *   node --import tsx scripts/look/blank-walls-census.ts --all [--shard k/n] --tsv <out>          the city's blank street walls only
  *
  * Each pand is meshed on the game's own path (buildFeatureChunk, photo look, walls mode, with the tile's street fronts,
  * the street-appearance profiles and the resident context, as scripts/look/wall-mesh-census.ts does). Pands a model hides
@@ -16,10 +17,13 @@
  *                5 points (a party wall: never seen, left out);
  *  - street      a ray from the wall (3 points x normal and +-30 deg) reaches a street or path centreline of
  *                streets-routing.json within 30 m before it meets another footprint.
- * A wall is `blank` when it draws >= 2 m2 and no window cell; `blankUpper` when it is >= 7 m tall, draws window cells and
+ * A wall is `blank` when it draws >= 2 m2 and no window cell (and its kit draws no window rows either); `blankUpper` when it is >= 7 m tall, draws window cells and
  * none above 4 m. Cause (first that applies): industrial, shed (garden shed, kiosk, garden room), kitWall, bare (no
  * facade in the styled row), plainWalls (other), narrowFacet (windowlessProbe: the facet cannot hold a window), short
- * (< 2.5 m), other. No writes but `--tsv`.
+ * (< 2.5 m), other. No writes but `--tsv` and `--write`.
+ *
+ *   npm run check:blank-walls-houses [-- --write]   the gate: the plain street walls of `GATE_TILES`, per cause, against
+ *   scripts/look/blank-walls-houses.json; a count may only fall (`--write` lowers it). The whole city takes 15 min.
  */
 import '../world/useBrowserMath.ts';
 import fs from 'node:fs';
@@ -33,6 +37,7 @@ import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex
 import { windowlessProbe, layoutProbe, curvedFacetProbe, narrowFacetProbe, type Chunk } from '../../src/canalRecall/threeBuildingMesh.ts';
 import { BAY_ENTRIES, BAY_LAYER_COUNT } from '../../src/canalRecall/bayLook.ts';
 import { modelCoveredIds } from './modelCovered.ts';
+import { KITS } from '../../src/canalRecall/landmarkKits.ts';
 
 const REPO_ROOT = new URL('../../', import.meta.url).pathname;
 const argv = process.argv.slice(2);
@@ -46,6 +51,8 @@ const boxOf = (f: Feature): [number, number, number, number] => {
   return b;
 };
 const inRing = (x: number, y: number, r: ReadonlyArray<readonly [number, number]>) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+/** Pands whose landmark or public-building kit draws windows of its own (rows on a hall or a tower): a separate mesh this census does not see. */
+const kitWindowed = new Set(KITS.flatMap(k => [...(k.halls ?? []), ...(k.stacks ?? []), ...(k.roofs ?? [])].filter(h => (h as { windows?: unknown }).windows).map(h => short((h as { id?: string; onId?: string }).id ?? (h as { onId?: string }).onId))));
 const windowLayer = (l: number) => l < BAY_LAYER_COUNT && BAY_ENTRIES[l].kind !== 'plain';
 const cellName = (l: number) => l < BAY_LAYER_COUNT ? `${BAY_ENTRIES[l].archetype}:${BAY_ENTRIES[l].style}:${BAY_ENTRIES[l].kind}${BAY_ENTRIES[l].smooth ? ':smooth' : ''}` : `L${l}`;
 
@@ -90,7 +97,7 @@ const curved = { facets: 0, street: 0, windows: 0, streetWindows: 0, pands: new 
 curvedFacetProbe.sink = (id, len, street, windows) => { curved.facets++; curved.windows += windows; curved.pands.add(short(id)); if (street) { curved.street++; curved.streetWindows += windows; } };
 process.on('exit', () => { if (curved.facets) console.error(`curvedFronts: ${curved.facets} facets (${curved.street} on street runs) in ${curved.pands.size} pands; windows on them ${curved.windows} (${curved.streetWindows} street)`); });
 
-type Foot = { id: string; h: number; rings: Array<Array<[number, number]>> };
+type Foot = { id: string; h: number; box: [number, number, number, number]; rings: Array<Array<[number, number]>> };
 type EdgeRow = {
   id: string; tile: string; route: string; year: number | null; use: string; heightM: number; areaM2: number; edge: number; lenM: number; facesDeg: number;
   mid: [number, number]; drawnM2: number; winM2: number; winUpperM2: number; wallTopM: number; party: boolean; street: boolean; streetM: number;
@@ -115,7 +122,10 @@ function buildingCause(p: Record<string, unknown>, b: NonNullable<ReturnType<typ
   return null;
 }
 
-async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx: BuildingContextIndex<Feature>, feet: Foot[]): Promise<EdgeRow[]> {
+async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx: BuildingContextIndex<Feature>, allFeet: Foot[]): Promise<EdgeRow[]> {
+  // Only the footprints a 30 m sight line from this pand can meet (a tile holds thousands; looking at all of them per wall took most of the run).
+  const fb = boxOf(f), [bx0, by0] = loc(fb[0], fb[1]), [bx1, by1] = loc(fb[2], fb[3]);
+  const feet = allFeet.filter(o => o.box[0] < bx1 + 45 && o.box[2] > bx0 - 45 && o.box[1] < by1 + 45 && o.box[3] > by0 - 45);
   const p = f.properties as Record<string, unknown>, id = short(p.id);
   const b = meshBuildingFor(f as never, 'photo');
   if (!b) return [];
@@ -186,8 +196,8 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
       if (rayHit(ox, oy, dx, dy, block, hit) < hit) continue;
       streetM = Math.min(streetM, hit);
     }
-    const drawn = A.drawn, blank = drawn >= 2 && A.win < 0.05, wallH = A.top - base;
-    const blankUpper = !blank && drawn >= 2 && wallH >= 7 && A.winUp < 0.05;
+    const drawn = A.drawn, kitRows = kitWindowed.has(id) || (!!b.industrial?.windows && e.len >= 4), blank = drawn >= 2 && A.win < 0.05 && !kitRows, wallH = A.top - base;
+    const blankUpper = !blank && !kitRows && drawn >= 2 && wallH >= 7 && A.winUp < 0.05;
     let cause = '';
     if (blank || blankUpper) cause = bc ?? (myProbe.some(q => Math.abs(q.len - e.len) < 0.02) ? 'narrowFacet' : e.len < 2.5 ? 'short' : blankUpper ? 'upperOnly' : 'other');
     const pi = myProbe.find(q => Math.abs(q.len - e.len) < 0.02)?.info;
@@ -203,8 +213,18 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
 }
 
 function feetOf(styled: readonly Feature[]): Foot[] {
-  return styled.map(f => ({ id: short(f.properties.id), h: Number((f.properties as Record<string, unknown>).height) || 0, rings: asPolygons(f.geometry).flatMap(poly => poly.map(ring => ring.map(([lng, lat]) => loc(lng, lat)))) }));
+  return styled.map(f => {
+    const rings = asPolygons(f.geometry).flatMap(poly => poly.map(ring => ring.map(([lng, lat]) => loc(lng, lat))));
+    const xs = rings.flat().map(p => p[0]), ys = rings.flat().map(p => p[1]);
+    return { id: short(f.properties.id), h: Number((f.properties as Record<string, unknown>).height) || 0, rings, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+  });
 }
+
+/** Two tiles stand for the city in the gate: old streets, housing blocks and workshops, about 7,800 pands in a minute. */
+const GATE_TILES = ['8415/5385', '8412/5383'];
+/** A wall is a finding when it is big enough to see and wide enough for a window. */
+const GATE_MIN_M2 = 25;
+const gateCause = (r: EdgeRow) => r.street && !r.party && (r.blank || r.blankUpper) && r.drawnM2 >= GATE_MIN_M2 && r.cause !== 'narrowFacet' && r.cause !== 'short' ? r.cause : null;
 
 const pandArg = opt('--pands');
 if (pandArg) {
@@ -231,22 +251,48 @@ if (pandArg) {
     for (const r of rowsOut) console.log(`  edge ${r.edge} mid ${r.mid.join(",")} len ${r.lenM} faces ${r.facesDeg} drawn ${r.drawnM2} win ${r.winM2} winUp ${r.winUpperM2} top ${r.wallTopM} party ${r.party} street ${r.street}${r.street ? ` ${r.streetM} m` : ''} ${r.blank ? 'BLANK' : r.blankUpper ? 'BLANK-UPPER' : ''} ${r.cause} | ${r.cells}`);
   }
 } else {
-  const tile = opt('--tile')!; const limit = Number(opt('--limit') ?? Infinity);
-  const rows = await session.rows(tile), styled = rows.map(r => r.styled);
-  const ctx = new BuildingContextIndex(styled, boxOf), feet = feetOf(styled);
-  const all: EdgeRow[] = []; let n = 0, skipped = 0, failed = 0; const t0 = Date.now();
-  for (const f of styled) {
-    const id = short(f.properties.id);
-    if (!/^\d{16}$/.test(id)) { skipped++; continue; }
-    if (covered.has(id)) { skipped++; continue; }
-    if (n >= limit) break;
-    try { all.push(...await measure(tile, f, styled, ctx, feet)); n++; } catch (e) { failed++; if (failed < 5) console.error(`${id}: ${(e as Error).message}`); }
-    if (n % 500 === 0) console.error(`${tile}: ${n} pands, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  const limit = Number(opt('--limit') ?? Infinity), city = argv.includes('--all') || argv.includes('--gate'), [shard, of] = (opt('--shard') ?? '0/1').split('/').map(Number);
+  const root = path.join(EXTRACT, 'building-tiles/14');
+  // Biggest tiles first and dealt round, so the shards end at about the same time.
+  const gate = argv.includes('--gate'), tiles = gate ? GATE_TILES : !city ? [opt('--tile')!] : fs.readdirSync(root).filter(x => /^\d+$/.test(x)).flatMap(x => fs.readdirSync(path.join(root, x)).map(y => ({ tile: `${x}/${y.split('.')[0]}`, size: fs.statSync(path.join(root, x, y)).size })))
+    .sort((a, b) => b.size - a.size || (a.tile < b.tile ? -1 : 1)).filter((_, i) => i % of === shard).map(t => t.tile);
+  const all: EdgeRow[] = []; let meshed = 0;
+  for (const tile of tiles) {
+    // A session keeps every tile it has read: a citywide run takes a new one per tile.
+    const rows = await (city ? new PreviewSession('photo') : session).rows(tile), styled = rows.map(r => r.styled);
+    const ctx = new BuildingContextIndex(styled, boxOf), feet = feetOf(styled);
+    let n = 0, skipped = 0, failed = 0; const t0 = Date.now();
+    for (const f of styled) {
+      const id = short(f.properties.id);
+      if (!/^\d{16}$/.test(id) || covered.has(id)) { skipped++; continue; }
+      if (n >= limit) break;
+      try {
+        const r = await measure(tile, f, styled, ctx, feet); n++;
+        for (const e of r) if (!city || (e.street && !e.party && (e.blank || e.blankUpper))) all.push(e); // citywide: only the walls in question
+      } catch (e) { failed++; if (failed < 5) console.error(`${id}: ${(e as Error).message}`); }
+    }
+    meshed += n;
+    console.error(`${tile}: ${n} pands meshed, ${skipped} skipped (model-covered or not a BAG pand), ${failed} failed, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   }
-  console.error(`${tile}: ${n} pands meshed, ${skipped} skipped (model-covered or not a BAG pand), ${failed} failed, ${((Date.now() - t0) / 1000).toFixed(0)} s`);
+  console.error(`${tiles.length} tiles, ${meshed} pands`);
   const tsv = opt('--tsv');
   if (tsv) {
     const cols = Object.keys(all[0] ?? {}) as Array<keyof EdgeRow>;
     fs.writeFileSync(tsv, [cols.join('\t'), ...all.map(r => cols.map(c => Array.isArray(r[c]) ? (r[c] as number[]).join(',') : String(r[c])).join('\t'))].join('\n') + '\n');
+  }
+  if (gate) {
+    const file = path.join(REPO_ROOT, 'scripts/look/blank-walls-houses.json'), had = JSON.parse(fs.readFileSync(file, 'utf8')) as { walls: Record<string, number> };
+    const now: Record<string, number> = {}, worst = new Map<string, EdgeRow>();
+    for (const r of all) { const c = gateCause(r); if (!c) continue; now[c] = (now[c] ?? 0) + 1; if (r.drawnM2 > (worst.get(c)?.drawnM2 ?? 0)) worst.set(c, r); }
+    let red = false;
+    for (const c of [...new Set([...Object.keys(had.walls), ...Object.keys(now)])].sort()) {
+      const a = had.walls[c] ?? 0, b = now[c] ?? 0, w = worst.get(c);
+      console.log(`${c.padEnd(20)} ${b} plain street walls (allowed ${a})${b > a ? `  MORE THAN BEFORE, largest: ${w!.id} at ${w!.mid[1]},${w!.mid[0]}, ${w!.drawnM2} m2` : ''}`);
+      red ||= b > a;
+    }
+    if (argv.includes('--write')) {
+      if (red && !argv.includes('--first')) { console.error('not written: the count may only fall'); process.exit(1); }
+      fs.writeFileSync(file, JSON.stringify({ ...had, walls: Object.fromEntries(Object.entries(now).sort()) }, null, 1) + '\n');
+    } else if (red) process.exit(1);
   }
 }

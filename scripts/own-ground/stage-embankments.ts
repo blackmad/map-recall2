@@ -1,12 +1,13 @@
 // Plans src/canalRecall/ownGround/embankments.json: where the survey slopes down before a bridge over dry land and the embankment does not.
 //   node --import tsx scripts/own-ground/stage-embankments.ts --at=<lng,lat>;<lng,lat>;... [--write]
+//   --write replaces the planned strips; those laid by hand (id `hand…`) stay as they are.
 //   … --stack [--jobs=10]: behind every end of the measured decks (stackDecks.ts), into stackDeckRamps.json; what embankments.json has stays there.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { RoadIndex } from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import type { RoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
-import { BANK_MAX_M, type Embankment } from '../../src/canalRecall/ownGround/embankment.ts';
+import { BANK_MAX_M, withHandStrips, type Embankment } from '../../src/canalRecall/ownGround/embankment.ts';
 import { fork } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { STACK_DECKS } from '../../src/canalRecall/ownGround/stackDecks.ts';
@@ -88,11 +89,15 @@ async function main(): Promise<void> {
         /** How far beside the strip (on side `f`) a point over 1 m below it lies; Infinity when it is not beside it. */
         const beside = (x: number, y: number, f: 1 | -1, slack: number) => { let near = Infinity; for (let s = 1; s <= j; s++) { const o = st[s - 1], e = st[s], dl = Math.hypot(e[0] - o[0], e[1] - o[1]) || 1, t = ((x - o[0]) * (e[0] - o[0]) + (y - o[1]) * (e[1] - o[1])) / dl; if (t < -slack || t > dl + slack) continue; const d = ((e[0] - o[0]) * (y - o[1]) - (e[1] - o[1]) * (x - o[0])) / dl * f; if (d > 0 && d < near && relief(x, y) < z[j] - g * (j - s) * STEP_M - 1) near = d; } return near; };
         // A road or path below, beside the strip: the level part and its bank stop short of it. `f`: 1 = left, as `side`.
+        // A street's pavement that passes right in front of the bridge's end lies before the strip, which starts FRONT_M behind it (`back` below), and is
+        // no path beside it: it left the Johan van Hasseltweg over the Wingerdweg (52.390606, 4.915985) without a strip, and so without its deck.
+        const lineU: V = [(st[1][0] - st[0][0]) / STEP_M, (st[1][1] - st[0][1]) / STEP_M], ahead = (x: number, y: number) => (x - node[0]) * lineU[0] + (y - node[1]) * lineU[1];
+        const front = (q: { p: readonly V[] }) => { let t0 = -Infinity; walk(q.p, (x, y) => { const t = ahead(x, y), d = Math.abs(lineU[0] * (y - node[1]) - lineU[1] * (x - node[0])); if (t <= 1 && t > -FRONT_M && d < MIN_WIDE_M) t0 = Math.max(t0, t); }); return t0 + FRONT_M - CLEAR_M; };
         const room = (f: 1 | -1) => {
           let near = Infinity;
           // The next road's bridge: where it leaves the embankment first (a bridge at a slant), this strip must not stand under it.
           for (const q of all) { if (q.w === w || used.has(q.w.id) || !isBridge(q.w)) continue; const e0 = q.p[0], e1 = q.p[q.p.length - 1]; walk(q.p, (x, y) => { if (Math.min(Math.hypot(x - e0[0], y - e0[1]), Math.hypot(x - e1[0], y - e1[1])) < 0.5) return; const d = Math.max(beside(x, y, f, 0), BRIDGE_ROOM_M); if (d + CLEAR_M - BRIDGE_CLEAR_M < near) near = d + CLEAR_M - BRIDGE_CLEAR_M; }); }
-          for (const q of all) { if (q.w === w || used.has(q.w.id) || own.has(q.w.id) || isBridge(q.w)) continue; if (q.p.some(e => st.slice(0, j + 1).some(s => Math.hypot(e[0] - s[0], e[1] - s[1]) < JOIN_M))) continue; walk(q.p, (x, y) => { const d = beside(x, y, f, CLEAR_M); if (d < near) near = d; }); }
+          for (const q of all) { if (q.w === w || used.has(q.w.id) || own.has(q.w.id) || isBridge(q.w)) continue; if (q.p.some(e => st.slice(0, j + 1).some(s => Math.hypot(e[0] - s[0], e[1] - s[1]) < JOIN_M))) continue; const past = front(q); walk(q.p, (x, y) => { if (ahead(x, y) < past) return; const d = beside(x, y, f, CLEAR_M); if (d < near) near = d; }); }
           return near - CLEAR_M;
         };
         const wide = (f: 1 | -1) => { const s = side(f), free = room(f), l = Math.max(0, Math.min(s, free)); return [Number(l.toFixed(1)), Number(Math.max(0, Math.min(BANK_MAX_M, free - l)).toFixed(1))]; }, [sl, bl] = wide(1), [sr, br] = wide(-1);
@@ -115,7 +120,8 @@ async function main(): Promise<void> {
   }
   for (const s of say) console.log(s);
   const list = [...out.values()].sort((a, b) => a.id < b.id ? -1 : 1);
-  if (process.argv.includes('--write')) writeFileSync('src/canalRecall/ownGround/embankments.json', `[\n${list.map(s => JSON.stringify(s)).join(',\n')}\n]\n`);
+  const FILE = 'src/canalRecall/ownGround/embankments.json';
+  if (process.argv.includes('--write')) writeFileSync(FILE, `[\n${withHandStrips(list, JSON.parse(readFileSync(FILE, 'utf8')) as Embankment[]).map(s => JSON.stringify(s)).join(',\n')}\n]\n`);
   console.log(`${list.length} strips`);
   if (process.send) process.send(list, () => process.exit(0));
 }

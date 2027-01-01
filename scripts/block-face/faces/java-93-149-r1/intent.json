@@ -224,11 +224,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#635246",
+      "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2023-01-02 span 1966-2206",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: bag-only (winkelfunctie); fascia colour measured on the strip 2023-01-02 span 1966-2206"
+       "side": "right",
+       "colour": "#1f4a38"
+      }
      }
     },
     "measuredPalette": {

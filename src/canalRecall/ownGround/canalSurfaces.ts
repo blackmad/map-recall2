@@ -19,9 +19,10 @@ export function canalLookOn(search?: string): boolean {
   return !/[?&]canalLook=(0|false|off)\b/.test(search ?? g.location?.search ?? '');
 }
 
-/** The ripples' clock. `window.__canalRecallStillWater` stops it: two pictures of one view must agree (scripts/frame). */
+/** The ripples' clock. `window.__canalRecallStillWater` stops it: two pictures of one view must agree (scripts/frame). A number stops it at that second, to film the water frame by frame. */
 export function canalSeconds(): number {
-  return (globalThis as { __canalRecallStillWater?: boolean }).__canalRecallStillWater ? 0 : (performance.now() / 1000) % 3600;
+  const still = (globalThis as { __canalRecallStillWater?: boolean | number }).__canalRecallStillWater;
+  return typeof still === 'number' ? still : still ? 0 : (performance.now() / 1000) % 3600;
 }
 
 type RGB = readonly [number, number, number];
@@ -155,6 +156,58 @@ float quayK = 0.0;`,
   float joint = 1.0 - smoothstep(0.008, 0.008 + max(px, 0.006), edge);
   c *= mix(1.0, (0.88 + 0.2 * canalHash(vec2(floor(block), 3.0))) * (1.0 - 0.5 * joint * (1.0 - smoothstep(0.03, 0.12, px))), stone * wall);
   diffuseColor.rgb = c;
+}`,
+    normal: 'normal = scanBend(normal, -vViewPosition, quayUv, quayS, 0.9 * quayK);',
+  };
+}
+
+/** The tones of a bridge's masonry (bridgeKit.ts MASONRY), by what they are made of. */
+export interface BridgeTones { brick: readonly RGB[]; stone: readonly RGB[]; wet: RGB }
+
+/**
+ * A bridge's body: the same scanned brick, weather, moss and stone blocks as the quay it lands on. What a face is made of is
+ * read back from its vertex colour, as on the quay; iron, steel, concrete, timber and paint are left as they are. An
+ * arch's underside gets its courses along the canal, as it was built.
+ */
+export function bridgeSurface(brick: Uniform<unknown>, tones: BridgeTones): SurfaceEdit {
+  const linear = (c: RGB) => v3(c.map(v => v ** 2.2) as unknown as RGB);
+  const near = (cs: readonly RGB[]) => cs.map(c => `(1.0 - smoothstep(0.003, 0.006, distance(vColor.rgb, ${linear(c)})))`).reduce((a, b) => `max(${a}, ${b})`);
+  return {
+    key: 'bridge', uniforms: { quayBrick: brick },
+    vertexPars: 'varying highp vec3 vCanalAt;\nvarying vec3 vCanalUp;', vertex: 'vCanalAt = transformed;\nvCanalUp = objectNormal;',
+    fragmentPars: /* glsl */ `
+varying highp vec3 vCanalAt;
+varying vec3 vCanalUp;
+uniform sampler2D quayBrick;
+${SCAN_GLSL}
+${NOISE_GLSL}
+vec4 quayS = vec4(0.50196);
+vec2 quayUv = vec2(0.0);
+float quayK = 0.0;`,
+    colour: /* glsl */ `
+{
+  float brick = ${near(tones.brick)}, wet = ${near([tones.wet])}, stone = ${near(tones.stone)};
+  if (brick + wet + stone > 0.0) {
+    vec3 n = normalize(vCanalUp);
+    vec2 flat2 = length(n.xy) > 0.02 ? normalize(n.xy) : vec2(1.0, 0.0);
+    // Along the course, and up the face across the courses: height on a wall, round the curve in a vault.
+    vec3 along = vec3(-flat2.y, flat2.x, 0.0), up = cross(n, along);
+    float s = dot(vCanalAt.xy, along.xy), t = dot(vCanalAt, up), px = max(fwidth(s), fwidth(t)), wall = 1.0 - smoothstep(0.5, 0.9, n.z);
+    quayUv = vec2(s, t);
+    quayS = texture2D(quayBrick, quayUv);
+    quayK = (brick + 0.7 * wet) * (1.0 - smoothstep(0.02, 0.05, px));
+    vec3 c = scanApply(diffuseColor.rgb, quayS, quayK);
+    // The weather goes by the place, not by the face, so it runs on over the corners and the stations of the wall.
+    float w = canalNoise(vec2((vCanalAt.x + vCanalAt.y) * 0.45, vCanalAt.z * 1.1)).x * 0.6 + canalNoise(vec2((vCanalAt.x - vCanalAt.y) * 1.4, vCanalAt.z * 2.6) + 40.0).x * 0.4;
+    c *= mix(vec3(1.0), vec3(0.62, 0.7, 0.72), brick) * mix(1.0, 0.7, stone);
+    c *= mix(1.0, 0.68 + 0.6 * w, brick + 0.6 * wet + 0.35 * stone);
+    float moss = smoothstep(0.62, 0.86, canalNoise(vec2(s * 0.8, vCanalAt.z * 0.9) + 13.0).x * 0.65 + canalNoise(vec2(s * 6.0, vCanalAt.z * 5.0)).x * 0.35);
+    c = mix(c, vec3(0.075, 0.1, 0.035), moss * wall * (0.3 * brick + 0.75 * wet + 0.15 * stone));
+    float block = s / 1.4, at = fract(block), edge = min(at, 1.0 - at) * 1.4;
+    float joint = 1.0 - smoothstep(0.008, 0.008 + max(px, 0.006), edge);
+    c *= mix(1.0, (0.88 + 0.2 * canalHash(vec2(floor(block), 3.0))) * (1.0 - 0.5 * joint * (1.0 - smoothstep(0.03, 0.12, px))), stone);
+    diffuseColor.rgb = c;
+  }
 }`,
     normal: 'normal = scanBend(normal, -vViewPosition, quayUv, quayS, 0.9 * quayK);',
   };

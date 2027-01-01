@@ -84,6 +84,7 @@ class Game {
     this._liveRoutePath = null;
     this._liveRouteIndex = -1;
     this._rerouteTimer = 0;
+    this._replanned = null;
     this._plannedRouteLengthPx = 0;
     this._routeLearningPlan = null;
     this._routeMastery = {};
@@ -275,6 +276,13 @@ class Game {
     }
   }
 
+  /** P, Escape, or the pause button of a phone. */
+  _pause() {
+    if (this.state !== GameState.RACING) return;
+    this.state = GameState.PAUSED;
+    this.sound.silence();
+  }
+
   /** Pause card actions — same targets for keyboard and touch. */
   _runPauseAction(id) {
     if (id === 'resume') {
@@ -286,6 +294,10 @@ class Game {
       this._openRouteSetup();
       return;
     }
+    // On a phone the pause card holds what the corner buttons do elsewhere.
+    if (id === 'settings') this._toggleUtilityPanel('settings');
+    else if (id === 'help') this._toggleUtilityPanel(this._helpPanel);
+    else if (id === 'report') document.querySelector('#utility-buttons .cf-launch')?.click();
     if (id === 'copy' && this._shareUrl) this._shareRoute();
   }
 
@@ -471,8 +483,7 @@ class Game {
 
       case GameState.RACING:
         if (this.input.wasPressed('KeyP') || this.input.wasPressed('Escape')) {
-          this.state = GameState.PAUSED;
-          this.sound.silence();
+          this._pause();
           break;
         }
         this._updateRacing(dt);
@@ -576,13 +587,7 @@ class Game {
         this.player.finished = false;
         return;
       }
-      if (this._reviewStopHoldsArrival(dt)) {
-        this.player.finished = false;
-        return;
-      }
-      // A review stop's name was held back for the ride; arrival reveals it.
-      if (this.routeTo && this.routeTo.reviewStop) this.routeTo = { ...this.routeTo, name: this.routeTo.reviewStop };
-      // So was a tour stop's whose name answers a street question.
+      // A tour stop's name that answers a street question was held back for the ride; arrival reveals it.
       if (this.routeTo && this.routeTo.tourRevealName) this.routeTo = { ...this.routeTo, name: this.routeTo.tourRevealName, tourRevealName: undefined };
       this.state = GameState.FINISHED;
       this.sound.silence();
@@ -608,7 +613,6 @@ class Game {
       if (window.CanalRecallAnalytics) window.CanalRecallAnalytics.rideFinish(this);
     } else {
       this.player.finished = false;
-      this._reviewStopWait = 0;
     }
   }
 

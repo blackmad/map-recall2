@@ -4,7 +4,7 @@ import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
 import {front, line, windowKinds} from './canal-monument-row-kit';
 import {bellGable, gableFace, scrollNeckGable, type V2} from './canal-gables';
-import {archBand, at, doorLeaf, dormer, entablature, fan, lightRow, quayRow, shopBay, surround, wallAnchors, type RowSource} from './quay-row-kit';
+import {archBand, at, doorLeaf, dormer, entablature, fan, quayRow, shopBay, surround, wallAnchors, type RowSource} from './quay-row-kit';
 import {behindGable, dormerBars, eaves, hipBoxes, lump, raiseBoxes, saddle, type HipBox} from './hip-block-kit';
 import {stripedAwningOn} from './striped-awning-kit';
 import source from './vijzelgracht-1-11-footprints.json';
@@ -56,7 +56,8 @@ export function buildVijzelgracht111(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 3
   const w3 = grid([[1.12, 1.22], [2.92, 1.22]], [[4.06, 6.06], [6.8, 8.68], [9.36, 10.72]], () => SASHD(2, 2));
-  const f3 = front('s300b', L(1), [[3.85, C.white], [99, C.h3]], [...w3, shopBay(0.25, 3.82, [0.35, 2.3], [3.62, 3.84])], (t, F) => {
+  // the photos have the name of 3-5 on the glass, nothing on the white beam above
+  const f3 = front('s300b', L(1), [[3.85, C.white], [99, C.h3]], [...w3, shopBay(0.25, 3.82, [0.35, 2.3])], (t, F) => {
     const s = S(t, F); trim(t, F, w3, C.h3); for (const q of [0.12, F.len - 0.1]) s(q, 0.03, 0.2, 3.4, 0.09, C.shop); s(2.03, 0.03, 3.6, 0.3, 0.07, C.hard); longBand(t, F, 0, F.len, 3.55, 3.72, 0.1, C.white); longBand(t, F, 0, F.len, 3.72, 3.85, 0.24, C.white); awning(t, F, 0.16, F.len - 0.02, 3.5, 0.95, 1.35, [C.awn3, C.awn3]);
     entablature(t, F, [11.16, 11.92, 12.36], C.white, {proj: 0.5}); dormer(t, F, 2.1, 12.3, 1.15, 1.45, TRIM, {out: 0, deep: 2.2, round: true}); dormerBars(t, F, 2.1, 12.3, 1.15, 1.45, 0, 2, 2, C.white); for (const g of [-1, 1]) { lump(t, F, 2.1 + g * 0.76, 12.6, 0.24, 0.26, 0.16, C.white, -0.2); lump(t, F, 2.1 + g * 0.66, 13.15, 0.12, 0.4, 0.16, C.white, -0.2); }
     for (const q of [0.16, F.len - 0.16]) { s(q, 12.2, 0.28, 1.55, 0.7, C.h3, -1.3); s(q, 13.75, 0.38, 0.14, 0.8, C.hard, -1.35); }
@@ -64,7 +65,7 @@ export function buildVijzelgracht111(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 5
   const w5 = [...grid([[0.52, 0.62], [1.72, 1.12], [2.98, 0.72]], [[7.32, 8.98]], w => SASH(w > 1 ? 4 : 2, 5)), ...grid([[0.52, 0.62], [2.98, 0.72]], [[10.2, 11.14]], () => SASH(3, 3)), at(1.72, 1.12, [9.76, 11.14], SASH(4, 4)), ...grid([[0.86, 1.16], [2.66, 1.16]], [[4.42, 6.26]], () => SASH(4, 5))];
-  const f5 = front('s300c', L(2), [[4.1, C.white], [99, C.h5]], [...w5, shopBay(0.2, 2.5, [0.35, 2.3], [3.62, 3.84]), at(3.1, 0.9, [0.1, 3.2], DOORD(2.2))], (t, F) => {
+  const f5 = front('s300c', L(2), [[4.1, C.white], [99, C.h5]], [...w5, shopBay(0.2, 2.5, [0.35, 2.3]), at(3.1, 0.9, [0.1, 3.2], DOORD(2.2))], (t, F) => {
     const s = S(t, F); trim(t, F, w5, C.h5); wallAnchors(t, F, [[0.3, 11.5], [2.5, 6.6], [3.6, 11.5]], C.iron, 0.4); s(1.35, 0.03, 2.4, 0.3, 0.07, C.hard); for (const q of [0.1, 2.58, F.len - 0.12]) s(q, 0.03, 0.2, 3.4, 0.09, C.shop); doorLeaf(t, F, at(3.1, 0.9, [0.1, 3.2], DOORD(2.2)), C.h1);
     longBand(t, F, 0, F.len, 3.86, 4.0, 0.12, C.white); longBand(t, F, 0, F.len, 4.0, 4.12, 0.26, C.white); awning(t, F, 0.06, F.len - 0.25, 3.8, 1.15, 1.35, [C.awn3, C.awn3]);
     bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: 1.78, neckHalf: 0.76, shoulderY: 11.8, clawTopY: 13.3, corniceY: 14.02, corniceH: 0.2, corniceHalf: 0.98, apexY: 14.76, thick: 0.45, crown: 'segment'}, {brick: C.h5, stone: C.white, frame: C.frame, footY: 11.35, feet: {kind: 'scroll', r: 0.16}, band: 0.1, lights: [{s: 1.78, w: 0.64, y: [11.95, 12.86], cols: 2, rows: 1, frame: C.shop, depth: 0.08, ring: {w: 0.1, c: C.white}}]});
@@ -99,8 +100,8 @@ export function buildVijzelgracht111(_w: number, _d: number, b: BuildingTools) {
     const s = S(t, F); half(t, F, w9, 1.86, ['1', '6'], m9, 0.62, 0); longBand(t, F, 0, F.len, 3.05, 3.58, 0.12, C.white); s(0.72, 3.08, 0.26, 0.46, 0.05, C.awn1, 0.12); longBand(t, F, 0, F.len, 2.84, 3.05, 0.22, C.pub); longBand(t, F, 0, F.len, 3.58, 3.66, 0.26, C.white); awning(t, F, 0.25, F.len - 0.1, 2.82, 0.12, 0.6, [C.white, C.pub], 0.2, 0.08); for (const q of [0.12, 1.22, 2.2, F.len - 0.08]) s(q, 0.03, 0.14, 2.8, 0.07, C.shop); s(1.72, 2.08, 0.84, 0.62, 0.05, C.dark); doorLeaf(t, F, at(1.72, 0.76, [0.1, 2.0], DOORD()), C.white);
   });
   const w11 = grid([[0.9, 1.06], [2.46, 1.08]], [[4.14, 6.16]], () => SASH(3, 5)), m11 = at(1.72, 1.08, [7.2, 8.5], SASH(4, 3));
-  const f11 = front('s300f', L(5), [[99, C.cream]], [...w11, m11, shopBay(0.35, 2.2, [0.36, 2.2], [3.32, 3.58]), at(2.62, 0.72, [0.1, 2.2], DOORD())], (t, F) => {
-    const s = S(t, F); half(t, F, w11, 1.74, ['7', '8'], m11, 0.78, 0.1); s(1.72, 3.28, 3.0, 0.36, 0.1, C.shop); awning(t, F, 0.3, 3.18, 3.26, 0.14, 0.55, [C.white, C.pub], 0.2, 0.08); lightRow(t, F, 0.34, 3.06, 2.38, 2.94, 3, {frame: C.white, light: C.dark}, 0.02); for (const q of [0.12, 3.18]) s(q, 0.03, 0.2, 3.6, 0.07, C.white); s(2.24, 0.1, 0.08, 2.2, 0.07, C.white); s(1.28, 0.03, 1.9, 0.32, 0.06, C.hard); doorLeaf(t, F, at(2.62, 0.72, [0.1, 2.2], DOORD()), C.shop); longBand(t, F, 0, F.len, 3.7, 3.8, 0.1, C.white);
+  const f11 = front('s300f', L(5), [[99, C.cream]], [...w11, m11, shopBay(0.35, 2.2, [0.36, 2.2], [3.32, 3.58]), at(2.62, 0.72, [0.1, 2.2], DOORD()), at(1.7, 2.72, [2.38, 2.94], SASH(3, 1))], (t, F) => {
+    const s = S(t, F); half(t, F, w11, 1.74, ['7', '8'], m11, 0.78, 0.1); s(1.72, 3.28, 3.0, 0.36, 0.1, C.shop); awning(t, F, 0.3, 3.18, 3.26, 0.14, 0.55, [C.white, C.pub], 0.2, 0.08); for (const q of [0.12, 3.18]) s(q, 0.03, 0.2, 3.6, 0.07, C.white); s(2.24, 0.1, 0.08, 2.2, 0.07, C.white); s(1.28, 0.03, 1.9, 0.32, 0.06, C.hard); doorLeaf(t, F, at(2.62, 0.72, [0.1, 2.2], DOORD()), C.shop); longBand(t, F, 0, F.len, 3.7, 3.8, 0.1, C.white);
   });
   const N0 = L(0).N;
   raiseBoxes(b, raw, hipBoxes(P, boxes), [f1, side1, f3, f5, f7, f9, f11], {wall: C.h1, roof: C.slate, ledge: C.white, frame: C.frame, walls: [C.h1, C.h3, C.h5, C.h7, C.cream, C.cream]}, w => w.n[0] * N0[0] + w.n[1] * N0[1] > -0.9);

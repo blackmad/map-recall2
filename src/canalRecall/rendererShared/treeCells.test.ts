@@ -397,3 +397,41 @@ test('a resting cull never lacks an instance the view meets, and tests far fewer
   }
   assert.ok(rested > 700, `rested ${rested} of 1200 frames`);
 });
+
+test('BatchCull caps shadow-twin instances by shadowM and re-fills when shadowM shrinks at a still eye', () => {
+  const b = new GroupBatch('tree-elm', false);
+  const distances = [40, 120, 220, 380];
+  const at = b.reserve(1, distances.length);
+  distances.forEach((d, i) => {
+    b.matrices.set(new THREE.Matrix4().makeTranslation(d, 0, 0).toArray(), 16 * (at + i));
+    b.spheres.set([d, 0, 4, 3], 4 * (at + i));
+  });
+  b.bound(b.segs[0], at);
+  const geo = new THREE.BoxGeometry();
+  const make = (cap: number) => {
+    const m = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial(), cap);
+    m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(3 * cap), 3);
+    return m;
+  };
+  let capM = 450;
+  const bands: [number, number, number, number][] = [[0, 0, 100, 120], [100, 120, 300, 350], [300, 350, 700, 800]];
+  const cull = new BatchCull(THREE, b, make, true, geo, {
+    bands,
+    shadowM: () => capM,
+    make: [make, make],
+  });
+  const camera = new THREE.PerspectiveCamera(60, 1.6, 0.5, 2000);
+  camera.up.set(0, 0, 1);
+  camera.position.set(0, 0, 10);
+  camera.lookAt(200, 0, 4);
+  camera.updateMatrixWorld();
+  const clip = new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
+  cull.update(clip, undefined, 0, { x: 0, y: 0, z: 10 });
+  assert.equal(cull.shadow.count, 4, 'all 4 trees within 450 m cast shadows');
+  capM = 150;
+  cull.update(clip, undefined, 16, { x: 0, y: 0, z: 10 });
+  assert.equal(cull.shadow.count, 2, 'only the 40 m and 120 m trees cast once shadowCasterM caps shadowM to 150 m');
+  // Overhead `above` view (eye 240 m straight up): trees within 150 m horizontally still cast shadows.
+  cull.update(clip, undefined, 32, { x: 0, y: 0, z: 240 });
+  assert.equal(cull.shadow.count, 2, 'overhead 240 m eye still casts shadows for ground trees within 150 m horizontally');
+});

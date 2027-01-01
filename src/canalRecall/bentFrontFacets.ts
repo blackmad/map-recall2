@@ -315,6 +315,27 @@ export function straightPieces(edges: readonly { x0: number; y0: number; x1: num
 }
 
 /**
+ * The pieces of a run too narrow for a window that carry straight on from a party wall (`covered`): the strip of side wall
+ * that shows where a house stands a little forward of the one beside it. The run's bay grid is laid over the covered wall
+ * too, so the strip took whatever half window fell on it (ride note 0c70aa89, Lauriergracht, pand 0363100012173909: 1.1 m
+ * beside 4.5 m of party wall, half a window on every storey). Such a strip is bare wall from the ground up.
+ */
+export function stripsBesideParty(edges: readonly { x0: number; y0: number; x1: number; y1: number; len: number }[], bayM: number, row: OpeningRow | undefined, covered: (k: number) => boolean): Set<number> {
+  const out = new Set<number>();
+  if (edges.length < 2 || !row?.axes.length) return out;
+  const straightOn = (a: typeof edges[number], b: typeof edges[number]) => {
+    const ax = a.x1 - a.x0, ay = a.y1 - a.y0, bx = b.x1 - b.x0, by = b.y1 - b.y0;
+    return Math.abs(Math.atan2(ax * by - ay * bx, ax * bx + ay * by)) * 180 / Math.PI < STRAIGHT_JOINT_DEG;
+  };
+  let start = 0;
+  edges.forEach((e, k) => {
+    if (windowlessFacet(start, e.len, bayM, row) && !covered(k) && [k - 1, k + 1].some(j => edges[j] && covered(j) && straightOn(edges[Math.min(j, k)], edges[Math.max(j, k)]))) out.add(k);
+    start += e.len;
+  });
+  return out;
+}
+
+/**
  * `?narrowFacetWindows` (on by default, owner approved 2026-12-12; `?narrowFacetWindows=0`, NARROW_FACET_WINDOWS=0 or globalThis.__canalRecallNarrowFacetWindows = false turn it off; lane
  * blank-walls-20261212 pass 4): a facet that windowlessFacet blanks, NARROW_FACET_MIN_M wide or more, draws one window
  * that fits instead of plain wall upstairs. The photographs of eleven such facets (1.2 m and up) showed a window on the

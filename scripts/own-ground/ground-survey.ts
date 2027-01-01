@@ -5,6 +5,7 @@
 //   npm run ground:survey                                the whole city (~25 min on 4 cores)
 //   npm run check:ground-counters                        the panel cells against their ceilings (CI)
 //   npm run check:ground-counters -- --all               every cell (nightly)
+//   npm run check:ground-counters -- --all --shard=1/3   a third of the city, for machines side by side (nightly)
 //   npm run check:ground-counters -- --all --update      lower the ceilings to what is measured; never raises one
 //
 // Options: --out=<dir> (default artifacts/ground-survey)  --jobs=<n>  --worst=<n>  --no-maps (--maps with --check)
@@ -27,8 +28,8 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { GroundStore, fromLocal, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { buildCell, type BuiltCell, type CellInput } from '../../src/canalRecall/ownGround/groundCell.ts';
-import { CLASS_COLOUR, FAULT_COLOUR, STEPS_HALF_M, SURVEY_CLASSES, drawnRaster, fillRings, judge, nearLines, pavedOnGrass, picture, rasterOf, surveyRaster, worstSpots, type Raster } from '../../src/canalRecall/ownGround/groundSurvey.ts';
+import { buildCell, type BuiltCell, type CellInput, type PackedMesh } from '../../src/canalRecall/ownGround/groundCell.ts';
+import { CLASS_COLOUR, FAULT_COLOUR, STEPS_HALF_M, SURVEY_CLASSES, drawnRaster, fillRings, underNeighbours, judge, nearLines, pavedOnGrass, picture, rasterOf, surveyRaster, worstSpots, type DrawnRaster, type Raster } from '../../src/canalRecall/ownGround/groundSurvey.ts';
 import { photoOf } from './aerial-photo.ts';
 import { decodeRoadCell } from '../../src/canalRecall/ownGround/roadCells.ts';
 import { groundPieces, PIECES_RES_M, type Piece as GroundPiece } from '../../src/canalRecall/ownGround/groundPieces.ts';
@@ -68,6 +69,12 @@ export function judgeCounters(cells: readonly Pick<CellReport, 'key' | 'counters
 
 const read = async (p: string) => { const b = readFileSync(join(ROOT, p)); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const arg = (n: string) => process.argv.find(a => a.startsWith(`--${n}=`))?.slice(n.length + 3), has = (n: string) => process.argv.includes(`--${n}`);
+/** Part `i` of `n` ('1/3'), neighbours together: a cell's bridges are then built once for the squares they reach into. */
+export function shardOf<T>(all: readonly T[], part: string): T[] {
+  const [i, n] = part.split('/').map(Number);
+  if (!(Number.isInteger(i) && Number.isInteger(n) && i >= 1 && i <= n)) throw new Error(`--shard=${part}: like 1/3`);
+  return all.slice(Math.round((i - 1) * all.length / n), Math.round(i * all.length / n));
+}
 interface Job { out: string; maps: boolean; aerial: boolean; worst: number }
 
 const HALF_SIZE = 2;
@@ -81,8 +88,10 @@ async function writeMap(file: string, r: Raster, panels: readonly Uint8Array[]):
 /** The land grid of a cell at full detail (groundCell.ts). */
 const LAND_GRID_M = 5;
 const NEAR_M = 15, NOT_RIDDEN = /^(steps|footway|motorway|motorway_link|corridor|platform|proposed|construction)$/;
-/** The small pieces, on a raster twice as fine as the areas'. Only what stands in this cell counts for it. */
-function smallPieces(store: GroundStore, key: string, input: CellInput, cell: BuiltCell, steps: readonly (readonly [number, number][])[]): GroundPiece[] {
+/**
+ * The small pieces, on a raster twice as fine as the areas'. Only what stands in this cell counts for it, and no bridge
+ * from next door: where one hides half a lawn, the half left over is not a broken piece. */
+async function smallPieces(store: GroundStore, key: string, input: CellInput, cell: BuiltCell, steps: readonly (readonly [number, number][])[], fresh: () => Promise<GroundStore>): Promise<GroundPiece[]> {
   const r = rasterOf(store.cellRect(key), PIECES_RES_M), s = surveyRaster(input, r), d = drawnRaster(cell, r), relief = (x: number, y: number) => store.surface.relief(x, y);
   const q = judge(r, s, d, relief, nearLines(r, steps, STEPS_HALF_M)), own = input.roads ? decodeRoadCell(input.roads) : null;
   const around = [...new Map([input.roads, ...(input.roadsAround ?? [])].flatMap(c => (c ? [[c.key, c] as const] : []))).values()].flatMap(c => decodeRoadCell(c).surfaces);
@@ -91,12 +100,59 @@ function smallPieces(store: GroundStore, key: string, input: CellInput, cell: Bu
   // A 5 m square of the land grid is drawn by the cell of its middle: along the cell's edge that is the neighbour's.
   const [ex0, ey0, ex1, ey1] = store.cellRect(key), mid = (v: number) => (Math.floor(v / LAND_GRID_M) + 0.5) * LAND_GRID_M;
   for (let j = 0; j < r.h; j++) for (let i = 0; i < r.w; i++) { const x = mid(r.x0 + (i + 0.5) * r.res), y = mid(r.y0 + (j + 0.5) * r.res); if (x < ex0 || x >= ex1 || y < ey0 || y >= ey1) elsewhere[j * r.w + i] = 1; }
-  return groundPieces(cell, r, s, d, q.drawn, q.fault.mismatch, around, own?.kerbs ?? [], relief, builtRaster(r), elsewhere).filter(p => p.x >= r.x0 && p.y >= r.y0 && p.x < r.x0 + r.w * r.res && p.y < r.y0 + r.h * r.res);
+  const built = builtRaster(r), count = (d: DrawnRaster, drawn: Uint8Array, wrong: Uint8Array) => groundPieces(cell, r, s, d, drawn, wrong, around, own?.kerbs ?? [], relief, built, elsewhere).filter(p => p.x >= r.x0 && p.y >= r.y0 && p.x < r.x0 + r.w * r.res && p.y < r.y0 + r.h * r.res);
+  const pieces = count(d, q.drawn, q.fault.mismatch), over = await neighbourGround(key, input, pieces.filter(p => p.kind === 'shard'), fresh);
+  if (!over.length) return pieces;
+  const seen = underNeighbours(r, s, d, q.drawn, q.fault.mismatch, over);
+  return [...pieces.filter(p => p.kind !== 'shard'), ...count(seen.d, seen.drawn, seen.wrong).filter(p => p.kind === 'shard')];
 }
 
-async function measure(store: GroundStore, key: string, pieces: readonly Piece[], job: Job): Promise<CellReport> {
+/** Metres round a loose patch in which a neighbour's ground is read; the largest patch is LOOSE_MAX_M2. */
+const PATCH_WINDOW_M = 10;
+/** The cell last built for each neighbour: the patches along an edge ask for the same ones. */
+const builtNear = new Map<string, BuiltCell>();
+/**
+ * The ground that neighbours draw over this cell's loose patches. A street polygon is drawn whole by the cell of its middle, so
+ * along an edge a neighbour's road can lie over what this cell draws, and the patch under it is not seen. A neighbour is
+ * built only where one of its polygons reaches a patch.
+ */
+async function neighbourGround(key: string, input: CellInput, patches: readonly GroundPiece[], fresh: () => Promise<GroundStore>): Promise<{ r: Raster; d: DrawnRaster }[]> {
+  const out: { r: Raster; d: DrawnRaster }[] = [];
+  for (const c of input.roadsAround ?? []) {
+    if (!c || c.key === key) continue;
+    const boxes = decodeRoadCell(c).surfaces.map(q => q.rings[0]).filter(g => g.length).map(g => [Math.min(...g.map(p => p[0])), Math.min(...g.map(p => p[1])), Math.max(...g.map(p => p[0])), Math.max(...g.map(p => p[1]))]);
+    const near = patches.filter(p => boxes.some(b => p.x > b[0] - 2 && p.x < b[2] + 2 && p.y > b[1] - 2 && p.y < b[3] + 2));
+    if (!near.length) continue;
+    let cell = builtNear.get(c.key);
+    if (!cell) { cell = buildCell(await (await fresh()).cellInput(c.key, 0)); if (builtNear.size >= 3) builtNear.delete(builtNear.keys().next().value!); builtNear.set(c.key, cell); }
+    const snap = (v: number) => Math.round(v / PIECES_RES_M) * PIECES_RES_M;
+    for (const p of near) { const w = rasterOf([snap(p.x) - PATCH_WINDOW_M, snap(p.y) - PATCH_WINDOW_M, snap(p.x) + PATCH_WINDOW_M, snap(p.y) + PATCH_WINDOW_M], PIECES_RES_M); out.push({ r: w, d: drawnRaster(cell, w) }); }
+  }
+  return out;
+}
+
+/** Built once a process: a cell's bridges can reach into several others. */
+const deckTops = new Map<string, PackedMesh | null>();
+/**
+ * The deck tops that neighbours draw over this cell. A bridge is built whole by the cell its first station lies in, so
+ * without them a street under it reads as the open ground there (8_-5 under the A1: 359 m² of slope nobody sees).
+ * Built in a store of their own: a cell comes out a little different after another one in the same store.
+ */
+async function decksFromNeighbours(store: GroundStore, key: string, fresh: () => Promise<GroundStore>): Promise<PackedMesh[]> {
+  const [x0, y0, x1, y1] = store.cellRect(key), out: PackedMesh[] = [];
+  const reaches = ([a, b, c, d]: readonly number[]) => c > x0 && a < x1 && d > y0 && b < y1;
+  for (const k of GroundStore.neighbours(key)) {
+    if (k === key || !store.decks(k).some(d => reaches(d.profile.bbox))) continue;
+    if (!deckTops.has(k)) deckTops.set(k, buildCell(await (await fresh()).cellInput(k, 0)).layers.deckTop ?? null);
+    const top = deckTops.get(k);
+    if (top) out.push(top);
+  }
+  return out;
+}
+
+async function measure(store: GroundStore, key: string, pieces: readonly Piece[], job: Job, fresh: () => Promise<GroundStore>): Promise<CellReport> {
   const t0 = Date.now(), input = await store.cellInput(key, 0), cell = buildCell(input), r = rasterOf(store.cellRect(key));
-  const s = surveyRaster(input, r), d = drawnRaster(cell, r);
+  const decks = await decksFromNeighbours(store, key, fresh), s = surveyRaster(input, r), d = drawnRaster(cell, r, decks);
   const stepWays = [input.osm, ...input.osmAround].flatMap(o => o?.ways ?? []).filter(w => w.tags.highway === 'steps').map(w => w.g.map(p => toLocal(p[0], p[1]) as [number, number])), steps = nearLines(r, stepWays, STEPS_HALF_M);
   const q = judge(r, s, d, (x, y) => store.surface.relief(x, y), steps), round = (o: Record<string, number>) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, Math.round(v)]));
   const photo = job.aerial ? await photoOf(r, key) : null, grass = photo ? pavedOnGrass(r, photo, q.drawn) : null;
@@ -108,7 +164,7 @@ async function measure(store: GroundStore, key: string, pieces: readonly Piece[]
   const at = (x: number, y: number): [number, number] => { const [lng, lat] = fromLocal(x, y); return [+lat.toFixed(6), +lng.toFixed(6)]; };
   const spots: CellReport['spots'] = worstSpots(r, s, d, { ...q.fault, ...(grass ? { grass } : {}) }, job.worst).map(w => ({ fault: w.fault, m2: Math.round(w.m2), at: at(w.x, w.y), what: w.what, cell: key }));
   for (const { row } of blocked) spots.push({ fault: 'blocked', m2: +Math.max(...Object.values(row.across).map(a => a.m)).toFixed(1), at: [+row.at[1].toFixed(6), +row.at[0].toFixed(6)], what: `${row.highway} ${row.name} w${row.way} under ${row.deck}: ${Object.keys(row.across).join(', ')}`, cell: key });
-  const small = smallPieces(store, key, input, cell, stepWays), sizes = Object.fromEntries(PIECE_KINDS.map(k => [k, Math.round(small.reduce((t, p) => t + (p.kind === k ? p.size : 0), 0))]));
+  const small = await smallPieces(store, key, input, cell, stepWays, fresh), sizes = Object.fromEntries(PIECE_KINDS.map(k => [k, Math.round(small.reduce((t, p) => t + (p.kind === k ? p.size : 0), 0))]));
   const rideable = nearLines(r, [input.osm, ...input.osmAround].flatMap(o => o?.ways ?? []).filter(w => w.tags.highway && !NOT_RIDDEN.test(w.tags.highway)).map(w => w.g.map(p => toLocal(p[0], p[1]) as [number, number])), NEAR_M);
   const list = small.map((p): SmallPiece => ({ kind: p.kind, size: +p.size.toFixed(2), at: at(p.x, p.y), what: p.what, near: rideable[Math.min(r.h - 1, Math.floor((p.y - r.y0) / r.res)) * r.w + Math.min(r.w - 1, Math.floor((p.x - r.x0) / r.res))] === 1, cell: key }));
   for (const k of PIECE_KINDS) for (const p of small.filter(q => q.kind === k).sort((a, b) => b.size - a.size).slice(0, job.worst)) spots.push({ fault: k, m2: +p.size.toFixed(1), at: at(p.x, p.y), what: p.what, cell: key });
@@ -124,7 +180,7 @@ function serve(job: Job, within?: ReadonlySet<string>): void {
   let ready: Promise<Piece[]> | null = null;
   process.on('message', (key: string) => {
     if (!key) process.exit(0);
-    void (ready ??= fresh().then(async store => (await underDeckPieces(store, read, undefined, within)).pieces)).then(async pieces => { process.send!(await measure(await fresh(), key, pieces, job)); }).catch(e => { console.error(key, e); process.exit(1); });
+    void (ready ??= fresh().then(async store => (await underDeckPieces(store, read, undefined, within)).pieces)).then(async pieces => { process.send!(await measure(await fresh(), key, pieces, job, fresh)); }).catch(e => { console.error(key, e); process.exit(1); });
   });
 }
 
@@ -178,7 +234,7 @@ async function main(): Promise<void> {
   const city = (JSON.parse(readFileSync(join(ROOT, 'roads-v1/cells.json'), 'utf8')) as { cells: string[] }).cells.slice().sort((a, b) => { const [p, q] = a.split('_').map(Number), [r, s] = b.split('_').map(Number); return p - r || q - s; });
   const known: Known = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, 'utf8')) as Known : { panel: [], cells: {} }, district = arg('district');
   if (district && !DISTRICTS[district]) throw new Error(`--district: one of ${Object.keys(DISTRICTS).join(', ')}`);
-  const cells = arg('cells')?.split(',') ?? (district ? DISTRICTS[district] : check && !has('all') ? known.panel : city);
+  const chosen = arg('cells')?.split(',') ?? (district ? DISTRICTS[district] : check && !has('all') ? known.panel : city), cells = arg('shard') ? shardOf(chosen, arg('shard')!) : chosen;
   mkdirSync(out, { recursive: true });
   // --from=<cells.json>: a finished run's numbers, to judge or record them without building again.
   const from = arg('from'), t0 = Date.now(), done = from ? (JSON.parse(readFileSync(from, 'utf8')) as CellReport[]).map(c => ({ ...c, spots: [] })) : await survey(cells, Number(arg('jobs') ?? Math.min(4, availableParallelism())));

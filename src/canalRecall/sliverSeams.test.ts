@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { SLIVER_MAX_M, SeamIndex, sliverSeams, type SeamEdge, type SeamOwner } from './sliverSeams.js';
+import { SLIVER_MAX_M, SeamIndex, partyShare, sliverSeams, type SeamEdge, type SeamOwner } from './sliverSeams.js';
 import { gapNear, partyWallGaps, sharedRuns, sliceAt, slitAt, type XY, heightAtCorner } from './partyWallGaps.js';
 
 // Edges of a CCW rectangle (outward normal on the right of travel, as threeBuildingMesh.ts ringEdges lays them out).
@@ -127,4 +127,12 @@ test('above a low wing the corner is open air: the height there is the wing\'s, 
   assert.equal(heightAtCorner(parts, [20, 0]), 15);
   assert.equal(heightAtCorner(parts, [5, 0]), 5.4);
   assert.equal(heightAtCorner(parts, [40, 0]), null);
+});
+
+test('partyShare: how much of a wall a tall enough neighbour stands against', () => {
+  const a = owner('a', rect(0, 0, 6, 10)), b = owner('b', rect(6, 3, 12, 10), 8), east = a.edges.find(e => e.nx > 0.9)!;
+  const index = new SeamIndex([a, b]);
+  assert.ok(Math.abs(partyShare(east, 'a', index, 6) - 0.7) < 1e-6);
+  assert.equal(partyShare(east, 'a', index, 9), 0, 'too low a neighbour');
+  assert.equal(partyShare(a.edges.find(e => e.nx < -0.9)!, 'a', index, 6), 0, 'the open side');
 });

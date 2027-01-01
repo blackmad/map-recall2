@@ -1,0 +1,41 @@
+{
+ "id": "fons-vitae-lyceum",
+ "name": "Fons Vitae Lyceum, Reijnier Vinkeleskade 53",
+ "heightMetres": 25,
+ "galleryView": {
+  "yawDeg": 197,
+  "pitchDeg": 10
+ },
+ "bagYear": 1926,
+ "surveyedSource": "BAG pand 0363100012076543 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012076543 Fons Vitae Lyceum (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#6a5650",
+  "stone": "#a29c92",
+  "sandstone": "#a08e84",
+  "white": "#ebe8dd",
+  "pink": "#ebe8dd",
+  "glass": "#55646e",
+  "slate": "#565a61",
+  "concrete": "#6f6b66",
+  "red": "#8f5a49",
+  "green": "#7fa79b",
+  "ochre": "#8a5a35",
+  "gold": "#b99a63"
+ },
+ "attribution": {
+  "title": "Fons Vitae Lyceum, Reijnier Vinkeleskade 53",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  106.7
+ ],
+ "zeroAt": [
+  4.878169,
+  52.351691
+ ]
+}

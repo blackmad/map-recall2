@@ -2,7 +2,6 @@
  "street": "Haarlemmerstraat",
  "seed": "0363100012179422",
  "members": [
-  "0363100012179422",
   "0363100012171108",
   "0363100012171107",
   "0363100012171114",
@@ -546,20 +545,14 @@
   {
    "pandId": "0363100012253820",
    "reason": "fronts the other side / another direction"
+  },
+  {
+   "pandId": "0363100012179422",
+   "reason": "drawn whole by its own model, haarlemmerstraat-1"
   }
  ],
  "areaHalfSizeM": 90,
  "pands": [
-  {
-   "pandId": "0363100012179422",
-   "alongM": 0,
-   "widthM": 6.1,
-   "eavesM": 10.69,
-   "roofMaxM": 15.22,
-   "storeys3dbag": 0,
-   "builtYear": 1630,
-   "uncertainty": []
-  },
   {
    "pandId": "0363100012171108",
    "alongM": 6.05,

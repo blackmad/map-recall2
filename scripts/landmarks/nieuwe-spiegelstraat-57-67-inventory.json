@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-57-67",
+ "pand": "0363100012177074",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-57-67-brief.md",
+ "signature": [
+  "h67",
+  "h61",
+  "h65"
+ ],
+ "walls": [
+  {
+   "tag": "w01-209",
+   "bearing": 209,
+   "lengthM": 16.9,
+   "centre": [
+    4.8885365,
+    52.363014
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-103",
+   "bearing": 103,
+   "lengthM": 3.5,
+   "centre": [
+    4.8886515,
+    52.3629935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-299",
+   "bearing": 299,
+   "lengthM": 3.4,
+   "centre": [
+    4.888439,
+    52.3630635
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00245",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h67",
+     "kind": "other",
+     "where": "67: corner house of 1885 in orange brick with blue-grey bands, tile panels, a white oriel three floors high on the corner",
+     "approxSizeM": [
+      9.6,
+      14.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40",
+     "how": "hippedPrism, faceWindow"
+    },
+    {
+     "id": "h61",
+     "kind": "other",
+     "where": "61: brick front of 1935 with three wide window bands between stepped piers",
+     "approxSizeM": [
+      5.7,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40",
+     "how": "slab"
+    },
+    {
+     "id": "h65",
+     "kind": "other",
+     "where": "65: brown wooden frieze with panels under a white cornice and a long dormer",
+     "approxSizeM": [
+      3.2,
+      11.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40",
+     "how": "lightRow"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -49,6 +49,22 @@ export function prisms(bodies: {ring: P2[]; y: number}[]): ReturnType<typeof hip
   });
   return {surfaces, pands, rings: bodies.map(v => v.ring.map(p => [p[0], p[1]]))};
 }
+/** One prism with a hipped roof, for a chamfered corner house: above `eaves` every edge leans in by `in[k]` m (0 at a party wall) up to a flat deck at `top`. */
+export function hippedPrism(ring: P2[], eaves: number, top: number, inset: number[]): ReturnType<typeof hipBoxes> {
+  const n = ring.length, area = ring.reduce((v, p, k) => { const q = ring[(k + 1) % n]; return v + p[0] * q[1] - q[0] * p[1]; }, 0), turn = Math.sign(area);
+  const edges = ring.map((p, k) => { const q = ring[(k + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]), u: P2 = [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; return {u, o: [p[0] - turn * u[1] * inset[k], p[1] + turn * u[0] * inset[k]] as P2}; });
+  const deck = edges.map((e, k): P2 => { const d = edges[(k + n - 1) % n], c = d.u[0] * e.u[1] - d.u[1] * e.u[0], t = ((e.o[0] - d.o[0]) * e.u[1] - (e.o[1] - d.o[1]) * e.u[0]) / c; return [d.o[0] + d.u[0] * t, d.o[1] + d.u[1] * t]; });
+  const shell = prisms([{ring, y: eaves}]); shell.surfaces.pop(); shell.pands.pop();
+  for (let k = 0; k < n; k++) { const m = (k + 1) % n; shell.surfaces.push({type: inset[k] ? 'RoofSurface' : 'WallSurface', rings: [[[ring[k][0], eaves, ring[k][1]], [ring[m][0], eaves, ring[m][1]], [deck[m][0], top, deck[m][1]], [deck[k][0], top, deck[k][1]]]]}); shell.pands.push(0); }
+  shell.surfaces.push({type: 'RoofSurface', rings: [deck.map(p => [p[0], top, p[1]])]}); shell.pands.push(0);
+  return shell;
+}
+/** Several shells as one, in order: rows with a corner house, or with a house on the street round the corner. */
+export function joinShells(...shells: ReturnType<typeof hipBoxes>[]): ReturnType<typeof hipBoxes> {
+  let n = 0; const out: ReturnType<typeof hipBoxes> = {surfaces: [], pands: [], rings: []};
+  for (const v of shells) { out.surfaces.push(...v.surfaces); out.pands.push(...v.pands.map(p => p + n)); out.rings.push(...v.rings); n += v.rings.length; }
+  return out;
+}
 /** A box's four walls as front lines, each from the left as seen from outside: front, right, rear, left. */
 export const sides = (P: (s: number, d: number) => P2, {s, d}: HipBox): [Line, Line, Line, Line] => [line(P(s[0], d[0]), P(s[1], d[0])), line(P(s[1], d[0]), P(s[1], d[1])), line(P(s[1], d[1]), P(s[0], d[1])), line(P(s[0], d[1]), P(s[0], d[0]))];
 /** Whether a ring holds a point (x, z). */
@@ -77,9 +93,9 @@ export function chimney(b: BuildingTools, F: FR, s: number, back: number, y: V2,
   if (pot) { slab(b, F.f, s, y[1] + 0.3, w * 0.42, pot * 0.7, w * 0.42, c.brick, -back - w * 0.21); poly(b, F.f, s, y[1] + 0.3 + pot * 0.7, [[-w * 0.3, 0], [w * 0.3, 0], [0, pot * 0.35]], w * 0.42, c.cap, -back - w * 0.21); }
 }
 /** Rusticated corner or pilaster strip: blocks `h` high with a groove between them, `d` m out, over a backing 5 cm less deep. */
-export function rusticated(b: BuildingTools, F: FR, s: number, w: number, [y0, y1]: V2, h: number, d: number, col: Col) {
+export function rusticated(b: BuildingTools, F: FR, s: number, w: number, [y0, y1]: V2, h: number, d: number, col: Col, joint: Col = col) {
   const n = Math.max(1, Math.round((y1 - y0) / h)), p = (y1 - y0) / n;
-  slab(b, F.f, s, y0, w - 0.02, y1 - y0, d - 0.045, col, 0);
+  slab(b, F.f, s, y0, w - 0.02, y1 - y0, d - 0.045, joint, 0);
   for (let k = 0; k < n; k++) slab(b, F.f, s, y0 + p * k, w, p - 0.06, d, col, 0);
 }
 /** Stairs up to a landing from both sides, iron rails, and a dark cellar door under the landing. */

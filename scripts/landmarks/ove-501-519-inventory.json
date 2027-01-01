@@ -1,0 +1,102 @@
+{
+ "schemaVersion": 1,
+ "id": "ove-501-519",
+ "pand": "0363100012166307",
+ "brief": "scripts/landmarks/overtoom-471-builder.ts",
+ "signature": [
+  "street-gables",
+  "hotel-bays",
+  "white-stone-blocks",
+  "glazed-attic",
+  "gutter-blocks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-front",
+   "bearing": 337,
+   "lengthM": 49.9,
+   "centre": [
+    4.856787,
+    52.3579493
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002921_pano_0006_000468",
+   "capturedAt": "2023-01-10T09:51:26.849630Z",
+   "checked": true,
+   "items": [
+    {
+     "id": "street-gables",
+     "kind": "other",
+     "where": "stepped gable, low pointed gable and neck gable",
+     "approxSizeM": [
+      4,
+      3.4
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000468",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts tops"
+    },
+    {
+     "id": "hotel-bays",
+     "kind": "other",
+     "where": "seven storeys of brown brick with raised bays of white windows",
+     "approxSizeM": [
+      3.85,
+      17
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000468",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "white-stone-blocks",
+     "kind": "other",
+     "where": "white key stones and corner blocks over the windows",
+     "approxSizeM": [
+      1.5,
+      0.4
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000468",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "glazed-attic",
+     "kind": "other",
+     "where": "glazed white attic behind the cornice",
+     "approxSizeM": [
+      6,
+      2
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000468",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "gutter-blocks",
+     "kind": "other",
+     "where": "deep white gutter on small blocks",
+     "approxSizeM": [
+      5.8,
+      0.6
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000468",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts"
+    },
+    {
+     "id": "shop-fronts",
+     "kind": "other",
+     "where": "painted ground storeys with open shop bays between house doors",
+     "approxSizeM": [
+      5.6,
+      3.0
+     ],
+     "seenIn": "TMX7316010203-002921_pano_0006_000468",
+     "plan": "modelled",
+     "how": "amsterdam-1910-row.ts shop and doors"
+    }
+   ]
+  }
+ ]
+}

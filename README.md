@@ -41,8 +41,9 @@ in the browser on desktop or phone, and needs no account.
 | OpenFreeMap / OpenMapTiles, Gemeente Amsterdam trees | basemap and street trees |
 
 No Google or Apple imagery. Buildings, bridges and vehicles are original
-geometry in a flat-colour house style. A few small free models by others (CC0
-or CC BY) are listed on the credits page (`src/canalRecall/cityLife/models.ts`). The Amsterdam extracts are
+geometry in a flat-colour house style; small plants use Quaternius' Stylized
+Nature MegaKit (CC0). A few small free models by others (CC0 or CC BY) are
+listed on the credits page (`src/canalRecall/cityLife/models.ts`). The Amsterdam extracts are
 cached and versioned in `public/data/extracts/`, so the game doesn't depend on
 third-party APIs at runtime.
 

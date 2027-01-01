@@ -1,0 +1,91 @@
+{
+ "schemaVersion": 1,
+ "id": "man-with-violin-case",
+ "signature": [
+  "vc-coat",
+  "vc-case",
+  "vc-hat"
+ ],
+ "walls": [
+  {
+   "tag": "se-145",
+   "bearing": 145,
+   "lengthM": 1.2,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00306",
+   "capturedAt": "2025-07-03",
+   "note": "Front, the way it runs. The photo shows it from its right front; the panorama hides the middle behind a privacy box but shows hat, hand and case.",
+   "items": [
+    {
+     "id": "vc-coat",
+     "kind": "sculpture",
+     "where": "a long blue coat with a turned-up collar and nobody in it, two by two buttons, slanting pocket flaps",
+     "approxSizeM": [
+      0.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "how": "builder: rings lofted along the leaning body, an open collar with a dark inside",
+     "seenIn": "commons:Tweede_Marnixplantsoen,_De_blauwe_vioolspeler_foto_1.JPG"
+    },
+    {
+     "id": "vc-case",
+     "kind": "sculpture",
+     "where": "a violin case in the right hand, neck forward",
+     "approxSizeM": [
+      0.12,
+      0.6
+     ],
+     "plan": "modelled",
+     "how": "builder: lofted from round body to slim neck",
+     "seenIn": "commons:Tweede_Marnixplantsoen,_De_blauwe_vioolspeler_foto_1.JPG"
+    },
+    {
+     "id": "vc-hat",
+     "kind": "sculpture",
+     "where": "a brimmed hat with a dark band lifted by the left hand over the empty collar",
+     "approxSizeM": [
+      0.3,
+      0.12
+     ],
+     "plan": "modelled",
+     "how": "builder: tilted brim, crown and band",
+     "seenIn": "commons:Tweede_Marnixplantsoen,_De_blauwe_vioolspeler_foto_1.JPG"
+    }
+   ],
+   "centre": [
+    4.8761058,
+    52.3741895
+   ],
+   "checked": true
+  },
+  {
+   "tag": "nw-325",
+   "bearing": 325,
+   "lengthM": 1.2,
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_08-35-58_00309",
+   "capturedAt": "2025-07-03",
+   "note": "Side and rear from the south-west: the lean, the leg thrown back and the case seen in profile; the plain back of the coat is inferred.",
+   "items": [
+    {
+     "id": "vc-leg",
+     "kind": "sculpture",
+     "where": "the other leg thrown back, sole to the rear",
+     "approxSizeM": [
+      0.2,
+      0.4
+     ],
+     "plan": "modelled",
+     "how": "builder: bent tube and a shoe",
+     "seenIn": "commons:Tweede_Marnixplantsoen,_De_blauwe_vioolspeler_foto_1.JPG"
+    }
+   ],
+   "centre": [
+    4.8761058,
+    52.3741895
+   ],
+   "checked": true
+  }
+ ]
+}

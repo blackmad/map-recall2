@@ -1,0 +1,184 @@
+{
+ "schemaVersion": 1,
+ "id": "rode-kruisstraat-8",
+ "pand": "0363100012142124",
+ "brief": "scripts/landmarks/rode-kruisstraat-8-brief.md",
+ "signature": [
+  "window-band",
+  "green-edge",
+  "chimney",
+  "glazed-entrance"
+ ],
+ "walls": [
+  {
+   "tag": "w01-33",
+   "bearing": 33,
+   "lengthM": 21.3,
+   "centre": [
+    4.9331455,
+    52.394628
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_12-38-03_00994",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "window-band",
+     "kind": "window-shape",
+     "where": "high band of windows in pairs between wide white posts along both long walls",
+     "approxSizeM": [
+      20.9,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_12-38-03_00994",
+     "how": "cut openings with white frames, posts and one sill"
+    },
+    {
+     "id": "green-edge",
+     "kind": "other",
+     "where": "deep dark green panelled roof edge over the windows",
+     "approxSizeM": [
+      20.9,
+      1.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_12-38-03_00994",
+     "how": "separate panels with open joints"
+    }
+   ]
+  },
+  {
+   "tag": "w02-302",
+   "bearing": 302,
+   "lengthM": 15.6,
+   "centre": [
+    4.9328415,
+    52.394631
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w03-212",
+   "bearing": 212,
+   "lengthM": 14.4,
+   "centre": [
+    4.9328725,
+    52.3945375
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_11-45-45_01799",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-122",
+   "bearing": 122,
+   "lengthM": 13.4,
+   "centre": [
+    4.933235,
+    52.3945265
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_11-45-45_01790",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w05-212",
+   "bearing": 212,
+   "lengthM": 9.2,
+   "centre": [
+    4.9330295,
+    52.3944935
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_11-45-45_01796",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "chimney",
+     "kind": "other",
+     "where": "square red brick chimney with a metal cap before the window band",
+     "approxSizeM": [
+      1,
+      4.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_11-45-45_01796",
+     "how": "brick shaft, cap and two flues"
+    }
+   ]
+  },
+  {
+   "tag": "w06-31",
+   "bearing": 31,
+   "lengthM": 7.2,
+   "centre": [
+    4.9329465,
+    52.3946745
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_13-10-01_00480",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w07-215",
+   "bearing": 215,
+   "lengthM": 5.5,
+   "centre": [
+    4.933151,
+    52.394489
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_11-45-45_01795",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "glazed-entrance",
+     "kind": "other",
+     "where": "glazed doors under a green panel in the step of the low front",
+     "approxSizeM": [
+      0.9,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-22_11-45-45_01795",
+     "how": "cut opening with two tall lights"
+    }
+   ]
+  },
+  {
+   "tag": "w08-122",
+   "bearing": 122,
+   "lengthM": 4,
+   "centre": [
+    4.9331025,
+    52.3944875
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-22_11-45-45_01790",
+   "capturedAt": "2025-09-22",
+   "checked": true,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

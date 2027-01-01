@@ -4,6 +4,7 @@
  * through the window; what a ray hits instead gives back a little of its own colour, so a red box warms the shelf under it.
  */
 import type { KitMesh, V3 } from './mesh.js';
+import { isArt } from './shopArt.js';
 
 /** Light arriving from a direction with nothing in the way (z up, +y the street). Tuned so a white shelf front reads about 0.9. */
 function skyOf(d: V3): V3 {
@@ -69,7 +70,7 @@ export function bakeLight(m: KitMesh, o: BakeOpts = {}): Float32Array {
   const rays = o.rays ?? 72, P = (i: number): V3 => [m.pos[i * 3], m.pos[i * 3 + 1], m.pos[i * 3 + 2]];
   const tris: Tri[] = [];
   for (let i = 0; i < m.idx.length; i += 3) {
-    const [i0, i1, i2] = [m.idx[i], m.idx[i + 1], m.idx[i + 2]], a = P(i0), b = P(i1), c = P(i2), glow = (m.slot[i0] & 32) !== 0;
+    const [i0, i1, i2] = [m.idx[i], m.idx[i + 1], m.idx[i + 2]], a = P(i0), b = P(i1), c = P(i2), glow = (m.slot[i0] & 32) !== 0 && !isArt(m.slot[i0]);
     // A palette column's colour is not known here: it gives back a middling neutral.
     const rgb = (m.slot[i0] & 15 ? [0.45, 0.43, 0.4] : [m.rgb[i0 * 3], m.rgb[i0 * 3 + 1], m.rgb[i0 * 3 + 2]]) as V3;
     tris.push({ a, e1: sub(b, a), e2: sub(c, a), rgb: glow ? [2.2, 2.0, 1.6] : rgb, lo: [0, 1, 2].map(k => Math.min(a[k], b[k], c[k])) as V3, hi: [0, 1, 2].map(k => Math.max(a[k], b[k], c[k])) as V3 });
@@ -78,7 +79,7 @@ export function bakeLight(m: KitMesh, o: BakeOpts = {}): Float32Array {
   // Cosine-weighted directions about +z (a Fibonacci disc lifted to the hemisphere), turned to each normal.
   const dirs = Array.from({ length: rays }, (_, i) => { const r = Math.sqrt((i + 0.5) / rays), t = i * 2.399963; return [r * Math.cos(t), r * Math.sin(t), Math.sqrt(1 - r * r)] as V3; });
   for (let i = 0; i < m.vertexCount; i++) {
-    if (m.slot[i] & 32) { out[i * 3] = out[i * 3 + 1] = out[i * 3 + 2] = 1; continue; }
+    if (m.slot[i] & 32 && !isArt(m.slot[i])) { out[i * 3] = out[i * 3 + 1] = out[i * 3 + 2] = 1; continue; }
     const n: V3 = [m.nor[i * 3], m.nor[i * 3 + 1], m.nor[i * 3 + 2]], p = P(i), key = [...p, ...n].map(v => v.toFixed(3)).join();
     let sum = seen.get(key);
     if (!sum) {

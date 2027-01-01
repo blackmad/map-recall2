@@ -62,7 +62,12 @@ class GameRouteRuntime {
   _setupRouteForm() {
     this._overlay = window.CanalRecallOverlay.install(document.getElementById('canal-overlay-root'));
     this._overlay.callbacks.zoom = this._overlayZoom();
-    this._overlay.callbacks.onStart = () => this._startConfiguredRoute();
+    this._overlay.callbacks.onStart = () => {
+      // Another light than this page was opened in: the same ride, on a fresh page (preferences.ts rideInLight).
+      const next = window.CanalRecallPreferences?.rideInLight?.(this._prefs(), this._overlay.store.getState().tourId, window.__canalRecallTime, window.location.search, matchMedia('(pointer: coarse)').matches);
+      if (next) { this._applyPrefsToRuntime(this._prefs(), { persist: true, applySound: false }); window.location.assign(window.location.pathname + next); return; }
+      this._startConfiguredRoute();
+    };
     this._overlay.callbacks.onLiveChange = () => this._readLiveSettings();
     this._overlay.callbacks.onCloseSettings = () => this._closeUtilityPanels();
     this._overlay.callbacks.onNewRoute = () => this._openRouteSetup();
@@ -150,6 +155,7 @@ class GameRouteRuntime {
   _setupUtilityPanels() {
     this._helpPanel = document.getElementById('help-panel');
     this._landmarkPanel = document.getElementById('landmark-panel');
+    document.getElementById('open-pause').addEventListener('click', () => this._pause());
     document.getElementById('open-help').addEventListener('click', () => this._toggleUtilityPanel(this._helpPanel));
     document.getElementById('open-settings').addEventListener('click', () => this._toggleUtilityPanel('settings'));
     document.querySelectorAll('#help-panel .utility-close, #landmark-panel .utility-close').forEach(button => {
@@ -591,7 +597,7 @@ class GameRouteRuntime {
     // Free Ride starts where the rider is (location already shared), else at
     // the next of a rotation of the city's hand-picked landmarks, in the
     // thick of things, not at a random extract POI in an industrial park.
-    const pool = freeRide && curated.length >= 2 ? curated : this.routePois;
+    const pool = freeRide && curated.length >= 2 ? curated : this._ownPickPois();
     const choices = pool.filter(poi => poi.id !== this.routeFrom?.id || pool.length < 3);
     // Review ride: with Plan review on, pick the pair that passes due names.
     this._reviewRoute = freeRide ? null : this._pickReviewRide(choices);
@@ -716,9 +722,7 @@ class GameRouteRuntime {
         && (from === this.homeBase || Route.kmBetween(poi, from) >= Route.HOME_NEXT_MIN_KM));
       recentIds = this._recentHomeDestinationIds();
     }
-    // Teach first: every ride ends at a named place, never on the hidden street under review.
-    const allowStop = !(this._teachFirstOn && this._teachFirstOn());
-    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples(), allowStop });
+    return Route.pickReviewRoute({ pois, due, from, maxKm, recentIds, samples: this._masterySamples() });
   }
 
   /** Stretches of a review via's street for the planner to ride along,
@@ -745,51 +749,6 @@ class GameRouteRuntime {
     return stretches.slice(0, REVIEW_VIA_STRETCHES).map(entry => entry.stretch);
   }
 
-  /** Where a review stop's ride ends: the dead end of its street near the
-   *  due place, so the whole cul-de-sac is ridden and its question opens
-   *  before arrival. Failing a dead end, the nearest point of the street.
-   *  Null when no way of that name is near (the same name elsewhere is
-   *  another street). */
-  _reviewStopPoint(poi, lat, lng, segments) {
-    const centre = this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, lat, lng, segments, REVIEW_VIA_RADIUS);
-    if (!centre || !this.track) return null;
-    const ends = [];
-    let nearest = null, nearestGap = Infinity;
-    for (const segment of this.track.segments) {
-      if (segment.name !== poi.reviewStop || !segment.points || segment.points.length < 2) continue;
-      for (const point of segment.points) {
-        const gap = Math.hypot(point.x - centre.x, point.y - centre.y);
-        if (gap < nearestGap) { nearestGap = gap; nearest = point; }
-      }
-      ends.push({ end: segment.points[0], segment }, { end: segment.points[segment.points.length - 1], segment });
-    }
-    if (!nearest || nearestGap > REVIEW_VIA_RADIUS) return null;
-    // A dead end: an end no other way's point touches.
-    const touches = ({ end, segment }) => this.track.segments.some(other => other !== segment && other.points
-      && other.points.some(point => Math.hypot(point.x - end.x, point.y - end.y) <= JUNCTION_STITCH_RADIUS));
-    const deadEnds = ends
-      .filter(entry => Math.hypot(entry.end.x - centre.x, entry.end.y - centre.y) <= REVIEW_VIA_RADIUS && !touches(entry))
-      .map(entry => entry.end);
-    deadEnds.sort((a, b) => Math.hypot(a.x - centre.x, a.y - centre.y) - Math.hypot(b.x - centre.x, b.y - centre.y));
-    const end = deadEnds[0] || nearest;
-    return { x: end.x, y: end.y };
-  }
-
-  /** Arrival at a review stop waits for its question; see
-   *  routeSelection.reviewStopHoldsArrival. */
-  _reviewStopHoldsArrival(dt) {
-    const stop = this.routeTo && this.routeTo.reviewStop;
-    const Route = window.CanalRecallRoute;
-    if (!stop || !Route || !Route.reviewStopHoldsArrival) return false;
-    this._reviewStopWait = (this._reviewStopWait || 0) + dt;
-    return Route.reviewStopHoldsArrival({
-      stop,
-      promptOpen: !!this.quizPromptName,
-      revealed: !!(this.revealedNames && this.revealedNames.has(stop)),
-      waitedSeconds: this._reviewStopWait,
-    });
-  }
-
   /** Practised places in this city: the fame tier opens the tail where the rider knows the streets. */
   _masterySamples() {
     return this.recall && typeof this.recall.homeMasterySamples === 'function'
@@ -797,8 +756,14 @@ class GameRouteRuntime {
       : [];
   }
 
+  /** What the game itself may pick a ride's ends from: no sad places on a new rider's first ride (firstRidePlaces.ts). */
+  _ownPickPois() {
+    const firstRide = !!this.recall?.hasMetAny && !this.recall.hasMetAny(this.cityId || 'amsterdam');
+    return CanalRecallRoute.placesForRide(this.routePois, firstRide);
+  }
+
   _pickDestinationNear(from, alsoExcludeId = null) {
-    return CanalRecallRoute.pickDestinationNear(this.routePois, from, undefined, alsoExcludeId, this._masterySamples());
+    return CanalRecallRoute.pickDestinationNear(this._ownPickPois(), from, undefined, alsoExcludeId, this._masterySamples());
   }
 
   /** Where recent rides from this home ended, most recent first. */
@@ -829,7 +794,7 @@ class GameRouteRuntime {
       : [];
     const home = this.homeBase || from;
     const picked = CanalRecallRoute.pickHomeDestination(
-      this.routePois, home, samples, undefined, alsoExcludeId, this._recentHomeDestinationIds(),
+      this._ownPickPois(), home, samples, undefined, alsoExcludeId, this._recentHomeDestinationIds(),
       from === home ? null : from);
     if (picked) {
       this._homeLearningRadiusKm = picked.radiusKm;
@@ -850,7 +815,7 @@ class GameRouteRuntime {
   // Nearest POI to `target` that actually snaps onto the mapped network.
 
   _nearestSnappableDestination(target, segments, centreLat, centreLng, snapLimit, excludeId = null) {
-    return CanalRecallRoute.nearestSnappableDestination(this.routePois, target,
+    return CanalRecallRoute.nearestSnappableDestination(this._ownPickPois(), target,
       poi => this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, centreLat, centreLng, segments, snapLimit),
       excludeId);
   }
@@ -860,7 +825,7 @@ class GameRouteRuntime {
 
   _retargetToReachableDestination(start, originalFinish, segments, centreLat, centreLng) {
     const shortlist = CanalRecallRoute.rankRetargetCandidates(
-      this.routePois, start, originalFinish,
+      this._ownPickPois(), start, originalFinish,
       poi => this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, centreLat, centreLng, segments, MAX_SNAP_DIST),
       MIN_START_FINISH_DIST, this.routeFrom?.id ?? null);
     // One Dijkstra covers the whole graph, so there is no reason to cap how
@@ -879,7 +844,7 @@ class GameRouteRuntime {
     // While a junction call is open the line stops at the corner and is not planned round it (junctionCallRuntime.ts).
     const callEnd = this._junctionLineEnd ? this._junctionLineEnd() : null;
     const decision = CanalRecallRoute.advanceLiveRoute(
-      { index: this._liveRouteIndex, rerouteTimer: this._rerouteTimer },
+      { index: this._liveRouteIndex, rerouteTimer: this._rerouteTimer, replanned: this._replanned },
       this.routePath, this.player, 0);
     this._rerouteTimer = decision.state.rerouteTimer;
     let bestIndex = decision.nearestIndex;
@@ -887,6 +852,7 @@ class GameRouteRuntime {
       const fresh = this.track.findRoute({ x: this.player.x, y: this.player.y }, this.track.finishPoint);
       if (fresh && fresh.length >= 2) {
         this.routePath = fresh;
+        this._replanned = { x: this.player.x, y: this.player.y, route: fresh };
         bestIndex = 0;
         this._liveRouteIndex = -1;
       }
@@ -1322,7 +1288,7 @@ class GameRouteRuntime {
    */
   _startNextHomeLeg() {
     if (!this.homeBase) return;
-    const from = this.routeTo && this.routeTo.id !== 'home' && !this.routeTo.reviewStop ? this.routeTo : this.homeBase;
+    const from = this.routeTo && this.routeTo.id !== 'home' ? this.routeTo : this.homeBase;
     this.homeLeg = 'outbound';
     this._reviewRoute = this._pickReviewRide(this.routePois, from);
     const dest = this._reviewRoute ? this._reviewRoute.to
@@ -1418,7 +1384,12 @@ class GameRouteRuntime {
     this._skipNextIntro = true;
     this._overlay.store.patchPrefs({ cityId: 'amsterdam', ...Route.quickStartPatch(saved) }, this._overlayZoom());
     this._applyPrefsToRuntime(this._prefs());
-    // The loading screen at once: route setup never shows on the way in.
+    await this._startPastSetup();
+  }
+
+  /** A ride a link starts by itself shows the loading screen at once: the settings sheet used to stand there for
+   *  seconds, as if it wanted an answer. It opens only if no ride can be made. */
+  async _startPastSetup() {
     this._overlay.store.setSetupOpen(false);
     this.state = GameState.LOADING;
     const load = this._loadToken;
@@ -1437,8 +1408,11 @@ class GameRouteRuntime {
     }
     // `?ride=free` (the landing page's Free Ride link) starts Free Ride straight away.
     if (new URLSearchParams(window.location.search).get('ride') === 'free' && !window.location.hash.startsWith('#race=')) {
-      this._overlay.store.patchPrefs({ cityId: 'amsterdam', routePattern: 'free' }, this._overlayZoom());
-      this._startConfiguredRoute();
+      // `&travel=` picks the mode, as for a shared route below; without one the saved choice stands.
+      const travel = { bike: 'car', car: 'car', boat: 'boat', transit: 'transit' }[new URLSearchParams(window.location.search).get('travel')];
+      this._overlay.store.patchPrefs({ cityId: 'amsterdam', routePattern: 'free', ...(travel ? { travelMode: travel } : {}) }, this._overlayZoom());
+      if (travel) this._applyPrefsToRuntime(this._prefs());
+      this._startPastSetup();
       return;
     }
     // The landing page's cards for a returning player (G2, src/canalRecall/landing/): `?ride=daily` rides
@@ -1479,7 +1453,7 @@ class GameRouteRuntime {
       const pair = landingRide === 'daily' && Route && Route.dailyRidePair
         ? Route.dailyRidePair(Route.dailyRideDateKey(), this._curatedRoutePois()) : null;
       if (pair) this._launchPoiRoute(pair.from, pair.to, { explicitDestination: true });
-      else this._startConfiguredRoute();
+      else this._startPastSetup();
       return;
     }
     if (new URLSearchParams(window.location.search).get('ferry') === 'F3') {
@@ -1912,8 +1886,15 @@ class GameRouteRuntime {
           segments = prepared.segments;
           const { projection, ...loaded } = prepared.loaded;
           Object.assign(this.osmLoader, loaded, projection);
-          if (this.vectorMap && this.vectorMap.setCycleTracks) this.vectorMap.setCycleTracks(this.travelMode === 'car' ? prepared.ways : []);
-          if (this.vectorMap && this.vectorMap.setStreetFronts) this.vectorMap.setStreetFronts(this.travelMode === 'car' ? prepared.ways : []);
+          // The raw streets (27 MB on a phone) are done with once the map has them: this function waits for the whole
+          // start hold, and would keep them through the heaviest part of the load. A ride that joins again after a
+          // failed start finds the map already told.
+          if (prepared.ways) {
+            if (this.vectorMap && this.vectorMap.setCycleTracks) this.vectorMap.setCycleTracks(this.travelMode === 'car' ? prepared.ways : []);
+            if (this.vectorMap && this.vectorMap.setStreetFronts) this.vectorMap.setStreetFronts(this.travelMode === 'car' ? prepared.ways : []);
+            prepared.ways = null;
+            if (this._cityWorldPrep && this._cityWorldPrep.key === prepared.key) this._cityWorldPrep.fetched = null;
+          }
           this.loadingProgress = 0.16;
           await this._loadLandmarks(lat, lng, segments);
           if (stale()) return;
@@ -1921,7 +1902,7 @@ class GameRouteRuntime {
           this.loadingProgress = 0.24;
         } else {
         prepared = null;
-        const ways = await this.osmLoader.fetchRoads(lat, lng, OSM_FETCH_RADIUS, this.travelMode, this.cityId);
+        let ways = await this.osmLoader.fetchRoads(lat, lng, OSM_FETCH_RADIUS, this.travelMode, this.cityId);
         if (stale()) return;
         if (this.vectorMap && this.vectorMap.setCycleTracks) this.vectorMap.setCycleTracks(this.travelMode === 'car' ? ways : []);
         if (this.vectorMap && this.vectorMap.setStreetFronts) this.vectorMap.setStreetFronts(this.travelMode === 'car' ? ways : []);
@@ -1936,6 +1917,7 @@ class GameRouteRuntime {
         this.loadingMessage = routeText('ride.load.buildingNetwork', { noun: routeNoun(profile, false) });
         this.loadingProgress = 0.16;
         segments = await this.osmLoader.buildRoadSegmentsAsync(ways, lat, lng, stale);
+        ways = null;
         if (stale()) return;
         if (this.travelMode === 'car' && this.osmLoader.ferryNetwork) {
           const loader = this.osmLoader;
@@ -2105,11 +2087,10 @@ class GameRouteRuntime {
       // runners-up and ride the one whose path passes the most due names.
       // A via (a due street off every line) is planned here too.
       this._reviewVia = null;
-      if (this._reviewRoute && ((this._reviewRoute.alternatives && this._reviewRoute.alternatives.length) || this._reviewRoute.via || this._reviewRoute.stop)
+      if (this._reviewRoute && ((this._reviewRoute.alternatives && this._reviewRoute.alternatives.length) || this._reviewRoute.via)
         && window.CanalRecallRoute && window.CanalRecallRoute.choosePlannedReview) {
         this.track._reviewDueNames = this._dueReviewNames();
-        const snap = (poi) => (poi.reviewStop ? this._reviewStopPoint(poi, lat, lng, segments)
-          : poi.id === this.routeFrom?.id && poi.lat === startLL?.lat ? start
+        const snap = (poi) => (poi.id === this.routeFrom?.id && poi.lat === startLL?.lat ? start
           : poi.id === this.routeTo?.id && poi.lat === finishLL?.lat ? finish
           : this.osmLoader.latLngToGamePoint(poi.lat, poi.lng, lat, lng, segments,
             this._isGenerousSnapOrigin(poi) ? HOME_MAX_SNAP_DIST : MAX_SNAP_DIST));
@@ -2128,20 +2109,6 @@ class GameRouteRuntime {
           });
         // Replan the stretch that was ridden, not the whole list.
         this._reviewVia = chosen && chosen.via ? ridden.get(chosen.start) || null : null;
-        // A stop nothing reaches: end at the landmark nearest it instead.
-        if (!chosen && this.routeTo && this.routeTo.reviewStop) {
-          const near = this._nearestSnappableDestination(finishLL, segments, lat, lng, MAX_SNAP_DIST, this.routeFrom?.id);
-          if (near) {
-            console.info(`Review stop ${this.routeTo.reviewStop} is unreachable; ending at ${near.poi.name}`);
-            finish = near.point;
-            this.routeTo = near.poi;
-            this._rememberHomeDestination(near.poi);
-            finishLL = { lat: near.poi.lat, lng: near.poi.lng };
-            this._reviewRoute = { ...this._reviewRoute, to: near.poi, stop: undefined, alternatives: [] };
-            this.track.setEndpoints(start, finish);
-          }
-        }
-        // A stop's finish is its street's end, not the generic snap of its centre.
         if (chosen && (chosen.pick.from.id !== this.routeFrom?.id || chosen.pick.to.id !== this.routeTo?.id || chosen.finish !== finish
         // The same pair offered again with a grazed name as its via.
         || (chosen.pick.via?.name ?? null) !== (this._reviewRoute.via?.name ?? null))) {

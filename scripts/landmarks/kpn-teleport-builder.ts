@@ -267,9 +267,9 @@ function details(b: BuildingTools) {
   // SIMYO in pale pink capitals through the L1 glass (from 2 cm behind it) beside the north-west corner, north face (w05, 2025) and west face (Commons 2021)
   const l1 = LEVELS[2], px = 0.23, yL = l1.y0 + SPANDREL(2) + (2.0 - 7 * px) / 2;
   {
-    // north face, viewer-left = east: the word centred 4.6 m from the west corner
+    // north face, viewer-left = east: the word centred 4.9 m from the west corner, clear of the window bars
     const f: Frame = {origin: X(0, 0), tangent: VEC(-1, 0), n: VEC(0, -1)};
-    letters(b, f, 'SIMYO', -4.6, yL, -GLASS_IN - 0.02, px, 0.11, 'white');
+    letters(b, f, 'SIMYO', -4.9, yL, -GLASS_IN - 0.02, px, 0.11, 'white');
   }
   { const f: Frame = {origin: X(0, 0), tangent: VEC(0, 1), n: VEC(-1, 0)}; letters(b, f, 'SIMYO', 6.0, yL, -GLASS_IN - 0.02, px, 0.11, 'white'); }
   // XS4ALL: an orange-lit box sign on the north-west corner louvres, west face, 5-8.5 m from the corner (Commons 2021)

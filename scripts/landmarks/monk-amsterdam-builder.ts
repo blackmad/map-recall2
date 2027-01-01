@@ -14,7 +14,10 @@ type P2=[number,number];
  * front 2019-12-12 (TMX7316010203-001512_pano_0001_000736 / 000719 / 000722 / 000702), terrace and south-west end 2020-01-23
  * (TMX7316010203-001587_pano_0000_002175 / 002198), north-west side 2024-10-22 (recording_2024-10-22_09-10-27_02175) and
  * 2025-09-04 (recording_2025-09-04_07-46-10_00690), quay side 2016-08-16 (TMX7316060226-000022_pano_0008_004385), garden side
- * 2024-10-22 from 60 m (recording_2024-10-22_11-23-02_00342 / 00350). The walls round the inner court have no photo: plain. */
+ * 2024-10-22 from 60 m (recording_2024-10-22_11-23-02_00342 / 00350). 
+ * The yard wall behind (edge 4, on the square by the Skatecafe): west half read through the gap beside the Norm building, 125 m
+ * off (recording_2025-09-04_07-46-10_00831 / 00953 / 00954 / 00955); the glass front of the Skatecafe from the national height
+ * scan (AHN), the aerial photos of 2021-2026 and its architect's text (timber frame, horizontal slats, 2 m proud). */
 export function buildMonkAmsterdam(_w:number,_d:number,b:BuildingTools&{mark?:(n:string)=>void}){
  const {add}=b;setSink(0);
  const outline=data.outline[0].map(p=>new T.Vector2(p[0],p[1]));
@@ -100,6 +103,8 @@ export function buildMonkAmsterdam(_w:number,_d:number,b:BuildingTools&{mark?:(n
   for(let i=0;i<=n;i++){const t=Math.min(u+h.w-.035,Math.max(u+.035,u+i*w));f.box(t-.035,t+.035,h.y0,h.y1,-.2,-.12,'greyBrick');}
   for(const y of [h.y0+.04,mid,h.y1-.04])f.box(u,u+h.w,y-.04,y+.04,-.2,-.13,'greyBrick');
  };
+ /** A sloping bar in the plane of the wall from (t, y) to (t, y), between depths o0 and o1, `h` high. */
+ const slope=(f:Front,p:P2,q:P2,o0:number,o1:number,h:number,c:Colour)=>f.prism([[p[0],p[1]-h],[q[0],q[1]-h],q,p],o0,o1,c);
  const board=(f:Front,t0:number,t1:number,y0:number,y1:number,c:Colour,o=.16)=>f.box(t0,t1,y0,y1,0,o,c);
  b.mark?.('roofs');
 
@@ -165,8 +170,42 @@ export function buildMonkAmsterdam(_w:number,_d:number,b:BuildingTools&{mark?:(n
   clad(g,[[0,l,3.3]],[r,v,y],'bronze',0,false,0);clad(g,[[0,l,7.1]],b3,'greyBrick',3.3);for(const h of b3)win(g,h,3,[4.85]);door(g,r,'pink');win(g,v,1);g.blind(y,'ochre',.15);eave(g,0,l+.1,7.1);
  }
  // ---- low shed and the inner court: no photographs, plain walls at the surveyed heights ----
- for(const [i,steps] of [[5,[[0,1.5,7.1]]],[6,[[0,11.3,3.35]]],[7,[[0,3.3,3.35]]],[8,[[0,.1,7.1]]],[3,[[0,8.7,6.7],[8.7,34.2,7.1],[34.2,43.1,5.7]]],[4,[[0,21.8,5.7],[21.8,50.3,7.05]]]] as [number,[number,number,number][]][]){
+ for(const [i,steps] of [[5,[[0,1.5,7.1]]],[6,[[0,11.3,3.35]]],[7,[[0,3.3,3.35]]],[8,[[0,.1,7.1]]],[3,[[0,8.7,6.7],[8.7,34.2,7.1],[34.2,43.1,5.7]]]] as [number,[number,number,number][]][]){
   const f=edge(i);steps[steps.length-1][1]=f.len;clad(f,steps,[],'greyBrick');for(const [u,v,y] of steps)eave(f,u,v,y,.2);
+ }
+ // ---- the yard wall on the square (edge 4): the hall with the Skatecafe's glass front, then the brown brick offices ----
+ {
+  const f=edge(4),L=f.len,S=21.8,bay=2.86,B=(k:number)=>48.25-bay*k;
+  // the hall end: black sheet, the opening behind the glass front not cut (nobody can see it)
+  clad(f,[[0,S,5.7]],[],'greyBrick');eave(f,-.1,S,5.7,.2);
+  // offices: nine bays of three lights over the same below; k 3 holds the outside door at the stair head, k 0 the glazed ground-floor door.
+  // Read for k 0 to 5; k 6 to 8 stand behind trees and repeat the bay.
+  const n=9,up=Array.from({length:n},(_,k)=>k).filter(k=>k!==3).map(k=>hole(B(k+1)+.12,B(k)-.12,4.62,5.75)),lo=Array.from({length:n-1},(_,k)=>hole(B(k+2)+.12,B(k+1)-.12,1.58,2.65));
+  const small=hole(38.98,39.6,4.62,5.75),out=hole(37.75,38.85,3.45,5.75),entry=hole(45.6,48.2,0,2.65);
+  clad(f,[[S,L,7.05]],[...up,...lo,small,out,entry],'bronze',0,false);
+  for(const h of [...up,...lo])f.glaze(h,{lights:3,frame:'frame',depth:.16,bar:.09});f.glaze(small,{lights:1,frame:'frame',depth:.16,bar:.09});
+  f.blind(out,'copper',.14);f.glaze(entry,{lights:3,transoms:[2.05],frame:'copper',depth:.2,bar:.1});
+  // pale posts between the bays make each row one ribbon
+  for(let k=1;k<n;k++){if(k!==3&&k!==4)f.box(B(k)-.12,B(k)+.12,4.62,5.75,0,.04,'stone');if(k>1)f.box(B(k)-.12,B(k)+.12,1.58,2.65,0,.04,'stone');}
+  // sills in one line under each row
+  for(const [t0,t1,y] of [[B(n)+.05,B(4)-.05,4.62],[38.95,B(0)-.05,4.62],[B(n)+.05,B(1)-.05,1.58]])f.box(t0,t1,y-.07,y,0,.07,'stone');
+  for(let t=B(0)-.6;t>S+.6;t-=1.43)f.box(t-.07,t+.07,6.2,6.32,0,.16,'stone');
+  // banner beside the door: yellow over black (its words cannot be read from 125 m)
+  f.box(48.6,50.2,3.7,6.7,0,.07,'greyBrick');f.slab(rect(48.68,50.12,4.7,6.62),.07,.09,'ochre');
+  // steel stair up to the outside door, yellow handrail
+  f.box(37.4,39.6,3.25,3.45,0,1.2,'greyBrick');const foot=43.05;
+  for(const o of [.12,1.08])slope(f,[39.6,3.45],[foot,.22],o-.04,o+.04,.22,'greyBrick');
+  for(let k=1;k<18;k++){const y=3.45-k*.19,t=39.6+(foot-39.6)*k/18;f.box(t-.02,t+.2,y-.04,y,.14,1.06,'greyBrick');}
+  slope(f,[39.6,4.45],[foot,1],1.05,1.11,.08,'ochre');f.box(37.4,39.6,4.39,4.45,1.05,1.11,'ochre');
+  for(const [t,y] of [[37.45,3.45],[39.55,3.45],[41.3,1.75],[43,0]])f.box(t-.03,t+.03,y,y+.97,1.05,1.11,'greyBrick');
+  f.box(37.45,37.55,0,3.25,1.05,1.15,'greyBrick');
+  // the Skatecafe's front: a glass lean-to 2.3 m deep, its timber frame clad with horizontal slats. Outline and slope from the
+  // height scan (5.15 m at the wall, 4 m at the front); the division in six lights is a guess.
+  const [a0,a1,d,h0,h1]=[6.7,19.9,2.3,5.15,4],P=f.at(a0,d),Q=f.at(a1,d),g=new Front(b,P,Q),W=g.len,m=W/6,panes=Array.from({length:6},(_,k)=>hole(k*m+.14,(k+1)*m-.14,k===2?0:.35,3.35));
+  g.wall(rect(0,W,0,h1),panes,'sandstone',0,.16);panes.forEach((h,k)=>g.glaze(h,{lights:2,transoms:k===2?[2.3]:[],frame:'sandstone',depth:.14,bar:.1}));
+  for(let y=3.5;y<h1-.05;y+=.16)g.box(-.03,W+.03,y,y+.09,0,.05,'sandstone');
+  for(const [t,side] of [[a0,-1],[a1,1]]){const p:Point[]=[[t,0,0],[t,0,d],[t,h1,d],[t,h0,0]];f.tris(side>0?[p[1],p[0],p[3],p[1],p[3],p[2]]:[p[0],p[1],p[2],p[0],p[2],p[3]],'sandstone');}
+  f.quad([a0-.1,h1+.1,d+.15],[a1+.1,h1+.1,d+.15],[a1+.1,h0+.18,0],[a0-.1,h0+.18,0],'concrete');f.box(a0-.1,a1+.1,h1-.08,h1+.1,d-.02,d+.15,'greyBrick');
  }
  // ---- garden side (edges 0 to 2) and east front (edge 23): brick base, opal shop glazing, black fascia ----
  {

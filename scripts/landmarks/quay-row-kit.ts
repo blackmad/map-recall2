@@ -159,23 +159,23 @@ export function joinRow(q: ReturnType<typeof quayRow>, rings: number[][][], orde
  * A panelled leaf in a door opening made with `windowKinds().DOOR`: a tall field over a low one, so a street door reads as a door and
  * not as a black hole. It stands between the opening's back and its bars, from the sill to the transom (`bars` counts from the opening's foot).
  */
-export function doorLeaf(b: BuildingTools, F: FR, w: Win, col: Col) {
+export function doorLeaf(b: BuildingTools, F: FR, w: Win, col: Col, proud = 0.03, fields = true) {
   const y0 = w.y[0] + 0.06, y1 = (w.o?.bars?.length ? w.y[0] + w.o.bars[0] : w.y[1]) - 0.06, lw = w.w - 0.2, h = y1 - y0, leaves = w.w > 1.35 ? 2 : 1;
   for (let k = 0; k < leaves; k++) {
     const pw = lw / leaves - (leaves > 1 ? 0.02 : 0), s = w.s + (k - (leaves - 1) / 2) * (lw / leaves);
     slab(b, F.f, s, y0, pw, h, 0.045, col, -0.205);
-    slab(b, F.f, s, y0 + 0.14, pw - 0.26, h * 0.3, 0.03, col, -0.16); slab(b, F.f, s, y0 + 0.14 + h * 0.3 + 0.13, pw - 0.26, h * 0.7 - 0.41, 0.03, col, -0.16);
+    if (fields) slab(b, F.f, s, y0 + 0.14, pw - 0.26, h * 0.3, proud, col, -0.16); if (fields) slab(b, F.f, s, y0 + 0.14 + h * 0.3 + 0.13, pw - 0.26, h * 0.7 - 0.41, proud, col, -0.16);
   }
 }
 /** A front's street doors: openings `windowKinds().DOOR` made (one pane, a list of bars, a dark back), 0.6 to 1.9 m wide. */
 const isDoor = (w: Win) => !w.bay && w.o?.cols === 1 && w.o.bars !== undefined && w.o.rows === undefined && w.o.back !== undefined && w.w >= 0.6 && w.w <= 1.9 && w.y[1] - w.y[0] > 1.7;
 /** Raises a row: one roof a house (`houseShells`), the measured `fronts` cut into the walls that stand on `lines`, an inferred window grid on the rear walls. */
 export function raiseRow(b: BuildingTools, raw: RowSource, q: ReturnType<typeof quayRow>, rings: number[][][], houses: Record<number, HouseShell>,
-  c: {walls: Col[]; roof: Col; ledge: Col; frame: Col; doors?: (Col | null)[]}, fronts: Front[], lines: Line[]) {
+  c: {walls: Col[]; roof: Col; ledge: Col; frame: Col; doors?: (Col | null)[]; /** near-black doors get their panels, lighter than the leaf, from dressFlatDoors.ts */ plainLeaves?: boolean}, fronts: Front[], lines: Line[]) {
   const shells = houseShells(raw.surfaces, raw.surfacePand, rings, {a: q.L0.A, n: q.L0.N}, houses), partyWall = isParty(shells.party);
   for (const F of fronts) for (const sg of F.segs) sg.wins = sg.wins.map(w => ({...w, across: true}));
   // each house's door takes the next colour of `doors` (null: the house draws its own leaves)
-  if (c.doors) fronts = fronts.map((F, k) => { const ds = F.segs.flatMap(sg => sg.wins).filter(isDoor), col = c.doors![k % c.doors!.length]; return ds.length && col ? {...F, extra: (t: BuildingTools, f: FR) => { F.extra?.(t, f); for (const w of ds) doorLeaf(t, f, w, col); }} : F; });
+  if (c.doors) fronts = fronts.map((F, k) => { const ds = F.segs.flatMap(sg => sg.wins).filter(isDoor), col = c.doors![k % c.doors!.length]; return ds.length && col ? {...F, extra: (t: BuildingTools, f: FR) => { F.extra?.(t, f); for (const w of ds) doorLeaf(t, f, w, col, 0.03, !c.plainLeaves); }} : F; });
   const rear = (w: {n: P2}) => w.n[0] * q.L0.N[0] + w.n[1] * q.L0.N[1] < -0.9, exposed = onFront(lines);
   buildHandBlock(b, {
     src: {...raw, surfacePand: shells.pands, surfaces: shells.surfaces} as never, fronts, wall: c.walls[0], roof: c.roof, ledge: c.ledge, setbackAbove: 99, setbackColour: c.walls[0],

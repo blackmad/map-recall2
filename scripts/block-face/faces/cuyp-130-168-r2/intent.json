@@ -114,11 +114,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#393430",
+      "evidence": "auto-place: osm-only (overige gebruiksfunctie, shop=houseware); fascia colour measured on the strip 2022-03-21 span 1191-1427",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (overige gebruiksfunctie, shop=houseware); fascia colour measured on the strip 2022-03-21 span 1191-1427"
+       "side": "right",
+       "colour": "#6a2f1a"
+      }
      }
     },
     "measuredPalette": {
@@ -155,11 +155,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#575530",
+      "evidence": "auto-place: osm-only (woonfunctie, winkelfunctie, shop=spices); fascia colour measured on the strip 2022-03-21 span 1427-1666",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (woonfunctie, winkelfunctie, shop=spices); fascia colour measured on the strip 2022-03-21 span 1427-1666"
+       "side": "right",
+       "colour": "#4f9a2a"
+      }
      }
     },
     "measuredPalette": {

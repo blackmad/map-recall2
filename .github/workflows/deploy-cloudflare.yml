@@ -25,7 +25,8 @@ jobs:
   deploy:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The first release with the models' own project uploads about 780 MB more.
+    timeout-minutes: 35
     # Job-level so the Sentry source-map step can guard on `env.SENTRY_AUTH_TOKEN`.
     env:
       SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
@@ -51,6 +52,12 @@ jobs:
           # function rewrites (a text/plain sendBeacon needs no CORS).
           ANALYTICS_ENDPOINT: https://europe-west4-map-recall2-blackmad.cloudfunctions.net/analytics
         run: node scripts/write-runtime-config.mjs
+      # When each What's New note landed, from main's history: the page puts the newest landing first.
+      - run: npm run build:whats-new-landed
+      # What this site's ground is made of: a page takes finished ground squares only when they were built from the same.
+      - run: npx tsx scripts/own-ground/finishedSource.ts --write public/data/extracts/amsterdam/finished-ground.json
+      # And the building code: ready-made house detail (?finishedHouses=1, a trial) made by other code is refused.
+      - run: npx tsx scripts/houses/housesSource.ts --write public/data/extracts/amsterdam/finished-houses.json
       # No DEPLOY_TARGET here: each Firebase site serves from its own domain
       # root, so the build keeps Vite's default '/' base.
       - run: npm run build
@@ -106,7 +113,21 @@ jobs:
       - name: Stamp page assets with their content hash
         # --rename: stamped js/ and css/ files also get an immutable name (firebase.json serves them for a year).
         run: node --import tsx scripts/stamp-canal-assets.ts dist-canalrecall --rename
-      - run: npx playwright install --with-deps chromium
+      - name: Playwright version
+        id: playwright-version
+        run: echo "version=$(node -p "require('./package-lock.json').packages['node_modules/playwright-core'].version")" >> "$GITHUB_OUTPUT"
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.playwright-version.outputs.version }}
+      - name: Install Playwright Chromium
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" != "true" ]; then
+            npx playwright install chromium
+          fi
+          npx playwright install-deps chromium
       - run: npm run test:e2e:smoke
       - name: Stamp deployed revision
         run: |
@@ -133,6 +154,9 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           node scripts/hosting/build-pages-site.mjs
+          # The building models first, in projects of their own (src/canalRecall/modelProjects.json): a site must never name a model
+          # that is not up yet. While its stage is `publish` the live game does not ask there, so a failure is only told.
+          node scripts/hosting/deploy-models.mjs
           for attempt in 1 2 3; do
             npx --yes wrangler@4 pages deploy dist-pages --project-name rideamsterdam --branch main --commit-hash "$GITHUB_SHA" && break
             if [ "$attempt" = 3 ]; then exit 1; fi

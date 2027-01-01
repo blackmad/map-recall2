@@ -24,7 +24,7 @@ const STAGING = 'data/retail-ground/shop-templates.json', PUBLISHED = 'public/da
 const READS = 'data/retail-ground/home-door-reads.json', REPORT = 'data/retail-ground/home-doors.json', CACHE = '.cache/retail-ground/home-doors';
 const BAYS = 'public/data/extracts/amsterdam/retail-bays.json';
 const WFS = 'https://service.pdok.nl/lv/bag/wfs/v2_0?service=WFS&version=2.0.0&request=GetFeature&typeNames=bag:verblijfsobject&outputFormat=application/json&srsName=EPSG:4326&count=1000';
-const DX = 0.0044, DY = 0.0027, PAGE = 1000;
+const DX = 0.0044, DY = 0.0027, FULL = 700;
 const arg = (k: string) => process.argv.find(a => a.startsWith(`--${k}=`))?.slice(k.length + 3);
 
 /** [unit id, pand, use, street, number, lng, lat] */
@@ -40,7 +40,8 @@ async function box(w: number, s: number, e: number, n: number): Promise<any[]> {
     if (!j) await new Promise(r => setTimeout(r, 2000 * (a + 1)));
   }
   if (!j) throw new Error(`BAG WFS failed at ${w},${s}`);
-  if (j.features.length < PAGE) return j.features;
+  // A cut-off page holds 990 to 999 since December 2026, not 1,000: anything near full is split.
+  if (j.features.length < FULL) return j.features;
   const x = (w + e) / 2, y = (s + n) / 2;
   return [...await box(w, s, x, y), ...await box(x, s, e, y), ...await box(w, y, x, n), ...await box(x, y, e, n)];
 }

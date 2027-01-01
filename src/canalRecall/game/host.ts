@@ -30,6 +30,7 @@ import type { StreetLabelAnchor, StreetLabelCandidates } from './streetLabelCand
 import type { StreetLabelOcclusion } from '../labels/streetLabelOcclusion';
 import type { StreetLabelPlacement } from '../labels/labelFade';
 import type { StartTagLatch } from './vehicleScreenBox';
+import type { PauseActionId } from './pauseCard';
 
 export type { RecallFeature };
 import type { Bridge, BridgeCrossing, Landmark, LandmarkNotice, Neighborhood, WorldPoint } from './worldTypes';
@@ -51,6 +52,9 @@ export interface Vehicle extends WorldPoint {
   /** Street following's queued turn and junction wait, for the HUD pad;
    *  null outside 'street' control. */
   readonly streetFollowView?: Omit<import('./collaborators').StreetPadView, 'buttons'> | null;
+  /** Street following itself, for the painted arrow ahead (roadArrow.ts). */
+  readonly streetFollowState?: import('../streetFollow').StreetFollowState | null;
+  maxSpeed?: number;
 }
 
 /** Construction, canvas and per-frame state that every subsystem uses. */
@@ -117,7 +121,7 @@ export interface GameCoreHost {
   /** Where the arrival card was last drawn, in canvas units; e2e checks it fits. */
   _finishCardBounds?: { x: number; y: number; w: number; h: number };
   /** Tap targets for the pause card (resume / new route / copy). */
-  _runPauseAction?(id: 'resume' | 'route' | 'copy'): void;
+  _runPauseAction?(id: PauseActionId): void;
   _openRouteSetup?(): void;
 
   /** Owned by the recall subsystem; landmarks needs it to join street names to
@@ -144,6 +148,10 @@ export interface LandmarkHost extends GameCoreHost {
   _landmarkNoticeHold: NoticeHold;
   /** Construction year, type and listing for clicked buildings, loaded
    *  around the rider (`buildingFacts.ts`). */
+  /** The drawn pictures on the place cards (placePictures.ts). */
+  _placePictures?: import('./placePictures').PlacePictures;
+  /** The longer stories behind More, per language, fetched on the first ask. */
+  _rideMore?: (language: import('../facts/rideText').RideLanguage) => Promise<import('../facts/rideMore').RideMore>;
   _buildingFacts?: import('../buildingFacts').BuildingFactStore;
   /** The businesses near the player, fetched on the first click on a shopfront (shopRuntime.ts). */
   _shopTiles?: import('../shopDirectory/tiles').ShopTiles | null;
@@ -174,11 +182,22 @@ export interface LandmarkHost extends GameCoreHost {
   _seenLandmarkNames: Set<string>;
   /** Encyclopedia cards already shown this drive, keyed like landmark ids. */
   _seenStreetKnowledge: Set<string>;
+  /** `GameState`: the ride's texts wait for the loading screen to go. */
+  state: number;
+  /** This load of the city's files; a newer one makes the older's late files void. */
+  _landmarkLoad?: object;
+  /** False while the ride's stories and name origins (facts/rideText.ts) are still on their way. */
+  _rideTextReady?: boolean;
+  /** Stops listening for a change of language, which fetches the other language's texts. */
+  _rideTextLanguage?: (() => void) | null;
+  /** The street card asked for before those texts arrived. */
+  _waitingKnowledge?: { name: string; type: 'street' | 'water' | 'bridge'; id: string; at: number; originTold?: boolean } | null;
+  _tellWaitingCard(): void;
   /** City whose start files were prefetched on the setup screen. */
   _prefetchedCityId?: string;
 
-  /** Generated trivia by feature id, from the published `facts.json`. Empty
-   *  when the file is absent, in which case cards fall back to the lede. */
+  /** Generated trivia by feature id, from the ride's copy of `facts.json`
+   *  (facts/rideText.ts). Empty until it arrives; then cards fall back to the lede. */
   _facts: FactIndex;
   /** What the player has already been told, carried between sessions. */
   _factRotation: RotationState;
@@ -193,6 +212,9 @@ export interface LandmarkHost extends GameCoreHost {
   _freeRideCollectionOn?(): boolean;
   /** Opens the origin of the street name on the sign (freeRideTrivia.ts). */
   _freeRideStreetOrigin?(): void;
+  /** The line under the street sign this frame, or '' (streetStory.ts). */
+  _streetStoryLine?: string;
+  _streetStoryCue?: import('./streetStory').StreetStoryCue;
   /** Consumes a pending passport-stamp postcard for this neighbourhood. */
   _freeRideTakeStampPostcard?(hood: string): boolean;
   /** Whether this neighbourhood's stamped postcard waits: it shows on a phone too (#286). */
@@ -277,7 +299,7 @@ export interface RecallHost extends GameCoreHost {
   _factRotation: RotationState;
 
   routeFrom: { id: string; name: string };
-  routeTo: { id: string; name: string; reviewStop?: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
+  routeTo: { id: string; name: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
   routeOptions: { answerMode: AnswerMode };
   routeDifficulty: RouteDifficulty;
   gameyFeatures: boolean;
@@ -394,7 +416,7 @@ export interface RecallHost extends GameCoreHost {
   /** Owned by other subsystems. */
   _savePreferences(): void;
   _setRouteError(message: string): void;
-  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean): void;
+  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean, originTold?: boolean): void;
   _clearLandmarkNotice(): void;
   _neighborhoodNotice: { name: string; kind?: string; imageArea?: string; stamped?: boolean } | null;
   _neighborhoodNoticeTimer: number;
@@ -489,7 +511,7 @@ export interface PresentationHost extends GameCoreHost {
   routeOptions: { answerMode: AnswerMode; line: boolean; arrow: boolean; minimap: boolean };
 
   routeFrom: { id: string; name: string };
-  routeTo: { id: string; name: string; reviewStop?: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
+  routeTo: { id: string; name: string; landmarkId?: string; tourStop?: boolean; tourRevealName?: string };
   routePath: WorldPoint[] | null;
   _liveRoutePath: WorldPoint[] | null;
   /** routeRemaining.ts suffix sums for the destination readout, per routePath. */

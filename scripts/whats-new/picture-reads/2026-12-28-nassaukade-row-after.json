@@ -1,0 +1,20 @@
+{
+ "pic": "2026-12-28-nassaukade-row-after",
+ "sha": "e68c3577719ae4ef",
+ "at": "52.375853,4.876165,291",
+ "photo": "2025, 9 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "arched-brick-house (11-26 % from the left)",
+   "what": "ground floor left is a wide grey white-striped panel, like a garage door or shutter, where windows would be expected (photo does not show it)",
+   "answer": "fixed: one wide window became three, as wide as the photo's row of panes; the published picture was drawn after this"
+  },
+  {
+   "kind": "strip",
+   "where": "white-house (42-58 % from the left)",
+   "what": "thin brick band between the white ground floor and the white first floor",
+   "answer": "fixed: the white plaster now meets the white ground storey; the published picture was drawn after this"
+  }
+ ]
+}

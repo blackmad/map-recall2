@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "nieuwe-spiegelstraat-47-55",
+ "pand": "0363100012177263",
+ "brief": "scripts/landmarks/nieuwe-spiegelstraat-47-55-brief.md",
+ "signature": [
+  "h49",
+  "h53",
+  "h146"
+ ],
+ "walls": [
+  {
+   "tag": "w01-299",
+   "bearing": 299,
+   "lengthM": 9.2,
+   "centre": [
+    4.888657,
+    52.3633125
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00235",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "h49",
+     "kind": "other",
+     "where": "49 and 51: two old neck gables under straight cornices, 51 with white scrolls over the arched butcher shop front lettered VLEESCHHOUWERIJ",
+     "approxSizeM": [
+      8.7,
+      13.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40",
+     "how": "gableFace, volute, letters"
+    },
+    {
+     "id": "h53",
+     "kind": "other",
+     "where": "53: orange brick with cream blocks and keystones round every window",
+     "approxSizeM": [
+      5.5,
+      11.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40",
+     "how": "slab, archBand"
+    },
+    {
+     "id": "h146",
+     "kind": "other",
+     "where": "Kerkstraat 146: black corner house with a high stoop on the side and a white shop front",
+     "approxSizeM": [
+      9.2,
+      10.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-16_06-42-40",
+     "how": "hippedPrism, stoop"
+    }
+   ]
+  },
+  {
+   "tag": "w02-13",
+   "bearing": 13,
+   "lengthM": 5.7,
+   "centre": [
+    4.88873,
+    52.3633435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

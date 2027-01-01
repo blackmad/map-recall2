@@ -53,6 +53,9 @@ export const STOP_DRAPE_TOL_M = 0.015, STOP_MIN_EDGE_M = 0.75;
 export const STOP_EDGE_LINE_M = 0.3;
 /** Across an edge the neighbour class is read this far out. */
 const PROBE_M = 0.4;
+/** Where the outside is looked at again, metres past the probe, and the share of the edge that may run along houses. */
+const STOP_HOUSE_M = [0.6, 1.4];
+export const STOP_HOUSE_SHARE = 0.25;
 const LOW = new Set(['carriage', 'parking', 'cycle']);
 /** A platform line or node this close to an island's ring (or inside it) marks it a stop, metres. */
 export const STOP_PLATFORM_M = 1.5;
@@ -71,7 +74,8 @@ const segDist = (p: Vec2, a: Vec2, b: Vec2): number => {
   const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L));
   return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
 };
-const ringArea = (r: readonly Vec2[]): number => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]); return s / 2; };
+/** Positive for a counter-clockwise ring. It was the other way round until 2026-12-25: the probe outside an edge fell inside, found nothing, and every narrow pavement near a tram was a stop. */
+const ringArea = (r: readonly Vec2[]): number => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] + r[i][0]) * (r[i][1] - r[j][1]); return s / 2; };
 const nearLine = (p: Vec2, lines: readonly (readonly Vec2[])[], d: number): boolean => lines.some(l => { for (let i = 0; i + 1 < l.length; i++) if (segDist(p, l[i], l[i + 1]) <= d) return true; return false; });
 /** Is a point within `d` of the lines' segments: segments bucketed on a grid of `d`-wide cells (exact, like nearLine). */
 function lineGrid(lines: readonly (readonly Vec2[])[], d: number): (p: Vec2) => boolean {
@@ -104,7 +108,9 @@ export function findStopIslands(index: RoadIndex, trams: readonly (readonly Vec2
     // track passes straight through (e.g. BGT voetpad crossing slabs over tram carriageways, Marnixstraat 2cf12154).
     if (linesThroughRing(ring, trams, 0)) continue;
     // Road on most of its edge: probe outward at each edge's midpoint.
-    let low = 0;
+    // Nothing surveyed just outside is a gap in the survey or the tram's own bed, unless there is nothing further out
+    // either and no track near: then it is a house, and this is the pavement in front of it.
+    let low = 0, bare = 0;
     const ccw = ringArea(ring) > 0;
     for (let i = 0; i < ring.length; i++) {
       const a = ring[i], b = ring[(i + 1) % ring.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
@@ -114,8 +120,9 @@ export function findStopIslands(index: RoadIndex, trams: readonly (readonly Vec2
       const q: Vec2 = [(a[0] + b[0]) / 2 + nx * PROBE_M, (a[1] + b[1]) / 2 + ny * PROBE_M];
       const hit = index.findAll(q[0], q[1]).find(j => j !== k && index.records[j].h === 0);
       if (hit === undefined || LOW.has(index.drawClass(hit))) low += len;
+      if (hit === undefined && !nearTram(q) && STOP_HOUSE_M.every(d => index.findAll(q[0] + nx * d, q[1] + ny * d).every(j => j === k))) bare += len;
     }
-    if (low < STOP_LOW_SHARE * perim) continue;
+    if (low < STOP_LOW_SHARE * perim || bare > STOP_HOUSE_SHARE * perim) continue;
     out.push(k);
   }
   return out;

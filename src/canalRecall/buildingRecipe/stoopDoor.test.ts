@@ -72,3 +72,18 @@ test('a stated stoop raises the door onto its landing (leaf from the landing up,
     assert.ok(!off.tris.some(t => t.hex === RAISED_DOOR.leaf), 'off: no raised leaf');
   } finally { delete g.__canalRecallStoopDoor; }
 });
+
+test('4e6f7a9b, Oudezijds Voorburgwal: the door surround of a raised door has its lintel at the raised door\'s head', () => {
+  const c = wall({stoop: {flight: 'front'}, stoopReachM: 4}), painted = doorSpan(c)!;
+  try {
+    g.__canalRecallStoopDoor = true;
+    const s = new ExtraSink(EXTRA_BUDGET.building), used = wallExtras({...c, registerForce: ['stoop', 'door-surround']}, s);
+    assert.ok(used.includes('stoop') && used.includes('door-surround'), used.join(', '));
+    const leafTop = Math.max(...s.tris.filter(t => t.hex === RAISED_DOOR.leaf).flatMap(t => t.p.map(p => p[2])));
+    assert.ok(leafTop > painted.z1 + 0.05, 'the door is raised above the painted one');
+    // The lintel: stands 0.2 m proud of the wall and spans the door.
+    const lintel = s.tris.filter(t => t.p.some(p => p[1] < -0.19 && p[1] > -0.27) && t.p.every(p => p[2] > painted.z1 - 0.3 && p[2] < leafTop + 0.5 && Math.abs(p[0] - painted.x) < painted.hw + 0.4));
+    assert.ok(lintel.length > 0, 'a lintel is drawn');
+    assert.ok(Math.min(...lintel.flatMap(t => t.p.map(p => p[2]))) >= leafTop, `the lintel starts over the leaf (${leafTop.toFixed(2)} m)`);
+  } finally { delete g.__canalRecallStoopDoor; }
+});

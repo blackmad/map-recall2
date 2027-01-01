@@ -37,11 +37,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#e6e1d2",
+      "evidence": "Ruyschstraat 90, strip 2023-01-02: white timber shopfront across the full width, a door at each side, wide glazing with a transom row, white fascia",
       "residentialDoor": {
-       "side": "right",
-       "colour": "#e6e1d2"
-      },
-      "evidence": "Ruyschstraat 90, strip 2023-01-02: white timber shopfront across the full width, a door at each side, wide glazing with a transom row, white fascia"
+       "side": "left",
+       "colour": "#1d2226"
+      }
      }
     },
     "overrides": {

@@ -22,19 +22,46 @@ function makeBatch(extra: Partial<ConstructorParameters<typeof LandmarkBatch>[1]
   const configured: string[] = [];
   const batch = new LandmarkBatch(THREE, {
     parent, origin: ORIGIN, material: key => new THREE.MeshLambertMaterial({ vertexColors: true, fog: key !== 'noFade' }),
-    configure: (_mesh, key) => configured.push(key), initialInstances: 2, initialVertices: 30, initialIndices: 30, ...extra,
+    configure: (_mesh, key) => { configured.push(key); }, initialInstances: 2, initialVertices: 30, initialIndices: 30, ...extra,
   });
   return { batch, parent, configured };
 }
 
 const at = (x: number, y: number) => new THREE.Matrix4().makeTranslation(x, y, 0).multiply(new THREE.Matrix4().makeScale(4e-8, -4e-8, 4e-8));
 
+test('a batch whose shader is being built stays out of the picture until it is ready', async () => {
+  let ready = () => {};
+  const drawn: string[] = [];
+  const { batch, parent } = makeBatch({ configure: (_mesh, key) => key === 'fade' ? new Promise<void>(r => { ready = r; }) : undefined, onDrawn: key => drawn.push(key) });
+  assert.ok(batch.add('a#0', 'fade', lod2Geometry(1), at(0.51, 0.33)));
+  assert.ok(batch.add('a#1', 'noFade', lod2Geometry(1), at(0.51, 0.33)));
+  assert.deepEqual([batch.drawn('fade'), batch.drawn('noFade'), parent.children.map(c => c.visible)], [false, true, [false, true]]);
+  ready(); await new Promise(r => setTimeout(r));
+  assert.deepEqual([batch.drawn('fade'), drawn], [true, ['fade']]);
+});
+
+test('a batch thrown away while its shader is built says nothing more', async () => {
+  let ready = () => {};
+  const drawn: string[] = [];
+  const { batch } = makeBatch({ configure: () => new Promise<void>(r => { ready = r; }), onDrawn: key => drawn.push(key) });
+  batch.add('a#0', 'fade', lod2Geometry(1), at(0.51, 0.33));
+  batch.dispose(); ready(); await new Promise(r => setTimeout(r));
+  assert.deepEqual(drawn, []);
+});
+
 test('add, remove and re-add keep one instance per model, one batch per key', () => {
-  const { batch, parent, configured } = makeBatch();
+  const seenAttrs: string[][] = [];
+  const { batch, parent, configured } = makeBatch({
+    configure: (mesh, key) => {
+      configured.push(key);
+      seenAttrs.push(Object.keys(mesh.geometry.attributes).sort());
+    },
+  });
   const a = lod2Geometry(2), b = lod2Geometry(3);
   assert.ok(batch.add('a', 'fade', a, at(0.5101, 0.3301)));
   assert.ok(batch.add('b', 'noFade', b, at(0.5102, 0.3302)));
   assert.deepEqual(configured, ['fade', 'noFade']);
+  assert.deepEqual(seenAttrs, [['color', 'normal', 'position'], ['color', 'normal', 'position']], 'configure sees populated BatchedMesh attributes so compileAsync builds the real program');
   assert.equal(parent.children.length, 2);
   assert.equal(batch.stats().instances, 2);
   // Same geometry and key: only the matrix moves.
@@ -287,6 +314,21 @@ test('mergeSiblingsByMaterial: siblings sharing a material become one draw with 
   assert.equal((node.children[1] as THREE.Mesh).material, other, 'another material keeps its own mesh');
 });
 
+test('mergeSiblingsByMaterial: a sibling whose foot was lowered (Float32 positions) still joins, at the numbers the shader read', () => {
+  const shared = new THREE.MeshLambertMaterial(), root = new THREE.Group();
+  const part = (position: THREE.BufferAttribute) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', position); g.setAttribute('normal', new THREE.BufferAttribute(new Int16Array([0, 32767, 0, 0, 32767, 0, 0, 32767, 0]), 3, true)); g.setIndex([0, 1, 2]); return new THREE.Mesh(g, shared); };
+  const stored = [-32767, 0, 16000, 100, -7, 0, 0, 32767, 1], lowered = [0.25, -0.6, 0, 1, 0, 0, 0, 1, 0];
+  root.add(part(new THREE.BufferAttribute(new Int16Array(stored), 3, true)), part(new THREE.BufferAttribute(new Float32Array(lowered), 3)));
+  // Integers that are not normalised are other numbers to the shader: never mixed in.
+  root.add(part(new THREE.BufferAttribute(new Int16Array(stored), 3, false)));
+  assert.deepEqual(mergeSiblingsByMaterial(root, THREE), { before: 3, after: 2 });
+  const g = (root.children[0] as THREE.Mesh).geometry, p = g.getAttribute('position'), n = g.getAttribute('normal');
+  assert.ok(p.array instanceof Float32Array && !p.normalized);
+  assert.deepEqual(Array.from(p.array), [...stored.map(v => Math.fround(v / 32767)), ...lowered.map(Math.fround)]);
+  assert.ok(n.array instanceof Int16Array && n.normalized, 'the other streams stay as they were');
+  assert.deepEqual(Array.from(g.getIndex()!.array), [0, 1, 2, 3, 4, 5]);
+});
+
 test('mergeSiblingsByMaterial: different local matrices or layouts are not merged', () => {
   const shared = new THREE.MeshLambertMaterial(), root = new THREE.Group();
   const a = new THREE.Mesh(lod2Geometry(1), shared), b = new THREE.Mesh(lod2Geometry(1), shared), c = new THREE.Mesh(lod2Geometry(1).deleteAttribute('color'), shared);
@@ -355,4 +397,27 @@ test('mergeLevelByMaterial (chunk lod2): pand ranges follow the used-vertex merg
   mergeLevelByMaterial(THREE, root);
   const merged = root.children[0] as THREE.Mesh;
   assert.deepEqual(merged.geometry.userData.pandRanges, [[2, 0, 2], [0, 2, 2], [1, 4, 2]]);
+});
+
+test('mergeSiblingsByMaterialSteps produces identical merged geometry and pandRanges when run through inTurns', async () => {
+  const { mergeSiblingsByMaterialSteps } = await import('./landmarkBatch.ts');
+  const { inTurns } = await import('./arrivalTurns.ts');
+  const brick = new THREE.MeshLambertMaterial(), glass = new THREE.MeshLambertMaterial();
+  const makeScene = () => {
+    const r = new THREE.Group();
+    r.add(chunkPrimitive([0, 1, 2], brick), chunkPrimitive([1, 2], glass, 2), chunkPrimitive([0], brick, 4));
+    return r;
+  };
+  const directRoot = makeScene();
+  mergeSiblingsByMaterial(directRoot, THREE);
+
+  const steppedRoot = makeScene();
+  await inTurns(mergeSiblingsByMaterialSteps(steppedRoot, THREE), null);
+
+  assert.equal(steppedRoot.children.length, directRoot.children.length);
+  const dBrick = directRoot.children.find(m => (m as THREE.Mesh).material === brick) as THREE.Mesh;
+  const sBrick = steppedRoot.children.find(m => (m as THREE.Mesh).material === brick) as THREE.Mesh;
+  assert.deepEqual(sBrick.geometry.userData.pandRanges, dBrick.geometry.userData.pandRanges);
+  assert.deepEqual(Array.from(sBrick.geometry.attributes.position.array), Array.from(dBrick.geometry.attributes.position.array));
+  assert.deepEqual(Array.from(sBrick.geometry.index!.array), Array.from(dBrick.geometry.index!.array));
 });

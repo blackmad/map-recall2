@@ -41,7 +41,7 @@ test('lamps spread evenly; signs on the beam count the set-back', () => {
 
 test('Kinkerstraat 109, 173, 227 and 265: their arcade shops stand back, and HEMA signs on both streets', () => {
   const bays = (id: string) => JSON.parse(fs.readFileSync(`scripts/landmarks/kinkerstraat-${id}-retail-bays.json`, 'utf8')).bays as {setbackM?: number; signs?: {main?: {each?: true}}}[];
-  for (const [id, n] of [['109', 13], ['173', 10], ['227', 5], ['265', 3]] as const) assert.equal(bays(id).filter(b => (b.setbackM ?? 0) >= 2.6).length, n, id);
+  for (const [id, n] of [['109', 14], ['173', 10], ['227', 5], ['265', 3]] as const) assert.equal(bays(id).filter(b => (b.setbackM ?? 0) >= 2.6).length, n, id);
   assert.equal(bays('265').filter(b => b.signs?.main?.each).length, 3);
 });
 

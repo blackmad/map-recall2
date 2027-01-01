@@ -1,0 +1,42 @@
+{
+ "id": "nieuwe-spiegelstraat-54-58",
+ "name": "Nieuwe Spiegelstraat 54-58",
+ "heightMetres": 14.8,
+ "galleryView": {
+  "yawDeg": 120,
+  "pitchDeg": 10
+ },
+ "bagYear": 1900,
+ "surveyedSource": "BAG pand 0363100012177102 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 2 panden",
+ "identity": {
+  "addresses": "panden 0363100012177102 Nieuwe Spiegelstraat 56-58; 0363100012177094 Nieuwe Spiegelstraat 54 / Kerkstraat (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "stone": "#ece8dc",
+  "concrete": "#96938c",
+  "frame": "#ece9e0",
+  "dark": "#2a2f2b",
+  "slate": "#4f4a4a",
+  "iron": "#2c2f30",
+  "glass": "#54666f",
+  "red": "#8b5d4b",
+  "bronze": "#7c685c",
+  "brick": "#94614d",
+  "greyBrick": "#4a3a36",
+  "sandstone": "#a89a86",
+  "blue": "#7fa9b8",
+  "gold": "#b0713a",
+  "green": "#54796b",
+  "pink": "#a8685a",
+  "copper": "#8c4f3d"
+ },
+ "attribution": {
+  "title": "Nieuwe Spiegelstraat 54-58",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "partyWallBearings": [
+  209
+ ]
+}

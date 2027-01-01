@@ -8,10 +8,10 @@
     "id": "chunk-face-bellamyplein-18-38-r1",
     "category": "street-survey",
     "name": "face-bellamyplein-18-38-r1",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamyplein-18-38-r1.glb?asset=463e19f97e13d172",
-    "sha256": "463e19f97e13d172d90f871306ff4c1806ad01753aab7a31949ae3bc7b96e79b",
-    "bytes": 549304,
-    "triangles": 24026,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-bellamyplein-18-38-r1.glb?asset=980f2a308c69131f",
+    "sha256": "980f2a308c69131f09e402c89ae68617598763376d325c9afb09ff34ddd10dc5",
+    "bytes": 549036,
+    "triangles": 24012,
     "primitives": 47,
     "instance": {
      "anchor": [
@@ -1113,7 +1113,7 @@
         1.123
        ]
       },
-      "triangles": 2427,
+      "triangles": 2413,
       "ranges": [
        {
         "primitive": 0,
@@ -1138,7 +1138,7 @@
        {
         "primitive": 34,
         "firstTriangle": 0,
-        "triangleCount": 230
+        "triangleCount": 216
        },
        {
         "primitive": 37,
@@ -1194,10 +1194,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "463e19f97e13d172",
+     "sourceHash": "980f2a308c69131f",
      "buildVersion": 4,
-     "bytes": 45144,
-     "triangles": 1447
+     "bytes": 44908,
+     "triangles": 1437
     }
    }
   }

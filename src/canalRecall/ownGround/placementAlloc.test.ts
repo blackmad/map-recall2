@@ -3,7 +3,7 @@
 // numbers, bit for bit, on random footprints over a relief with holes.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { FRONT_MAX_RAISE_M, FRONT_MAX_SAMPLES, FRONT_OUT_M, FRONT_QUANTILE, FRONT_STEP_M, footprintBase, frontBase } from './placement';
+import { BANK_MAX_AREA_M2, BANK_RAISE_M, FRONT_MAX_RAISE_M, FRONT_MAX_SAMPLES, FRONT_OUT_M, FRONT_QUANTILE, FRONT_STEP_M, footprintBase, frontBase } from './placement';
 import { GroundField } from './heightField';
 
 type V = [number, number];
@@ -47,12 +47,17 @@ test('footprintBase / frontBase: the array-free code gives the old numbers on 2,
   const r = rng(7);
   // A relief with ridges and holes (NaN where a tile is missing).
   const height = (x: number, y: number) => ((Math.floor(x / 17) + Math.floor(y / 13)) % 7 === 0 ? NaN : Math.sin(x * 0.13) * 2.3 + Math.cos(y * 0.07) * 1.1 + x * 0.004);
+  let banks = 0;
   for (let k = 0; k < 2000; k++) {
     const cx = r() * 400, cy = r() * 400, n = 3 + Math.floor(r() * 12), rad = 2 + r() * 40, ring: V[] = [];
     for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2 * (k % 2 ? 1 : -1), rr = rad * (0.5 + r()); ring.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
     assert.deepEqual(footprintBase(ring, height), oldFootprintBase(ring, height), `footprint ${k}`);
-    assert.deepEqual(frontBase(ring, height), oldFrontBase(ring, height), `front ${k}`);
+    // Since 2026-12-25 a small footprint raised over BANK_RAISE_M leaves out the samples on a bank: it may only come down.
+    const was = oldFrontBase(ring, height), now = frontBase(ring, height), area = Math.abs(ring.reduce((s, a, i) => { const b = ring[(i + 1) % n]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
+    if (area < BANK_MAX_AREA_M2 && was.base - was.low > BANK_RAISE_M) { banks++; assert.ok(now.base <= was.base && now.base >= was.low, `bank ${k}`); }
+    else assert.deepEqual(now, was, `front ${k}`);
   }
+  assert.ok(banks > 5 && banks < 400, `${banks} small footprints on a slope`);
   assert.deepEqual(footprintBase([[0, 0], [1, 0], [0, 1]], () => NaN), { base: 0, max: 0, mean: 0, samples: 0 });
 });
 

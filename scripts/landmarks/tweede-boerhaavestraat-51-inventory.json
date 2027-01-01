@@ -1,0 +1,293 @@
+{
+ "schemaVersion": 1,
+ "id": "tweede-boerhaavestraat-51",
+ "pand": "0363100012236586",
+ "brief": "scripts/landmarks/tweede-boerhaavestraat-51-brief.md",
+ "signature": [
+  "round-arches",
+  "sun-blinds",
+  "timber-canopy",
+  "glass-canopy",
+  "two-bricks"
+ ],
+ "walls": [
+  {
+   "tag": "w01-163",
+   "bearing": 163,
+   "lengthM": 27.8,
+   "centre": [
+    4.914037,
+    52.359884
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01794",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "round-arches",
+     "kind": "window-shape",
+     "where": "low round arches with yellow brick rings over the windows of the lower two floors",
+     "approxSizeM": [
+      2.6,
+      3.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01794",
+     "how": "arched openings with a separate ring of bricks"
+    },
+    {
+     "id": "timber-canopy",
+     "kind": "other",
+     "where": "pointed white timber canopy with open tracery over the east entrance",
+     "approxSizeM": [
+      2.8,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01794",
+     "how": "timber members, brackets and a metal roof"
+    },
+    {
+     "id": "two-bricks",
+     "kind": "other",
+     "where": "red brick on the east school, brown brick on the west school",
+     "approxSizeM": [
+      27.8,
+      14
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01794",
+     "how": "two brick colours with the joint at the party wall"
+    }
+   ]
+  },
+  {
+   "tag": "w02-161",
+   "bearing": 161,
+   "lengthM": 18.2,
+   "centre": [
+    4.913714,
+    52.3598255
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01789",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "sun-blinds",
+     "kind": "other",
+     "where": "sun blinds at the springing of the arches, shown rolled up in their white cassettes with side arms",
+     "approxSizeM": [
+      2.6,
+      0.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01789",
+     "how": "cassette box and thin side guides, blind closed"
+    }
+   ]
+  },
+  {
+   "tag": "w03-165",
+   "bearing": 165,
+   "lengthM": 16.5,
+   "centre": [
+    4.913473,
+    52.3597775
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-20_10-43-25_01786",
+   "capturedAt": "2025-06-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-canopy",
+     "kind": "other",
+     "where": "light steel and glass canopy with a rounded truss over the west entrance",
+     "approxSizeM": [
+      3.2,
+      2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01786",
+     "how": "steel members and glass panes"
+    },
+    {
+     "id": "top-windows",
+     "kind": "window-shape",
+     "where": "square window pairs with small panes under the white eaves on the top floor",
+     "approxSizeM": [
+      2.6,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-20_10-43-25_01786",
+     "how": "cut openings with white frames under a deep cornice"
+    }
+   ]
+  },
+  {
+   "tag": "w04-253",
+   "bearing": 253,
+   "lengthM": 10.3,
+   "centre": [
+    4.913611,
+    52.359949
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w05-339",
+   "bearing": 339,
+   "lengthM": 9.9,
+   "centre": [
+    4.9133495,
+    52.359918
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w06-72",
+   "bearing": 72,
+   "lengthM": 9.7,
+   "centre": [
+    4.914191,
+    52.3599985
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w07-73",
+   "bearing": 73,
+   "lengthM": 8.9,
+   "centre": [
+    4.91387,
+    52.360006
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w08-343",
+   "bearing": 343,
+   "lengthM": 7.2,
+   "centre": [
+    4.9136385,
+    52.3600025
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w09-342",
+   "bearing": 342,
+   "lengthM": 7.2,
+   "centre": [
+    4.9138,
+    52.360034
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w10-343",
+   "bearing": 343,
+   "lengthM": 7.1,
+   "centre": [
+    4.9141,
+    52.3600685
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w11-343",
+   "bearing": 343,
+   "lengthM": 6.7,
+   "centre": [
+    4.913937,
+    52.359977
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w12-343",
+   "bearing": 343,
+   "lengthM": 6.7,
+   "centre": [
+    4.914015,
+    52.360026
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w13-343",
+   "bearing": 343,
+   "lengthM": 6.6,
+   "centre": [
+    4.913475,
+    52.359919
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  },
+  {
+   "tag": "w14-343",
+   "bearing": 343,
+   "lengthM": 4.4,
+   "centre": [
+    4.9137335,
+    52.359991
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": false,
+   "items": []
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}
