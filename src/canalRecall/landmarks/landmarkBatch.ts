@@ -14,7 +14,7 @@
 // The JS adapter (signature-landmarks-source.js) only calls add / remove / setMatrix / setVisible / setDepthBias.
 
 import {concatPandRanges} from '../streetChunks/mergeRanges.ts';
-import {positionsOf} from '../rendererShared/fastBounds.ts';
+import {positionsInto} from '../rendererShared/fastBounds.ts';
 
 export interface BatchStats {
   batches: number;
@@ -37,8 +37,13 @@ export interface LandmarkBatchOptions {
   origin: readonly [number, number, number];
   /** The material for a key (one per batch). */
   material(key: string): any;
-  /** Called once per new batch mesh (shadows, precompile). */
-  configure?(mesh: any, key: string): void;
+  /**
+   * Called once per new batch mesh (shadows, precompile). A promise: its shader is being built, and the batch stays out of
+   * the picture until then (`drawn`).
+   */
+  configure?(mesh: any, key: string): void | Promise<unknown>;
+  /** The batch of `key` waited for its shader and draws from now on: the models in it stop drawing themselves. */
+  onDrawn?(key: string): void;
   /** First reservation; grows by reallocation (sized from modelLods.json lod2 totals for the resident cap). */
   initialInstances?: number;
   initialVertices?: number;
@@ -55,7 +60,7 @@ export function grownCapacity(current: number, live: number, need: number): numb
 
 export class LandmarkBatch {
   private readonly THREE: any;
-  private readonly o: Required<Omit<LandmarkBatchOptions, 'configure'>> & Pick<LandmarkBatchOptions, 'configure'>;
+  private readonly o: Required<Omit<LandmarkBatchOptions, 'configure' | 'onDrawn'>> & Pick<LandmarkBatchOptions, 'configure' | 'onDrawn'>;
   private readonly batches = new Map<string, Batch>();
   private readonly slots = new Map<string, Slot>();
   private readonly scratch: any;
@@ -98,8 +103,26 @@ export class LandmarkBatch {
     batch.vertices += vertices; batch.indices += indices;
     this.slots.set(id, { key, geometry, geometryId, instanceId, vertices, indices, visible: true });
     this.setMatrix(id, matrixInParent);
-    if (!batch.configured) { batch.configured = true; this.o.configure?.(batch.mesh, key); }
+    if (!batch.configured) { batch.configured = true; this.prepare(batch, key); }
     return true;
+  }
+
+  /**
+   * Does the batch of `key` draw? Not while its shader is being built: drawn at once, the frame waited for it, 0.4 s in
+   * Safari. The adapter lets a model draw itself until then.
+   */
+  drawn(key: string): boolean { return this.batches.get(key)?.mesh.visible ?? false; }
+
+  private prepare(batch: Batch, key: string): void {
+    const building = this.o.configure?.(batch.mesh, key);
+    if (typeof building?.then !== 'function') return;
+    batch.mesh.visible = false;
+    const show = () => {
+      if (this.batches.get(key) !== batch) return; // thrown away meanwhile
+      batch.mesh.visible = true;
+      this.o.onDrawn?.(key);
+    };
+    building.then(show, show);
   }
 
   /** Take a model out (its level changed, it was evicted, or the card lights it). */
@@ -499,7 +522,7 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
         // Only positions come in two kinds (exactLayoutOf), and those read as floats.
-        if (mixed) out.set(positionsOf(src), vo * size);
+        if (mixed) positionsInto(src, out, vo * size);
         else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
         else {
           const from = src.data.array, stride = src.data.stride;
@@ -570,7 +593,7 @@ function mergeOneSiblingGroupSteps(meshes: any[], THREE: any): MergeStep {
       let vo = 0;
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
-        if (mixed) out.set(positionsOf(src), vo * size);
+        if (mixed) positionsInto(src, out, vo * size);
         else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
         else {
           const from = src.data.array, stride = src.data.stride;

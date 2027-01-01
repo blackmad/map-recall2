@@ -67,6 +67,7 @@ import { hitchBegin, hitchEnd } from '../../../src/canalRecall/engine/hitchRecor
 import { ModelPlants } from '../../../src/canalRecall/freePlants/modelPlants.ts';
 import modelPlants from '../../../src/canalRecall/landmarks/modelPlants.json';
 import { urlParams } from '../../../src/canalRecall/urlParams.ts';
+import { SHARED_PICTURE, sharedPictures } from '../../../src/canalRecall/landmarks/sharedPictures.ts';
 import { Outlines } from '../../../src/canalRecall/landmarks/outlines.ts';
 import { fromModelHost } from '../../../src/canalRecall/modelHost.ts';
 const { THREE, GLTFLoader, MeshoptDecoder } = window.CanalRecallThree;
@@ -469,6 +470,7 @@ export class SignatureLandmarks {
     // The runtime GLBs are EXT_meshopt_compression; without this the load
     // fails and every landmark silently falls back to its grey box.
     if (MeshoptDecoder) loader.setMeshoptDecoder(MeshoptDecoder);
+    loader.register(sharedPictures());
     this._loader = loader;
     // moveend on WorldCamera; the view-bounds cache also lasts one frame (it is keyed by the view besides).
     this._offView?.();
@@ -546,7 +548,7 @@ export class SignatureLandmarks {
       // A batched lod2 model's own mesh is hidden (the batch draws it); it is what is on screen, so it is picked.
       if (entry.batched) for (const mesh of entry.batched) mesh.visible = true;
       let hit;
-      try { hit = nearestVisibleHit(entry.group, ray, unbuilt); } finally { if (entry.batched) for (const mesh of entry.batched) mesh.visible = false; }
+      try { hit = nearestVisibleHit(entry.group, ray, unbuilt); } finally { this._hideBatched(entry); }
       if (unbuilt.count) this._queuePickBvh(entry);
       if (!hit) continue;
       const depth = hit.point.clone().applyMatrix4(entry.pickProjection).z;
@@ -1503,7 +1505,7 @@ export class SignatureLandmarks {
         // The recipe look's materials and textures are shared by every recipe house.
         if (!material || material.userData?.[RECIPE_LOOK_SHARED]) continue;
         materials.add(material);
-        for (const value of Object.values(material)) if (value?.isTexture) textures.add(value);
+        for (const value of Object.values(material)) if (value?.isTexture && !value.userData[SHARED_PICTURE]) textures.add(value);
       }
     });
     for (const geometry of geometries) geometry.dispose();
@@ -2456,7 +2458,8 @@ export class SignatureLandmarks {
       parent: this._sharedRoot,
       origin: [t[12], t[13], t[14]],
       material: () => city.material({ lit: !!this.sharedFrame, kind: 'slot', side: THREE.DoubleSide }),
-      configure: mesh => { this.sharedFrame?.compileAsync?.(mesh); },
+      configure: mesh => this.sharedFrame?.compileAsync?.(mesh, 10_000),
+      onDrawn: () => this.map?.triggerRepaint(),
     });
     return this._apertureBatch;
   }
@@ -2522,7 +2525,11 @@ export class SignatureLandmarks {
       },
       configure: mesh => {
         this.sharedFrame.constructor.setShadows(mesh, true, true);
-        this.sharedFrame.compileAsync?.(mesh);
+        return this.sharedFrame.compileAsync?.(mesh, 10_000);
+      },
+      onDrawn: () => {
+        for (const entry of this._entries || []) this._hideBatched(entry);
+        this.map?.triggerRepaint();
       },
     });
     this._batch.setDepthBias(this._depthBias ?? 0);
@@ -2547,8 +2554,8 @@ export class SignatureLandmarks {
         if (added) {
           for (const id of entry.batchIds || []) if (!ids.includes(id)) batch.remove(id);
           for (const mesh of entry.batched || []) if (!meshes.includes(mesh)) mesh.visible = true;
-          for (const mesh of meshes) mesh.visible = false;
-          entry.batched = meshes; entry.batchIds = ids;
+          entry.batched = meshes; entry.batchIds = ids; entry.batchKeys = keys;
+          this._hideBatched(entry);
           for (const id of ids) batch.setVisible(id, entry.holder.visible);
           return;
         }
@@ -2557,6 +2564,9 @@ export class SignatureLandmarks {
     }
     this._unbatch(entry);
   }
+
+  /** A model in the batch draws its own meshes only while the batch waits for its shader. */
+  _hideBatched(entry) { (entry.batched || []).forEach((mesh, i) => { mesh.visible = !this._batch.drawn(entry.batchKeys[i]); }); }
 
   /** Out of the batch: its own meshes draw again. */
   _unbatch(entry) {

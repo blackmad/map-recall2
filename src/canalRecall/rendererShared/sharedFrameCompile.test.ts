@@ -119,6 +119,29 @@ test('SharedFrame.compile and compileAsync precompile shadow depth variants with
   }
 });
 
+test('compileAsync waits for every shader of a shared material, not for the one it drew with last', async () => {
+  const frame = new SharedFrame(THREE, mockMap()), material = new THREE.MeshStandardMaterial();
+  let built = false;
+  const drawn = { isReady: () => true }, fresh = { isReady: () => built };
+  const renderer = frame.renderer = {
+    toneMapping: THREE.NoToneMapping, shadowMap: { enabled: false }, getRenderTarget: () => null, setRenderTarget: () => {}, resetState: () => {},
+    extensions: { get: () => ({}) }, compile: () => new Set([material]),
+    // The frame drew another mesh of this material since: `currentProgram` is that mesh's shader.
+    properties: { get: () => ({ currentProgram: drawn, programs: new Map([['a', drawn], ['b', fresh]]) }) },
+  };
+  let done = false;
+  const wait = frame.compileAsync(new THREE.Mesh(new THREE.PlaneGeometry(), material)).then(() => { done = true; });
+  await new Promise(r => setTimeout(r, 40));
+  assert.equal(done, false);
+  built = true; await wait;
+  // A lost context takes the shaders along: nothing to wait for.
+  built = false;
+  const lost = frame.compileAsync(new THREE.Mesh(new THREE.PlaneGeometry(), material));
+  frame.renderer = { ...renderer };
+  const t0 = performance.now(); await lost;
+  assert.ok(performance.now() - t0 < 500);
+});
+
 test('precompileShadowsFlag honours ?precompileShadows=0 kill-switch', () => {
   assert.equal(precompileShadowsFlag(''), true);
   assert.equal(precompileShadowsFlag('?precompileShadows=1'), true);

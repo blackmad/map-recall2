@@ -724,20 +724,39 @@ export class SharedFrame {
     try { materials = this.compileWithShadows(object, pass, this.scene, this.camera); }
     catch (error) { console.warn('Shared frame: could not precompile', error); return Promise.resolve(); }
     finally { renderer.resetState(); }
+    // Every shader of these materials, not `currentProgram`: a material shared by several meshes has one for each kind of
+    // mesh, and `currentProgram` is whichever was drawn or built last. The parked bikes' second shader counted as ready
+    // because their first was on screen, and the frame that drew it waited 0.07 s in Safari.
+    const waiting = new Set<any>();
+    for (const material of materials) {
+      const held = renderer.properties?.get?.(material);
+      if (held?.programs?.size) for (const program of held.programs.values()) waiting.add(program);
+      else if (held?.currentProgram) waiting.add(held.currentProgram);
+    }
     const parallel = (() => { try { return renderer.extensions?.get?.('KHR_parallel_shader_compile') != null; } catch { return false; } })();
     return new Promise<void>(resolve => {
       const until = Date.now() + timeoutMs;
       const check = () => {
-        for (const material of materials) {
+        for (const program of waiting) {
           let ready = true;
-          try { ready = renderer.properties?.get?.(material)?.currentProgram?.isReady?.() ?? true; } catch { ready = true; }
-          if (ready) materials.delete(material);
+          try { ready = program.isReady?.() ?? true; } catch { ready = true; }
+          if (ready) waiting.delete(program);
         }
-        if (!materials.size || Date.now() >= until) { resolve(); return; }
+        // Another renderer: these shaders went with the lost context.
+        if (!waiting.size || renderer !== this.renderer || Date.now() >= until) { resolve(); return; }
         setTimeout(check, Math.min(10, Math.max(0, until - Date.now())));
       };
       if (parallel) check(); else setTimeout(check, 10);
     });
+  }
+
+  /** Send a texture to the graphics chip now, while nobody rides, and not in the frame that first draws it. Without a renderer yet: as soon as there is one. */
+  uploadTexture(texture: any): void { this.uploads.push(texture); this.sendTextures(); }
+  private readonly uploads: any[] = [];
+  private sendTextures(): void {
+    const renderer = this.renderer;
+    if (!renderer?.initTexture || renderer.getContext?.()?.isContextLost?.()) return;
+    for (const texture of this.uploads.splice(0)) renderer.initTexture(texture);
   }
 
   /** Set cast/receive on every mesh under `object`. */
@@ -1118,6 +1137,7 @@ export class SharedFrame {
     // A lost context answers createShader with null and three throws from
     // every frame (Sentry CANAL-RECALL-5, Safari/Mac); MapLibre restores it.
     if (gl.isContextLost?.()) return;
+    if (this.uploads.length) this.sendTextures();
     if (this.coverWatch?.check(performance.now())) {
       this.coverSkipped++;
       this.lastDrawn[pass] = [];

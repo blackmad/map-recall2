@@ -205,7 +205,7 @@ export class FrameHost {
     const antialias = this.options.antialias ?? true, own = antialias && this.options.ownSmoothing === true && !this.options.createRenderer;
     const renderer = this.options.createRenderer
       ? this.options.createRenderer(this.canvas)
-      : new this.THREE.WebGLRenderer({ canvas: this.canvas, antialias: antialias && !own, powerPreference: 'high-performance' });
+      : new this.THREE.WebGLRenderer({ canvas: this.canvas, antialias: antialias && !own, depth: !own, powerPreference: 'high-performance' });
     // A restored context is the same object, so it is wrapped once.
     if (own) { this.smoothing?.forget(); this.smoothing ??= new OwnMultisample(renderer.getContext()); }
     // The host sizes the drawing buffer itself (css × pixel ratio); three draws at 1:1 into it.

@@ -11,7 +11,9 @@ export interface ApertureBatchOptions {
   /** Shared CityLook material sampling the facades' DataArrayTexture (with shopRoomRange enabled). */
   material: () => any;
   /** Called once the batch mesh holds its first geometry (precompile). */
-  configure?: (mesh: any, key: string) => void;
+  /** As LandmarkBatchOptions: a promise keeps the shop fronts out of the picture until their shader is built. */
+  configure?: (mesh: any, key: string) => void | Promise<unknown>;
+  onDrawn?: () => void;
 }
 
 export class ApertureBatch {
@@ -25,6 +27,7 @@ export class ApertureBatch {
       origin: options.origin,
       material: () => options.material(),
       configure: options.configure,
+      onDrawn: options.onDrawn,
       initialInstances: 64,
       initialVertices: 8192,
       initialIndices: 16384,
