@@ -9,23 +9,23 @@ import {panelRects} from './street-door-kit';
  * position in the model (within half a metre), and `high` stops the leaves below an arch; `window` is a shop or cellar window, `slats` a roller or garage door. `leave` is for a patch that really is dark and flat (an open
  * passage, cladding); `open` for one still to be looked at, which stays in the count of flat-doors-report.ts.
  */
-type Look = 'panels' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave' | 'open';
+type Look = 'panels' | 'field' | 'glass' | 'window' | 'slats' | 'bars' | 'grille' | 'leave' | 'open';
 export type Dress = {doors: Look; basements: Look; as?: Array<{at: [number, number]; look: Look; leaves?: number; high?: number}>; framed?: boolean; slim?: boolean; /** the part the builder's bare door leaves are in (`plainLeaves`): each is found on its own, whatever dark back or bars are round it */ leaf?: string; /** the part whose colour the panels follow, where a brick is called `bronze` or `green` */ tone?: string};
 export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // ---- doors cut into plain walls (`<id>-wall-windows.json`), each beside its street photo (31 December 2026); the models' other doorways are still to be looked at ----
   // a flat steel door
   'afas-live': {doors: 'open', basements: 'open', as: [{at: [34.97, 61.22], look: 'leave'}]},
-  'american-hotel': {doors: 'open', basements: 'open', as: [{at: [12.55, -17.94], look: 'glass'}]},
+  'american-hotel': {framed: true, slim: true, doors: 'window', basements: 'bars', as: [{at: [12.55, -17.94], look: 'glass'}]},
   // open stairs up to the front doors are dark; the double door on the Maasstraat has two leaves
-  'baanders-roosevelt-maasstraat': {doors: 'open', basements: 'open', as: [{at: [-80.19, 37.61], look: 'leave'}, {at: [-79.68, 37.31], look: 'leave'}, {at: [-63.52, 27.89], look: 'leave'}, {at: [-83.26, 90.07], look: 'panels', leaves: 2}]},
+  'baanders-roosevelt-maasstraat': {doors: 'window', basements: 'open', as: [{at: [-104.43, 73.64], look: 'leave'}, {at: [-95.15, 89.50], look: 'leave'}, {at: [-96.33, 47.03], look: 'leave'}, {at: [-80.19, 37.61], look: 'leave'}, {at: [-79.68, 37.31], look: 'leave'}, {at: [-63.52, 27.89], look: 'leave'}, {at: [-83.26, 90.07], look: 'panels', leaves: 2}]},
   // open stairs up to the front doors
   'baanders-roosevelt-midden': {doors: 'open', basements: 'open', as: [{at: [19.23, -20.39], look: 'leave'}, {at: [70.33, -50.2], look: 'leave'}, {at: [35.95, -30.14], look: 'leave'}, {at: [52.9, -40.03], look: 'leave'}]},
   // open stairs up to the front doors
-  'baanders-roosevelt-oost': {doors: 'open', basements: 'open', as: [{at: [87.28, -60.08], look: 'leave'}, {at: [86.78, -59.79], look: 'leave'}, {at: [121.16, -79.85], look: 'leave'}, {at: [103.72, -69.68], look: 'leave'}, {at: [120.67, -79.56], look: 'leave'}, {at: [104.22, -69.97], look: 'leave'}, {at: [137.34, -89.29], look: 'leave'}]},
+  'baanders-roosevelt-oost': {doors: 'window', basements: 'open', as: [{at: [148.40, -90.47], look: 'panels'}, {at: [87.28, -60.08], look: 'leave'}, {at: [86.78, -59.79], look: 'leave'}, {at: [121.16, -79.85], look: 'leave'}, {at: [103.72, -69.68], look: 'leave'}, {at: [120.67, -79.56], look: 'leave'}, {at: [104.22, -69.97], look: 'leave'}, {at: [137.34, -89.29], look: 'leave'}]},
   // open stairs up to the front doors
   'baanders-roosevelt-west': {doors: 'open', basements: 'open', as: [{at: [-30.41, 8.57], look: 'leave'}, {at: [-14.24, -0.86], look: 'leave'}, {at: [2.37, -10.55], look: 'leave'}, {at: [-30.9, 8.86], look: 'leave'}, {at: [-47.1, 18.32], look: 'leave'}]},
-  'bloemgracht-20-36': {doors: 'open', basements: 'open', as: [{at: [-10.01, 13.6], look: 'panels'}, {at: [30.8, -1.14], look: 'panels'}]},
-  'boomkerk': {doors: 'open', basements: 'open', as: [{at: [11.42, 9.45], look: 'panels', leaves: 2}]},
+  'bloemgracht-20-36': {tone: 'dark', doors: 'panels', basements: 'open', as: [{at: [-10.01, 13.6], look: 'panels'}, {at: [30.8, -1.14], look: 'panels'}]},
+  'boomkerk': {doors: 'open', basements: 'open', as: [{at: [-10.75, 24.87], look: 'grille', high: 2.9}, {at: [-14.03, 22.55], look: 'grille', high: 2.9}, {at: [11.42, 9.45], look: 'panels', leaves: 2}]},
   // the open way into the car park
   'byzantium': {doors: 'open', basements: 'open', as: [{at: [-12.42, -12.25], look: 'leave'}]},
   // glass behind the arcade
@@ -33,41 +33,41 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'ceramiquelaan-437': {doors: 'open', basements: 'open', as: [{at: [36.09, 28.23], look: 'glass', leaves: 2}, {at: [-5.8, 40.82], look: 'glass', leaves: 2}]},
   // louvred steel doors
   'fire-station-zebra': {doors: 'open', basements: 'open', as: [{at: [12.41, -14.48], look: 'slats'}]},
-  'generator-mauritskade': {doors: 'open', basements: 'open', as: [{at: [-12.39, 21.82], look: 'glass', leaves: 2}]},
+  'generator-mauritskade': {doors: 'open', basements: 'open', as: [{at: [1.21, -4.80], look: 'panels'}, {at: [-12.39, 21.82], look: 'glass', leaves: 2}]},
   'kinkerstraat-120-138': {doors: 'open', basements: 'open', as: [{at: [-31.23, 1.69], look: 'panels'}]},
-  'kuipers-talmastraat': {doors: 'open', basements: 'open', as: [{at: [-81.01, 22.4], look: 'panels'}, {at: [-82.93, 13.73], look: 'panels'}]},
+  'kuipers-talmastraat': {doors: 'panels', basements: 'open', as: [{at: [-81.01, 22.4], look: 'panels'}, {at: [-82.93, 13.73], look: 'panels'}]},
   // a bare black door behind a book case
-  'kuipers-vaartstraat': {doors: 'open', basements: 'open', as: [{at: [76.34, -54.12], look: 'leave'}]},
-  'lippits-hilligaert': {doors: 'open', basements: 'open', as: [{at: [67.23, -42.93], look: 'panels'}, {at: [70.7, -23.46], look: 'panels', leaves: 2}, {at: [70.52, -21.37], look: 'panels', leaves: 2}]},
-  'lippits-vangogh-noord': {doors: 'open', basements: 'open', as: [{at: [27.73, -3.89], look: 'panels'}]},
-  'lippits-vangogh-zuid': {doors: 'open', basements: 'open', as: [{at: [-32.88, -6.56], look: 'panels'}, {at: [-32.78, -7.76], look: 'panels'}]},
+  'kuipers-vaartstraat': {doors: 'leave', basements: 'open', as: [{at: [76.34, -54.12], look: 'leave'}]},
+  'lippits-hilligaert': {doors: 'panels', basements: 'open', as: [{at: [67.23, -42.93], look: 'panels'}, {at: [70.7, -23.46], look: 'panels', leaves: 2}, {at: [70.52, -21.37], look: 'panels', leaves: 2}]},
+  'lippits-vangogh-noord': {doors: 'open', basements: 'open', as: [{at: [65.32, -4.87], look: 'field'}, {at: [65.32, -4.87], look: 'field'}, {at: [27.73, -3.89], look: 'panels'}]},
+  'lippits-vangogh-zuid': {doors: 'panels', basements: 'field', as: [{at: [-32.88, -6.56], look: 'panels'}, {at: [-32.78, -7.76], look: 'panels'}]},
   // white bars
-  'lloyd-hotel': {doors: 'open', basements: 'open', as: [{at: [-11.02, -10.1], look: 'grille'}, {at: [-9.86, -9.77], look: 'grille'}]},
+  'lloyd-hotel': {doors: 'open', basements: 'grille', as: [{at: [-11.02, -10.1], look: 'grille'}, {at: [-9.86, -9.77], look: 'grille'}]},
 
   // the open way into the car park
   'motorkade-1': {doors: 'open', basements: 'open', as: [{at: [-16.95, -9.06], look: 'leave'}]},
   'nassaukerk': {doors: 'open', basements: 'open', as: [{at: [-6.45, -19.6], look: 'panels'}]},
-  'noorderkerk': {doors: 'open', basements: 'open', as: [{at: [11.5, -23.06], look: 'panels', leaves: 2}, {at: [8.42, 17.23], look: 'panels'}]},
+  'noorderkerk': {doors: 'panels', basements: 'open', as: [{at: [11.5, -23.06], look: 'panels', leaves: 2}, {at: [8.42, 17.23], look: 'panels'}]},
   'oba-geuzenveld': {doors: 'open', basements: 'open', as: [{at: [0.52, -10.83], look: 'panels'}, {at: [-4.47, -10.73], look: 'panels'}]},
   'orgelpark': {doors: 'open', basements: 'open', as: [{at: [-9.22, 9.49], look: 'panels'}]},
   'oudezijds-achterburgwal-151-155': {doors: 'open', basements: 'open', as: [{at: [-3.03, 7.89], look: 'panels'}, {at: [-8.76, 5.48], look: 'window'}]},
   // the roller door
   'politiebureau-postjesweg': {doors: 'open', basements: 'open', as: [{at: [-13.19, -5.01], look: 'slats'}]},
   // the garage door
-  'q-factory': {doors: 'open', basements: 'open', as: [{at: [28.48, -17.98], look: 'slats'}]},
+  'q-factory': {doors: 'panels', basements: 'open', as: [{at: [28.48, -17.98], look: 'slats'}]},
   'reinwardt-academie': {doors: 'open', basements: 'open', as: [{at: [15.68, -7.43], look: 'panels', leaves: 2}]},
   // a flat steel door
   'sloterparkbad': {doors: 'open', basements: 'open', as: [{at: [-38.22, -0.5], look: 'leave'}]},
-  'spuistraat-172': {doors: 'open', basements: 'open', as: [{at: [-7.77, 30.12], look: 'panels', leaves: 2}]},
+  'spuistraat-172': {doors: 'open', basements: 'open', as: [{at: [-21.07, 9.63], look: 'leave'}, {at: [-7.77, 30.12], look: 'panels', leaves: 2}]},
   // flush black doors with a letter plate
   'staal-pythagoras-zuid': {doors: 'open', basements: 'open', as: [{at: [80.84, 102.94], look: 'leave'}, {at: [66.29, 118.17], look: 'leave'}]},
-  'stuyt-hilligaert-noord': {doors: 'open', basements: 'open', as: [{at: [15.03, -3.61], look: 'panels'}]},
-  'stuyt-israelskade': {doors: 'open', basements: 'open', as: [{at: [16.6, 6.42], look: 'panels', leaves: 2}, {at: [53.52, 10.62], look: 'panels'}, {at: [14.54, 6.23], look: 'panels', leaves: 2}]},
-  'tweede-atjehstraat-2': {doors: 'open', basements: 'open', as: [{at: [-11.93, -27.31], look: 'glass', leaves: 2}]},
-  'west-india-house': {doors: 'open', basements: 'open', as: [{at: [-0.74, 1.6], look: 'panels', leaves: 2}]},
-  'west-indisch-pakhuis': {doors: 'open', basements: 'open', as: [{at: [2.47, -12.96], look: 'window'}, {at: [8.92, 7.8], look: 'panels', leaves: 2}]},
+  'stuyt-hilligaert-noord': {doors: 'panels', basements: 'open', as: [{at: [15.03, -3.61], look: 'panels'}]},
+  'stuyt-israelskade': {doors: 'panels', basements: 'open', as: [{at: [63.39, 9.99], look: 'panels', leaves: 2, high: 1.9}, {at: [16.6, 6.42], look: 'panels', leaves: 2}, {at: [53.52, 10.62], look: 'panels'}, {at: [14.54, 6.23], look: 'panels', leaves: 2}]},
+  'tweede-atjehstraat-2': {doors: 'panels', basements: 'open', as: [{at: [11.4, 13.3], look: 'window'}, {at: [-32.38, -19.18], look: 'panels', leaves: 2}, {at: [-8.30, -28.74], look: 'slats'}, {at: [-11.93, -27.31], look: 'glass', leaves: 2}]},
+  'west-india-house': {doors: 'open', basements: 'open', as: [{at: [-7.90, -20.98], look: 'window', high: 2.4}, {at: [-0.74, 1.6], look: 'panels', leaves: 2}]},
+  'west-indisch-pakhuis': {doors: 'panels', basements: 'bars', as: [{at: [-21.44, -2.77], look: 'glass'}, {at: [-17.42, -5.44], look: 'field'}, {at: [-14.00, -7.73], look: 'field'}, {at: [-10.03, -10.37], look: 'field'}, {at: [2.47, -12.96], look: 'window'}, {at: [8.92, 7.8], look: 'panels', leaves: 2}]},
   'westerdok-748': {doors: 'open', basements: 'open', as: [{at: [22.4, 64.85], look: 'window'}, {at: [24.92, 65.33], look: 'window'}]},
-  'willem-de-zwijgerkerk': {doors: 'open', basements: 'open', as: [{at: [-1, 23.71], look: 'panels', leaves: 2}]},
+  'willem-de-zwijgerkerk': {doors: 'open', basements: 'open', as: [{at: [6.53, -10.29], look: 'panels', high: 1.9}, {at: [-13.32, -7.54], look: 'panels'}, {at: [-16.14, -6.09], look: 'panels', leaves: 2}, {at: [-1, 23.71], look: 'panels', leaves: 2}]},
   'zaandammerplein-blok-a-oost': {doors: 'open', basements: 'open', as: [{at: [32.62, 0.71], look: 'panels'}]},
   'zaandammerplein-blok-a-west': {doors: 'open', basements: 'open', as: [{at: [-34.99, 0.03], look: 'panels'}]},
   // flat steel escape doors; two loading gates
@@ -115,16 +115,16 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'muiderkerk': {doors: 'panels', basements: 'leave'},
   // the open bicycle passage under the building on the Markenplein side is dark; the staff entrance has two grey leaves
   'nfta-markenplein': {doors: 'leave', basements: 'leave', as: [{at: [13.12, 33.61], look: 'panels'}]},
-  'sint-nicolaaslyceum': {doors: 'glass', basements: 'leave'},
+  'sint-nicolaaslyceum': {doors: 'leave', basements: 'leave'},
   // barred cellar windows on the Kleine-Gartmanplantsoen side; the rest are the sides of the terrace stairs
-  'de-balie': {doors: 'leave', basements: 'leave', as: [[13.04, -17.98], [24.58, 6.76], [13.62, -17.02], [23.64, 4.72], [24.11, 5.76], [14.05, -15.98]].map(at => ({at: at as [number, number], look: 'grille' as const}))},
+  'de-balie': {doors: 'leave', basements: 'leave', as: [{at: [24.11, 5.76], look: 'leave'}, {at: [14.04, -15.98], look: 'leave'}, [13.04, -17.98], [24.58, 6.76], [13.62, -17.02], [23.64, 4.72], [24.11, 5.76], [14.05, -15.98]].map(at => ({at: at as [number, number], look: 'grille' as const}))},
   // ---- busiest streets first, batch 1 (25 December 2026) ----
   // the two front doors on the Kloveniersburgwal; barred cellar lights
   'trippenhuis': {doors: 'panels', basements: 'bars'},
   // panels of a door that has them already
   'muntplein-1': {doors: 'leave', basements: 'leave'},
   // the steel garage doors; the two entrances are glass
-  'spaarbank-singel-548': {doors: 'glass', basements: 'leave', as: [{at: [-24.41, 26.64], look: 'panels'}]},
+  'spaarbank-singel-548': {doors: 'glass', basements: 'leave', as: [{at: [21.95, -14.28], look: 'window'}, {at: [-7.29, -14.76], look: 'window'}, {at: [-24.41, 26.64], look: 'panels'}]},
   // two green plank doors
   'munttoren-amsterdam': {doors: 'panels', basements: 'leave'},
   // the cellar shop windows in pairs under an arch, and the glazed way in
@@ -151,11 +151,11 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // cellar lights on the Dam; no street photo shows the doors of the alley
   'krasnapolsky': {framed: true, doors: 'open', basements: 'bars'},
   // the gates, the tall window low in the choir wall, the shop door
-  'nieuwe-kerk': {framed: true, doors: 'panels', basements: 'leave', as: [{at: [4.76, -30.43], look: 'window'}, {at: [-38.4, 27.07], look: 'glass'}]},
+  'nieuwe-kerk': {framed: true, doors: 'panels', basements: 'leave', as: [{at: [-38.40, 27.07], look: 'panels'}, {at: [4.76, -30.43], look: 'window'}, {at: [-38.4, 27.07], look: 'glass'}]},
   // barred cellar windows all round
-  'droogbak': {framed: true, slim: true, doors: 'leave', basements: 'bars', as: [{at: [-22.59, -16.51], look: 'open'}]},
+  'droogbak': {framed: true, slim: true, doors: 'leave', basements: 'bars', as: [{at: [-22.24, -16.23], look: 'leave'}, {at: [-22.59, -16.51], look: 'open'}]},
   'politiebureau-raampoort': {doors: 'panels', basements: 'leave'},
-  'plein-willemspoort': {doors: 'glass', basements: 'leave'},
+  'plein-willemspoort': {doors: 'glass', basements: 'leave', as: [{at: [39.27, 22.75], look: 'panels'}]},
   // a roller shutter with a painting on it
   'escape-rembrandtplein': {doors: 'slats', basements: 'leave'},
   'roode-bioscoop': {doors: 'panels', basements: 'leave'},
@@ -196,7 +196,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'de-beurs-van-berlage': {framed: true, slim: true, doors: 'panels', basements: 'bars', as: [{at: [28.79, -55.31], look: 'leave'}]}, // barred cellar lights; the big arch is an open porch
   // busiest streets first, batch 2 (25 December 2026)
   'tweede-hugo-de-grootstraat-43': {doors: 'leave', basements: 'leave'}, // the mouth of a garage
-  'singelkerk': {doors: 'panels', basements: 'bars', as: [{at: [-12.37, 17.78], look: 'open'}, {at: [-13.08, 16.96], look: 'open'}]},
+  'singelkerk': {doors: 'panels', basements: 'bars', as: [{at: [-12.37, 17.78], look: 'leave'}, {at: [-13.08, 16.96], look: 'leave'}, {at: [-12.37, 17.78], look: 'open'}, {at: [-13.08, 16.96], look: 'open'}]},
   'dijkman-muziek': {doors: 'glass', basements: 'leave'},
   'zeeburgerpad-rij': {doors: 'panels', basements: 'leave'},
   'herengracht-475': {doors: 'panels', basements: 'leave'},
@@ -209,7 +209,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'plein-raster': {doors: 'panels', basements: 'leave'},
   'maagdenhuis': {doors: 'window', basements: 'leave'}, // tall bays with a window over a barred cellar light
   'theo-thijssen-museum': {doors: 'leave', basements: 'leave'},
-  'weesperplein-4': {doors: 'panels', basements: 'leave', as: [{at: [24.23, -26.04], look: 'glass'}, {at: [-21.97, 3.61], look: 'slats'}]},
+  'weesperplein-4': {framed: true, doors: 'panels', basements: 'leave', as: [{at: [24.23, -26.04], look: 'window'}, {at: [24.23, -26.04], look: 'glass'}, {at: [-21.97, 3.61], look: 'slats'}]},
   'herengracht-476': {doors: 'panels', basements: 'leave'},
   'waag': {framed: true, doors: 'window', basements: 'leave'}, // the glazed doors between red shutters
   'tropenmuseum': {doors: 'panels', basements: 'leave'},
@@ -226,7 +226,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'harmoniehof-coenen': {doors: 'panels', basements: 'leave'},
   'aurora-overtoom': {doors: 'glass', basements: 'leave'},
   'eldering-dacostastraat-6-8': {doors: 'panels', basements: 'leave'},
-  'bungehuis': {framed: true, doors: 'leave', basements: 'bars'}, // barred cellar lights all round
+  'bungehuis': {framed: true, doors: 'leave', basements: 'bars', as: [{at: [-22.16, 3.30], look: 'leave'}]}, // barred cellar lights all round
   'amstel-179': {doors: 'panels', basements: 'leave'},
   'damrak-37': {doors: 'leave', basements: 'leave'},
   'apollo-hotel': {doors: 'panels', basements: 'leave'},
@@ -249,14 +249,14 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'concertgebouw': {doors: 'glass', basements: 'leave'},
   'albert-heijn-museumplein': {doors: 'leave', basements: 'leave', as: [{at: [43.84, -30.55], look: 'glass'}, {at: [46.14, -25.3], look: 'glass'}]}, // the open mouth of the car park, and the glass lift houses
   'hotel-notting-hill': {doors: 'leave', basements: 'leave'},
-  'strawinskypad-100': {doors: 'open', basements: 'open'},
+  'strawinskypad-100': {doors: 'window', basements: 'open'},
   'heinekenplein-block': {doors: 'leave', basements: 'leave', as: [{at: [14.95, 4.29], look: 'panels'}, {at: [2.2, -12.57], look: 'open'}]}, // the open way through to the square
   'spinoza-lyceum': {doors: 'open', basements: 'leave'},
   'beest-boulders': {doors: 'slats', basements: 'leave', as: [{at: [45.84, 72.85], look: 'leave'}]}, // garage doors; the third is black cladding
   'zeeburgerpad-oost': {doors: 'glass', basements: 'leave'},
   'canals-museum': {doors: 'panels', basements: 'leave'},
   'huize-frankendael': {doors: 'panels', basements: 'leave'},
-  'conservatorium-van-amsterdam': {doors: 'glass', basements: 'leave'},
+  'conservatorium-van-amsterdam': {doors: 'window', basements: 'leave'},
   'hemp-gallery': {doors: 'leave', basements: 'leave'},
   'oba-oosterdok': {doors: 'window', basements: 'leave'},
   'gebouw-parnas': {doors: 'panels', basements: 'leave'},
@@ -264,14 +264,14 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'adam-tower': {doors: 'slats', basements: 'leave'},
   'rembrandt-tower': {doors: 'glass', basements: 'leave'},
   'agnietenkapel': {doors: 'panels', basements: 'leave'},
-  'da-costakade-146': {doors: 'panels', basements: 'leave', as: [{at: [11.72, -12.34], look: 'open'}]},
-  'kinkerstraat-89': {doors: 'glass', basements: 'leave', as: [{at: [39.39, 9.79], look: 'slats'}, {at: [-32.73, 7.3], look: 'slats'}]},
+  'da-costakade-146': {doors: 'panels', basements: 'leave', as: [{at: [11.72, -12.34], look: 'leave'}, {at: [11.72, -12.34], look: 'open'}]},
+  'kinkerstraat-89': {doors: 'glass', basements: 'leave', as: [{at: [41.46, 14.78], look: 'window'}, {at: [39.39, 9.79], look: 'slats'}, {at: [-32.73, 7.3], look: 'slats'}]},
   'moermanskkade-241': {framed: true, doors: 'slats', basements: 'open', as: [{at: [22.98, -0.03], look: 'window'}]}, // loading doors
   'the-other-side': {doors: 'slats', basements: 'leave'},
-  'amsterdams-lyceum': {doors: 'panels', basements: 'open'},
+  'amsterdams-lyceum': {doors: 'panels', basements: 'leave'},
   'huis-met-de-hoofden': {doors: 'panels', basements: 'leave'},
   'de-dolphijn': {doors: 'panels', basements: 'leave'},
-  'ons-lieve-heer-op-solder': {doors: 'glass', basements: 'leave'},
+  'ons-lieve-heer-op-solder': {doors: 'glass', basements: 'leave', as: [{at: [-4.73, 11.81], look: 'panels'}]},
   'keizersgrachtkerk': {doors: 'panels', basements: 'leave'},
   'kriterion': {doors: 'panels', basements: 'leave'},
   'betonnen-silo-silodam': {doors: 'glass', basements: 'leave'},
@@ -303,7 +303,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'crea': {doors: 'panels', basements: 'leave'},
   'bogortuin-101': {doors: 'open', basements: 'leave'},
   'nieuwen-amstel-churchill-oost': {doors: 'panels', basements: 'leave'},
-  'oranje-nassau-kazerne': {slim: true, doors: 'panels', basements: 'bars'}, // barred cellar lights and the doors of the homes
+  'oranje-nassau-kazerne': {slim: true, doors: 'panels', basements: 'bars', as: [{at: [64.23, -84.20], look: 'leave'}]}, // barred cellar lights and the doors of the homes
   'mercatorplein-zuidtoren': {doors: 'glass', basements: 'leave', as: [{at: [-6.94, 7.35], look: 'leave'}, {at: [0.14, -3.53], look: 'open'}, {at: [2.49, 4.75], look: 'open'}]},
   'overtoom-197': {framed: true, doors: 'leave', basements: 'leave', as: [{at: [-11.93, -39.67], look: 'window'}]}, // the open mouth of the garage
   'nieuwen-amstel-churchill-west': {doors: 'panels', basements: 'leave', as: [{at: [-16.56, -8.4], look: 'leave'}]}, // house doors, and an open way through
@@ -355,7 +355,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'andreas-ensemble': {doors: 'slats', basements: 'leave'},
   'gulden-aurikel-zuid': {doors: 'panels', basements: 'leave'},
   'gulden-nigelle-aurikel': {doors: 'panels', basements: 'leave'},
-  'spinoza20first': {doors: 'glass', basements: 'leave', as: [{at: [9.25, -3.25], look: 'bars'}]},
+  'spinoza20first': {doors: 'window', basements: 'leave', as: [{at: [9.25, -3.25], look: 'bars'}]},
   'danzigerkade-165': {doors: 'glass', basements: 'leave'},
   'gulden-nigellestraat': {doors: 'panels', basements: 'leave'},
   'oba-reigersbos': {doors: 'slats', basements: 'leave', as: [{at: [-7.47, -15.49], look: 'panels'}, {at: [8.12, 53.05], look: 'panels'}, {at: [0.58, 55.05], look: 'panels'}, {at: [16.5, -7.17], look: 'panels'}]},
@@ -366,7 +366,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   // doors up the stoeps and the panelled doors and shutters of the souterrain
   'keizersgracht-574-590': {doors: 'panels', basements: 'panels'},
   // the tall middle door of no. 4 is glass with a curtain behind it
-  'oude-waal-2-12': {leaf: 'green', tone: 'dark', doors: 'panels', basements: 'leave', as: [{at: [-23.39, -29.59], look: 'glass'}]},
+  'oude-waal-2-12': {leaf: 'green', tone: 'dark', doors: 'panels', basements: 'leave', as: [{at: [-12.13, -19.89], look: 'panels'}, {at: [-5.08, -13.43], look: 'panels'}, {at: [-20.39, -27.10], look: 'panels'}, {at: [-23.39, -29.59], look: 'glass'}]},
   'vijzelgracht-37-49': {tone: 'dark', doors: 'panels', basements: 'leave'},
   // the end of MOMO's black awning, seen sideways above the first shop window (panoramas of 14 July 2025); the other patch is still to be looked at
   'park-centraal-stadhouderskade': {doors: 'open', basements: 'open', as: [{at: [-10.77, -28.38], look: 'leave'}]},
@@ -560,7 +560,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'majellakerk': {doors: 'panels', basements: 'leave'},
   'meervaart': {doors: 'slats', basements: 'leave'},
   'metis-montessori-mauritskade': {framed: true, doors: 'panels', basements: 'bars'},
-  'minervahavenweg-17-19': {doors: 'panels', basements: 'leave', as: [{at: [4.64, -1.78], look: 'open'}]},
+  'minervahavenweg-17-19': {doors: 'panels', basements: 'leave', as: [{at: [4.64, -1.78], look: 'window'}, {at: [4.64, -1.78], look: 'open'}]},
   'monk-amsterdam': {doors: 'panels', basements: 'leave'},
   'montessori-lyceum-hobbemakade': {doors: 'panels', basements: 'panels'},
   'nieuwe-herengracht-181-235': {doors: 'panels', basements: 'leave'},
@@ -591,7 +591,7 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'prinsengracht-230-246': {doors: 'panels', basements: 'leave', as: [{at: [6.9, -32.13], look: 'window'}]},
   'prinsengracht-318-332': {doors: 'panels', basements: 'open'},
   'prinsengracht-336-350': {doors: 'panels', basements: 'window'},
-  'prinsengracht-375-411': {doors: 'panels', basements: 'leave', as: [{at: [-15.94, -0.59], look: 'glass'}]},
+  'prinsengracht-375-411': {doors: 'panels', basements: 'leave', as: [{at: [-15.94, -0.59], look: 'window'}, {at: [-15.94, -0.59], look: 'glass'}]},
   'prinsengracht-505-509': {doors: 'panels', basements: 'panels'},
   'prinsengracht-525-531': {doors: 'panels', basements: 'leave'},
   'prinsengracht-533-551': {doors: 'panels', basements: 'window'},
@@ -612,8 +612,8 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'sameplace': {doors: 'leave', basements: 'leave'},
   'schellingwouderkerk': {doors: 'panels', basements: 'leave'},
   'singel-162-182': {doors: 'panels', basements: 'leave'},
-  'singel-184-208': {doors: 'panels', basements: 'leave', as: [{at: [2.06, 4.39], look: 'glass'}, {at: [-4.3, -3.58], look: 'glass'}, {at: [2.68, -0.0], look: 'glass'}]},
-  'singel-20-34': {doors: 'panels', basements: 'panels', as: [{at: [-12.83, 41.2], look: 'bars'}, {at: [-13.91, 42.81], look: 'bars'}, {at: [4.94, -17.55], look: 'window'}, {at: [-1.19, -19.81], look: 'open'}, {at: [11.31, -15.21], look: 'window'}]},
+  'singel-184-208': {doors: 'panels', basements: 'leave', as: [{at: [2.06, 4.39], look: 'panels'}, {at: [-4.30, -3.58], look: 'panels', high: 2.7}, {at: [2.68, -0.00], look: 'window'}, {at: [2.06, 4.39], look: 'glass'}, {at: [-4.3, -3.58], look: 'glass'}, {at: [2.68, -0.0], look: 'glass'}]},
+  'singel-20-34': {doors: 'panels', basements: 'panels', as: [{at: [19.07, -5.78], look: 'leave'}, {at: [-12.83, 41.2], look: 'bars'}, {at: [-13.91, 42.81], look: 'bars'}, {at: [4.94, -17.55], look: 'window'}, {at: [-1.19, -19.81], look: 'open'}, {at: [11.31, -15.21], look: 'window'}]},
   'singel-381-385': {doors: 'panels', basements: 'leave'},
   'singel-387-401': {framed: true, doors: 'panels', basements: 'window', as: [{at: [7.45, -20.2], look: 'glass'}, {at: [-26.31, -23.71], look: 'window'}, {at: [-27.63, -26.72], look: 'window'}, {at: [-18.42, -12.49], look: 'panels'}]},
   'singel-480-500': {doors: 'panels', basements: 'panels', as: [{at: [0.95, -15.05], look: 'glass'}, {at: [-30.12, -27.31], look: 'window'}, {at: [-25.52, -24.54], look: 'window'}, {at: [-11.78, -18.47], look: 'window'}]},
@@ -637,6 +637,52 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'westerdoksdijk-215': {doors: 'glass', basements: 'leave', as: [{at: [-30.01, -25.04], look: 'window'}, {at: [-29.28, -35.23], look: 'window'}, {at: [-8.69, 60.45], look: 'window'}, {at: [-2.29, 60.96], look: 'window'}, {at: [-2.36, -50.25], look: 'grille'}]},
   'willem-witsenstraat-14': {doors: 'leave', basements: 'leave'},
   'woongebouw-wladiwostok': {framed: true, doors: 'window', basements: 'leave'},
+  // ---- batch 5 (1 January 2027): schools first, then the buildings with the most patches ----
+  'barlaeus-gymnasium': {doors: 'panels', basements: 'leave', as: [{at: [-6.15, 5.23], look: 'panels', leaves: 2, high: 3.3}]},
+  'conservatorium': {doors: 'window', basements: 'leave'},
+  'danzigerbocht-39': {doors: 'grille', basements: 'open', as: [{at: [12.40, 11.81], look: 'open'}]},
+  'danzigerbocht-41': {doors: 'open', basements: 'open', as: [{at: [17.98, -19.31], look: 'window'}, {at: [29.26, -5.27], look: 'leave'}]},
+  'danzigerbocht-45': {doors: 'open', basements: 'open', as: [{at: [18.98, -30.32], look: 'leave'}, {at: [29.92, -16.68], look: 'leave'}]},
+  'dominicus-savius-school': {doors: 'slats', basements: 'open'},
+  'dutch-resistance-museum': {doors: 'open', basements: 'leave'},
+  'eldering-dacostaplein-zuidoost': {doors: 'panels', basements: 'field'},
+  'eldering-dacostaplein-zuidwest': {doors: 'panels', basements: 'field'},
+  'epen-bernard-kochstraat': {doors: 'panels', basements: 'field'},
+  'epen-bertelmanplein-west': {doors: 'panels', basements: 'field'},
+  'haparandaweg-952-1002': {doors: 'panels', basements: 'open', as: [{at: [-17.52, -15.32], look: 'window'}, {at: [10.49, -12.69], look: 'slats'}]},
+  // ---- the models with one to three patches ----
+  'amsterdam-dungeon': {doors: 'open', basements: 'open', as: [{at: [3.62, 14.62], look: 'slats'}]},
+  'cinecenter': {framed: true, doors: 'open', basements: 'open', as: [{at: [-12.62, -3.01], look: 'window'}, {at: [-12.62, -9.01], look: 'leave'}]},
+  'danzigerbocht-35': {doors: 'open', basements: 'open', as: [{at: [-11.42, -12.58], look: 'window'}]},
+  'danzigerkade-13': {doors: 'open', basements: 'open', as: [{at: [9.56, -6.71], look: 'window'}]},
+  'danzigerkade-221': {doors: 'open', basements: 'open', as: [{at: [21.99, 10.42], look: 'leave'}]},
+  'danzigerkade-3': {doors: 'open', basements: 'open', as: [{at: [5.98, -3.60], look: 'window'}]},
+  'de-wester': {doors: 'open', basements: 'open', as: [{at: [-23.92, -3.36], look: 'field'}]},
+  'haparanda': {doors: 'open', basements: 'open', as: [{at: [5.67, -21.60], look: 'grille'}]},
+  'haparandaweg-247357': {doors: 'open', basements: 'open', as: [{at: [27.09, 8.53], look: 'grille'}]},
+  'haparandaweg-746-786': {doors: 'open', basements: 'open', as: [{at: [-15.76, -6.93], look: 'grille'}, {at: [10.10, 24.18], look: 'slats'}]},
+  'haparandaweg-788-868': {doors: 'open', basements: 'open', as: [{at: [-5.89, -13.73], look: 'grille'}]},
+  'haparandaweg-870-900': {doors: 'open', basements: 'open', as: [{at: [16.45, 2.70], look: 'grille'}]},
+  'haparandaweg-930-942': {doors: 'open', basements: 'open', as: [{at: [6.75, 22.45], look: 'panels'}]},
+  'harmoniehof-west': {doors: 'open', basements: 'open', as: [{at: [60.13, -15.39], look: 'field'}, {at: [60.13, -15.39], look: 'field'}]},
+  'hotel-jakarta': {doors: 'open', basements: 'open', as: [{at: [47.31, 21.87], look: 'window'}, {at: [61.46, 26.19], look: 'window'}, {at: [63.97, 26.91], look: 'slats'}]},
+  'huis-aan-drie-grachten': {doors: 'open', basements: 'open', as: [{at: [-0.34, 7.27], look: 'panels', high: 1.9}, {at: [0.29, -5.14], look: 'field'}, {at: [0.29, -5.14], look: 'field'}]},
+  'koivistokade-54': {doors: 'open', basements: 'open', as: [{at: [-0.68, -5.28], look: 'leave'}]},
+  'kramer-livornostraat-oost': {doors: 'open', basements: 'open', as: [{at: [10.25, 18.77], look: 'panels'}, {at: [10.23, 17.72], look: 'field'}, {at: [10.23, 17.72], look: 'field'}]},
+  'libau-park': {doors: 'open', basements: 'open', as: [{at: [48.84, -32.79], look: 'leave'}]},
+  'memel-west': {doors: 'open', basements: 'open', as: [{at: [-17.09, 21.98], look: 'leave'}]},
+  'nieuwe-herengracht-18': {doors: 'open', basements: 'open', as: [{at: [-5.14, -11.91], look: 'panels', leaves: 2}]},
+  'nieuwen-amstel-maasstraat': {doors: 'open', basements: 'open', as: [{at: [-132.61, -21.84], look: 'panels'}, {at: [-151.55, -23.53], look: 'panels'}]},
+  'nikolaas-myrakerk': {doors: 'open', basements: 'open', as: [{at: [10.48, -18.30], look: 'grille'}]},
+  'olympisch-stadion': {doors: 'open', basements: 'open', as: [{at: [80.59, -21.55], look: 'leave'}]},
+  'pakhuis-afrika': {doors: 'open', basements: 'open', as: [{at: [15.94, -18.23], look: 'window'}]},
+  'panamalaan-10': {doors: 'open', basements: 'open', as: [{at: [-0.56, -43.38], look: 'panels', leaves: 3}, {at: [2.10, -34.74], look: 'leave'}, {at: [1.19, -42.22], look: 'leave'}]},
+  'pathe-de-munt': {framed: true, doors: 'open', basements: 'open', as: [{at: [-8.32, 8.41], look: 'window'}, {at: [-8.45, 5.51], look: 'leave'}]},
+  'peters-eosstraat': {doors: 'open', basements: 'open', as: [{at: [4.56, -46.03], look: 'leave'}, {at: [-8.84, -32.77], look: 'leave'}]},
+  'peters-hesperiden': {doors: 'open', basements: 'open', as: [{at: [-17.90, 1.83], look: 'panels'}]},
+  'sint-josephkerk': {doors: 'open', basements: 'open', as: [{at: [-22.97, 3.69], look: 'panels', leaves: 3}]},
+  'tramremise-lekstraat': {doors: 'open', basements: 'open', as: [{at: [-63.91, -6.64], look: 'panels', leaves: 4}]},
+  'zunderdorp-church': {doors: 'open', basements: 'open', as: [{at: [6.58, 13.22], look: 'window'}]},
 };
 
 /** How far a panel or pane stands before the patch: nearer than 3.5 cm, two faces flicker from a distance (PR 743). */
@@ -691,6 +737,7 @@ export function dressPatch(p: FlatDark, look: Look, count?: number, framed = fal
     for (let k = 0; k < cols; k++) for (const [a, b] of tops) pane(-p.w / 2 + 0.03 + cw * (k + 0.5), p.y + 0.06 + (p.h - 0.12) * a, cw - 0.07, (p.h - 0.12) * (b - a) - (b < 1 ? 0.07 : 0));
     return out;
   }
+  if (look === 'field') { out.push({g: plate(p, 0, p.y + 0.07, p.w - 0.14, p.h - 0.14, PROUD), kind: 'panel'}); return out; } // one raised panel: a patch that is only part of a leaf
   if (look === 'slats') {
     const n = Math.max(5, Math.round(p.h / 0.3)), sh = (p.h - 0.08) / n;
     for (let k = 0; k < n; k++) out.push({g: plate(p, 0, p.y + 0.04 + sh * k, p.w - 0.1, sh - 0.05, PROUD), kind: 'panel'});
