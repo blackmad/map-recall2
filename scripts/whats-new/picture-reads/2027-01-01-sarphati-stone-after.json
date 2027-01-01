@@ -1,0 +1,38 @@
+{
+ "pic": "2027-01-01-sarphati-stone-after",
+ "sha": "be8d251d43f9dc6a",
+ "at": "52.35385,4.89795,112",
+ "photo": "2025, 6 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "brown-stone-balcony-house (37-49 % from the left)",
+   "what": "cream post stands upright in the middle of the doorway, splitting it into two leaves; the photo shows a single wooden door with no post",
+   "answer": "not a fault: two doors in a recess, the right one is hidden behind the edge of the opening in this photo"
+  },
+  {
+   "kind": "off centre",
+   "where": "black-house (49-79 % from the left)",
+   "what": "7 % of the front is wall left of the windows, 17 % right; the photo has them centred",
+   "answer": "not a fault: the windows are centred on this front; balconies and the slanting view make it look otherwise"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "black-house (49-79 % from the left)",
+   "what": "cream post stands upright in the middle of the doorway, between two black grilled leaves; the photo shows a single black door with one arched grille and no post",
+   "answer": "not a fault: there is a second door right of the post (black strip beside the pilaster in the photo)"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-brick-house (79-100 % from the left)",
+   "what": "photo shows a light stone-coloured front with moulded window surrounds; game shows plain red brick with flat cream bands",
+   "answer": "known: the corner house with a shop on the ground floor; shop houses cannot be building types yet"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-brick-house (79-100 % from the left)",
+   "what": "photo shows a tall wood-framed door or glazed entrance and a wall lamp next to the black house; game shows brick wall and one window, no door",
+   "answer": "known: the corner house with a shop on the ground floor; shop houses cannot be building types yet"
+  }
+ ]
+}
