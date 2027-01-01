@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The house builder throws less memory away (2027-01-01)
+
+- The houses' worker collects garbage about 35 times a second while riding, every second time the whole heap (iPhone simulator, hooks in the collector). Safari's collector helpers are shared by the page and its workers. In the stops of 0.1 s on David's iPhone the page spends 31 % of the time collecting itself and 18 % idle while a helper runs; a wait for a compiler is 6 % for certain, 18 % at most (recording of 09:18 UTC, 36 stops, read again).
+- One block of far houses threw away about 0.9 GB to make 4 MB. Gone: a Set for every ray to a street (`SegmentGrid`), a pair of points per wall for every piece of a building with parts (`roofPartsMesh`), a list for every stretch of wall tried as a jogged front (`joggedFronts`), a Set of text keys for every triangle of a flat roof (now `FlatTops`), an object and a text key for every wall in `sharedWallCuts`.
+- Counted with V8, seven far blocks and nine near ones, MB a block: far 923 -> 717, near walls 320 -> 289, near details 477 -> 452. 32 blocks are byte for byte the same.
+
 ## Very large functions are split while the site is built (2027-01-01)
 
 - David's iPhone was recorded with Instruments on a ride of the live site (1 Jan, 09:18 UTC): 34 of 37 stops of 0.1 s or more hold the end of a memory clean-up on the page, none a busy graphics chip or a shader. In the longest, 0.17 to 0.27 s, the collector was done and for 50 to 125 ms only one of Safari's compiler threads ran before the clean-up ended.
