@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Michel de Klerk's rows on the Vrijheidslaan (2027-01-01)
+
+- 36 houses from 23 designs in `scripts/twins/designs/vrijheidslaan.ts`, drawn from straight photos of 2021 to 2025.
+- The long row (086655 to 076778, 18 houses) is one composition: a balcony runs over several houses and ends in a curve round a glass bay, one storey up with every pair. `long()` takes each house as its own photo shows it, half a metre of both neighbours included, and cuts windows, shutters and balconies off at the party walls, so that the houses meet.
+- `vrijheid-mast`, the blue stair front, is drawn again and now stands on twelve houses; the seven that had it first changed with it.
+- Left out: 064477 (a live shop), the corners 153536 066287 148822 115900 116788, the houses of 1928 (103013 123172 155090 155210 155267: no sharp photo of every one) and the arcades with shops 147854 130458 107506 079932 092973.
+
 ## The long rows of the Churchill-laan (2027-01-01)
 
 - 79 houses from 32 designs in `scripts/twins/designs/churchill-laan.ts`, drawn from straight photos of 2024 and 2025. One of them, 133369, is a sister of the older `churchill-oval`.

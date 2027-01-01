@@ -15,11 +15,12 @@ import {cornelisAnthonisz} from './cornelis-anthonisz.ts';
 import {cornelisAnthonisz2, cornelisPair} from './cornelis-anthonisz-2.ts';
 import {cornelisCorners} from './cornelis-corners.ts';
 import {churchillLaan} from './churchill-laan.ts';
+import {vrijheidslaan} from './vrijheidslaan.ts';
 import {unitOf, type Design} from '../house.ts';
 import {pairOfLines, unitOfLine, type LineHouse} from '../line.ts';
 
 /** Every design, by the street of its first house. */
-export const designs: Design[] = [...blasiusstraat, ...huidekoperstraat, ...west1920s, ...rows1885, ...rows1920to1939, ...rows1875to1934, ...admiraalMarnix, ...dike, ...churchillLaan];
+export const designs: Design[] = [...blasiusstraat, ...huidekoperstraat, ...west1920s, ...rows1885, ...rows1920to1939, ...rows1875to1934, ...admiraalMarnix, ...dike, ...churchillLaan, ...vrijheidslaan];
 /** Houses written as one line of the row kits. */
 export const lines: LineHouse[] = [...nassaukade, ...nassaukade2, ...frederikHendrik, ...weteringschans, ...vondelstraat, ...cornelisAnthonisz, ...cornelisAnthonisz2, ...cornelisCorners];
 

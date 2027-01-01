@@ -34,7 +34,7 @@ export interface Twin {/** the wall goes on past the one the register gives, by 
 export class House {
   readonly p: Pen;
   readonly k: Look = {wall: WALL, arch: ARCH, frame: FRAME, sash: FRAME, sill: SILL, iron: IRON, trim: WHITE, roof: SLATE, glass: 'glass'};
-  private readonly holes: Pt[][] = [];
+  readonly holes: Pt[][] = [];
   /** the wall from the pavement up, in strips of one material: [top, colour] */
   zones: [number, Col][] = [];
   /** where a porch runs on into the house next door */

@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Michel de Klerk's rows on the Vrijheidslaan",
+      "text": "Thirty-six more houses on the Vrijheidslaan now follow their street photos. Look for the pointed windows and curved balconies near the Victorieplein, the blue stair fronts across the road, and the long row where every balcony runs on into the next house and ends in a curve round a glass bay.",
+      "where": [
+        4.90736,
+        52.34676
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-vrijheid-curves-before.jpg",
+          "alt": "The Vrijheidslaan from the saddle: plain brick blocks with rows of the same windows.",
+          "caption": "Pointed windows — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-vrijheid-curves-after.jpg",
+          "alt": "The same spot: pointed white windows like the bow of a boat, curved balconies of dark brick and pairs of green doors.",
+          "caption": "Pointed windows — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-vrijheid-long-before.jpg",
+          "alt": "The next block: a plain wall with the same window everywhere.",
+          "caption": "The long row — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-vrijheid-long-after.jpg",
+          "alt": "The same spot: long brick balconies with white undersides run from house to house and curve around round glass bays.",
+          "caption": "The long row — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The long rows of the Churchill-laan",
       "text": "Seventy-nine more houses along the Churchill-laan now follow their street photos. Look for the round glass lanterns over the stair porches, the corner towers with their long brick balcony, orange tiled roofs, white shutters and the yellow brick rows at the east end.",
       "where": [
