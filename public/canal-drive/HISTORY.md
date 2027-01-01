@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Doors on 157 more buildings (2027-01-01)
+
+- Fourth batch of the black doorways (David, 25 Dec: "something loks wrong with this door", then "finish?" on 1 Jan). 157 models got leaves, glass or bars from `dressFlatDoors.ts`, each after a look at the street photo where one shows the door. `check:flat-doors` went from 2,689 patches on 382 models to 1,397 on 234.
+- A panel now takes its colour from the part the patch is a face of (`partUnder`). Before, it took the first dark part of the model, and doors came out brown where that was a brick.
+- Nine quay rows and three others drew near-black leaves of their own, or panels as black as the door. They draw a plain leaf now and the dresser adds the panels.
+- Wide glazed entrances in which thin rails left the glass black have panes instead (`window`).
+- Left out, because the door needs its real colour in the builder first: Haarlemmermeerstation (red), Oost-Indisch Huis (light wood). Peters' open stairs on the Amstelveenseweg and Haparandaweg 8-338 fail the openings check when dressed.
+- What is left: 79 models dressed before with patches nobody has judged (Amsterdams Lyceum 96, Spinoza Lyceum 55), models without a usable photo, and about 58 that other open pull requests are rebuilding.
+
 ## The phone test lists every hitch (2027-01-01)
 
 - David rode "Compare pauses" on 1 Jan: "#2 says smooth but I still saw some hitches". Ride 2 had two stops of 0.12 and 0.14 s and some 26 frames one refresh late. The page said `Smooth` with up to three stops of 0.1 s and did not count shorter ones.

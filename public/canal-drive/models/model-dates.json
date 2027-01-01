@@ -12637,18 +12637,18 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-265": {
-      "updatedAt": "2027-01-01T11:14:43.664Z",
-      "version": "61b88c9eeb81805d",
+      "updatedAt": "2026-12-25T17:55:35.152Z",
+      "version": "6eb6a4165904a77c",
       "dateSource": "asset-update"
     },
     "kinkerstraat-265.lod1": {
-      "updatedAt": "2027-01-01T11:31:52.124Z",
-      "version": "897734cd5deabade",
+      "updatedAt": "2026-12-25T17:57:31.684Z",
+      "version": "e8b6db467954c995",
       "dateSource": "asset-update"
     },
     "kinkerstraat-265.lod2": {
-      "updatedAt": "2027-01-01T11:32:20.960Z",
-      "version": "3fe0f055b0d0242c",
+      "updatedAt": "2026-12-25T17:59:22.032Z",
+      "version": "18013f303648a79b",
       "dateSource": "asset-update"
     },
     "kinkerstraat-288-332": {
@@ -24412,18 +24412,18 @@
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20": {
-      "updatedAt": "2027-01-01T11:38:49.876Z",
-      "version": "76f68bc1a21434f1",
+      "updatedAt": "2026-12-26T12:23:50.877Z",
+      "version": "7ca4c2ae13c6d76f",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod1": {
-      "updatedAt": "2027-01-01T11:38:55.468Z",
-      "version": "fe97991261cbad81",
+      "updatedAt": "2026-12-26T12:24:27.296Z",
+      "version": "37fd5faa999044f2",
       "dateSource": "asset-update"
     },
     "spiegelgracht-6-20.lod2": {
-      "updatedAt": "2027-01-01T11:39:11.172Z",
-      "version": "77fbe211c9b8be6e",
+      "updatedAt": "2026-12-26T12:24:40.964Z",
+      "version": "dce458eb70986995",
       "dateSource": "asset-update"
     },
     "spiegelhof": {

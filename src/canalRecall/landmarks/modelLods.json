@@ -10479,15 +10479,15 @@
   }
  },
  "spiegelgracht-6-20": {
-  "sourceHash": "76f68bc1a21434f1",
+  "sourceHash": "7ca4c2ae13c6d76f",
   "buildVersion": 2,
-  "bytes": 61180,
-  "triangles": 2556,
+  "bytes": 55280,
+  "triangles": 2475,
   "lod2": {
-   "sourceHash": "76f68bc1a21434f1",
+   "sourceHash": "7ca4c2ae13c6d76f",
    "buildVersion": 6,
-   "bytes": 18504,
-   "triangles": 600,
+   "bytes": 17712,
+   "triangles": 599,
    "cap": 600
   }
  },
@@ -12193,15 +12193,15 @@
   }
  },
  "kinkerstraat-265": {
-  "sourceHash": "61b88c9eeb81805d",
+  "sourceHash": "6eb6a4165904a77c",
   "buildVersion": 3,
-  "bytes": 121760,
-  "triangles": 7644,
+  "bytes": 118376,
+  "triangles": 7580,
   "far": true,
   "lod2": {
-   "sourceHash": "61b88c9eeb81805d",
+   "sourceHash": "6eb6a4165904a77c",
    "buildVersion": 6,
-   "bytes": 12624,
+   "bytes": 12604,
    "triangles": 385,
    "cap": 400
   }

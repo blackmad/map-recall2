@@ -3,6 +3,53 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Doors and cellar windows on 157 more buildings",
+      "text": "More hand-made buildings lose their black doorways. Along the canals, in the 1920s streets and on a row of churches, 157 buildings now have doors with panels, glass entrances, and bars or panes in their cellar windows. About half of the black openings that were left in the city are gone; the rest are still to do.",
+      "where": [
+        4.88988,
+        52.36545
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-herengracht-cellars-before.jpg",
+          "alt": "A house on the Herengracht with four black cellar windows beside its front steps",
+          "caption": "Herengracht — Before",
+          "guard": {
+            "target": [
+              0.22,
+              0.44,
+              0.5,
+              0.13
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-herengracht-cellars-after.jpg",
+          "alt": "The same house with glass and bars in the cellar windows",
+          "caption": "Herengracht — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-hoofdweg-doors-before.jpg",
+          "alt": "A porch in a brick and plaster row on the Hoofdweg with two flat black doors",
+          "caption": "Hoofdweg — Before",
+          "guard": {
+            "target": [
+              0.42,
+              0.39,
+              0.12,
+              0.18
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-hoofdweg-doors-after.jpg",
+          "alt": "The same porch: the two doors have panels",
+          "caption": "Hoofdweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Michel de Klerk's rows on the Vrijheidslaan",
       "text": "Thirty-six more houses on the Vrijheidslaan now follow their street photos. Look for the pointed windows and curved balconies near the Victorieplein, the blue stair fronts across the road, and the long row where every balcony runs on into the next house and ends in a curve round a glass bay.",
       "where": [
