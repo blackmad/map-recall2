@@ -6,6 +6,7 @@ import { packFinishedCell, readFinishedCell } from './finishedCell.js';
 import { planName, connectionFits, FinishedGround, finishedGroundFlag, finishedName, groundSign } from './finishedGround.js';
 import { GroundStore } from './groundStore.js';
 import { packPlan, type CellPlan } from './cellPlan.js';
+import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import type { Cut } from './tunnels.js';
 import type { BuiltCell } from './groundCell.js';
 import type { CompactMesh } from './compactMesh.js';
@@ -117,18 +118,23 @@ test('finished cells are standard on the live site, and nowhere else unasked', (
 test('a cell comes with its ramps, tunnels and deck edges planned; what the store lacks is planned here', async () => {
   const cut = { id: 'ramp:1', way: 1, kind: 'ramp', motor: true, x: [0.1, 1 / 3], floor: [-1.25, -2e-7], portals: [] } as unknown as Cut, asked: string[] = [];
   const side = (...v: number[]) => ({ left: Float64Array.from(v), right: Float64Array.from(v, x => -x / 3) }), cap = { left: Float64Array.of(Infinity, 4.1), right: Float64Array.of(3, Infinity) };
-  const whole: CellPlan = { cuts: [cut], decks: { a: { edges: side(5.5, 1 / 7), caps: cap }, b: { edges: null, caps: null } } };
+  const deck = { id: 'OSM7', name: 'x', family: 'way', x: Float64Array.of(1, 2.5), y: Float64Array.of(3, 1 / 3), bbox: [0, 0, 3, 3], water: null, caps: cap, underCarry: { cols: Float64Array.of(1), lo: Float64Array.of(0), hi: Float64Array.of(-Infinity), edgeLo: Uint8Array.of(1, 0, 1) } } as unknown as DeckProfile;
+  const none = { profiles: [], done: [], ways: [], stack: [] };
+  const whole: CellPlan = {
+    cuts: [cut], decks: { a: { edges: side(5.5, 1 / 7), caps: cap }, b: { edges: null, caps: null } }, wayDecks: { profiles: [deck], done: [7, 8], ways: [7], stack: ['s1'] },
+    water: { geo: { polygons: [[[[0, 0.1], [4, 0], [4, 4]], [[1, 1], [2, 1], [2, 2]]], [[[9, 9], [8, 9], [8, 1 / 7]]]], shores: [[[0, 0.1], [4, 0]]], levels: [-0.4, 0.2], shoreLevels: [-0.4] }, sides: [['OSM7', [3, 4.5]]] },
+  };
   const store = new FinishedGround(async path => {
     asked.push(path);
     if (path === 'index.json') return new TextEncoder().encode(JSON.stringify({ version: 2, source: 'g1', sign: 's', cells: { [planName('0_0')]: 'a', [planName('0_1')]: 'none', [planName('0_2')]: 'gone' } }));
     if (path === 'gone') throw new Error('404');
-    return packPlan(path === 'a' ? whole : { cuts: [], decks: {} });
+    return packPlan(path === 'a' ? whole : { cuts: [], decks: {}, wayDecks: none, water: null });
   }, 's');
   await store.init();
   assert.deepEqual(await store.plan('0_0'), whole);
   assert.equal(await store.plan('0_2'), null);
   assert.equal(await store.plan('9_9'), null);
-  assert.throws(() => packPlan({ cuts: [], decks: { a: { edges: side(NaN), caps: null } } }));
+  assert.throws(() => packPlan({ cuts: [], decks: { a: { edges: side(NaN), caps: null } }, wayDecks: none, water: null }));
   // A cell with only its plan in the store has no surface there.
   assert.equal(store.has('0_0'), false);
   // The page's own store takes them as they are, each file once, and plans what is missing.
@@ -146,4 +152,26 @@ test('a cell comes with its ramps, tunnels and deck edges planned; what the stor
   assert.deepEqual(widened, [whole.decks.a.edges]);
   assert.deepEqual([a.profile.caps, other.profile.caps, missing.profile.caps], [cap, undefined, cap]);
   assert.deepEqual(asked, ['a', 'none', 'gone']);
+});
+
+test('way decks and water come from the plan: nothing of the cell is read, and a deck of two cells stands once', async () => {
+  const deck = (id: string) => ({ id, s: Float64Array.of(0, 5), x: Float64Array.of(10, 15), y: Float64Array.of(10, 10), deck: [0, 5] }) as unknown as DeckProfile;
+  const geo = { polygons: [[[[0, 0], [50, 0], [50, 50], [0, 50]]]], shores: [] } as unknown as NonNullable<CellPlan['water']>['geo'];
+  const plans: Record<string, CellPlan> = {
+    '0_0': { cuts: [], decks: {}, wayDecks: { profiles: [deck('a'), deck('b')], done: [1, 2], ways: [1, 2], stack: ['s'] }, water: { geo, sides: [['a', [1, 2]]] } },
+    '0_1': { cuts: [], decks: {}, wayDecks: { profiles: [deck('b'), deck('c')], done: [2, 3], ways: [2, 3], stack: [] }, water: null },
+  };
+  const ground = new GroundStore(async path => { throw new Error(`read ${path}`); }), stood: string[] = [], asked: string[] = [];
+  Object.assign(ground, { elevation: { cells: [], cellSizeM: 1000, quantization: { xy: 0.01 } }, cellRect: () => [0, 0, 1000, 1000], cellAt: () => '0_0', surface: { addDeck: (p: DeckProfile) => { stood.push(p.id); return { profile: p }; }, relief: () => 0 } });
+  (ground.elevation as unknown as { cells: number[][] }).cells = [[0, 0]];
+  ground.plansFrom = async n => { asked.push(n); return plans[n] ?? null; };
+  const place = (n: string) => (ground as unknown as { placeWayDecks(n: string): Promise<void> }).placeWayDecks(n);
+  await place('0_0'); await place('0_1');
+  assert.deepEqual(stood, ['a', 'b', 'c']);
+  assert.deepEqual(ground.deckIds('0_0'), ['a', 'b', 'c']);
+  assert.equal(await ground.waterCell('0_0'), geo);
+  assert.equal(ground.wetAt(25, 25), true);
+  // Left behind and come back to: read again, as the water it held has gone.
+  ground.forgetCells(new Set()); asked.length = 0;
+  assert.equal(await ground.waterCell('0_0'), geo); assert.deepEqual(asked, ['0_0']);
 });

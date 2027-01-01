@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Bridge decks and water come planned with the ready-made ground (2027-01-01)
+
+- The page plans the ground round the rider itself, to know how high everything stands. Ramps, tunnels and the edges of measured decks came from the finished ground files already; the decks of bridges only the map knows, and the water opened under bridges, did not. Measured with Safari's engine (Bun, in the cloud): those two were 85 % of what preparing a square kilometre throws away, and the only reason the page still read its streets, road survey and raw water.
+- Both are in the cell's plan file now (`cellPlan.ts`, `<cell>.plan.all`). Its tables are read as views of one block of numbers. A cell without a file, or an older file, is planned on the page as before.
+- Preparing five cells of the centre, two runs a side: 840 and 985 -> 130 MB thrown away, 1,460 and 1,470 -> 215 ms of the main thread on a cloud machine, 8.1 -> 3.4 MB read. On the phone test's ride (Chromium, 20 s, one ride a side) the whole page throws away 1,554 -> 1,214 MB. Not ridden on a phone yet.
+- The ground is the same: ten cells prepared both ways gave the same 338 decks, the same water and 1.9 million equal heights, also with one file missing; a test does this for two cells. The surfaces of the squares come out byte for byte the same.
+- The files are rebuilt once after this lands (the ground's code changed); until then pages build their own ground.
+
 ## Room between memory clean-ups, on trial (2027-01-01)
 
 - On David's iPhone each of the nine complete memory clean-ups of two rides of 25 s was a stop one could see (build 757e5b9, 12:42 UTC). WebKit's `Heap.cpp` says why they are so many: once the process uses more than half its limit (about 2 GB there), the heap may grow by 24 % before the next clean-up, and every second one is a complete one. The iPhone simulator pretends to have another amount of memory; `JSC_forceRAMSize=2147483648` and `JSC_criticalGCMemoryThreshold=100` make it follow the phone.
