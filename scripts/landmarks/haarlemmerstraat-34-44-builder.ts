@@ -79,7 +79,7 @@ export function buildHaarlemmerstraat3444(_w: number, _d: number, b: BuildingToo
 
   // ---- 42: segment arches and anchors
   const H42 = q.house(rings[4], 3.94, 7.9), b42 = [0.93, 2.62], r42 = [pair(4.35, 5.85), pair(7.0, 8.75), pair(9.9, 11.7)];
-  const f42 = front('w204', H42.L, [[4.2, C.white], [99, C.b42]], [...cells(b42, 1.24, r42, SASH(2, 2)), at(0.82, 0.85, [0.1, 2.45], DOOR(2.35)), shop(1.42, 3.5, 0.12, 2.95, [3.17, 3.79])], (t, F) => {
+  const f42 = front('w204', H42.L, [[4.2, C.white], [99, C.b42]], [...cells(b42, 1.24, r42, SASH(2, 2)), at(0.82, 0.85, [0.1, 2.45], DOOR(2.35)), shop(1.42, 3.5, 0.12, 2.95, [2.99, 3.61])], (t, F) => {
     shopFrame(t, F, [3.0, 3.95, 4.18], [[0.18, 0.3], [1.33, 0.12], [F.len - 0.17, 0.28]], {pier: C.white, fascia: C.white, cornice: C.hard}, {proj: 0.25});
     for (const s of b42) for (const [y0, y1] of r42) { archBand(t, F, s, y1 + 0.03, 1.3, 0.14, C.b42, 0.24, 0.06); slab(t, F.f, s, y0 - 0.1, 1.38, 0.1, 0.11, C.white, 0); rail(t, F, s, 1.2, y0 + 0.08, 0.35); }
     for (const s of [0.17, 1.78, 3.68]) for (const y of [6.45, 9.35, 12.05]) { slab(t, F.f, s, y - 0.17, 0.07, 0.34, 0.08, C.iron, 0); for (const dy of [-0.13, 0.13]) slab(t, F.f, s, y + dy - 0.04, 0.2, 0.08, 0.08, C.iron, 0); }

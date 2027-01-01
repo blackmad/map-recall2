@@ -38,7 +38,7 @@ export function buildHaarlemmerdijk172180(_w: number, _d: number, b: BuildingToo
 
   // ---- 178
   const H178 = q.house(rings[1], X[1], X[2]), b178: [number, number][] = [[1.15, 1.26], [2.95, 1.26]];
-  const f178 = front('n223', H178.L, [[3.04, C.white], [99, C.b178]], [...b178.map(([s, w]) => at(s, w, [6.52, 8.84], SASH(2, 2))), ...b178.map(([s, w]) => at(s, w, [9.8, 11.6], SASH(2, 2))), at(0.72, 0.78, [0.1, 2.2], DOORD(2.05)), shopBay(1.25, 3.88, [0.46, 2.32], [2.42, 2.8], 0.08)], (t, F) => {
+  const f178 = front('n223', H178.L, [[3.04, C.white], [99, C.b178]], [...b178.map(([s, w]) => at(s, w, [6.52, 8.84], SASH(2, 2))), ...b178.map(([s, w]) => at(s, w, [9.8, 11.6], SASH(2, 2))), at(0.72, 0.78, [0.1, 2.2], DOORD(2.05)), shopBay(1.25, 3.88, [0.46, 2.32], [2.52, 2.9], 0.08)], (t, F) => {
     slab(t, F.f, 2.565, 0.03, 2.67, 0.4, 0.05, C.iron, 0); for (const s of [0.14, 1.19, F.len - 0.18]) slab(t, F.f, s, 0.03, 0.12, 2.86, 0.09, C.white, 0); longBand(t, F, 0, F.len, 2.88, 3.04, 0.2, C.white);
     cantedBayOn(t, F.f, {plan: {t: 2.05, base: 3.2, front: 2.44, out: 0.56}, body: [3.08, 5.86], colours: {wall: C.white, trim: C.white, glass: 'glass', frame: C.frame}, windows: [{y0: 3.86, y1: 5.7, cols: 3, rows: 2, rowWeights: [5, 3], sideCols: 1, margin: 0.1, out: 0.02}], bands: [{y: 3.08, h: 0.12, d: 0.08, colour: C.white}, {y: 3.72, h: 0.1, d: 0.1, colour: C.white}]});
     slab(t, F.f, 2.05, 5.86, 3.5, 0.3, 0.74, C.white, 0); slab(t, F.f, 2.05, 6.16, 3.8, 0.24, 0.9, C.white, 0); ironRail(t, F, 2.05, 3.7, 6.4, 0.9, C.iron, 0.84); for (const s of [0.24, 3.86]) { slab(t, F.f, s, 6.42, 0.05, 0.9, 0.05, C.iron, 0.8); slab(t, F.f, s, 7.26, 0.05, 0.05, 0.84, C.iron, 0); }

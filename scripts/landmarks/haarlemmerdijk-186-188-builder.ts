@@ -24,7 +24,7 @@ export function buildHaarlemmerdijk186188(_w: number, _d: number, b: BuildingToo
 
   // ---- 188
   const H188 = q.house(rings[0], X[0], X[1]), w188: [number, number][] = [[0.88, 0.74], [2.02, 0.92], [3.28, 0.92]], y188 = [pair(4.0, 6.0), pair(7.08, 8.88)];
-  const f188 = front('n223', H188.L, [[3.42, C.white], [99, C.b188]], [...w188.flatMap(([s, w]) => y188.map(y => at(s, w, y, SASH(3, 4)))), at(0.68, 0.7, [0.1, 2.3], DOORD(2.15)), shopBay(1.16, 3.9, [0.52, 2.36], [2.94, 3.26], 0.1)], (t, F) => {
+  const f188 = front('n223', H188.L, [[3.42, C.white], [99, C.b188]], [...w188.flatMap(([s, w]) => y188.map(y => at(s, w, y, SASH(3, 4)))), at(0.68, 0.7, [0.1, 2.3], DOORD(2.15)), shopBay(1.16, 3.9, [0.52, 2.36], [3.02, 3.34], 0.1)], (t, F) => {
     slab(t, F.f, 2.52, 0.03, 2.8, 0.42, 0.06, C.iron, 0); slab(t, F.f, 2.52, 0.45, 2.84, 0.07, 0.14, C.white, 0); lightRow(t, F, 1.1, 3.96, 2.46, 2.9, 4, {frame: C.white, light: 'glass'}, 0.02); for (const s of [0.12, F.len - 0.08]) slab(t, F.f, s, 0.03, 0.12, 3.1, 0.1, C.white, 0); longBand(t, F, 0, F.len, 3.3, 3.42, 0.42, C.wood);
     for (const [s, w] of w188) for (const y of y188) { surround(t, F, s, w, y, C.white); fan(t, F, s, y[1] + 0.12, w + 0.16, C.b188, 0.18); }
     scrollNeckGable(t, F.f, {x0: 0.03, x1: F.len - 0.03, axis: 2.08, neckHalf: 0.92, shoulderY: 10.72, clawTopY: 11.9, corniceY: 12.44, corniceH: 0.2, corniceHalf: 1.2, apexY: 13.36, thick: 0.4, crown: 'segment'}, {brick: C.b188, stone: C.white, frame: C.frame, footY: 10.2, scroll: 0.3, wingTop: 0.2, crest: {kind: 'palmette', h: 0.6}, lights: [{s: 2.08, w: 0.86, y: [10.44, 11.2], cols: 2, frame: C.dark, depth: 0.05, ring: {w: 0.09, c: C.white}, sill: C.white}]});

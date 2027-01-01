@@ -50,7 +50,7 @@ export function buildHaarlemmerdijk2230(_w: number, _d: number, b: BuildingTools
 
   // ---- 26: the bell gable
   const H26 = q.house(rings[1], X[2], X[3]), a26 = 2.03;
-  const f26 = front('n223', H26.L, [[4.02, C.bluegrey], [99, C.b26]], [...cells([0.95, 2.58], 1.14, [pair(4.8, 6.6)], SASH(2, 2)), at(a26, 2.16, [7.4, 8.72], SASH(4, 2)), shopBay(0.35, 3.34, [0.3, 2.6], [2.66, 2.98])], (t, F) => {
+  const f26 = front('n223', H26.L, [[4.02, C.bluegrey], [99, C.b26]], [...cells([0.95, 2.58], 1.14, [pair(4.8, 6.6)], SASH(2, 2)), at(a26, 2.16, [7.4, 8.72], SASH(4, 2)), shopBay(0.35, 3.34, [0.3, 2.6], [2.78, 3.1])], (t, F) => {
     longBand(t, F, 0, F.len, 2.62, 3.02, 0.09, C.bluegrey); longBand(t, F, 0, F.len, 3.02, 3.1, 0.16, C.bluegrey); lightRow(t, F, 0.2, 3.6, 3.14, 3.74, 4, {frame: C.bluegrey, light: 'glass'}); longBand(t, F, 0, F.len, 3.86, 4.0, 0.14, C.bluegrey); longBand(t, F, 0, F.len, 4.0, 4.1, 0.24, C.hard); for (const s of [0.12, F.len - 0.12]) slab(t, F.f, s, 0.02, 0.2, 2.6, 0.09, C.bluegrey, 0);
     headsAndSills(t, F, [0.95, 2.58], 1.14, [[4.8, 6.6]], C.b26, C.white); headsAndSills(t, F, [a26], 2.16, [[7.4, 8.72]], C.b26, C.white); for (const s of [0.12, 1.77, 3.5]) { slab(t, F.f, s, 6.55, 0.05, 0.4, 0.06, C.iron, 0); }
     gableFace(t, F.f, [[0.03, 9.05], [F.len - 0.03, 9.05], [F.len - 0.03, 9.6], [3.3, 9.75], [2.98, 10.15], [2.84, 10.7], [2.82, 11.05], [2.62, 11.12], [2.5, 11.35], [2.28, 11.5], [a26, 11.55], [1.78, 11.5], [1.56, 11.35], [1.44, 11.12], [1.24, 11.05], [1.22, 10.7], [1.08, 10.15], [0.76, 9.75], [0.03, 9.6]], 0.35, C.b26, 0.05, [{s: a26, w: 0.72, y: [9.1, 10.12], frame: C.frame, depth: 0.05}]);

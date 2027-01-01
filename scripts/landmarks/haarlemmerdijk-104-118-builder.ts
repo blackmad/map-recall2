@@ -48,7 +48,7 @@ export function buildHaarlemmerdijk104118(_w: number, _d: number, b: BuildingToo
 
   // ---- 116
   const H116 = q.house(rings[3], X[1], X[2]), b116 = [1.42, 3.12], y116 = [pair(4.02, 5.64), pair(6.52, 8.12), pair(8.7, 10.28)];
-  const f116 = front('n223', H116.L, [[3.72, C.white], [99, C.b116]], [...cells(b116, 1.16, y116, SASHD(2, 2)), at(1.3, 0.64, [0.1, 2.1], DOORD(1.98)), shopBay(1.95, 4.12, [0.42, 2.24], [2.36, 2.62])], (t, F) => {
+  const f116 = front('n223', H116.L, [[3.72, C.white], [99, C.b116]], [...cells(b116, 1.16, y116, SASHD(2, 2)), at(1.3, 0.64, [0.1, 2.1], DOORD(1.98)), shopBay(1.95, 4.12, [0.42, 2.24], [2.56, 2.82])], (t, F) => {
     lightRow(t, F, 0.86, 4.12, 2.76, 3.28, 7, {frame: C.green, light: 'glass'}, 0.04); slab(t, F.f, 2.49, 2.7, 3.36, 0.07, 0.1, C.green, 0); slab(t, F.f, 2.49, 3.29, 3.36, 0.07, 0.1, C.green, 0); longBand(t, F, 0, F.len, 3.66, 3.78, 0.13, C.hard); slab(t, F.f, 0.2, 0.03, 0.34, 10.2, 0.05, C.hard, 0);
     slab(t, F.f, 3.04, 0.04, 2.2, 0.38, 0.06, C.hard, 0); for (const s of [1.89, 4.18]) slab(t, F.f, s, 0.5, 0.09, 1.8, 0.08, C.white, 0); for (const s of [1.3]) slab(t, F.f, s, 2.1, 0.78, 0.14, 0.09, C.white, 0);
     headsAndSills(t, F, b116, 1.16, y116, C.b116, C.white); for (const s of b116) for (const y of y116) surround(t, F, s, 1.16, y, C.white);
