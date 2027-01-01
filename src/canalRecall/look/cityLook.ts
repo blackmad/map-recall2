@@ -1111,6 +1111,8 @@ export type CityLookUniforms = {
   cellTapsSdf: { value: number };
   /** Storefronts 2.0: `[lo, hi)` layers of the ShopRoomAtlas parallax interior layers; `[-1, -1]` = off. */
   shopRoomRange: { value: number[] };
+  /** Sharp rooms: the first of their own layers (one room family each, shopRoomAtlas.ts shopRoomsSharpOn); -1 = the 2x2 pages. */
+  shopRoomSharp: { value: number };
   /** Storefronts 2.0: `[goodsLo, goodsHi, varietyLo, goods2Hi]` layers wrapped in 3D parallax room + Fresnel glass. */
   shopGoodsRanges: { value: number[] };
   /** CRISP_LETTERS (crispLetters.ts): the 512 px lettering pages and their place in the atlas (logo, 2, type offset, n). */
@@ -1155,6 +1157,7 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     cellTaps: init.cellTaps ?? { value: cellTapsUniform().cellTaps },
     cellTapsSdf: init.cellTapsSdf ?? { value: cellTapsUniform().cellTapsSdf },
     shopRoomRange: init.shopRoomRange ?? { value: [-1, -1] },
+    shopRoomSharp: init.shopRoomSharp ?? { value: -1 },
     shopGoodsRanges: init.shopGoodsRanges ?? { value: [-1, -1, -1, -1] },
     letterCells: init.letterCells ?? { value: null },
     letterMasks: init.letterMasks ?? { value: null },

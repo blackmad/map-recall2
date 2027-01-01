@@ -19606,6 +19606,8 @@ vShopUp = normalize((modelViewMatrix * vec4(0.0, 0.0, 1.0, 0.0)).xyz);
     /* glsl */
     `
 uniform vec2 shopRoomRange;
+// first sharp-room layer (one family per layer, shopRoomAtlas.ts shopRoomsSharpOn); 0 or -1 (unset): the 2x2 pages
+uniform float shopRoomSharp;
 uniform vec4 shopGoodsRanges;
 varying vec3 vShopViewPos;
 varying vec3 vShopUp;
@@ -19694,6 +19696,8 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
   float rowIdx = floor(subIdx * 0.5);
   // Canvas rows are flipped bottom-up in DataArrayTexture: row 0 -> v in [0.5, 1.0], row 1 -> v in [0.0, 0.5]
   vec2 cellOrg = vec2(colIdx * 0.5, (1.0 - rowIdx) * 0.5);
+  float cellScale = 0.5;
+  if (shopRoomSharp > 0.5) { layer = shopRoomSharp + floor(layer - shopRoomRange.x + 0.5) * 4.0 + subIdx; cellOrg = vec2(0.0); cellScale = 1.0; }
   float aspect = max(0.4, accentEnc.g * 4.0);
   float warmth = clamp(accentEnc.b, 0.2, 1.0);
 
@@ -19745,7 +19749,7 @@ void shopInteriorSample(vec2 uv, float layer, vec3 tintCol, vec3 accentEnc, out 
     localUv = vec2(0.51 + tiledHpX * 0.48, 0.01 + depthFrac * 0.23);
   }
 
-  vec3 sampleCoord = vec3(cellOrg + localUv * 0.5, layer);
+  vec3 sampleCoord = vec3(cellOrg + localUv * cellScale, layer);
   vec3 roomCol = texture(cells, sampleCoord).rgb;
   float emMask = texture(masks, sampleCoord).g;
   if (tHit == tz) {

@@ -4,6 +4,7 @@ import { BAY_BRICK_PX, type Look } from '../bayTextures.js';
 import { pageLoadsEarly } from '../earlyLoad.js';
 import { CITY_BRICK_PATH } from './cityLook.js';
 import { SLOT_BRICK_PX } from './slotCells.js';
+import { shopRoomsSharpOn } from './shopRoomAtlas.js';
 import type { AtlasWorkerEnv } from './atlasWorkerEnv.js';
 import type { LookAtlasArrays } from './paintLookAtlas.js';
 
@@ -72,6 +73,8 @@ export async function paintAtlasInWorker(bundleSrc: string, job: AtlasPaintJob, 
     const timer = setTimeout(() => done(null, 'no answer'), ATLAS_WORKER_TIMEOUT_MS);
     try {
       const coarse = !!globalThis.matchMedia?.('(pointer: coarse)').matches;
+      // the worker has no screen to ask whether it paints the sharp rooms (shopRoomAtlas.ts): the page's answer goes in its name
+      (globalThis as { __canalRecallShopRoomsSharp?: boolean }).__canalRecallShopRoomsSharp ??= shopRoomsSharpOn();
       worker = make(url, { name: atlasWorkerName(globalThis as unknown as Record<string, unknown>, document.baseURI, coarse) });
       worker.onmessage = (event: MessageEvent<AtlasPaintReply>) => done(event.data.atlas ?? null, event.data.error);
       worker.onerror = event => done(null, event.message);

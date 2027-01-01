@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Sharper shops behind the glass",
+      "text": "On a computer, the shelves and goods behind shop windows are drawn twice as sharp: look along the window of the Xenos on the Kinkerstraat. Phones keep the old pictures for now.",
+      "where": [
+        4.87222,
+        52.36749
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-sharp-rooms-before.jpg",
+          "alt": "Along the Xenos window: blurred coloured shelves behind the glass.",
+          "caption": "Shop rooms — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.35,
+              0.45,
+              0.95
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-sharp-rooms-after.jpg",
+          "alt": "The same window: the shelves and the packs of goods on them are sharper.",
+          "caption": "Shop rooms — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Round the corner at the Vlaamsch Broodhuys",
       "text": "On the Vijzelstraat corner by the Keizersgracht, the Vlaamsch Broodhuys window in the side street is now a real shop you can see into, with its bread on the shelves and its name above the glass, where a flat picture with an awning stood over the green frame.",
       "where": [
