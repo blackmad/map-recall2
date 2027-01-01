@@ -112,5 +112,5 @@ export function buildOudeWaal3443(_w: number, _d: number, b: BuildingTools) {
   raiseRow(b, raw, q, rings, {
     0: {depth: 5.4, eaves: 13.14, ridge: 16.8, run: 2.6}, 1: {depth: 12, eaves: 9.05, ridge: 11.2, rear: 9, ...seat(1, 9.0)}, 2: {depth: 9.6, eaves: 8.65, ridge: 11.2, rear: 8, ...seat(2, 8.54)}, 3: {depth: 9.8, eaves: 14.05, ridge: 16.2, ...seat(3, 14.0)}, 4: {depth: 9.6, eaves: 10.5, ridge: 11.6, run: 3, rear: 9.4},
     5: {depth: 11, eaves: 12.16, ridge: 13.3, run: 3.4}, 6: {depth: 12, eaves: 14.5, ridge: 18.4, rear: 16, ...seat(6, 14.24)}, 7: {depth: 12, eaves: 14.5, ridge: 18.4, rear: 16, ...seat(7, 14.24)}, 8: {depth: 11.8, eaves: 13.7, ridge: 15.8, rear: 9.4, ...seat(8, 13.6)},
-  }, {walls: [C.b43, C.black, C.b41, C.b36, C.blue, C.black, C.b36, C.b36, C.b34], roof: C.slate, ledge: C.cream, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, null]}, [f43, f42, f41, f40, f39, f38, f36a, f36b, f34, f43s, f36w], [L0, S, W]);
+  }, {walls: [C.b43, C.black, C.b41, C.b36, C.blue, C.black, C.b36, C.b36, C.b34], roof: C.slate, ledge: C.cream, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, null, null], plainLeaves: true}, [f43, f42, f41, f40, f39, f38, f36a, f36b, f34, f43s, f36w], [L0, S, W]);
 }

@@ -89,7 +89,7 @@ export function isSteppedHouseFront(pts: readonly P[], before: Wall, after: Wall
 }
 
 /** The open ring, read from point `start`, without the inner points of every chain that `flat` calls one straight front. */
-function straightenWhere(pts: readonly P[], start: number, held: ((p: P) => boolean) | undefined, flat: (chain: readonly P[], before: Wall, after: Wall) => boolean): P[] {
+function straightenWhere(pts: readonly P[], start: number, held: ((p: P) => boolean) | undefined, flat: (chain: readonly P[], before: Wall, after: Wall) => boolean, maxFrontM: number, maxPieceM: number): P[] {
   const n = pts.length, at = (k: number) => pts[(start + k + 2 * n) % n], out: P[] = [];
   /** The first wall longer than a step, from the one that starts at point k, going `by` points at a time. */
   const wallFrom = (k: number, by: 1 | -1): Wall => {
@@ -97,8 +97,12 @@ function straightenWhere(pts: readonly P[], start: number, held: ((p: P) => bool
     return [at(k), at(k + 1)];
   };
   for (let k = 0; k < n;) {
-    let end = 0;
-    for (let j = n - 1; j >= k + 3 && !end; j--) {
+    let end = 0, last = k;
+    // No chain runs over a piece that is too long for `flat`, and none is shorter or longer than it takes: asked before a list is made.
+    while (last < n - 1 && !(Math.hypot(at(last + 1)[0] - at(last)[0], at(last + 1)[1] - at(last)[1]) >= maxPieceM)) last++;
+    for (let j = last; j >= k + 3 && !end; j--) {
+      const frontM = Math.hypot(at(j)[0] - at(k)[0], at(j)[1] - at(k)[1]);
+      if (frontM < JOG_FRONT_MIN_M || frontM > maxFrontM) continue;
       const chain = Array.from({ length: j - k + 1 }, (_, i) => at(k + i));
       if (flat(chain, wallFrom(k - 1, -1), wallFrom(j, 1)) && !(held && chain.slice(1, -1).some(held))) end = j;
     }
@@ -124,8 +128,8 @@ export function straightenJoggedRing(ring: readonly P[], held?: (p: P) => boolea
   const long = pts.findIndex((p, i) => Math.hypot(pts[(i + 1) % n][0] - p[0], pts[(i + 1) % n][1] - p[1]) >= JOG_PIECE_M);
   if (long < 0) return ring; // short pieces all the way round: a kiosk or a shed
   // From the end of a long wall, so no front is cut by where the ring starts.
-  const jogged = straightenWhere(pts, long + 1, held, isJoggedFront);
-  const out = oldHouse ? straightenWhere(jogged, longestWall(jogged) + 1, held, isSteppedHouseFront) : jogged;
+  const jogged = straightenWhere(pts, long + 1, held, isJoggedFront, Infinity, JOG_PIECE_M);
+  const out = oldHouse ? straightenWhere(jogged, longestWall(jogged) + 1, held, isSteppedHouseFront, STEP_FRONT_MAX_M, Infinity) : jogged;
   if (out.length === n) return ring;
   const loop = [...out, out[0]];
   return loop.length < 4 || ringCrossesItself(loop) ? ring : loop;

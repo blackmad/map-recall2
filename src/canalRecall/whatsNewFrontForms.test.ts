@@ -54,6 +54,11 @@ test('strips and odd parts count unless the photo has them too', () => {
   assert.deepEqual(findFaults({ pic: 'p', fronts: [], objects: ['leaf as wide as a house'] }).map(f => f.kind), ['object']);
 });
 
+test('the four places a reader has to look at count unless the photo has them too; older forms lack them', () => {
+  assert.deepEqual(kinds({ details: [{ what: 'two red stripes run across the porch', inPhoto: 'no' }, { what: 'the gutter steps down at the joint', inPhoto: 'yes' }] }), ['detail']);
+  assert.equal(formProblems([{ pic: 'p', fronts: [{ ...good, details: ['a black box'] }], objects: [] }]).length, 1);
+});
+
 test('a reader\'s mistakes are named, not judged', () => {
   assert.deepEqual(formProblems([{ pic: 'p', fronts: [good], objects: [] }]), []);
   const bad = formProblems([{ pic: 'p', fronts: [{ ...good, x1: 10, sameUse: 'perhaps', strips: [''] }], objects: [] }]);

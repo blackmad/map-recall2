@@ -86,5 +86,5 @@ export function buildBrouwersgracht104120(_w: number, _d: number, b: BuildingToo
   const seat = (k: number, y: number) => ({across: true, acrossOnFront: true, steps: [gableSeat(P(X[k], 0), P(X[k + 1], 0), y)]});
   raiseRow(b, raw, q, rings, {
     0: {depth: 14, eaves: 11.1, ridge: 14.6, rear: 9.7, ...seat(0, 11.0)}, 1: {depth: 25, eaves: 14.4, ridge: 16.9, rear: 8, ...seat(1, 14.3)}, 2: {depth: 14, eaves: 12.8, ridge: 13.4, run: 3, rear: 10},
-  }, {walls: [C.cream, C.wh, C.h106], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf]}, [f120, fW, f6], [L0]);
+  }, {walls: [C.cream, C.wh, C.h106], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf], plainLeaves: true}, [f120, fW, f6], [L0]);
 }

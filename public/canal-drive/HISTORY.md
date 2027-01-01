@@ -1,5 +1,65 @@
 # Canal Recall — what is built
 
+## The canals have their real wall colours (2027-01-01)
+
+- David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.
+- Every photo with a front that was not plain brown was read a second time by a reader who did not know the first answer: 740 houses, 529 the same. Where the two disagreed by more than a shade, 18 were looked at again enlarged and 15 set to unknown; 13 went from very dark back to brown. 199 houses could not be told (trees, scaffolding, glare, one outline over two fronts).
+- The city's panorama search was down all day, its pictures were not: `row-photos.ts --offline` uses the panoramas that earlier searches on the machine listed, and `--near=18` takes only photos from across the water. Photos the search still lists but whose file is gone (April 2023) are passed over. It runs four times faster.
+
+## Canal rows read as separate houses (2027-01-01)
+
+- David, 1 Jan, on the Egelantiersgracht: "they actually are this flat in real life, but somehow this still looks less like riding past one flat wall". It was colour and lines, not depth.
+- **Black fronts were not dark.** A front read as black or very dark took `#54585c` or a dark brick swatch, L* 37 to 39, beside brown brick at 41. On street photos black fronts give back about half the light of the brown house next door or less (14 houses, median 0.5 with some window frame in the sample). `FRONT_WALLS` has its own black and very dark brown now; post-war anthracite cladding read per complex keeps its grey.
+- **A pale line under every floor of every old house.** It was painted into the window picture itself (`bayTextures.ts`), for canal houses and those of the 19th century alike, and a share got a second band on top. On the photos 1 of 52 canal houses has courses and 3 of 24 of the 19th century. The painted line is gone. The `floor-cornices` and `string-courses` extras still draw courses: on 5 % and 2 % of canal houses, and as before on 20 % and 45 % of 19th-century ones, where only these two canals were counted.
+- **82 fronts read**, one in five black or very dark. `scripts/look/row-photos.ts` makes one winter photo of up to ten numbered neighbours from across the water; `front-walls.ts --readings` takes them as `rows/<name>/<photo>`. A row photo beats a photo of the house alone: of 9 houses read both ways 3 had been called white for a white shopfront or a back wall.
+
+## Room between memory clean-ups, on trial (2027-01-01)
+
+- On David's iPhone each of the nine complete memory clean-ups of two rides of 25 s was a stop one could see (build 757e5b9, 12:42 UTC). WebKit's `Heap.cpp` says why they are so many: once the process uses more than half its limit (about 2 GB there), the heap may grow by 24 % before the next clean-up, and every second one is a complete one. The iPhone simulator pretends to have another amount of memory; `JSC_forceRAMSize=2147483648` and `JSC_criticalGCMemoryThreshold=100` make it follow the phone.
+- `?gcRoom=1` (off without it; `engine/gcRoom.ts`) keeps WebAssembly memory that nobody touches: 256 MB on the page, 32 in the building worker. Safari counts it as heap, so 24 % of it is extra room, and it costs no real memory. The room itself does fill with garbage before a clean-up.
+- "Compare memory room" on the phone test rides both ways twice.
+
+## `Number(x)` is written as `+x` in the building and engine bundles (2027-01-01)
+
+- Safari's optimiser expects a whole number from `Number(x)`. For a fraction it throws the optimised code away, and makes the same guess again: 183,759 times in 400,000 calls of one line of `threeBuildingFeatures.ts` in Safari's own engine on the Mac, 41 ns a call against 3 to 4 with `+x`. On a ride in the simulator at least 235,000 of 718,000 such throw-aways are of this kind.
+- `scripts/lib/plus-for-number.mjs` does it while the bundle is made; a file that names BigInt is left alone. 32 blocks of houses from a real ride are the same, byte for byte.
+- `cellFormat.ts` counts are whole numbers now: `new Array(n)` threw its code away for an `n` that was a product.
+- Not done: the sort by distance in `coplanar.ts` and in `quayCap.ts` (the ground worker, 101,000 a ride) is the next largest; why is not settled.
+
+## The phone test waits by the clock after a stopped ride (2027-01-01)
+
+- David reloaded a ride by hand while it loaded; the page called it a crash and stood at "in 28 s" ("Stuck here"). The count of 30 s ran on timers, which stand still behind another app. It goes by the clock now, with "Go on now" and "Start over" beside it, and says "a crash, unless you reloaded it": Safari reloads a page that died by itself, so the two look the same when no goodbye was written.
+
+## The house builder throws less memory away (2027-01-01)
+
+- The houses' worker collects garbage about 35 times a second while riding, every second time the whole heap (iPhone simulator, hooks in the collector). Safari's collector helpers are shared by the page and its workers. In the stops of 0.1 s on David's iPhone the page spends 31 % of the time collecting itself and 18 % idle while a helper runs; a wait for a compiler is 6 % for certain, 18 % at most (recording of 09:18 UTC, 36 stops, read again).
+- One block of far houses threw away about 0.9 GB to make 4 MB. Gone: six text keys for every small triangle (`panelThinCm`), a Set for every ray to a street (`SegmentGrid`), a pair of points per wall for every piece of a building with parts (`roofPartsMesh`), a list for every stretch of wall tried as a jogged front (`joggedFronts`), a Set of text keys for every triangle of a flat roof (now `FlatTops`), an object and a text key for every wall in `sharedWallCuts`.
+- Counted with V8, seven far blocks and nine near ones, MB a block: far 923 -> 707, near walls 320 -> 254, near details 477 -> 399; building 32 blocks takes 16 % less time. They are byte for byte the same.
+
+## Doors on 157 more buildings (2027-01-01)
+
+- Fourth batch of the black doorways (David, 25 Dec: "something loks wrong with this door", then "finish?" on 1 Jan). 157 models got leaves, glass or bars from `dressFlatDoors.ts`, each after a look at the street photo where one shows the door. `check:flat-doors` went from 2,689 patches on 382 models to 1,403 on 235.
+- A panel now takes its colour from the part the patch is a face of (`partUnder`). Before, it took the first dark part of the model, and doors came out brown where that was a brick.
+- Nine quay rows and three others drew near-black leaves of their own, or panels as black as the door. They draw a plain leaf now and the dresser adds the panels.
+- Wide glazed entrances in which thin rails left the glass black have panes instead (`window`).
+- Left out, because the door needs its real colour in the builder first: Haarlemmermeerstation (red), Oost-Indisch Huis (light wood). Peters' open stairs on the Amstelveenseweg and Haparandaweg 8-338 fail the openings check when dressed.
+- What is left: 79 models dressed before with patches nobody has judged (Amsterdams Lyceum 96, Spinoza Lyceum 55), models without a usable photo, and about 58 that other open pull requests are rebuilding.
+
+## Xenos's Bilderdijkstraat windows are real shop rooms (2027-01-01)
+
+- Ride note ee5ffaf3 ("why blurry?"): the Bilderdijkstraat side of Xenos (pand 152566) drew a flat picture over the whole wall. Cause: it had no open bays of its own, so `side-bays.json` gave it roomless side bays (`clearM: 0`), and `fillPanes` draws a picture where a bay has no room.
+- The builder (`kinkerstraat-56-84-builder.ts`) now opens its two windows of glass as bays of its own (2.45-5.85 and 9.0-20.95 m, the old glass spans), so the live shop furnishes them.
+- `retail-bays/build.ts` gives no side bay to a side a model already opened itself (`sideAlreadyOpen` in `sideBays.ts`: an open bay parallel to the side, within 0.6 m of its line). Side bays citywide 52 -> 50.
+- The same rule also ends the side bays of mid-32-42, haarlemmerdijk-95-113 and leidsestraat-2, whose sides already had open bays. Vijzelstraat 103 (Vlaamsch Broodhuys) opens its side-street window as a bay (`vijzelstraat-103-builder.ts`, sill 0.55 m as on the old glass). Side bays citywide 52 -> 49, all of them on block faces now.
+- Still roomless side bays: 33 block faces (45 pands, 49 bays). See TODO.
+
+## Sharper shop rooms on computers (2027-01-01)
+
+- Ride note 92129549 ("blurry", Haarlemmerplein): a shop room behind the glass is painted in a 2x2 grid on a 256 px atlas layer (`look/shopRoomAtlas.ts`), so a room has 128 px and its back wall 64 px across a pane of several metres.
+- On a computer every room family is now painted once more on a layer of its own after the pages (24 layers, about 12 MB of graphics memory with mips), and the shader reads it there (`shopRoomSharp` in `shopInteriorGlsl.ts`): twice the pixels each way. Meshes keep their page and sub-cell, so no compiled cell changes.
+- Off on touch screens (`(pointer: coarse)`): phones and tablets keep their memory while the iPhone's memory is under investigation (coordinator's call, 1 Jan). `?sharpRooms=0|1` decides it by hand. The page tells the atlas worker through `__canalRecallShopRoomsSharp`. An unset uniform reads 0 and keeps the pages, so other programs that share the shader text are unchanged.
+- More than 2x needs the rooms in a texture of their own at 512 px or more (one more sampler in the city look); not done.
+
 ## Very large functions are split while the site is built (2027-01-01)
 
 - David's iPhone was recorded with Instruments on a ride of the live site (1 Jan, 09:18 UTC): 34 of 37 stops of 0.1 s or more hold the end of a memory clean-up on the page, none a busy graphics chip or a shader. In the longest, 0.17 to 0.27 s, the collector was done and for 50 to 125 ms only one of Safari's compiler threads ran before the clean-up ended.
@@ -10,12 +70,37 @@
 - The simulator shows no difference in the page's own pauses (24 to 47 of 50 ms or more before, 24 to 29 after). That the phone's longest stops go away with it is an expectation until David's iPhone is recorded again.
 - The pieces are still thrown away and compiled again as often, only each is cheap now. What is left over 0.1 s are full optimisations of small functions: the piece with the contacts and recesses, `planRoof`, `dressWall`.
 
+## Seven house faults David stopped at, each fixed everywhere (2027-01-01)
+
+- Measured on every building type by `scripts/twins/frontFaults.ts` and `gutters.ts`, in `test:building-types`, so a design that has one of these no longer lands.
+- Stripes across a front door on 35 houses (Parnassusweg 25) and across windows on four: `stripes` and `course` now stop at every opening drawn before them. `check:flat-doors` looks at custom models only, and the picture reader's form never asked about doors.
+- Front doors painted on the wall on 58 houses of 40 designs: `archPorch` is a real hole of 45 cm, `inset` does coach doors and garages.
+- Black boxes on the Cornelis Anthoniszstraat corner: signs that had gone by 2025; the newest photo shows green iron beams with bolts. `check:nameless-bays` covers live shops only.
+- Gutters: every house stood on its own bit of pavement, so 162 of 807 joined pairs stepped 5 to 26 cm. `place.ts` gives joined houses one level. Two steps stay on the Parnassusweg, where the pavement climbs 20 and 26 cm.
+- The picture reader, now asked about dark boards, found one more: 161511's black ground storey was builders' hoarding of 2024. Its cream front comes from the photos of 2016 to 2023.
+- White corner blocks on the Nassaukade: two houses had stepped white stones and six stepped brick where photos of 2024 and 2025 show smooth or banded strips (`strips` in `line.ts`); 159346 got its stone ground storey. No number finds this, so a test counts the uses of `quoins`.
+- The two bricks of the Admiraal de Ruijterweg are right, the contrast was too strong. Nothing measures that; the README asks for a photo in shade and one in sun.
+- The city's panorama search was down that day; its picture host was not. `altc.mts` in the project's twins tools finds photos through the saved records.
+
+## The Valeriusstraat (2027-01-01)
+
+- 31 houses from 23 designs in `scripts/twins/designs/valeriusstraat.ts`, homes of 1899 to 1905. `house()` holds what they share (two windows and a pair of doors below, three storeys, a gable or parapet); `north()` is the lower row across the street with the wooden balusters. Bays, balconies, gables, doors and brick are read off each photo.
+- A balcony door starts at the balcony's floor (`feet`), or the window shows below the slab. 061446 gave no photo and takes the design of 088358 beside it.
+- Left out: 098402 and 079314 (1922).
+
 ## The Sarphatipark and the Nicolaas Maesstraat (2027-01-01)
 
 - Sarphatipark: 29 houses from 24 designs in `scripts/twins/designs/sarphatipark.ts`. One function, `park()`, holds what the houses of 1887 to 1891 share (three windows, a broad gutter, a mansard roof, a tall white dormer); balconies, stones, friezes and doors are read off each photo. The trees hide the fronts in summer: the winter photos of 2016 to 2019 show them whole.
 - Left out at the park: houses with a shop on the ground floor (161961 153326 156994 160734 163015 155690 153366 167220). 161136 and 153650 have no sharp photo of their own and take the design of the neighbour they were grouped with.
 - Nicolaas Maesstraat: 35 houses from 23 designs in `nicolaas-maes.ts`. 119364 and 113503 share one balcony: each design ends open at the party wall. The tops of 157775, 156566, 158546 and 162777 are behind leaves and follow the same house next door or an older photo.
 - Left out in the Nicolaas Maesstraat: 107142 (boarded up in the newest photo), 070627 (a container before it), 166032 134433 129710 107670 067174 131184 126879 (trees), 079951 086273 088937 (no photo) and the corner buildings.
+
+## The Vondelpark's Picasso, measured and traced (2027-01-01)
+
+- David: "I think the lines on it are wrong". They were a loose sketch, and the 4.4 m height was a guess from photos.
+- Outline, 25 lines and two eyes are traced from a long-lens, nearly square-on Commons photo (Figure decoupee (DSCF3006), CC BY 4.0), checked against two others. Seven city panoramas give the place (bearings meet within 0.2 m), the facing (154 degrees, was 140), the height (5.92 to 6.16 m, built at 6.05) and the width (4.4 m). Published heights disagree: Wikipedia 5.03 m, the Stadscuratorium "nearly 8 m", our own card "seven-metre", now "six-metre".
+- The back really has no lines (Commons, Figure decoupee in 2019 (2)), so it stays plain.
+- The dark stone in the concrete is 1,400 small chips of one triangle each, a little larger and far fewer than the real ones. The model went from 852 to about 4,250 triangles, and has 84 far away.
 
 ## The phone test lists every hitch (2027-01-01)
 
