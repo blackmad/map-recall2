@@ -1,5 +1,17 @@
 {
  "16/33655/21538": {
+  "0363100012069666": {
+   "kind": "type",
+   "triangles": 2315,
+   "triangleHash": "0f29368da677b439",
+   "unit": "ge118b394ae428ec"
+  },
+  "0363100012128825": {
+   "kind": "type",
+   "triangles": 2412,
+   "triangleHash": "30796594d7dfa777",
+   "unit": "g2056e89c7bf4ac1"
+  },
   "0363100012133467": {
    "kind": "canal-house",
    "triangles": 2139,
@@ -48,11 +60,35 @@
    "triangleHash": "7e59c2a3c6c13427",
    "unit": null
   },
+  "0363100012155657": {
+   "kind": "type",
+   "triangles": 4492,
+   "triangleHash": "5324d2a399b5c5e1",
+   "unit": "ge0337514e5405bc"
+  },
+  "0363100012156639": {
+   "kind": "type",
+   "triangles": 3437,
+   "triangleHash": "7b078cfe883f9fb6",
+   "unit": "g2a4193e09a86aed"
+  },
+  "0363100012156665": {
+   "kind": "type",
+   "triangles": 3551,
+   "triangleHash": "73e56a6fb98e6101",
+   "unit": "g3839d8bbe84ec7e"
+  },
   "0363100012156732": {
    "kind": "canal-house",
    "triangles": 1007,
    "triangleHash": "aa59883998b913ba",
    "unit": null
+  },
+  "0363100012156739": {
+   "kind": "type",
+   "triangles": 2337,
+   "triangleHash": "fb9c2b9dcf240e8a",
+   "unit": "g8196706da23387b"
   },
   "0363100012157590": {
    "kind": "type",
@@ -60,11 +96,23 @@
    "triangleHash": "4e3fc34fc52d5671",
    "unit": "g0f2f16af82fe987"
   },
+  "0363100012157649": {
+   "kind": "type",
+   "triangles": 3178,
+   "triangleHash": "2ef2dbbec5d36a04",
+   "unit": "gaeaec06ca957bcd"
+  },
   "0363100012158289": {
    "kind": "type",
    "triangles": 2273,
    "triangleHash": "2c8a4b993d2a050e",
    "unit": "g9ac818f58dbc6b3"
+  },
+  "0363100012158533": {
+   "kind": "type",
+   "triangles": 4428,
+   "triangleHash": "ad61061a931ff506",
+   "unit": "gad44c032bdc3ff7"
   },
   "0363100012159360": {
    "kind": "type",
@@ -96,6 +144,12 @@
    "triangleHash": "06344c7a64070c82",
    "unit": null
   },
+  "0363100012161762": {
+   "kind": "type",
+   "triangles": 4281,
+   "triangleHash": "d045337470ebd272",
+   "unit": "gbe5f3ebdf400d21"
+  },
   "0363100012163461": {
    "kind": "type",
    "triangles": 2273,
@@ -107,6 +161,12 @@
    "triangles": 2273,
    "triangleHash": "08ffec2fb2881188",
    "unit": "gd557049acf96445"
+  },
+  "0363100012164057": {
+   "kind": "type",
+   "triangles": 2450,
+   "triangleHash": "41f3cc20e48553a3",
+   "unit": "gadddae659f3cc1d"
   },
   "0363100012164420": {
    "kind": "type",
@@ -126,6 +186,12 @@
    "triangleHash": "9ef77142b02060a7",
    "unit": "g0f2f16af82fe987"
   },
+  "0363100012166266": {
+   "kind": "type",
+   "triangles": 3348,
+   "triangleHash": "9159b561c69f131c",
+   "unit": "gb0cedad1809fce5"
+  },
   "0363100012166562": {
    "kind": "type",
    "triangles": 2273,
@@ -137,6 +203,12 @@
    "triangles": 2273,
    "triangleHash": "427e2475e87476c4",
    "unit": "g9ac818f58dbc6b3"
+  },
+  "0363100012166778": {
+   "kind": "type",
+   "triangles": 2820,
+   "triangleHash": "db3a4ca769e90902",
+   "unit": "gccdb2a66c5fefa3"
   },
   "0363100012169550": {
    "kind": "glb",
@@ -158,6 +230,12 @@
    "triangleHash": "a670a842656114b3",
    "unit": null
   },
+  "0363100012152522": {
+   "kind": "type",
+   "triangles": 3899,
+   "triangleHash": "4c03225b3c7061cb",
+   "unit": "g9efc3994b7c051a"
+  },
   "0363100012152690": {
    "kind": "type",
    "triangles": 3195,
@@ -175,6 +253,12 @@
    "triangles": 2121,
    "triangleHash": "f9f4704f5104620b",
    "unit": "gf11006e79495f9b"
+  },
+  "0363100012158622": {
+   "kind": "type",
+   "triangles": 3899,
+   "triangleHash": "00e6b0ff88a34620",
+   "unit": "g4c1d2f1b730895f"
   },
   "0363100012161316": {
    "kind": "type",
@@ -241,6 +325,12 @@
    "triangles": 6451,
    "triangleHash": "169c42b95833aa5d",
    "unit": null
+  },
+  "0363100012174368": {
+   "kind": "type",
+   "triangles": 2023,
+   "triangleHash": "6ee81748c120a659",
+   "unit": "ga78d21a67d2a662"
   }
  },
  "16/33657/21536": {
