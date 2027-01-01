@@ -5,6 +5,7 @@
 
 import type { Vec2 } from './frame';
 import type { Box, PolygonSource } from './geometry';
+import { MadeOnRead, type Listed } from '../rendererShared/packedLine';
 
 export const STREET_CLASSES = ['major', 'secondary', 'tertiary', 'minor', 'service', 'cycle', 'path'] as const;
 export type StreetClass = typeof STREET_CLASSES[number];
@@ -186,28 +187,30 @@ export class PolygonStore implements PolygonSource {
   }
 }
 
-/** A street whose points are decoded from the packed store on every read: read them once and keep them if needed. */
+/** A street whose points are decoded from the packed store on every read. */
 class PackedStreet implements OverviewStreet {
   constructor(readonly cls: StreetClass, readonly name: string, private readonly store: LineStore, private readonly index: number) {}
   get points(): Vec2[] { return this.store.line(this.index); }
 }
 
+export interface OverviewTrack { kind: RailKind; tunnel: boolean; bridge: boolean; service: boolean; points: Vec2[] }
 export interface OverviewPark { name: string; rings: Vec2[][] }
 /**
  * The overview, decoded on read: every `points`, `rings` and whole-city list below is made afresh from packed
- * coordinates each time it is read (LineStore), so read it once where it is used and don't hold on to it.
+ * coordinates each time it is read (LineStore), so read it once where it is used and don't hold on to it. The lists
+ * make their items on read too: the city's 86,000 streets are no objects on the page.
  */
 export interface OverviewData {
   bounds: [number, number, number, number];
   readonly water: Vec2[][][];
   /** `water` packed, for whoever needs it all ride long (engine/waterIndex.ts). */
   waterStore: PolygonStore;
-  parks: OverviewPark[];
-  streets: OverviewStreet[];
-  waterLines: Array<{ name: string; points: Vec2[] }>;
+  parks: Listed<OverviewPark>;
+  streets: Listed<OverviewStreet>;
+  waterLines: Listed<{ name: string; points: Vec2[] }>;
   hoods: Array<{ name: string; at: Vec2 }>;
-  landuse: Array<{ cls: LanduseClass; rings: Vec2[][] }>;
-  rail: Array<{ kind: RailKind; tunnel: boolean; bridge: boolean; service: boolean; points: Vec2[] }>;
+  landuse: Listed<{ cls: LanduseClass; rings: Vec2[][] }>;
+  rail: Listed<OverviewTrack>;
   readonly piers: Vec2[][];
   readonly pierLines: Vec2[][];
   readonly hoodRings: Vec2[][];
@@ -250,14 +253,14 @@ export function openOverview(p: PackedOverview): OverviewData {
     bounds: p.bounds,
     get water() { return waterStore.polygons(); },
     waterStore,
-    parks: Array.from(p.parkNames, (n, i) => ({ name: name(n), get rings() { return parks.polygon(i); } })),
-    streets: Array.from(p.streetNames, (n, i) => new PackedStreet(STREET_CLASSES[p.streetKinds[i]], name(n), streets, i)),
-    waterLines: Array.from(p.waterNames, (n, i) => ({ name: name(n), get points() { return waterLines.line(i); } })),
+    parks: new MadeOnRead(p.parkNames.length, i => ({ name: name(p.parkNames[i]), get rings() { return parks.polygon(i); } })),
+    streets: new MadeOnRead(p.streetNames.length, i => new PackedStreet(STREET_CLASSES[p.streetKinds[i]], name(p.streetNames[i]), streets, i)),
+    waterLines: new MadeOnRead(p.waterNames.length, i => ({ name: name(p.waterNames[i]), get points() { return waterLines.line(i); } })),
     hoods: p.hoods.map(([n, x, y]) => ({ name: name(n), at: [x * u, y * u] as Vec2 })),
-    landuse: Array.from(p.landuseKinds, (c, i) => ({ cls: LANDUSE_CLASSES[c], get rings() { return landuse.polygon(i); } })),
-    rail: Array.from(p.railKinds, (kind, i) => {
+    landuse: new MadeOnRead(p.landuseKinds.length, i => ({ cls: LANDUSE_CLASSES[p.landuseKinds[i]], get rings() { return landuse.polygon(i); } })),
+    rail: new MadeOnRead(p.railKinds.length, i => {
       const flags = p.railFlags[i];
-      return { kind: RAIL_KINDS[kind], tunnel: !!(flags & RAIL_TUNNEL), bridge: !!(flags & RAIL_BRIDGE), service: !!(flags & RAIL_SERVICE), get points() { return rail.line(i); } };
+      return { kind: RAIL_KINDS[p.railKinds[i]], tunnel: !!(flags & RAIL_TUNNEL), bridge: !!(flags & RAIL_BRIDGE), service: !!(flags & RAIL_SERVICE), get points() { return rail.line(i); } };
     }),
     get piers() { return piers.lines(); },
     get pierLines() { return pierLines.lines(); },

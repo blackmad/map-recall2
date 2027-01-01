@@ -1,0 +1,32 @@
+{
+  "pic": "2027-01-01-ruijter-steps-after",
+  "sha": "2019b5884133ff88",
+  "at": "52.37873,4.85707,113",
+  "photo": "2025, 0 m away",
+  "faults": [
+    {
+      "kind": "wrong use",
+      "where": "brown-house-after-stepped (71-75 % from the left)",
+      "what": "game: none; photo: shop",
+      "answer": "known: the houses past the row, not part of this change; the shops and the street's other fronts are in TODO.md under filling out the city"
+    },
+    {
+      "kind": "wrong use",
+      "where": "tan-house-with-oriel (75-81 % from the left)",
+      "what": "game: none; photo: shop",
+      "answer": "known: the houses past the row, not part of this change; the shops and the street's other fronts are in TODO.md under filling out the city"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "tan-house-with-oriel (75-81 % from the left)",
+      "what": "stacked bay windows (oriel) that the photo's long block does not seem to have",
+      "answer": "known: the houses past the row, not part of this change; the shops and the street's other fronts are in TODO.md under filling out the city"
+    },
+    {
+      "kind": "wrong use",
+      "where": "dark-brown-house (81-84 % from the left)",
+      "what": "game: none; photo: shop",
+      "answer": "known: the houses past the row, not part of this change; the shops and the street's other fronts are in TODO.md under filling out the city"
+    }
+  ]
+}

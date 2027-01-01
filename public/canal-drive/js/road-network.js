@@ -28,10 +28,13 @@ if (!SURFACE || !GRAPH) {
 
 // A walk-the-bike link (walkBridges.ts) costs the planner walkLinkCostScale x its length: 3 for a level footbridge,
 // 6 for steps the bike is carried up or a park's bicycle=no paths (stale bundle: 3 for all).
-const routingSegmentsOf = segments => segments.map((segment, segmentIndex) => ({
+// The graph keeps `metadata` for the whole ride and only its name is read (_edgeNames): one record per name, not per segment.
+const routingNames = new Map();
+const routingName = name => routingNames.get(name) || (routingNames.set(name, { name }), routingNames.get(name));
+const routingSegmentsOf = segments => segments.map(segment => ({
   points: segment.points,
   width: segment.width || 0,
-  metadata: { segmentIndex, name: segment.name || '', wayId: segment.wayId || '' },
+  metadata: routingName(segment.name || ''),
   ...(segment.walkBike ? { costScale: SURFACE.walkLinkCostScale ? SURFACE.walkLinkCostScale(segment) : (SURFACE.WALK_LINK_COST_SCALE || 3) } : {}),
 }));
 
@@ -345,7 +348,8 @@ class RoadNetwork {
     for (let i = 0; i < count; i++) {
       const c = contacts[i];
       if (c.segIdx !== this.riddenSeg && c.dist < c.width + LEVEL_REACH_PX) {
-        const key = `l:${c.segIdx}:${Math.round(c.x / 5)},${Math.round(c.y / 5)}`;
+        // One number (the cache's other keys are texts): asked for every contact, some dozens of times a frame.
+        const key = (c.segIdx * 131072 + Math.round(c.x / 5) + 65536) * 131072 + Math.round(c.y / 5) + 65536;
         let ok = this._frameCache.get(key);
         if (ok === undefined) { ok = test(c.x, c.y, !!this.segments[c.segIdx].bridge); this._frameCache.set(key, ok); }
         if (!ok) continue;

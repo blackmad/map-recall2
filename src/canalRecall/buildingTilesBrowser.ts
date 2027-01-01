@@ -942,7 +942,7 @@ export class BuildingTileStreamer {
         const raw = tile[i];
         if (this.decorated.has(raw)) continue;
         this.styled(raw);
-        if ((++styledCount & 15) === 0 && performance.now() > deadline) {
+        if ((++styledCount & 3) === 0 && performance.now() > deadline) {
           if (i + 1 < tile.length) { this.styleTile = tile; this.styleTileAt = i + 1; return false; }
           this.fullyStyled.add(tile); this.styleTile = null;
           return false;
@@ -1148,12 +1148,17 @@ export class BuildingTileStreamer {
   private styleVersion=0;
 
   status(): { tiles: number; budget: number; features: number; styledFeatures:number; contextualFeatures:number; contextualGrounds:number; contextualRoofs:number; inFlight: number; available: boolean; queued: number; styling: boolean } {
-    this.refreshCounts();
+    // Counted only when they are read: the ride asks only whether anything is still coming, and counting styles every
+    // resident building at once (a pause of its own, and what the flush slices on purpose).
+    const counted = () => { this.refreshCounts(); return this; };
     return {
       tiles: this.cache.size,
       budget: this.tileBudget,
       features: this.cache.collection().features.length,
-      styledFeatures:this.styledFeatures,contextualFeatures:this.contextualFeatures,contextualGrounds:this.contextualGrounds,contextualRoofs:this.contextualRoofs,
+      get styledFeatures() { return counted().styledFeatures; },
+      get contextualFeatures() { return counted().contextualFeatures; },
+      get contextualGrounds() { return counted().contextualGrounds; },
+      get contextualRoofs() { return counted().contextualRoofs; },
       inFlight: this.inFlight,
       available: this.available,
       queued: this.queue.length,

@@ -1,0 +1,14 @@
+{
+  "pic": "2027-01-01-churchill-lantern-after",
+  "sha": "a35a87348f905598",
+  "at": "52.34735,4.89068,353",
+  "photo": "2025",
+  "faults": [
+    {
+      "kind": "strip",
+      "where": "lantern block",
+      "what": "a column of black square holes down the brick at both party walls",
+      "answer": "fixed: taken away; picture taken again"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+ "pic": "2027-01-01-vrijheid-curves-after",
+ "sha": "ead44c8ec2b05821",
+ "at": "52.34676,4.90736,298",
+ "photo": "2025, 5 m away",
+ "faults": [
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "dark toothed rack- or grating-like strip lying flat/half sunk in the roadway, looks like a broken or collapsed object, at x 81, y 73",
+   "answer": "not a fault: a street drain's grating, there before this change too"
+  },
+  {
+   "kind": "shape",
+   "where": "brick pier between the balconies",
+   "what": "half-round in the photo, flat in the game",
+   "answer": "fixed: the pier is half-round and ends on the white slab; picture taken again"
+  }
+ ]
+}

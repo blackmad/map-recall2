@@ -4,7 +4,7 @@
 // thread only wraps them. No three.js here: the worker bundle stays small.
 import earcut from 'earcut';
 import type { Vec2 } from './frame';
-import { LANDUSE_CLASSES, STREET_CLASSES, type OverviewData } from './overviewFormat';
+import { LANDUSE_CLASSES, STREET_CLASSES, type OverviewData, type OverviewTrack } from './overviewFormat';
 import { splitIntoTiles, type CellTile } from '../ownGround/cellTiles.js';
 
 export interface GeometryArrays {
@@ -110,8 +110,9 @@ export function overviewRecipes(data: OverviewData): OverviewRecipe[] {
     { id: 'parks', make: () => polygonArrays(data.parks.flatMap(p => p.rings.map(r => [r]))) },
   ];
   for (const cls of LANDUSE_CLASSES) {
-    const areas = data.landuse.filter(l => l.cls === cls);
-    if (areas.length) out.push({ id: `landuse:${cls}`, make: () => polygonArrays(areas.map(l => l.rings)) });
+    // The recipes live as long as the map: they pick their items when they are made, and hold none.
+    const areas = () => data.landuse.filter(l => l.cls === cls);
+    if (areas().length) out.push({ id: `landuse:${cls}`, make: () => polygonArrays(areas().map(l => l.rings)) });
   }
   if (data.piers.length) out.push({ id: 'piers', make: () => polygonArrays(data.piers.map(r => [r])) });
   if (data.pierLines.length) out.push({ id: 'pierLines', make: () => lineArrays(data.pierLines) });
@@ -121,15 +122,15 @@ export function overviewRecipes(data: OverviewData): OverviewRecipe[] {
 }
 
 /** The rail lines grouped by kind, tunnel and service, in first-seen order (each group is one draw). */
-export function railGroups(data: OverviewData): { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; lines: () => Vec2[][] }[] {
-  const groups = new Map<string, { key: string; kind: OverviewData['rail'][number]['kind']; tunnel: boolean; service: boolean; tracks: OverviewData['rail'] }>();
-  for (const r of data.rail) {
+export function railGroups(data: OverviewData): { key: string; kind: OverviewTrack['kind']; tunnel: boolean; service: boolean; lines: () => Vec2[][] }[] {
+  const groups = new Map<string, { key: string; kind: OverviewTrack['kind']; tunnel: boolean; service: boolean; tracks: number[] }>();
+  data.rail.forEach((r, i) => {
     const key = `${r.kind}|${r.tunnel}|${r.service}`;
     let g = groups.get(key);
     if (!g) groups.set(key, g = { key, kind: r.kind, tunnel: r.tunnel, service: r.service, tracks: [] });
-    g.tracks.push(r);
-  }
-  return [...groups.values()].map(({ tracks, ...g }) => ({ ...g, lines: () => tracks.map(t => t.points) }));
+    g.tracks.push(i);
+  });
+  return [...groups.values()].map(({ tracks, ...g }) => ({ ...g, lines: () => tracks.map(i => data.rail.at(i)!.points) }));
 }
 
 /** A geometry built off the main thread: its arrays and its span tiles (null: kept whole). */

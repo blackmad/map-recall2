@@ -1,5 +1,85 @@
 # Canal Recall — what is built
 
+## The phone test lists every hitch (2027-01-01)
+
+- David rode "Compare pauses" on 1 Jan: "#2 says smooth but I still saw some hitches". Ride 2 had two stops of 0.12 and 0.14 s and some 26 frames one refresh late. The page said `Smooth` with up to three stops of 0.1 s and did not count shorter ones.
+- `Smooth` now means 55 frames a second, no frame of 50 ms or more, and at most one late frame in two seconds. The page shows hitches of 50 ms and late frames.
+- Each hitch is listed with what was in it (`phoneTest/watch.ts`): the engine's own steps, work outside of a frame, graphics calls that held the page for 3 ms or more, a small or a full memory clean-up, and for a wait what the graphics chip was sent just before. A timer every 4 ms tells time in which something unnamed held the page from time in which nothing ran. The list goes to the database in up to three documents more a ride; `scripts/phone-test/results.mjs` puts them together.
+- The old watcher for memory clean-ups always told of none: nothing held its registry, so it was cleaned up itself. Two weak references do it now, one new and one old, which also tells a small clean-up from a full one.
+- New button "Find the hitches": two short rides as phones get the game. `phone-test?start=hitches` starts it by address, for a phone that a computer opens it on.
+
+## Less thrown away in every frame (2027-01-01)
+
+- On the iPhone simulator with the two changes below, all 5 pauses of 50 ms or more in three cold rides held a full memory clean-up. Fewer live objects hardly shorten one (366,000 fewer: 25.3 to 23.7 ms). Part of them come when the memory handed out since the last one reaches a limit, so this hands out less. (Measured afterwards on the simulator: full clean-ups come no less often, even with 40 % less handed out; 60 of its 156 MB a second is Safari showing the canvas.)
+- One phone ride of 20 s in Chromium, one run a side, handed out 1,936 MB in 973 frames before and 1,706 MB in 1,031 frames after: 17 % less a frame. What changed:
+  - A dissolving house chunk or ground cell draws with a clone of its material, and every clone had its whole shader text written again in the frame it first drew, to find a program that was already there. The text is written once per source now (`writeAsSource` in `rendererShared/cloneShader.ts`).
+  - The ground planner's two hottest tests (road across track, road beside a cutting) took points apart into pairs, which makes an iterator each time. They read by index.
+  - Whether the finished relief covers a cell was worked out again several times a frame; it is remembered until a manifest changes.
+  - An arriving house chunk looked up five derived names for every hidden building of the loaded city. It now asks about its own houses only (`markedIn`).
+  - The road guard's per-frame memory has numbers for keys, not texts.
+- Four phone pictures are the same to the pixel. Not measured on an iPhone or the simulator.
+- Largest left: the ground planner on the page (about a quarter of everything handed out). It would go if the plan came with the finished ground files.
+
+## Smaller slices of work in a frame (2027-01-01)
+
+- Asking whether the view is finished (`worldSettled`) asked the building tiles for their whole status, which styles and counts every resident building: one 20 ms step on a slow processor. The counts are now made only when they are read.
+- Lifting a tile's houses to the ground and styling buildings looked at the clock after every 32 and 16 houses, so a 4 ms slice ran to 25 ms. Both look after every 4: the longest went from 25 to 14 ms.
+- Still the longest steps on a ride (cloud machine at half speed): planning road decks on bridges, 30 to 35 ms (`planWayDecksTimed`), and setting out a market again when its ground arrives, 29 ms (`marketLayer.ts` build).
+
+## Fewer small objects kept on the page (2027-01-01)
+
+- A full memory clean-up visits every object the page keeps, and the ride stands still for 20 to 35 ms of it. On a phone ride the page kept 2.94 million arrays and objects, spread over many owners; these went:
+  - Modelled trees kept the crown they no longer draw, some 25 objects a tree: 246,000 to about 90,000.
+  - The far map had an object for each of the city's 86,000 streets, although their points were packed already. Its lists now make their items when they are read (`MadeOnRead` in `rendererShared/packedLine.ts`): 125,000 to none. Read by `.at(i)`, not `[i]`.
+  - The cycle network's lines, kept for a lost graphics context, and the outlines of viaduct pillars and of houseboats in the ground store are flat arrays (`packLine`, `packLines`): about 180,000.
+  - The route planner had a record per street segment of which only the name is read: one per name now, 73,000 less.
+- What is left, largest first: the street network's points (253,000), building outlines (187,000), the ground store (212,000), buildings' own facts (97,000). All have many readers.
+
+
+## Michel de Klerk's rows on the Vrijheidslaan (2027-01-01)
+
+- 36 houses from 23 designs in `scripts/twins/designs/vrijheidslaan.ts`, drawn from straight photos of 2021 to 2025.
+- The long row (086655 to 076778, 18 houses) is one composition: a balcony runs over several houses and ends in a curve round a glass bay, one storey up with every pair. `long()` takes each house as its own photo shows it, half a metre of both neighbours included, and cuts windows, shutters and balconies off at the party walls, so that the houses meet.
+- `vrijheid-mast`, the blue stair front, is drawn again and now stands on twelve houses; the seven that had it first changed with it.
+- Left out: 064477 (a live shop), the corners 153536 066287 148822 115900 116788, the houses of 1928 (103013 123172 155090 155210 155267: no sharp photo of every one) and the arcades with shops 147854 130458 107506 079932 092973.
+
+## The long rows of the Churchill-laan (2027-01-01)
+
+- 79 houses from 32 designs in `scripts/twins/designs/churchill-laan.ts`, drawn from straight photos of 2024 and 2025. One of them, 133369, is a sister of the older `churchill-oval`.
+- Two houses often share one porch or stair. Each design draws its half, and the party wall is open there (`half` on `porch` and `recess`, `share` in `house.ts`), so you look into one porch and not at a wall down its middle. A house at the end of its row takes the ground storey `end`, which closes it. `designs.test.ts` checks that the other half always stands next door.
+- An opening that runs through two strips of wall no longer draws a thin line where the strips meet; this also takes the line off the doors of older designs.
+- Left out: 065487 and 063493 (behind trees), 112857 and 142503 (1929), 106811 and 075023 (a stair-hall pair) and the corner buildings 129439 126522 099847 129683 092109 093958 083947.
+
+## The rest of the Cornelis Anthoniszstraat, with its corners (2027-01-01)
+
+- 41 houses in `scripts/twins/designs/cornelis-anthonisz-2.ts` and four corner buildings in `cornelis-corners.ts`, each from its straight photos. Left out: 158592, which holds a live shop.
+- A corner building is one design with two walls (`side`). The register starts some of their walls past the corner itself; `grow` in `rows.ts` lets the wall go on by so many metres. 090664 is one building with two house fronts: `pairOfLines`.
+- `openStair` is a real open porch: white walls, a stone stair to two doors on a landing, a cellar door under it. Its openings cross the top of the ground storey's wall, so each wall gets its own part and `reveal` leaves out the cheek between them.
+- Railings of a French balcony are open at their ends: a closed end post of 15 cm deep reads as a black slab when you ride along the wall.
+- The triangle limit in `designs.test.ts` counts the two walls of a long corner building as one front for every nine metres.
+
+## The Cornelis Anthoniszstraat (2027-01-01)
+
+- 24 houses on 22 designs in `scripts/twins/designs/cornelis-anthonisz.ts`, each from its straight photo of December 2024. New pieces there: the glass bay (`bay`), the hoist dormer with its flat cap and beam (`hoist`), brick arches (`arches`, `lowArch`) and white courses from window to window (`courses`).
+- Seen only in the game, not on the flat sheets: the colour `blue` is a brick, so a blue door wants `bronze` with a tint; sunny photos want a browner brick (0.34 instead of 0.2).
+- Left in the project's `twins/` list: 447 groups, 1,087 houses.
+
+## The low houses of the Nieuwendammerdijk, and the side walls beside them (2027-01-01)
+
+- 17 houses on 14 designs in `scripts/twins/designs/dike.ts`, between the finished rows of 31 December. Left out: 166857, 158100, 156100 (not seen from the street) and 156545, 155529 (no sharp photo).
+- A plain house beside a building model had no side wall above it when the model was lower than the plain body it replaces: that hidden body still counted as the neighbour in front of the wall, and the sky showed under the roof. `place.ts --publish` now writes the height of each model's wall to `model-heights.json`, the tiles carry it as `modelWallM`, and `wallTopHeightM` ends the hidden body there (`src/canalRecall/buildingTypes/modelHeights.ts`). The pre-built city has to be compiled again for it. Only the houses of `scripts/twins` are in the table, not the 13,500 older building types.
+
+## 36 more houses on the Nassaukade (2027-01-01)
+
+- Fourth round of "filling out" the city: 36 houses on 33 designs in `scripts/twins/designs/nassaukade-2.ts`. These are the least repeated groups so far, so nearly every house has its own design; they share parts (garlands, bowed lights, iron beam ends, white pilasters, stairs behind an arch).
+- The panoramas of 22 March 2021 (TMX7316010203-002055) stand in the wrong place along the quay: photos cut from them are about 1.25 times too large or show the house next door. All 36 were measured again on photos of 2022 to 2025. Check the date before measuring a house there.
+- A ground storey in paint showed brick inside its doors and windows; `cheeks` paints those sides too.
+- Left in the project's `twins/` list: 459 groups, 1,116 houses.
+
+## 72 houses on the Admiraal de Ruijterweg and the Marnixstraat (2027-01-01)
+
+- Third round of "filling out" the city: 44 houses on 17 designs and 28 on 12, in `scripts/twins/designs/admiraal-marnix.ts`. The groups are smaller here (2.5 houses to a design); what is left in `next-groups.json` is about 430 groups of 2 to 5, so rounds go by street now, most ridden first.
+- Every house of a group was looked at before placing. Left out: 170728 (a storey taller than its group) and 174451 (a tram hides its ground floor). Three got a ground floor of their own under the same upper floors (168356, 172601, 172788).
 ## Less memory thrown away on a ride (2026-12-31)
 
 - Where it stood, in three fresh iPhone simulator rides of 25 s with the changes below this one: no pause of 0.1 s, the longest 68 to 85 ms, 12 of 50 ms or more, and 11 of those 12 held a full memory clean-up (20 to 35 ms).

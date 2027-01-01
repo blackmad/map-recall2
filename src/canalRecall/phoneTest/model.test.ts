@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pausesText, restText, whyText } from './why.ts';
 import { classifyHitches } from '../engine/hitchClassify.ts';
-import { housesText, nearestBare, atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
+import { startAsked, housesText, nearestBare, atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -77,12 +77,16 @@ test('nothing under way, nothing to settle; the plan runs out', () => {
 
 test('frame figures count a second that drew nothing', () => {
   const f = frameFigures([...Array(99).fill(10), 1010]);
-  assert.deepEqual(f, { rodeS: 2, fps: 50, medianMs: 10, p95Ms: 10, pauses: 1, longestMs: 1010 });
+  assert.deepEqual(f, { rodeS: 2, fps: 50, medianMs: 10, p95Ms: 10, pauses: 1, hitches: 1, late: 1, longestMs: 1010 });
   assert.equal(frameFigures([]).fps, 0);
 });
 
 test('the sentence: smooth, held to 30 by the phone, playable, pausing, slow', () => {
   assert.equal(verdict(figures()), 'Smooth.');
+  // David's second ride of 1 Jan 2027: two pauses and 26 late frames, and the page said `Smooth.`
+  assert.equal(verdict(figures({ fps: 54.8, medianMs: 17, p95Ms: 27, pauses: 2, hitches: 7, late: 33, longestMs: 144 })), 'Fast, with 7 hitches you can see.');
+  assert.equal(verdict(figures({ fps: 59, hitches: 1, late: 1 })), 'Fast, with 1 hitch you can see.');
+  assert.equal(verdict(figures({ fps: 57, rodeS: 25, hitches: 0, late: 30 })), 'Fast, but not quite even.');
   assert.match(verdict(figures({ fps: 30, medianMs: 33.3, p95Ms: 34 })), /Low Power Mode/);
   assert.match(verdict(figures({ fps: 40, medianMs: 25, p95Ms: 40 })), /Playable/);
   assert.match(verdict(figures({ fps: 45, pauses: 20 })), /too many pauses/);
@@ -172,13 +176,19 @@ test('slow frames without a cause: what the middle one was made of, how many fol
   assert.match(whyText({ byClass, causes: [{ cause: 'unknown', n: 4, totalMs: 200, maxMs: 50 }], byKindAll: {} }, rafs, 'rest 4x'), /unknown 200 \| rest 4x$/);
 });
 
-test('every pause is told in the order of the ride, with when the browser cleaned up memory, before anything that may be cut off', () => {
+test('every pause is told in the order of the ride, before anything that may be cut off', () => {
   const at = (endT: number, ms: number, cls: string, cause: string, idle = 0) => ({ atS: endT / 1000, endT, ms, class: cls, cause, parts: { arrival: {}, submit: 5, frame: 10, unnamed: null, idle } }) as unknown as Parameters<typeof pausesText>[0][number];
   const hitches = [at(12000, 243, 'frame', 'frame beforeRender · engine-overview'), at(3400, 457, 'compile', 'compile 1 program'), at(5000, 60, 'frame', 'frame world sync'), at(20000, 421, 'gpu present', 'gpu present stamp gap 421 ms', 400)];
-  const text = pausesText(hitches, [12100, 5010]);
-  assert.equal(text, 'pauses 3: 3.4s 457 compile 1 program; 12.0s 243+m frame engine-overview; 20.0s 421 waited');
+  const text = pausesText(hitches);
+  assert.equal(text, 'pauses 3: 3.4s 457 compile 1 program; 12.0s 243 frame engine-overview; 20.0s 421 waited');
   assert.equal(pausesText([hitches[2]]), 'pauses 0');
   assert.match(whyText({ byClass: [], causes: [], byKindAll: {} }, [], '', text), /^pauses 3: /);
+});
+
+test('the hitch test rides twice as phones get the game, and a computer can start it by its address', () => {
+  assert.deepEqual(planRides('hitches', ''), ['hitches', 'hitches']);
+  assert.match(rideQuery('hitches'), /cam=fps/); assert.ok(atRiderSpeed('hitches'));
+  assert.deepEqual(['?start=hitches', '?start=x', ''].map(startAsked), ['hitches', null, null]);
 });
 
 test('the edges test rides both ways twice, the old way first and last', () => {
