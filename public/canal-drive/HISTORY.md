@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The long rows of the Churchill-laan (2027-01-01)
+
+- 79 houses from 32 designs in `scripts/twins/designs/churchill-laan.ts`, drawn from straight photos of 2024 and 2025. One of them, 133369, is a sister of the older `churchill-oval`.
+- Two houses often share one porch or stair. Each design draws its half, and the party wall is open there (`half` on `porch` and `recess`, `share` in `house.ts`), so you look into one porch and not at a wall down its middle. A house at the end of its row takes the ground storey `end`, which closes it. `designs.test.ts` checks that the other half always stands next door.
+- An opening that runs through two strips of wall no longer draws a thin line where the strips meet; this also takes the line off the doors of older designs.
+- Left out: 065487 and 063493 (behind trees), 112857 and 142503 (1929), 106811 and 075023 (a stair-hall pair) and the corner buildings 129439 126522 099847 129683 092109 093958 083947.
+
 ## The rest of the Cornelis Anthoniszstraat, with its corners (2027-01-01)
 
 - 41 houses in `scripts/twins/designs/cornelis-anthonisz-2.ts` and four corner buildings in `cornelis-corners.ts`, each from its straight photos. Left out: 158592, which holds a live shop.

@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "The long rows of the Churchill-laan",
+      "text": "Seventy-nine more houses along the Churchill-laan now follow their street photos. Look for the round glass lanterns over the stair porches, the corner towers with their long brick balcony, orange tiled roofs, white shutters and the yellow brick rows at the east end.",
+      "where": [
+        4.89068,
+        52.34735
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-churchill-lantern-before.jpg",
+          "alt": "The Churchill-laan from the saddle: a flat brick front with rows of the same windows.",
+          "caption": "Under the lantern — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-churchill-lantern-after.jpg",
+          "alt": "The same spot: two brick towers, a round glass lantern with a green hood above an arched stair porch, and wooden doors beside corner windows.",
+          "caption": "Under the lantern — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-churchill-towers-before.jpg",
+          "alt": "Further on along the avenue: flat brick blocks behind a tree.",
+          "caption": "Across the avenue — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-churchill-towers-after.jpg",
+          "alt": "The same spot: red brick houses with glass corner towers, one long brick balcony, red doors and a white eave.",
+          "caption": "Across the avenue — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The rest of the Cornelis Anthoniszstraat",
       "text": "Forty-five more houses in De Pijp now follow their street photos, so nearly the whole street looks like itself. The four corner buildings are right on both their street sides, and you can spot open stair porches, blind arches, striped brick and a house with a stepped gable.",
       "where": [
