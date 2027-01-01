@@ -10503,9 +10503,9 @@
   "lod2": {
    "sourceHash": "fcf7ddbf3063e857",
    "buildVersion": 6,
-   "bytes": 14512,
-   "triangles": 450,
-   "cap": 450
+   "bytes": 19424,
+   "triangles": 699,
+   "cap": 700
   }
  },
  "amstel-127-135": {
@@ -12471,16 +12471,16 @@
   }
  },
  "kinkerstraat-56-84": {
-  "sourceHash": "5981f17a48f9f936",
+  "sourceHash": "56472a6cbe418f51",
   "buildVersion": 3,
-  "bytes": 188632,
-  "triangles": 11790,
+  "bytes": 186340,
+  "triangles": 11602,
   "far": true,
   "lod2": {
-   "sourceHash": "5981f17a48f9f936",
+   "sourceHash": "56472a6cbe418f51",
    "buildVersion": 6,
-   "bytes": 19092,
-   "triangles": 593,
+   "bytes": 19572,
+   "triangles": 600,
    "cap": 260
   }
  },
@@ -22347,15 +22347,15 @@
   }
  },
  "vijzelstraat-103": {
-  "sourceHash": "dbb98bdc52e0211d",
+  "sourceHash": "21bc2da11f497a32",
   "buildVersion": 2,
-  "bytes": 62800,
-  "triangles": 2878,
+  "bytes": 62804,
+  "triangles": 2876,
   "lod2": {
-   "sourceHash": "dbb98bdc52e0211d",
+   "sourceHash": "21bc2da11f497a32",
    "buildVersion": 6,
-   "bytes": 23444,
-   "triangles": 859
+   "bytes": 23420,
+   "triangles": 857
   }
  },
  "utrechtsestraat-54-60": {
