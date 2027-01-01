@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The Cornelis Anthoniszstraat (2027-01-01)
+
+- 24 houses on 22 designs in `scripts/twins/designs/cornelis-anthonisz.ts`, each from its straight photo of December 2024. New pieces there: the glass bay (`bay`), the hoist dormer with its flat cap and beam (`hoist`), brick arches (`arches`, `lowArch`) and white courses from window to window (`courses`).
+- Seen only in the game, not on the flat sheets: the colour `blue` is a brick, so a blue door wants `bronze` with a tint; sunny photos want a browner brick (0.34 instead of 0.2).
+- Left in the project's `twins/` list: 447 groups, 1,087 houses.
+
 ## The low houses of the Nieuwendammerdijk, and the side walls beside them (2027-01-01)
 
 - 17 houses on 14 designs in `scripts/twins/designs/dike.ts`, between the finished rows of 31 December. Left out: 166857, 158100, 156100 (not seen from the street) and 156545, 155529 (no sharp photo).

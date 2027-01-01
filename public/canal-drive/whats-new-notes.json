@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "The Cornelis Anthoniszstraat, house by house",
+      "text": "Twenty-four houses in De Pijp now look like themselves: white glass bays with a balcony on top, a black painted front, a white one with red arches, stepped gables, old shop fronts and the big coach doors. Hoist beams stick out over the street again. Each was drawn from its own street photo.",
+      "where": [
+        4.88499,
+        52.35374
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-cornelis-south-before.jpg",
+          "alt": "The south side of the Cornelis Anthoniszstraat from the saddle: plain brick houses in a row.",
+          "caption": "South side — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-south-after.jpg",
+          "alt": "The same spot: number 48 with its black shop front, between brown houses with round porches, iron balconies and white blocks over the windows.",
+          "caption": "South side — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-bays-before.jpg",
+          "alt": "Further west in the same street: plain brick houses.",
+          "caption": "North side — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-cornelis-bays-after.jpg",
+          "alt": "The same spot: houses with a white glass bay, white blocks round the windows and a balcony on top, one of them painted black.",
+          "caption": "North side — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The low houses of the Nieuwendammerdijk",
       "text": "Seventeen houses on the dike are as low as they should be, with their tiled roofs, pointed dormers, white crosses and balusters. Two are white and cream plaster, one is painted black. Each was drawn from its own street photo. Taller houses beside a low one have their side wall again, where you used to see sky under the roof.",
       "where": [

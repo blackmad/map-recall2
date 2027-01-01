@@ -1,0 +1,20 @@
+{
+  "pic": "2027-01-01-cornelis-bays-after",
+  "sha": "32dcc9b442507d03",
+  "at": "52.35336,4.88321,1",
+  "photo": "2025, 4 m away",
+  "faults": [
+    {
+      "kind": "object",
+      "where": "picture",
+      "what": "tall ivy clump on the red house ends well above the ground with no stem, appears to hang in the air (x 82, y 27)",
+      "answer": "known: the climbing plants of the street life, the same in the before picture; not touched here"
+    },
+    {
+      "kind": "object",
+      "where": "picture",
+      "what": "second tall ivy clump at the boundary with the right house hangs with no stem or ground contact (x 88, y 28)",
+      "answer": "known: the climbing plants of the street life, the same in the before picture; not touched here"
+    }
+  ]
+}
