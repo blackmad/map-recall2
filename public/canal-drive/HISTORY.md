@@ -7,6 +7,16 @@
 - **A pale line under every floor of every old house.** It was painted into the window picture itself (`bayTextures.ts`), for canal houses and those of the 19th century alike, and a share got a second band on top. On the photos 1 of 52 canal houses has courses and 3 of 24 of the 19th century. The painted line is gone. The `floor-cornices` and `string-courses` extras still draw courses: on 5 % and 2 % of canal houses, and as before on 20 % and 45 % of 19th-century ones, where only these two canals were counted.
 - **82 fronts read**, one in five black or very dark. `scripts/look/row-photos.ts` makes one winter photo of up to ten numbered neighbours from across the water; `front-walls.ts --readings` takes them as `rows/<name>/<photo>`. A row photo beats a photo of the house alone: of 9 houses read both ways 3 had been called white for a white shopfront or a back wall.
 
+## The phone test waits by the clock after a stopped ride (2027-01-01)
+
+- David reloaded a ride by hand while it loaded; the page called it a crash and stood at "in 28 s" ("Stuck here"). The count of 30 s ran on timers, which stand still behind another app. It goes by the clock now, with "Go on now" and "Start over" beside it, and says "a crash, unless you reloaded it": Safari reloads a page that died by itself, so the two look the same when no goodbye was written.
+
+## The house builder throws less memory away (2027-01-01)
+
+- The houses' worker collects garbage about 35 times a second while riding, every second time the whole heap (iPhone simulator, hooks in the collector). Safari's collector helpers are shared by the page and its workers. In the stops of 0.1 s on David's iPhone the page spends 31 % of the time collecting itself and 18 % idle while a helper runs; a wait for a compiler is 6 % for certain, 18 % at most (recording of 09:18 UTC, 36 stops, read again).
+- One block of far houses threw away about 0.9 GB to make 4 MB. Gone: six text keys for every small triangle (`panelThinCm`), a Set for every ray to a street (`SegmentGrid`), a pair of points per wall for every piece of a building with parts (`roofPartsMesh`), a list for every stretch of wall tried as a jogged front (`joggedFronts`), a Set of text keys for every triangle of a flat roof (now `FlatTops`), an object and a text key for every wall in `sharedWallCuts`.
+- Counted with V8, seven far blocks and nine near ones, MB a block: far 923 -> 707, near walls 320 -> 254, near details 477 -> 399; building 32 blocks takes 16 % less time. They are byte for byte the same.
+
 ## Very large functions are split while the site is built (2027-01-01)
 
 - David's iPhone was recorded with Instruments on a ride of the live site (1 Jan, 09:18 UTC): 34 of 37 stops of 0.1 s or more hold the end of a memory clean-up on the page, none a busy graphics chip or a shader. In the longest, 0.17 to 0.27 s, the collector was done and for 50 to 125 ms only one of Safari's compiler threads ran before the clean-up ended.

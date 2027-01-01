@@ -1121,7 +1121,7 @@ export function parapetTriangles(ring: readonly Vec2[], h0: number, hp: number, 
 
 function pointInOutline(x:number,y:number,ring:readonly Vec2[]):boolean{
   let inside=false;
-  for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>y)!==(yj>y)&&x<((xj-xi)*(y-yi))/(yj-yi)+xi)inside=!inside;}
+  for(let i=0,j=ring.length-1;i<ring.length;j=i++){const a=ring[i],b=ring[j];if((a[1]>y)!==(b[1]>y)&&x<((b[0]-a[0])*(y-a[1]))/(b[1]-a[1])+a[0])inside=!inside;}
   return inside;
 }
 

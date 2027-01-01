@@ -47,7 +47,7 @@ function card(o: Outcome, n: number, again: boolean): HTMLElement {
     if (f.each) box.append(el('p', 'why', f.each));
     if (f.why) box.append(el('p', 'why', f.why));
   } else {
-    box.append(el('p', 'verdict bad', o.kind === 'crashed' ? `The page crashed ${o.phase === 'loading' ? 'while loading' : 'during the ride'}, after ${o.s} s${o.step ? ` (${o.step})` : ''}.`
+    box.append(el('p', 'verdict bad', o.kind === 'crashed' ? `The page stopped ${o.phase === 'loading' ? 'while loading' : 'during the ride'}, after ${o.s} s${o.step ? ` (${o.step})` : ''}: a crash, unless you reloaded it.`
       : o.kind === 'interrupted' ? 'Not measured: the page was left or the screen went off.' : `Did not start: ${o.why}.`));
   }
   return box;
@@ -69,8 +69,19 @@ async function show(s: TestState): Promise<void> {
   $('intro').hidden = true;
   $('results').replaceChildren(...s.results.map((o, i) => card(o, i + 1, s.results.findIndex(x => x.variant === o.variant) < i)));
   if (next) {
-    let left = s.results.at(-1)?.kind === 'crashed' ? BREAK_AFTER_CRASH_S : BREAK_S;
-    const tick = () => { $('status').textContent = `Next: ${nameOf(next).toLowerCase()} (ride ${s.results.length + 1} of ${s.plan.length}), in ${left} s`; if (left-- <= 0) location.href = rideUrl(next); else setTimeout(tick, 1000); };
+    const crashed = s.results.at(-1)?.kind === 'crashed', go = () => { location.href = rideUrl(next); };
+    // By the clock: a page behind another app counts no seconds, and came back standing still ("Stuck here", 1 Jan 2027).
+    const until = Date.now() + 1000 * (crashed ? BREAK_AFTER_CRASH_S : BREAK_S);
+    const tick = () => {
+      const left = Math.ceil((until - Date.now()) / 1000);
+      $('status').textContent = `Next: ${nameOf(next).toLowerCase()} (ride ${s.results.length + 1} of ${s.plan.length}), in ${Math.max(0, left)} s`;
+      if (left <= 0) go(); else setTimeout(tick, 500);
+    };
+    if (crashed) {
+      const now = el('button', 'quiet', 'Go on now'), over = el('button', 'quiet', 'Start over');
+      now.addEventListener('click', go); over.addEventListener('click', () => void start(s.kind));
+      $('results').append(now, over);
+    }
     tick();
     return;
   }

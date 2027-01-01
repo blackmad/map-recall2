@@ -20,21 +20,29 @@ const PITCHED_SHARE = 0.6;
 /** Area of a ring in square degrees; only ever compared with another ring of the same building. */
 const ringArea = (r: readonly number[][]): number => Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + (p[0] - r[0][0]) * (q[1] - r[0][1]) - (q[0] - r[0][0]) * (p[1] - r[0][1]); }, 0)) / 2;
 
+/** From the point p to the stretch a-b. */
+function toSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+  const t = l2 ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / l2)) : 0;
+  return Math.hypot(ax + dx * t - px, ay + dy * t - py);
+}
+
 /** Metres from `at` to the nearest wall of `polygons` that is also a wall of the whole outline. */
 function outerWallDistance(polygons: number[][][][], outline: number[][][][], at: Point): number {
   const kx = M_LAT * Math.cos(at[1] * Math.PI / 180);
-  const local = (p: readonly number[]): [number, number] => [(p[0] - at[0]) * kx, (p[1] - at[1]) * M_LAT];
-  const toSegment = (p: Point, a: Point, b: Point): number => {
-    const dx = b[0] - a[0], dy = b[1] - a[1], l2 = dx * dx + dy * dy;
-    const t = l2 ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l2)) : 0;
-    return Math.hypot(a[0] + dx * t - p[0], a[1] + dy * t - p[1]);
-  };
-  const walls = outline.flat().flatMap(ring => ring.slice(1).map((p, i) => [local(ring[i]), local(p)] as const));
+  // Numbers in one list, not a pair of points per wall: this runs for every piece of every building with parts.
+  const walls: number[] = [];
+  for (const rings of outline) for (const ring of rings) for (let i = 1; i < ring.length; i++) {
+    const p = ring[i - 1], q = ring[i];
+    walls.push((p[0] - at[0]) * kx, (p[1] - at[1]) * M_LAT, (q[0] - at[0]) * kx, (q[1] - at[1]) * M_LAT);
+  }
   let best = Infinity;
-  for (const ring of polygons.flat()) for (let i = 1; i < ring.length; i++) {
-    const a = local(ring[i - 1]), b = local(ring[i]), mid: Point = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    if (!walls.some(([p, q]) => toSegment(mid, p, q) < 0.2)) continue;
-    best = Math.min(best, toSegment([0, 0], a, b));
+  for (const rings of polygons) for (const ring of rings) for (let i = 1; i < ring.length; i++) {
+    const p = ring[i - 1], q = ring[i], ax = (p[0] - at[0]) * kx, ay = (p[1] - at[1]) * M_LAT, bx = (q[0] - at[0]) * kx, by = (q[1] - at[1]) * M_LAT;
+    const midX = (ax + bx) / 2, midY = (ay + by) / 2;
+    let outer = false;
+    for (let w = 0; w < walls.length && !outer; w += 4) outer = toSegment(midX, midY, walls[w], walls[w + 1], walls[w + 2], walls[w + 3]) < 0.2;
+    if (outer) best = Math.min(best, toSegment(0, 0, ax, ay, bx, by));
   }
   return best;
 }

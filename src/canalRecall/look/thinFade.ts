@@ -160,13 +160,21 @@ export function panelThinCm(tris: ReadonlyArray<{ p: ReadonlyArray<readonly numb
     const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz);
     return l > 1e-12 ? [nx / l, ny / l, nz / l, (nx * a[0] + ny * a[1] + nz * a[2]) / l] : null;
   });
-  const vk = (q: readonly number[]) => `${Math.round(q[0] * 1000)},${Math.round(q[1] * 1000)},${Math.round(q[2] * 1000)}`;
-  const byEdge = new Map<string, number[]>();
+  // A number for each corner (to the millimetre) and each edge: six text keys a triangle were a tenth of all a near chunk throws away.
+  const corners = new Map<number, Map<number, number>>(), byEdge = new Map<number, number[]>();
+  let met = 0;
+  const corner = (q: readonly number[]): number => {
+    const xy = Math.round(q[0] * 1000) * 2 ** 26 + Math.round(q[1] * 1000), z = Math.round(q[2] * 1000);
+    let up = corners.get(xy); if (!up) corners.set(xy, up = new Map());
+    let id = up.get(z); if (id === undefined) up.set(z, id = met++);
+    return id;
+  };
+  const edge = (a: number, b: number): number => a < b ? a * 2 ** 26 + b : b * 2 ** 26 + a;
   tris.forEach((t, i) => {
     if (!own[i] || !plane[i] || t.p.length !== 3) return;
     for (let k = 0; k < 3; k++) {
-      const a = vk(t.p[k]), b = vk(t.p[(k + 1) % 3]), e = a < b ? `${a}|${b}` : `${b}|${a}`;
-      (byEdge.get(e) ?? byEdge.set(e, []).get(e)!).push(i);
+      const e = edge(corner(t.p[k]), corner(t.p[(k + 1) % 3])), l = byEdge.get(e);
+      if (l) l.push(i); else byEdge.set(e, [i]);
     }
   });
   if (!byEdge.size) return own;
@@ -174,8 +182,7 @@ export function panelThinCm(tris: ReadonlyArray<{ p: ReadonlyArray<readonly numb
   tris.forEach((t, i) => {
     if (own[i] || !plane[i] || t.p.length !== 3) return;
     for (let k = 0; k < 3; k++) {
-      const a = vk(t.p[k]), b = vk(t.p[(k + 1) % 3]), e = a < b ? `${a}|${b}` : `${b}|${a}`;
-      byEdge.get(e)?.push(i);
+      byEdge.get(edge(corner(t.p[k]), corner(t.p[(k + 1) % 3])))?.push(i);
     }
   });
   const out = own.slice();
