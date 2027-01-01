@@ -5,6 +5,7 @@ import {faceRetailBay} from './hand-block-kit';
 import {at, box} from './old-row-kit';
 import {eave} from './eave-kit';
 import {storeSign, type Decal} from './store-sign-kit';
+import {buildTerrace} from './willem-de-zwijgerlaan-17-terrace';
 
 /**
  * Willem de Zwijgerlaan 17 and the corner of the Admiraal de Ruijterweg: BAG pand 0363100012104696, 1926. Amsterdam School flats over shops:
@@ -124,8 +125,8 @@ function rear(b: BuildingTools) {
   capUp(b, [L0, N0, ...west, j[1], j[0], m1, m2, c3], HIGH, ROOF); capUp(b, [a, at(F, FIN, BACK), at(F, FIN, 0), S, T, m2, m1, [-2.691, -6.525], [-7.949, -5.515]], TOP, ROOF);
   const l: P2[] = [[-2.494, -0.963], [-4.347, -0.367], [-4.041, 0.585], [-5.808, 1.153], [-7.949, -5.515], [-2.691, -6.525], m1, ...j]; capUp(b, l, low, ROOF);
   const line = (p: P2[], y0: number, y1: number, c: Col, w: boolean) => p.slice(1).forEach((q, i) => { const X = face(fr(p[i], q), y0, y1, c), n = w ? Math.floor(X.len / 2.6) : 0; for (let k = 0; k < n; k++) for (const y of [1, 4, 7, 10, 13]) if (y + 1.8 < y1) opening(b, X, X.len * (k + 0.5) / n, y, k % 2 ? 1 : 1.5, 1.7, {...pane, cols: 2}); });
-  line([N0, west[0]], -0.3, HIGH, BROWN, false); line(west, -0.3, HIGH, BROWN, true); line([west[8], l[0], l[1], l[2], l[3]], -0.3, low, BROWN, true); line([[-5.808, 1.153], [-7.949, -5.515]], -0.3, low, BROWN, false); line([[-7.949, -5.515], a, at(F, 0, 0)].slice(0, 2) as P2[], -0.3, TOP, PURPLE, false); line([a, at(F, 0, 0)], -0.3, 2.9, PURPLE, false);
+  line([N0, west[0]], -0.3, HIGH, BROWN, false); line(west, -0.3, HIGH, BROWN, true); line([west[8], l[0], l[1], l[2], l[3]], -0.3, low, BROWN, true); line([[-5.808, 1.153], [-7.949, -5.515]], -0.3, low, BROWN, false); line([[-7.949, -5.515], a].slice(0, 2) as P2[], -0.3, TOP, PURPLE, false); line([a, at(F, 0, 0)], -0.3, 2.9, PURPLE, false);
   line([[-7.949, -5.515], [-2.691, -6.525], m1].reverse() as P2[], low, TOP, BROWN, false); line([m1, j[0], j[1], j[2]].reverse() as P2[], low, HIGH, BROWN, false); line([m1, m2].reverse() as P2[], TOP, HIGH, BROWN, false); line([m2, c3, L0].reverse() as P2[], TOP, HIGH, BROWN, false); line([T, m2, c3, L0], -0.3, TOP, BROWN, false);
 }
 
-export function buildWillemDeZwijgerlaan17(b: BuildingTools, decal: Decal) { resetFaces(); purple(b); corner(b); long(b); ground(b, decal); rear(b); flushFaces(b); }
+export function buildWillemDeZwijgerlaan17(b: BuildingTools, decal: Decal) { resetFaces(); purple(b); buildTerrace(b, FRONT); corner(b); long(b); ground(b, decal); rear(b); flushFaces(b); }

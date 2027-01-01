@@ -41,7 +41,7 @@ export function buildNieuweHoogstraat48(_w: number, _d: number, b: BuildingTools
 
   // ---- 6
   const H6 = q.house(rings[1], X[1], X[2]), b6 = [0.98, 2.67, 4.34], y6 = [pair(4.36, 6.52), pair(7.62, 9.5), pair(10.58, 11.94)];
-  const f6 = front('n23', H6.L, [[4.06, C.wood], [99, C.b6]], [...cells(b6, 1.08, y6, SASH(1, 2)), shopBay(0.54, 3.0, [0.12, 2.12], [3.3, 3.62], 0.12), at(3.54, 0.8, [0.1, 3.0], DOORD(2.2)), at(4.54, 0.8, [0.1, 3.0], DOORD(2.2))], (t, F) => {
+  const f6 = front('n23', H6.L, [[4.06, C.wood], [99, C.b6]], [...cells(b6, 1.08, y6, SASH(1, 2)), shopBay(0.54, 4.04, [0.12, 2.12], [3.3, 3.62], 0.12), at(4.54, 0.8, [0.1, 3.0], DOORD(2.2))], (t, F) => {
     lightRow(t, F, 0.5, 3.04, 2.22, 3.04, 4, {frame: C.wood, light: 'glass'}, 0.02); for (const s of [0.18, 3.1, 4.04, F.len - 0.18]) slab(t, F.f, s, 0.03, 0.16, 3.05, 0.1, C.wood, 0);
     longBand(t, F, 0, F.len, 3.14, 3.24, 0.12, C.wood); longBand(t, F, 0, F.len, 3.84, 4.02, 0.26, C.white); for (const s of [0.18, F.len - 0.18]) { slab(t, F.f, s, 3.2, 0.3, 0.72, 0.24, C.wood, 0); urn(t, F, s, 4.02, 0.4, 0.13, C.wood, 0.12); }
     for (const s of b6) for (const y of y6) { surround(t, F, s, 1.08, y, C.white); fan(t, F, s, y[1] + 0.12, 1.24, C.b6, 0.24); } slab(t, F.f, 0.1, 4.1, 0.09, 8.4, 0.09, C.iron, 0);

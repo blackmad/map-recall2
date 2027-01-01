@@ -66,8 +66,8 @@ function west(b: BuildingTools, decal: Decal) {
   opening(b, T, g(5.1), 1.2, 2.2, 12.6, {depth: 0.35, edge: 0.08, frame: STEEL, colsAt: [1.35], bars: Array.from({length: 11}, (_, k) => 1.05 * (k + 1))}); slab(b, W.f, g(5.55), 1.2, 0.26, 12.6, 0.2, CONCRETE, -0.3);
   opening(b, B, h(8.35), 0.05, 0.9, 4.8, {depth: 0.2, edge: 0, back: DARK}); for (let k = 0; k < 12; k++) ledgeStrip(b, W.f, g(8.35), 0.3 + k * 0.38, 0.88, 0.06, 0.08, STEEL, -0.12);
   board(b, decal, W, g(9), g(15), 3.2, 4.3, BLUE, 'jysk', 0.35); board(b, decal, W, g(9), g(15), 1.85, 3.16, CYAN, 'sanidirect', 0.74); clay(b, W, g(15.1), g(20.5));
-  for (const [i, [p, q]] of [[20.8, 25.2], [25.7, 31.1], [31.6, 37.1], [37.6, 43.1], [43.7, 47.2]].entries()) { faceRetailBay(b, B, h(p), h(q), [0.42, 2.6], {front: 'furnishing', paint: '#e6e6e2', signs: {}, door: false}); slab(b, W.f, g((p + q) / 2), 2.66, q - p, 0.44, 0.06, CYAN); for (const s of i < 4 ? [0.27, 0.8] : [0.35]) slab(b, W.f, g(p + (q - p) * s), 0.42, 0.07, 2.2, 0.05, FRAME, 0.02); }
-  opening(b, B, h(50.45), 0.42, 5.5, 2.68, {depth: 0.12, edge: 0.07, frame: FRAME, back: CYAN, bars: [2.2], colsAt: [1.1, 4.8]}); opening(b, B, h(54.2), 0.05, 1, 3.05, {depth: 0.14, edge: 0.06, frame: FRAME, back: CYAN, bars: [2.5]});
+  for (const [i, [p, q]] of [[20.8, 25.2], [25.7, 31.1], [31.6, 37.1], [37.6, 43.1], [43.7, 53.2]].entries()) { faceRetailBay(b, B, h(p), h(q), [0.42, 2.6], {front: 'furnishing', paint: '#e6e6e2', signs: {}, door: false}); slab(b, W.f, g((p + q) / 2), 2.66, q - p, 0.44, 0.06, CYAN); for (const s of i < 4 ? [0.27, 0.8] : [0.35]) slab(b, W.f, g(p + (q - p) * s), 0.42, 0.07, 2.2, 0.05, FRAME, 0.02); }
+  opening(b, B, h(54.2), 0.05, 1, 3.05, {depth: 0.14, edge: 0.06, frame: FRAME, back: CYAN, bars: [2.5]});
   upper(b, W, 6.8, W.len, [true, false]);
 }
 /** Dark back wall of the open decks, the brick foot's top, then the screens. */

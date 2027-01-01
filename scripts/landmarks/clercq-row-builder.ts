@@ -225,15 +225,15 @@ const pui = (col: Col, fascia: Col, shop: Pt, doors: [number, number, Col][]): P
 export function buildClercqRow(_w: number, _d: number, b: BuildingTools) {
   const R = source.nativeRings as unknown as P2[][];
   const f = (pand: number, a: number, z: number): HouseFrame => ({a: R[pand][a], b: R[pand][z]});
-  redHouse(b, f(0, 4, 5), {tall: false, pui: pui('red', 'red', [1.35, 4.25], [[0.3, 1.1, 'green'], [4.5, 5.35, 'red']])});
+  redHouse(b, f(0, 4, 5), {tall: false, pui: pui('red', 'red', [1.75, 5.78], [[0.71, 1.55, 'green']])});
   brownHouse(b, f(1, 10, 11), {attic: 'round', lights: [[0.83, 0.66], [4.74, 0.66]], pui: pui('concrete', 'white', [0.3, 4.0], [[4.3, 5.2, 'white']])});
   brownHouse(b, f(2, 2, 3), {attic: 'round', lights: [[0.85, 0.6], [4.5, 0.6]], pui: pui('concrete', 'white', [1.6, 4.05], [[0.45, 1.35, 'white'], [4.3, 5.2, 'white']])});
   buffHouse(b, f(3, 4, 5), {pui: pui('concrete', 'concrete', [0.45, 4.15], [[4.4, 5.25, 'concrete']])});
-  brownHouse(b, f(4, 2, 3), {sash: 'frame', attic: 'round', lights: [[0.85, 1.15]], pui: pui('concrete', 'concrete', [0.5, 4.3], [[4.5, 5.35, 'ochre']])});
-  brownHouse(b, f(5, 2, 3), {sash: 'frame', attic: 'transom', lights: [[0.82, 1.15], [4.8, 1.15]], pui: pui('red', 'red', [1.25, 4.25], [[0.35, 1.1, 'red'], [4.5, 5.35, 'red']])});
-  redHouse(b, f(6, 2, 5), {tall: true, pui: pui('concrete', 'concrete', [1.3, 4.35], [[0.3, 1.05, 'concrete'], [4.5, 5.3, 'concrete']])});
+  brownHouse(b, f(4, 2, 3), {sash: 'frame', attic: 'round', lights: [[0.85, 1.15]], pui: pui('concrete', 'concrete', [1.58, 5.55], [[0.75, 1.48, 'ochre']])});
+  brownHouse(b, f(5, 2, 3), {sash: 'frame', attic: 'transom', lights: [[0.82, 1.15], [4.8, 1.15]], pui: pui('red', 'red', [0.75, 4.25], [[4.75, 5.5, 'red']])});
+  redHouse(b, f(6, 2, 5), {tall: true, pui: pui('concrete', 'concrete', [1.5, 5.65], [[0.55, 1.4, 'concrete']])});
   brownHouse(b, f(7, 0, 1), {sash: 'frame', attic: 'post', bell: true, roof: 'copper', lights: [[0.85, 0.95], [4.75, 0.95]], pui: pui('brick', 'concrete', [1.25, 4.3], [[0.4, 1.05, 'concrete'], [4.5, 5.25, 'white']])});
-  brownHouse(b, f(8, 3, 4), {attic: 'post', bell: true, roof: 'copper', lights: [], pui: pui('concrete', 'brick', [1.3, 4.5], [[0.45, 1.15, 'green'], [4.65, 5.35, 'green']])});
+  brownHouse(b, f(8, 3, 4), {attic: 'post', bell: true, roof: 'copper', lights: [], pui: pui('concrete', 'brick', [1.62, 5.65], [[0.85, 1.52, 'green']])});
   const c = R[9];
   cornerBlock(b, c[2], c[3], c[0], c[1]);
   rear(b, R);

@@ -32,7 +32,7 @@ export function buildClercq42Row(_w: number, _d: number, b: BuildingTools) {
     }
     finish(p, holes, {k, slope: T, lip: rail(T.eaves), pipe: first ? undefined : W - 0.45, gables: [{l: 1.25, r: 5.0, shoulder: 15.45, line: point(1.25, 5.0, 15.45, 18.6, T.eaves), hoist: 17.35, lights: attic => {
       for (const e of [-1, 0, 1]) sashWindow(p, attic, k, {t: m + e * 0.52, w: 0.47, sill: 14.75, head: 15.65, ...BARE}); sashWindow(p, attic, k, {t: m, w: 0.6, sill: 16.1, head: 16.55, ...BARE});
-    }}], g: {col: GREY, paint: [[0, W]], shops: [first ? {t0: 1.55, t1: 4.75, y0: 0.45, y1: 3.0, col: GREY, fascia: 0.5} : {t0: 0.75, t1: 4.7, y0: 0.25, y1: 3.0, col: GREY, fascia: 0.5}], doors: first ? [{t0: 0.35, t1: 1.2}, {t0: 5.1, t1: 5.9}] : [{t0: 5.05, t1: 5.9}]}});
+    }}], g: {col: GREY, paint: [[0, W]], shops: [first ? {t0: 1.8, t1: 6.4, y0: 0.45, y1: 3.0, col: GREY, fascia: 0.5} : {t0: 0.75, t1: 4.7, y0: 0.25, y1: 3.0, col: GREY, fascia: 0.5}], doors: first ? [{t0: 0.85, t1: 1.7}] : [{t0: 5.05, t1: 5.9}]}});
     p.box(m - 0.14, m + 0.14, 18.5, 18.95, -0.3, 0.05, STONE);
     // the stepped party walls stand above the roof
     for (const t of first ? [0.02, W - 0.16] : [W - 0.32]) { p.box(t, t + 0.3, 13.6, 17.2, -0.9, 0.12, k.wall); p.box(t - 0.04, t + 0.34, 17.2, 17.32, -0.95, 0.16, STONE); p.box(t, t + 0.3, 13.3, 13.6, 0, 0.12, STONE); }

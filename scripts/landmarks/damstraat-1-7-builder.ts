@@ -67,7 +67,7 @@ export function buildDamstraat17(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 7: red timber
   const z7 = [[0.55, 4.45], [4.68, 6.98], [7.2, 10.75]] as V[], mid = ([a, c]: V) => (a + c) / 2;
-  const f7 = front('n208', L7, [[99, C.glazed]], [...z7.flatMap((z, i) => [at(mid(z), z[1] - z[0], [5.05, 7.95], SASHR(2, 1)), at(mid(z), z[1] - z[0], [8.75, 11.25], SASHR(i === 1 ? 3 : 2, 1))]), shopBay(0.55, 4.45, [0.12, 3.75], [3.86, 4.24]), at(5.83, 1.85, [0.1, 3.75], DOOR(2.5)), shopBay(7.2, 10.75, [0.12, 3.75], [3.86, 4.24])], (t, F) => {
+  const f7 = front('n208', L7, [[99, C.glazed]], [...z7.flatMap((z, i) => [at(mid(z), z[1] - z[0], [5.05, 7.95], SASHR(2, 1)), at(mid(z), z[1] - z[0], [8.75, 11.25], SASHR(i === 1 ? 3 : 2, 1))]), shopBay(0.55, 4.45, [0.12, 3.75], [3.86, 4.24]), shopBay(4.7, 6.96, [0.12, 3.75], [3.86, 4.24]), shopBay(7.2, 10.75, [0.12, 3.75], [3.86, 4.24])], (t, F) => {
     longBand(t, F, 0.5, 10.8, 3.8, 4.32, 0.09, C.red); longBand(t, F, 0, F.len, 4.34, 4.7, 0.1, C.white); corniceRun(t, F.f, 0.02, F.len - 0.02, 4.7, 0.24, 0.34, C.white); longBand(t, F, 0, F.len, 8.12, 8.55, 0.14, C.white);
     for (const s of [0.27, 10.98, F.len - 0.18]) { const w = s > 11 ? 0.32 : 0.4; for (const [y0, y1] of [[0.02, 4.3], [4.96, 8.1], [8.57, 11.3]]) slab(t, F.f, s, y0, w, y1 - y0, 0.1, C.glazed, 0); for (const y of [7.0, 10.4]) slab(t, F.f, s, y, w, 0.3, 0.16, C.hard, 0); } for (const s of [4.565, 7.09]) for (const [y0, y1] of [[0.12, 3.8], [4.96, 8.1], [8.57, 11.3]]) slab(t, F.f, s, y0, 0.2, y1 - y0, 0.14, C.red, 0);
     // arched bars and slats before the glass of the two shop-window bays

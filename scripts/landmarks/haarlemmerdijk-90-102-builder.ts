@@ -15,7 +15,7 @@ import source from './haarlemmerdijk-90-102-footprints.json';
  *  - 98-102: a wide brown front of six windows a floor under one deep cream cornice, a gate to the court with a carved stone over it;
  *  - 96: dark brick, three windows a floor under white-blocked arches, a hoist beam over the cornice;
  *  - 94: red brick of 1905 with three balconies one over another and a loft under a wide arch;
- *  - 92: slate-black brick under a white attic, the red awning of the bookshop;
+ *  - 92: slate-black brick under a white attic, the red awning of the bookshop, rolled up (recording_2025-07-03_06-23-16_00178);
  *  - 90: red brick of 1997 over a white floor of tall lights, a white floor set back on top.
  * Rear walls are inferred (no panorama reaches the courts).
  */
@@ -31,11 +31,11 @@ export function buildHaarlemmerdijk90102(_w: number, _d: number, b: BuildingTool
 
   // ---- 98-102
   const H98 = q.house(rings[3], X[0], X[1]), b98 = [1.24, 2.95, 4.45, 6.98, 8.48, 10.0], y98 = [pair(3.9, 5.42), pair(6.18, 7.66), pair(8.42, 9.44)];
-  const f98 = front('n222', H98.L, [[3.0, C.cream], [99, C.b98]], [...y98.flatMap(y => b98.map((s, k) => at(s, k ? 0.96 : 1.28, y, SASHG(2, 3)))), shopBay(0.5, 3.16, [0.6, 2.44], [2.6, 2.86]), at(4.02, 0.82, [0.08, 2.44], DOORG(2.05)), at(5.78, 0.98, [0.06, 2.5], {...DOORD(), rows: 1, depth: 1.2}), at(7.68, 0.8, [0.08, 2.44], DOORG(2.05)), shopBay(8.5, 10.92, [0.6, 2.44], [2.6, 2.86])], (t, F) => {
-    longBand(t, F, 0, F.len, 2.54, 2.92, 0.08, C.cream); longBand(t, F, 0, F.len, 2.92, 3.1, 0.24, C.hard); for (const [x0, x1] of [[0.02, 3.55], [4.48, 5.24], [6.32, 7.22], [8.14, F.len - 0.02]] as V2[]) longBand(t, F, x0, x1, 0.02, 0.56, 0.08, C.grey);
+  const f98 = front('n222', H98.L, [[3.0, C.cream], [99, C.b98]], [...y98.flatMap(y => b98.map((s, k) => at(s, k ? 0.96 : 1.28, y, SASHG(2, 3)))), shopBay(0.5, 3.16, [0.6, 2.44], [2.6, 2.86]), at(4.02, 0.82, [0.08, 2.44], DOORG(2.05)), at(5.78, 0.98, [0.06, 2.5], {...DOORD(), rows: 1, depth: 1.2}), shopBay(7.06, 11.26, [0.6, 2.44], [2.6, 2.86])], (t, F) => {
+    longBand(t, F, 0, F.len, 2.54, 2.92, 0.08, C.cream); longBand(t, F, 0, F.len, 2.92, 3.1, 0.24, C.hard); for (const [x0, x1] of [[0.02, 3.55], [4.48, 5.24], [6.32, F.len - 0.02]] as V2[]) longBand(t, F, x0, x1, 0.02, 0.56, 0.08, C.grey);
     // the light green frames
     const box = (x0: number, x1: number, y0: number, y1: number) => { for (const s of [x0, x1]) slab(t, F.f, s, y0, 0.09, y1 - y0, 0.1, C.green, 0); for (const y of [y0, y1 - 0.09]) slab(t, F.f, (x0 + x1) / 2, y, x1 - x0, 0.09, 0.1, C.green, 0); };
-    for (const [x0, x1] of [[0.5, 1.56], [1.92, 3.16], [8.5, 9.92], [10.24, 10.92]] as V2[]) { box(x0, x1, 0.58, 2.46); slab(t, F.f, (x0 + x1) / 2, 2.14, x1 - x0, 0.07, 0.09, C.green, 0); } for (const [s, w] of [[1.74, 0.28], [10.08, 0.24]]) slab(t, F.f, s, 0.56, w, 1.9, 0.07, C.cream, 0); for (const s of [4.02, 7.68]) box(s - 0.44, s + 0.44, 0.06, 2.5);
+    for (const [x0, x1] of [[0.5, 1.56], [1.92, 3.16], [7.1, 8.1], [8.55, 9.95], [10.45, 11.22]] as V2[]) { box(x0, x1, 0.58, 2.46); slab(t, F.f, (x0 + x1) / 2, 2.14, x1 - x0, 0.07, 0.09, C.green, 0); } for (const [s, w] of [[1.74, 0.28], [10.2, 0.24]]) slab(t, F.f, s, 0.56, w, 1.9, 0.07, C.cream, 0); for (const s of [4.02]) box(s - 0.44, s + 0.44, 0.06, 2.5);
     for (const [k, s] of b98.entries()) for (const y of y98) surround(t, F, s, k ? 0.96 : 1.28, y, C.white); headsAndSills(t, F, b98, 1.0, y98, C.b98, C.white); wallAnchors(t, F, [0.3, 2.05, 3.7, 5.72, 7.72, 9.24, 11.1].flatMap(s => [[s, 5.7], [s, 7.85]] as [number, number][]), C.iron, 0.5);
     // the carved stone over the gate
     poly(t, F.f, 5.78, 3.24, [[-0.72, 0], [0.72, 0], [0.78, 0.28], [0.5, 0.42], [0.2, 0.54], [-0.2, 0.54], [-0.5, 0.42], [-0.78, 0.28]], 0.1, C.hard, 0); for (const [s, h] of [[-0.42, 0.22], [0, 0.34], [0.4, 0.24]]) slab(t, F.f, 5.78 + s, 3.3, 0.26, h, 0.17, C.hard, 0);
@@ -71,7 +71,7 @@ export function buildHaarlemmerdijk90102(_w: number, _d: number, b: BuildingTool
     longBand(t, F, z, F.len, 3.0, 3.2, 0.07, C.white); longBand(t, F, z, F.len, 5.36, 5.52, 0.2, C.hard); for (const s of [z + 0.12, 4.74, 6.62, 8.5]) slab(t, F.f, s, 3.2, 0.2, 2.16, 0.1, C.white, 0); for (const s of [6.72, F.len - 0.1]) slab(t, F.f, s, 0.02, 0.24, 2.98, 0.09, C.white, 0); slab(t, F.f, 7.16, 0.1, 0.66, 1.16, 0.05, C.white, 0); slab(t, F.f, 7.16, 0.7, 0.56, 0.5, 0.09, C.hard, 0);
     for (const s of [5.68, 7.68]) for (const [y0, y1] of [[6.66, 7.92], [9.1, 10.32]]) { slab(t, F.f, s, y1 + 0.02, 1.36, 0.14, 0.1, C.hard, 0); slab(t, F.f, s, y0 - 0.12, 1.36, 0.1, 0.12, C.hard, 0); } longBand(t, F, z, F.len, 11.26, 11.4, 0.12, C.iron);
     slab(t, F.f, 6.35, 11.38, 4.95, 1.35, 6, C.white, -7.2); for (let k = 0; k < 5; k++) slab(t, F.f, 4.65 + k * 0.85, 12.3, 0.6, 0.22, 0.06, C.dark, -1.2); slab(t, F.f, 6.35, 12.73, 5.0, 0.14, 6.6, C.hard, -7.3);
-    stripedAwningOn(t, F.f, {head: [[0.3, 0.12], [6.55, 0.12]], yHead: 2.62, drop: 0.72, proj: 1.05, stripe: 0.62, valance: 0.22, cheeks: true, colours: [C.awning, C.awning]}); for (const s of [2.9, 3.72, 5.0]) slab(t, F.f, s, 0.5, 0.09, 2.04, 0.09, C.white, 0); slab(t, F.f, 3.55, 0.04, 5.6, 0.48, 0.08, C.hard, 0);
+    stripedAwningOn(t, F.f, {head: [[0.3, 0.12], [6.55, 0.12]], yHead: 2.7, drop: 0.12, proj: 0.3, stripe: 0.62, valance: 0.2, cheeks: true, colours: [C.awning, C.awning]}); for (const s of [2.9, 3.72, 5.0]) slab(t, F.f, s, 0.5, 0.09, 2.04, 0.09, C.white, 0); slab(t, F.f, 3.55, 0.04, 5.6, 0.48, 0.08, C.hard, 0);
   });
 
   raiseRow(b, raw, q, rings, {

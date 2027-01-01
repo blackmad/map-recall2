@@ -50,7 +50,7 @@ export function buildNieuweHoogstraat113(_w: number, _d: number, b: BuildingTool
 
   // ---- 3: white blocks and carved keystones
   const H3 = q.house(rings[1], s1, s2), b3 = [1.0, 2.92, 4.5], y3 = [pair(4.95, 6.7), pair(7.85, 9.7), pair(10.95, 12.75)];
-  const f3 = front('n203', H3.L, [[4.35, C.iron], [99, C.b3]], [...cells(b3, 1.08, y3, SASH(2, 2), 0.14), at(0.85, 0.72, [0.1, 3.6], DOOR(2.75)), shopBay(1.45, 4.7, [0.4, 3.55], [3.68, 4.12]), at(5.2, 0.78, [0.1, 3.6], DOOR(2.75))], (t, F) => {
+  const f3 = front('n203', H3.L, [[4.35, C.iron], [99, C.b3]], [...cells(b3, 1.08, y3, SASH(2, 2), 0.14), shopBay(0.2, 4.72, [0.4, 3.55], [3.68, 4.12]), at(5.2, 0.78, [0.1, 3.6], DOOR(2.75))], (t, F) => {
     shopFrame(t, F, [3.62, 4.18, 4.55], [[0.18, 0.34], [F.len - 0.18, 0.34]], {pier: C.white, fascia: C.iron, cornice: C.white}, {proj: 0.36}); for (const s of [0.18, F.len - 0.18]) { slab(t, F.f, s, 3.3, 0.44, 0.5, 0.2, C.white, 0); slab(t, F.f, s, 1.5, 0.4, 0.18, 0.16, C.white, 0); slab(t, F.f, s, 2.7, 0.4, 0.18, 0.16, C.white, 0); }
     for (const s of b3) for (const [y0, y1] of y3) { archBand(t, F, s, y1 + 0.02, 1.3, 0.16, C.b3, 0.3, 0.07); slab(t, F.f, s, y0 - 0.14, 1.3, 0.14, 0.13, C.white, 0); jambBlocks(t, F, s, 1.08, [y0 + 0.05, (y0 + y1) / 2 - 0.1, y1 - 0.08], C.white); slab(t, F.f, s, y1 + 0.1, 0.2, 0.52, 0.16, C.white, 0); poly(t, F.f, s, y1 + 0.24, [[-0.15, 0], [0, -0.16], [0.15, 0], [0.17, 0.24], [0, 0.36], [-0.17, 0.24]], 0.22, C.white, 0); }
     for (let k = 0; k < 10; k++) for (const s of [0.17, F.len - 0.17]) slab(t, F.f, s, 4.75 + k * 0.88, k % 2 ? 0.3 : 0.24, 0.24, 0.07, C.white, 0);
@@ -59,8 +59,8 @@ export function buildNieuweHoogstraat113(_w: number, _d: number, b: BuildingTool
 
   // ---- 5: blue-grey brick
   const H5 = q.house(rings[2], s2, s3), b5 = [0.86, 2.54, 4.28], y5 = [pair(4.05, 6.0), pair(6.7, 8.45), pair(9.95, 11.85)];
-  const f5 = front('n203', H5.L, [[3.35, C.cream], [99, C.b5]], [...cells(b5, 1.24, y5, SASH(1, 2)), at(0.72, 0.82, [0.1, 3.0], DOOR(2.35)), shopBay(1.72, 4.72, [0.25, 2.35], [2.5, 3.25])], (t, F) => {
-    shopFrame(t, F, [3.35, 3.62, 3.86], [[0.12, 0.2], [1.42, 0.34], [5.05, 0.34]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.34}); slab(t, F.f, 3.22, 2.46, 3.0, 0.84, 0.05, C.white, 0); for (const s of [1.42, 5.05]) slab(t, F.f, s, 3.12, 0.44, 0.24, 0.18, C.cream, 0);
+  const f5 = front('n203', H5.L, [[3.35, C.cream], [99, C.b5]], [...cells(b5, 1.24, y5, SASH(1, 2)), shopBay(0.4, 1.42, [0.25, 2.35]), shopBay(1.78, 5.45, [0.25, 2.35], [2.5, 3.25])], (t, F) => {
+    shopFrame(t, F, [3.35, 3.62, 3.86], [[0.12, 0.2], [1.6, 0.26]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.34}); slab(t, F.f, 3.22, 2.46, 3.0, 0.84, 0.05, C.white, 0); for (const s of [1.6]) slab(t, F.f, s, 3.12, 0.44, 0.24, 0.18, C.cream, 0);
     for (const s of b5) for (const [y0, y1] of y5) { slab(t, F.f, s, y0 - 0.12, 1.42, 0.12, 0.13, C.iron, 0); slab(t, F.f, s, y1 + 0.02, 1.4, 0.16, 0.05, C.iron, 0); }
     entablature(t, F, [12.3, 12.62, 13.0], C.white, {proj: 0.42}); drawHoistBeam(t, F, 2.4, 13.05, {c: C.hard, reach: 1.6, out: 0.1}); slab(t, F.f, F.len - 0.14, 3.9, 0.08, 8.4, 0.08, C.hard, 0);
   });
@@ -72,7 +72,7 @@ export function buildNieuweHoogstraat113(_w: number, _d: number, b: BuildingTool
   /** a white box bay with red heads: rails before the lower part of the glass */
   const box = (t: BuildingTools, F: FR, s: number, w: number, y0: number, floors: V2[], out = 0.5) => { const top = floors[floors.length - 1][1] + 0.42, f = w - 0.34; cantedBayOn(t, F.f, {plan: {t: s, base: w, front: f, out}, body: [y0, top], colours: {wall: C.white, trim: C.white, glass: 'glass', frame: C.redF}, windows: floors.map(([a, c]) => ({y0: a, y1: c, cols: 2, rows: 2, rowWeights: [1, 1], sideCols: 1, margin: 0.06, out: 0.02})), bands: [{y: top - 0.04, h: 0.12, d: 0.08, colour: C.white}, ...floors.map(([, c]) => ({y: c + 0.03, h: 0.14, d: 0.06, colour: C.redF}))]}); for (const [a] of floors) ironRail(t, F, s, f, a + 0.04, 0.95, C.iron, out + 0.1); };
   const gabled = (t: BuildingTools, F: FR, apex: number) => { const e = 14.75; poly(t, F.f, 0, 0, [[0.01, 14.4], [F.len - 0.01, 14.4], [F.len - 0.01, e - 0.08], [apex, 15.34], [0.01, e - 0.08]], 0.05, C.w9, 0); for (const [x0, x1, y0, y1] of [[0, apex, e, 15.42], [apex, F.len, 15.42, e]]) poly(t, F.f, 0, 0, [[x0, y0 - 0.22], [x1, y1 - 0.22], [x1, y1], [x0, y0]], 0.12, C.hard, 0); drawHoistBeam(t, F, apex, 14.55, {c: C.hard, reach: 1.9, out: 0.1}); };
-  const H9 = q.house(rings[3], s3, 28.9), f9 = front('n203', H9.L, [[3.42, C.redF], [99, C.w9]], [lights(0.6, 2.15, [4.0, 5.95], 2), lights(2.35, 4.7, [4.7, 5.95], 3), lights(0.6, 4.7, [7.35, 8.65], 5), lights(2.4, 4.7, [10.05, 11.3], 3), lights(0.6, 4.7, [12.95, 14.05], 5), shopBay(0.55, 2.7, [0.5, 2.42], [2.5, 3.1]), at(3.2, 0.8, [0.1, 3.0], DOORD(2.3)), at(4.2, 0.95, [0.5, 3.0], SASHD(1, 2))], (t, F) => {
+  const H9 = q.house(rings[3], s3, 28.9), f9 = front('n203', H9.L, [[3.42, C.redF], [99, C.w9]], [lights(0.6, 2.15, [4.0, 5.95], 2), lights(2.35, 4.7, [4.7, 5.95], 3), lights(0.6, 4.7, [7.35, 8.65], 5), lights(2.4, 4.7, [10.05, 11.3], 3), lights(0.6, 4.7, [12.95, 14.05], 5), shopBay(0.4, 4.8, [0.5, 2.42], [2.5, 3.1]), at(5.9, 0.85, [0.1, 3.0], DOORD(2.3))], (t, F) => {
     for (const s of [0.28, 5.2]) slab(t, F.f, s, 0.02, 0.4, 3.36, 0.18, C.redF, 0); slab(t, F.f, 1.62, 2.46, 2.16, 0.92, 0.06, C.iron, 0); slab(t, F.f, 2.62, 3.42, 5.1, 0.22, 0.42, C.white, 0);
     strip(t, F, 0.6, 4.7, 4.7, 5.95); strip(t, F, 0.6, 4.7, 7.35, 8.65); strip(t, F, 2.4, 4.7, 10.05, 11.3); strip(t, F, 0.6, 4.7, 12.95, 14.05); ironRail(t, F, 1.38, 1.6, 3.95, 0.92, C.iron, 0.14); box(t, F, 1.2, 1.95, 9.55, [[9.85, 11.95]]); gabled(t, F, 2.75);
   });

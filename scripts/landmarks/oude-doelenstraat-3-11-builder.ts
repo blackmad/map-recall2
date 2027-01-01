@@ -41,8 +41,8 @@ export function buildOudeDoelenstraat311(_w: number, _d: number, b: BuildingTool
     const cut = [...wins.map(s => [s - 0.74, s + 0.74]), ...posts.map(s => [s - 0.24, s + 0.24])].sort((a, c) => a[0] - c[0]), out: V2[] = []; let x = 0.02;
     for (const [a, c] of cut) { if (a - x > 0.12) out.push([x, a]); x = Math.max(x, c); } if (len - 0.02 - x > 0.12) out.push([x, len - 0.02]); return out;
   };
-  const f3 = front('n210', L3, [[4.2, C.white], [99, C.cream]], [...cells([1.62, 3.72], 1.08, ys, SASH(2, 2), 0.12), shopBay(0.4, 2.1, [0.12, 3.55], [3.68, 4.1]), at(2.68, 0.88, [0.1, 3.5], DOOR(2.4)), shopBay(3.25, 4.75, [0.12, 3.55], [3.68, 4.1])], (t, F) => {
-    shopFrame(t, F, [3.6, 4.15, 4.32], [[0.2, 0.34], [2.18, 0.1], [3.18, 0.1], [F.len - 0.1, 0.16]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.26}); bay(t, F, [1.62, 3.72], [0.24], [[2.65, 1.0, false]]);
+  const f3 = front('n210', L3, [[4.2, C.white], [99, C.cream]], [...cells([1.62, 3.72], 1.08, ys, SASH(2, 2), 0.12), shopBay(0.4, 4.85, [0.12, 3.55], [3.68, 4.1])], (t, F) => {
+    shopFrame(t, F, [3.6, 4.15, 4.32], [[0.2, 0.34], [F.len - 0.1, 0.16]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.26}); bay(t, F, [1.62, 3.72], [0.24], [[2.65, 1.0, false]]);
   });
   const w5 = [1.72, 3.85, 6.75, 8.9, 11.4, 13.45], f5 = front('n210b', L5, [[4.55, C.cream], [99, C.cream]], [...cells(w5, 1.08, ys, SASH(2, 2), 0.12), at(0.95, 0.72, [0.1, 2.95], DOOR(2.35)), shopBay(1.55, 5.0, [0.12, 2.95], [3.45, 4.15]), shopBay(5.7, 10.0, [0.12, 2.95], [3.45, 4.15]), shopBay(10.7, 13.3, [0.12, 2.95], [3.45, 4.15]), at(14.0, 0.9, [0.1, 2.95], DOOR(2.35))], (t, F) => {
     longBand(t, F, 0, F.len, 4.5, 4.65, 0.14, C.hard); slab(t, F.f, 7.4, 3.12, 12.1, 0.12, 0.85, C.red, 0); slab(t, F.f, 7.4, 2.98, 12.1, 0.2, 0.05, C.red, 0.8); for (const s of [0.2, 5.35, 10.35, F.len - 0.15]) slab(t, F.f, s, 0.02, 0.26, 0.6, 0.09, C.iron, 0); bay(t, F, w5, [0.24, 5.3, 10.2, F.len - 0.24], [[2.8, 1.75, true], [7.8, 1.15, false], [12.45, 1.05, false]]);

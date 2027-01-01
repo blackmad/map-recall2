@@ -110,8 +110,8 @@ export function buildHaarlemmerstraat8191(_w: number, _d: number, b: BuildingToo
 
   // ---- 89: the low bell gable with vases
   const H89 = q.house(rings[4], 21.4, 26.72), b89 = [1.42, 3.55], r89 = [pair(4.15, 6.05), pair(6.75, 8.1)], a89 = 2.45;
-  const f89 = front('n24', H89.L, [[3.55, C.white], [99, C.b89]], [...cells(b89, 1.38, r89, SASH(3, 2)), shop(0.35, 2.65, 0.12, 3.1, [3.18, 3.39]), at(3.25, 0.85, [0.1, 3.1], DOOR(2.35)), at(4.4, 0.85, [0.1, 3.1], DOOR(2.35))], (t, F) => {
-    shopFrame(t, F, [3.15, 3.42, 3.56], [[0.16, 0.28], [2.74, 0.16], [3.82, 0.24], [F.len - 0.2, 0.32]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.24});
+  const f89 = front('n24', H89.L, [[3.55, C.white], [99, C.b89]], [...cells(b89, 1.38, r89, SASH(3, 2)), shop(0.4, 3.85, 0.12, 3.1, [3.18, 3.39]), at(4.4, 0.85, [0.1, 3.1], DOOR(2.35))], (t, F) => {
+    shopFrame(t, F, [3.15, 3.42, 3.56], [[0.16, 0.28], [F.len - 0.2, 0.32]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.24});
     heads(t, F, b89, 1.38, r89, C.b89);
     bellGable(t, F.f, gable(F.len, a89, 0.82, 9.1, 11.0, 11.65, 0.22, 1.0, 12.35), {brick: C.b89, stone: C.white, frame: C.frame, crest: {kind: 'vase', h: 0.72}, feet: {kind: 'vase', h: 0.68}, band: 0.14});
     faceWindow(t, F, a89, 9.15, 0.85, 1.15, 0.05, {frame: C.frame, dark: C.dark}); drawHoistBeam(t, F, a89, 11.9, {c: C.white, reach: 1.1, out: 0.05});

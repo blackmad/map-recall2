@@ -419,6 +419,7 @@ const STRAAT_LINES: Line[] = [
     ...[2.0, 5.2].flatMap(s => grp(s, 1.6, [[4.6, 6.2], [7.7, 9.3], [10.9, 12.5], [14.0, 15.6]], 2)), ...grp(8.1, 0.8, [[5.3, 6.9], [8.8, 10.3]], 1), shopWin(3.7, 5.6)]},
   {tag: 'straat', a: [3.34, 59.29], b: [32.19, 73.83], kind: 'custom', trim: straatTrim, wins: [
     ...STR_COLS.flatMap(c => [...grp(c, 2.95, [STR_ROWS.w1, STR_ROWS.w2, STR_ROWS.w3]), shopWin(c, 3.0)]),
+    shopWin(31.5, 1.4),
     ...grp(31.2, 1.0, [[5.3, 7.0], [8.8, 10.4], [12.2, 13.6]], 2)]},
   {tag: 'straat-e', a: [31.96, 74.34], b: [38.18, 77.48], kind: 'custom', trim: blockTrim(15.16, 6.97), wins: [
     ...[1.75, 4.45].flatMap(s => grp(s, 1.9, R3, 2)), shopWin(3.0, 5.0)]},

@@ -70,7 +70,7 @@ export function buildHaarlemmerstraat95119(_w: number, _d: number, b: BuildingTo
 
   // ---- 99: the white bell gable
   const H99 = q.house(rings[1], 11.33, 15.26), b99 = [1.14, 2.82], r99 = [pair(4.02, 5.92), pair(6.9, 8.8)], a99 = 1.97;
-  const f99 = front('w42', H99.L, [[99, C.white]], [...cells(b99, 1.16, r99, SASH(1, 2), 0.1), shop(0.75, 2.75, 0.12, 3, [3.16, 3.65]), at(3.32, 0.8, [0.11, 2.93], DOOR(2.3))], (t, F) => {
+  const f99 = front('w42', H99.L, [[99, C.white]], [...cells(b99, 1.16, r99, SASH(1, 2), 0.1), shop(0.6, 3.6, 0.12, 3, [3.16, 3.65])], (t, F) => {
     shopFrame(t, F, [3.05, 3.68, 3.91], [[0.3, 0.5], [2.85, 0.14], [F.len - 0.1, 0.18]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.24});
     for (const s of b99) for (const [y0, y1] of r99) { archBand(t, F, s, y1 - 0.02, 1.2, 0.12, C.cream, 0.1); slab(t, F.f, s, y0 - 0.1, 1.24, 0.1, 0.12, C.hard, 0); }
     longBand(t, F, 0, F.len, 6.61, 6.7, 0.06, C.cream);

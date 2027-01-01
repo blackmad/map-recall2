@@ -29,7 +29,7 @@ export function buildBol2Row(_w: number, _d: number, b: BuildingTools) {
         for (const [t, y0, y1] of [[1.95, 11.6, 15.5], [5.3, 11.6, 15.5], [0.2, 8.2, 12.5], [7.06, 8.2, 12.5]]) { p.box(t - 0.22, t + 0.22, y0, y1, -0.1, 0.34, STONE); p.box(t - 0.3, t + 0.3, y1, y1 + 0.18, -0.16, 0.42, STONE); p.box(t - 0.12, t + 0.12, y0 - 0.35, y0, 0, 0.2, STONE); }
         for (const t of [2.55, 3.27, 3.99, 4.71]) p.box(t - 0.2, t + 0.2, 15.2, 15.6, -0.25, 0.05, 'greyBrick');
         archRing(p, {t: 3.6, w: 2.9, sill: 1, spring: 2.75, crown: 3.75}, 'greyBrick', {th: 0.3});
-      }), g: {piers: true, shops: [shop(2.2, 5.0, 'dark', 0.4, 2.6, 0.25)], doors: [...doors(0.6, 1, 'dark', 1.0), ...doors(5.6, 1, 'dark', 1.0)]}},
+      }), g: {piers: true, shops: [shop(2.39, 4.55, 'dark', 0.4, 2.6, 0.25), shop(5.2, 6.16, 'dark', 0.4, 2.6, 0.25)], doors: doors(0.75, 1, 'dark', 1.05)}},
     front1879({paint: [[0, 5.98]], col: PAINT, shops: [shop(0.5, 4.6, PAINT, 0.7, 2.9, 0.5)], doors: doors(4.9, 1, PAINT, 0.7)}), front1879({shops: [shop(0.3, 5.7, 'dark', 0.8, 3.0, 0.6)]}), front1879({shops: [shop(0.3, 3.9, 'dark', 0.8, 3.1, 0.7)], doors: doors(4.5, 1, TERRA, 0.9)}),
   ]);
 }
@@ -37,8 +37,8 @@ export function buildBol2Row(_w: number, _d: number, b: BuildingTools) {
 /* Nos. 18 (1900) and 16 (1875). */
 export function buildBol16Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[18.45, 14.98], [19.13, 8.22]], [[19.13, 8.22], [19.92, 0.46]]], [
-    {k: BROWN, S: storeys([4.8, 7.8], [6.7, 9.8]), e: 11.8, slope: roof(11.8), foot: 4.3, heads: FLAT, bays: at([1.25, 3.3, 5.35], 1.25), lucarnes: [{t: 3.3, w: 1.5}], more: cornice(11.8, 1.15, 0), g: {shops: [shop(0.4, 4.6, 'dark', 0.6, 3.1, 0.6)], doors: doors(5.2, 1, 'dark', 0.9)}},
-    {k: BLACK, S: storeys([4.8, 8.3], [7.1, 10.9]), e: 12.8, slope: roof(12.8, 0.9, 1.2), foot: 4.5, heads: FLAT, bays: at([1.65, 3.87, 6.1], 1.35), lucarnes: [{t: 3.87, w: 1.8}], more: cornice(12.8, 1.4, 0), g: {shops: [shop(0.7, 4.3, GREY, 0.9, 3.1, 0.7)], doors: doors(5.2, 2, 'dark', 0.95)}},
+    {k: BROWN, S: storeys([4.8, 7.8], [6.7, 9.8]), e: 11.8, slope: roof(11.8), foot: 4.3, heads: FLAT, bays: at([1.25, 3.3, 5.35], 1.25), lucarnes: [{t: 3.3, w: 1.5}], more: cornice(11.8, 1.15, 0), g: {piers: true, shops: [shop(1.83, 6.45, 'dark', 0.6, 3.1, 0.6)], doors: doors(0.66, 1, 'dark', 0.85)}},
+    {k: BLACK, S: storeys([4.8, 8.3], [7.1, 10.9]), e: 12.8, slope: roof(12.8, 0.9, 1.2), foot: 4.5, heads: FLAT, bays: at([1.65, 3.87, 6.1], 1.35), lucarnes: [{t: 3.87, w: 1.8}], more: cornice(12.8, 1.4, 0), g: {piers: true, shops: [shop(0.66, 6.28, GREY, 0.9, 3.1, 0.7)], doors: doors(6.75, 1, 'dark', 0.95)}},
   ]);
 }
 
@@ -51,10 +51,10 @@ export function buildBol28Row(_w: number, _d: number, b: BuildingTools) {
     {k: BROWN, S: S38, e, slope, foot: 3.4, heads: ARCH, bare: true, ends: [0, 0.6], bays: [...at([1.2, 2.75, 4.3], 1.15), ...on([1, 2], at([6.9, 8.8, 10.7, 12.7], 1.15)), ...on([0], [7.6, 11.5, 15.1].map((t): Bay => ({t, w: 2.7, head: 'round'})))], lucarnes: [{t: 3.0, w: 1.5, flat: true, h: 1.5}, {t: 11.0, w: 1.4, flat: true, h: 1.5}],
       more: all(cornice(e, 1.2, 0), white38([7.6, 11.5, 15.1], 2.7, 5.7, 16.75)), g: {street: 'Daniël Stalpertstraat', paint: [[0, 16.8]], col: STONE, shops: [shop(2.4, 5.2, STONE, 0.8, 2.7, 0.3), shop(9.6, 12.9, STONE, 0.8, 2.8, 0.3), shop(13.7, 16.4, STONE, 0.8, 2.8, 0.3)], doors: [...doors(0.4, 2, 'dark', 0.8), ...doors(7.3, 1, PAINT, 0.9)]}},
     {k: BROWN, S: S38, e, slope, foot: 3.4, heads: ARCH, bare: true, ends: [0.6, 0.55], bays: at([0.92], 1.0), more: all(cornice(e, 1.2, 0), white38([0.92], 1.0, 0, 1.84)), g: {paint: [[0, 1.84]], col: STONE, doors: doors(0.45, 1, 'dark', 0.95)}},
-    {k: BROWN, S: S38, e, slope, foot: 3.4, heads: ARCH, bare: true, ends: [0.55, 0], bays: [...on([1, 2], at([1.75, 3.6], 1.15)), ...on([0], [{t: 2.4, w: 3.3, head: 'round'}])], more: all(cornice(e, 1.2, 0), white38([2.4], 3.3, 0, 4.9)), g: {paint: [[0, 5.5]], col: STONE, shops: [shop(0.7, 4.3, STONE, 0.8, 2.9, 0.3)]}},
+    {k: BROWN, S: S38, e, slope, foot: 3.4, heads: ARCH, bare: true, ends: [0.55, 0], bays: [...on([1, 2], at([1.75, 3.6], 1.15)), ...on([0], [{t: 2.4, w: 3.3, head: 'round'}])], more: all(cornice(e, 1.2, 0), white38([2.4], 3.3, 0, 4.9)), g: {paint: [[0, 5.5]], col: STONE, piers: true, shops: [shop(0.57, 4.68, STONE, 0.8, 2.9, 0.3)]}},
     {k: RED, S: floors([4.0, 5.8, 3.9], [7.1, 8.9, 7.0], [10.0, 11.9, 9.9]), e: 13.8, slope: roof(13.8), foot: 3.6, heads: ARCH, bays: [...on([0], [1.1, 2.9, 4.7].map((t): Bay => ({t, w: 1.15, door: 0, wide: 1.4, head: 'flat'}))), ...on([1, 2], at([1.1, 2.9, 4.7], 1.15))], lucarnes: [{t: 2.9, w: 1.3, flat: true, h: 1.5}],
       more: all(cornice(13.8, 1.3, 0), panel(0, 5.94, 3.3, 6.6, PAINT, [[1.1, 1.15], [2.9, 1.15], [4.7, 1.15]], [3.96, 5.8]), course([6.5], PAINT, 0.2, 0.2)), g: {paint: [[0, 5.94]], col: PAINT, shops: [shop(1.5, 5.2, 'dark', 0.7, 2.7, 0.4)], doors: doors(0.3, 1, 'dark', 0.9)}},
-    brown({S: storeys([4.3, 7.1, 10.0], [6.1, 8.9, 11.9]), e: 13.3, slope: roof(13.3), foot: 3.8, heads: ARCH, bays: at([0.95, 2.65, 4.35], 1.15), more: cornice(13.3, 1.1, 0)}, {shops: [shop(1.7, 4.9, 'dark', 0.7, 2.8, 0.5)], doors: doors(0.4, 1, WOOD, 0.9)}),
+    brown({S: storeys([4.3, 7.1, 10.0], [6.1, 8.9, 11.9]), e: 13.3, slope: roof(13.3), foot: 3.8, heads: ARCH, bays: at([0.95, 2.65, 4.35], 1.15), more: cornice(13.3, 1.1, 0)}, {piers: true, shops: [shop(0.12, 4.9, 'dark', 0.7, 2.8, 0.5)]}),
     brown({bays: at([1.5, 3.42, 5.35], 1.2), lucarnes: [{t: 3.42, w: 1.5}]}, {paint: [[0, 6.86]], col: STONE, shops: [shop(0.5, 5.3, STONE, 0.7, 3.4, 0.6)], doors: doors(5.7, 1, 'dark', 0.85)}),
     brown({bays: at([1.55, 3.45, 5.35, 8.35, 10.25, 12.15], 1.2), lucarnes: [{t: 3.45, w: 1.5}, {t: 10.25, w: 1.5}]}, {shops: [shop(0.4, 4.6, 'dark', 0.7, 3.2, 0.8), shop(7.4, 11.6, 'dark', 0.7, 3.2, 0.8)], doors: [...doors(5.3, 1, 'dark', 0.95), ...doors(12.2, 1, 'dark', 0.95)]}),
   ]);
@@ -65,7 +65,7 @@ export function buildBol46Row(_w: number, _d: number, b: BuildingTools) {
   const h = (k: Look, up: number, g: Line['g']): Line => ({k, S: storeys([3.8 + up, 6.4 + up, 9.0 + up], [5.4 + up, 8.0 + up, 10.65 + up]), e: 12.35 + up, slope: roof(12.35 + up), foot: 3.6 + up, heads: ARCH, bays: at([1.42, 2.95, 4.48], 1.05), lucarnes: [{t: 2.95, w: 1.3}],
     more: all(cornice(12.35 + up, 0.95, 0), course([5.85 + up, 8.45 + up, 11.1 + up], k.wall as typeof TRIM, 0.16, 0.09, [0.45, 5.4]), piers([0.2, 5.7], 3.6 + up, 11.6 + up, 0.4, 0.14, STONE)), g});
   loose(b, STREET, [[[13.05, 10.69], [13.66, 4.76]], [[13.66, 4.76], [14.28, -1.07]]], [
-    h(RED, 0.85, {paint: [[0, 5.95]], col: PAINT, shops: [shop(0.5, 4.2, PAINT, 0.7, 3.2, 0.6)], doors: doors(4.7, 1, 'dark', 0.85)}), h({...BRICK, wall: BAND, arch: BAND}, 0, {shops: [shop(0.45, 4.9, GREY, 0.6, 2.7, 0.45)]}),
+    h(RED, 0.85, {paint: [[0, 5.95]], col: PAINT, piers: true, shops: [shop(1.52, 5.35, PAINT, 0.7, 3.2, 0.6)], doors: doors(0.38, 1, 'dark', 0.85)}), h({...BRICK, wall: BAND, arch: BAND}, 0, {shops: [shop(0.45, 4.9, GREY, 0.6, 2.7, 0.45)]}),
   ]);
 }
 
@@ -85,14 +85,14 @@ const hoist = (e: number, ts: number[]): Piece => all(cornice(e, 1.2, 0), p => {
 const front1875 = (k: Look, W: number, ts: number[], e: number, g: Line['g'], S = storeys([4.7, 8.2], [7.0, 10.5])): Line => ({k, S, e, slope: roof(e, 0.8, 1.2), foot: 4.2, heads: ['arch', 'arch'], bays: at(ts, 1.35), lucarnes: [{t: ts[1], w: 1.5, flat: true, h: 1.25}], more: all(hoist(e, [ts[1]]), posts(W, e)), g});
 export function buildBol7Row(_w: number, _d: number, b: BuildingTools) {
   loose(b, STREET, [[[-7.76, -3.88], [-8.40, 2.17]], [[-8.40, 2.17], [-9.06, 8.44]]], [
-    front1875(BROWN, 6.08, [1.1, 3.04, 4.98], 12.3, {paint: [[0, 6.08]], col: PAINT, shops: [shop(1.3, 5.7, PAINT, 0.7, 2.9, 0.6)], doors: doors(0.3, 1, PAINT, 0.85)}), front1875(BROWN, 6.3, [1.15, 3.15, 5.15], 12.3, {paint: [[0, 6.3]], col: PAINT, shops: [shop(1.7, 5.8, PAINT, 0.7, 2.9, 0.6)], doors: doors(0.5, 1, PAINT, 0.85)}),
+    front1875(BROWN, 6.08, [1.1, 3.04, 4.98], 12.3, {paint: [[0, 6.08]], col: PAINT, shops: [shop(1.3, 5.7, PAINT, 0.7, 2.9, 0.6)], doors: doors(0.3, 1, PAINT, 0.85)}), front1875(BROWN, 6.3, [1.15, 3.15, 5.15], 12.3, {paint: [[0, 6.3]], col: PAINT, piers: true, shops: [shop(0.5, 5.3, PAINT, 0.7, 2.9, 0.6)], doors: doors(5.42, 1, PAINT, 0.7)}),
   ]);
 }
 export function buildBol13Row(_w: number, _d: number, b: BuildingTools) {
   const S = storeys([4.7, 8.0], [6.9, 10.2]), e = 12.7, slope = roof(e, 0.8, 1.2), PUB: Partial<Line> = {k: BROWN, S, e, slope, foot: 4.2, heads: ['arch', 'arch'], bare: true};
   cornerBody(b, [[-14.86, 9.62], [-16.42, 23.17], [-3.89, 24.34]], 7, slope, BROWN);
   loose(b, STREET, [[[-13.51, -3.15], [-14.14, 2.81]], [[-14.14, 2.81], [-14.86, 9.62]], [[-14.86, 9.62], [-16.42, 23.17]], [[-16.42, 23.17], [-3.89, 24.34]]], [
-    front1875(RED, 6.0, [1.05, 3.0, 4.95], 12.9, {paint: [[0, 6]], col: PAINT, shops: [shop(1.4, 5.5, PAINT, 0.7, 2.9, 0.6)], doors: doors(0.4, 1, 'dark', 0.85)}), {...front1875(BROWN, 6.85, [1.25, 3.42, 5.6], 13.0, {shops: [shop(1.6, 5.2, 'dark', 0.8, 3.3, 0.6)], doors: [...doors(0.5, 1, 'dark', 0.9), ...doors(5.5, 1, 'dark', 0.9)]}), deep: 9},
+    front1875(RED, 6.0, [1.05, 3.0, 4.95], 12.9, {paint: [[0, 6]], col: PAINT, piers: true, shops: [shop(0.69, 5.3, PAINT, 0.7, 2.9, 0.6)], doors: doors(5.38, 1, 'dark', 0.52)}), {...front1875(BROWN, 6.85, [1.25, 3.42, 5.6], 13.0, {shops: [shop(1.6, 5.2, 'dark', 0.8, 3.3, 0.6)], doors: [...doors(0.5, 1, 'dark', 0.9), ...doors(5.5, 1, 'dark', 0.9)]}), deep: 9},
     {...PUB, S, e, ends: [0, 1.2], bays: at([1.2, 3.4, 5.6, 8.25, 10.4, 12.55], 1.35), lucarnes: [{t: 3.4, w: 1.6}, {t: 10.4, w: 1.6}], more: all(cornice(e, 1.3, 0), awnings([3.3, 11.45], 3.7, 2.7, WOOD, 0.9, 1.0)), g: {paint: [[0, 13.64]], col: PAINT, shops: [shop(1.6, 5.0, 'dark', 0.8, 3.1, 0.2), shop(10.1, 12.8, 'dark', 0.8, 3.1, 0.2)], doors: [...doors(5.6, 1, WOOD, 0.95), ...doors(7.5, 1, WOOD, 0.95)]}},
     {...PUB, S, e, ends: [1.2, 0], bays: at([1.7, 4.4, 7.1, 10.2], 1.3), lucarnes: [{t: 9.6, w: 1.6}], more: all(cornice(e, 1.3, 0), course([3.25], 'green', 0.2, 0.25)), g: {street: 'Gerard Doustraat', paint: [[0, 12.58]], col: PAINT, shops: [shop(1.6, 4.4, 'dark', 0.8, 3.0, 0.2), shop(5.1, 7.9, 'dark', 0.8, 3.0, 0.2)], doors: doors(8.5, 1, 'dark', 1.0), windows: [win(10.8, 1.3, 0.9, 3.0)]}},
   ]);
@@ -102,7 +102,7 @@ export function buildBol13Row(_w: number, _d: number, b: BuildingTools) {
 export function buildBol23Row(_w: number, _d: number, b: BuildingTools) {
   const S = storeys([4.7, 7.8, 11.0], [6.8, 9.9, 13.2]);
   loose(b, STREET, [[[-5.26, -3.52], [-5.88, 2.30]], [[-5.88, 2.30], [-6.49, 7.72]], [[-6.49, 7.72], [-7.28, 15.56]]], [
-    {k: BROWN, S, e: 15.1, slope: roof(15.1), foot: 4.3, heads: ARCH, bays: at([1.2, 2.92, 4.65], 1.12), lucarnes: [{t: 2.92, w: 1.3, flat: true, h: 1.3}], more: cornice(15.1, 1.2, 0), g: {shops: [shop(1.2, 4.0, TERRA, 0.9, 2.9, 0.4)], doors: [...doors(0.3, 1, PAINT, 0.8), ...doors(4.5, 1, PAINT, 0.9)]}},
+    {k: BROWN, S, e: 15.1, slope: roof(15.1), foot: 4.3, heads: ARCH, bays: at([1.2, 2.92, 4.65], 1.12), lucarnes: [{t: 2.92, w: 1.3, flat: true, h: 1.3}], more: cornice(15.1, 1.2, 0), g: {piers: true, shops: [shop(1.38, 5.6, TERRA, 0.9, 2.9, 0.4)], doors: doors(0.4, 1, PAINT, 0.85)}},
     {k: RED, S, e: 14.9, slope: roof(14.9), foot: 4.3, heads: ARCH, bays: at([0.95, 2.73, 4.5], 1.15), lucarnes: [{t: 2.73, w: 1.2, flat: true, h: 1.3}], more: cornice(14.9, 1.1, 0.34), g: {paint: [[0, 5.45]], col: PAINT, shops: [shop(1.6, 5.1, WOOD, 0.4, 2.9, 0.7)], doors: doors(0.4, 1, 'dark', 0.95)}},
     {k: BLACK, S: storeys([5.3, 8.5, 11.6], [7.2, 10.4, 13.5]), e: 15.7, slope: roof(15.7), foot: 4.9, heads: ARCH, deep: 10, bays: at([1.25, 3.05, 4.85, 6.65], 1.12), lucarnes: [{t: 4.8, w: 1.4, flat: true, h: 1.5}], more: cornice(15.7, 1.2, 0), g: {shops: [shop(2.1, 7.4, 'dark', 0.6, 3.3, 0.8)], doors: doors(0.6, 1, 'dark', 1.0)}},
   ]);
@@ -165,8 +165,8 @@ export function buildBol114(_w: number, _d: number, b: BuildingTools) {
 export function buildBol132Row(_w: number, _d: number, b: BuildingTools) {
   const U = [0.95, 2.4, 3.85];
   loose(b, STREET, [[[11.78, 3.23], [10.68, -1.70]], [[10.68, -1.70], [9.64, -6.32]]], [
-    {k: BROWN, S: storeys([4.0, 6.8, 9.7], [5.8, 8.7, 11.7]), e: 13.0, slope: roof(13, 1.2, 0.8), foot: 3.6, heads: FLAT, bays: at([1.0, 2.55, 4.1], 1.08), lucarnes: [{t: 2.5, w: 1.4, flat: true, h: 1.8}], more: cornice(13, 0.42, 0), g: {paint: [[0, 5.05]], col: PAINT, shops: [shop(1.4, 3.9, PAINT, 0.6, 2.7, 0.4)], doors: [...doors(0.4, 1, TERRA, 0.8), ...doors(4.05, 1, TERRA, 0.7)]}},
-    {k: BROWN, S: storeys([4.4, 7.4, 10.1], [6.4, 9.4, 12.0]), e: 13.7, slope: roof(13.7, 1.0, 0.8), foot: 3.9, heads: BLOCKS, bays: at(U, 1.0), lucarnes: [{t: 2.4, w: 1.3}], more: all(cornice(13.7, 1.0, 0.9), stripes(U, [4.6, 5.6, 7.6, 8.6, 10.3, 11.3], 1.2), piers([0.05, 4.7], 3.9, 12.7, 0.1, 0.06, TRIM)), g: {paint: [[0, 4.74]], col: PAINT, shops: [shop(1.4, 4.3, PAINT, 0.6, 2.7, 0.7)], doors: doors(0.4, 1, TERRA, 0.8)}},
+    {k: BROWN, S: storeys([4.0, 6.8, 9.7], [5.8, 8.7, 11.7]), e: 13.0, slope: roof(13, 1.2, 0.8), foot: 3.6, heads: FLAT, bays: at([1.0, 2.55, 4.1], 1.08), lucarnes: [{t: 2.5, w: 1.4, flat: true, h: 1.8}], more: cornice(13, 0.42, 0), g: {paint: [[0, 5.05]], col: PAINT, piers: true, shops: [shop(0.48, 3.93, PAINT, 0.6, 2.7, 0.4)], doors: doors(4.05, 1, TERRA, 0.75)}},
+    {k: BROWN, S: storeys([4.4, 7.4, 10.1], [6.4, 9.4, 12.0]), e: 13.7, slope: roof(13.7, 1.0, 0.8), foot: 3.9, heads: BLOCKS, bays: at(U, 1.0), lucarnes: [{t: 2.4, w: 1.3}], more: all(cornice(13.7, 1.0, 0.9), stripes(U, [4.6, 5.6, 7.6, 8.6, 10.3, 11.3], 1.2), piers([0.05, 4.7], 3.9, 12.7, 0.1, 0.06, TRIM)), g: {paint: [[0, 4.74]], col: PAINT, piers: true, shops: [shop(0.4, 3.38, PAINT, 0.6, 2.7, 0.7)], doors: doors(3.5, 1, TERRA, 0.8)}},
   ]);
 }
 
