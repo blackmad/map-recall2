@@ -21,7 +21,7 @@ const tileEdge: Design = {
 };
 /** 1922: yellow-grey brick below, red brick above, the line between them stepping down like a stair. */
 const stepped: Design = {
-  id: 'admiraal-stepped-colours', from: '0363100012105020', W: 8, left: 0.5, base: 0.7, e: 13.75, deep: 9.5, roof: [0.03, 0.3], tints: {brick: '#746757', greyBrick: '#5a4a42', red: '#693a30', blue: '#54463f', bronze: '#25282a'},
+  id: 'admiraal-stepped-colours', from: '0363100012105020', W: 8, left: 0.5, base: 0.7, e: 13.75, deep: 9.5, roof: [0.03, 0.3], tints: {brick: '#6f6358', greyBrick: '#5a4a42', red: '#644840', blue: '#54463f', bronze: '#25282a'},
   draw: h => { const L: Pt[] = [[4.6, 6.2], [7.45, 9.1], [10.38, 12.02]], steps: Pt[] = Array.from({length: 7}, (_, i): Pt[] => [[3.55 + i * 0.25, 10.75 - i * 0.24], [3.55 + i * 0.25, 10.51 - i * 0.24]]).flat();
     grid(h, [[1.1, 3.25]], L, () => ({posts: [1.82, 2.53], f: 0.1, sill: DARK})); grid(h, [[5.35, 7.65]], [[4.88, 6.22], [7.7, 9.08]], () => ({posts: [6.12, 6.88], f: 0.1, sill: DARK})); h.casement(5.42, 6.82, 10.38, 12.02, {posts: [6.12], f: 0.1, sill: DARK});
     h.p.slab([[0.5, 10.75], [1.1, 10.75], [1.1, 12.02], [3.25, 12.02], [3.25, 10.75], ...steps, [5.3, 9.08], [8.5, 9.08], [8.5, 13.7], [0.5, 13.7]], 0, 0.03, 'red', [rect(5.42, 6.82, 10.38, 12.02)]);

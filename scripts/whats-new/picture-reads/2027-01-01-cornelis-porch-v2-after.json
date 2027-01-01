@@ -1,0 +1,32 @@
+{
+  "pic": "2027-01-01-cornelis-porch-v2-after",
+  "sha": "133eb6a6afa4b5e7",
+  "at": "52.35371,4.88478,169",
+  "photo": "2025, 3 m away",
+  "faults": [
+    {
+      "kind": "broken or missing",
+      "where": "left-stone-door-house (0-11 % from the left)",
+      "what": "large flat black panel fills the ground floor left of the stone door frame (photo does not show it)",
+      "answer": "fixed: builders' hoarding, now the cream front behind it; picture taken again"
+    },
+    {
+      "kind": "detail",
+      "where": "left-stone-door-house (0-11 % from the left)",
+      "what": "white brick blocks and courses step to another height at the joint with the porch house (photo does not show it)",
+      "answer": "not a fault: two houses of their own, with storeys of different heights"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "twin-porch-house (11-67 % from the left)",
+      "what": "small upper arch over each porch shows a black slot and orange soffit with a white bar under it, instead of one open pale porch under the arch",
+      "answer": "not a fault: the landing behind the upper arch is dark with a lit ceiling in the photo of 2025; it was a pale wall before, which David stopped at"
+    },
+    {
+      "kind": "detail",
+      "where": "twin-porch-house (11-67 % from the left)",
+      "what": "stair railing top bar sticks across the upper porch doors",
+      "answer": "not a fault: the railing stands at the head of the stairs, before the doors, as in the photo"
+    }
+  ]
+}

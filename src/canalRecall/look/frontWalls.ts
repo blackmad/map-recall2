@@ -22,14 +22,19 @@ export function frontWallsOn(): boolean {
 
 /** The post-war codes, with grey for cement render, grey stone and bare panels, which brick estates never needed, and a cream closer to
  *  white: the concrete of the estates came out sand yellow on a plastered canal front (Sarphatistraat, 2026-12-27). */
-export const FRONT_WALLS = { ...POSTWAR_WALLS, C: { hex: '#d6d1c5', painted: true, what: 'cream plaster, pale stone or concrete' }, S: { hex: '#9b9b97', painted: true, what: 'grey render, stone or metal panel' } } as const;
+export const FRONT_WALLS = { ...POSTWAR_WALLS, C: { hex: '#d6d1c5', painted: true, what: 'cream plaster, pale stone or concrete' },
+  // Black and very dark fronts, darker than the post-war estates' anthracite: that grey and the dark brick swatches are as light as the brown
+  // brick next door (L* 37 and 39 against 41), so a row with every colour right still read as one wall (Egelantiersgracht, 2027-01-01). Beside
+  // their brown neighbours on the same photo the black fronts give back 0.2 to 0.55 of the light (14 houses, median 0.5 with window frames in it).
+  K: { hex: '#3b3c3f', painted: false, what: 'black paint or near-black brick' }, D: { hex: '#51443f', painted: false, what: 'very dark brown brick' },
+  S: { hex: '#9b9b97', painted: true, what: 'grey render, stone or metal panel' } } as const;
 export type FrontCode = keyof typeof FRONT_WALLS;
 export const isFrontCode = (code: string): code is FrontCode => Object.prototype.hasOwnProperty.call(FRONT_WALLS, code);
 
 export interface FrontWall {
   hex: string;
   painted: boolean;
-  /** Brick a pre-1945 house draws in its area's own swatches, or null: the colour itself. */
+  /** Brick a pre-1945 house draws in its area's own swatches, or null: the colour itself (very dark brick too: the swatches have none). */
   brick: typeof PREWAR_FAMILIES[keyof typeof PREWAR_FAMILIES] | null;
 }
 let codes: Map<string, FrontCode> | null = null;
@@ -44,5 +49,5 @@ export function frontWall(id: string): FrontWall | null {
   const code = frontWallsOn() ? table().get(pandDigits(id)) : undefined;
   if (!code) return null;
   const { hex, painted } = FRONT_WALLS[code];
-  return { hex, painted, brick: code in PREWAR_FAMILIES ? PREWAR_FAMILIES[code as keyof typeof PREWAR_FAMILIES] : null };
+  return { hex, painted, brick: code !== 'D' && code in PREWAR_FAMILIES ? PREWAR_FAMILIES[code as keyof typeof PREWAR_FAMILIES] : null };
 }

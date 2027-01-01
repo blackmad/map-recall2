@@ -7,7 +7,7 @@
  */
 import { kitShopOf, type KitShopTable } from './kitShop.ts';
 import { planKitRooms, shopFacings, writeKitRooms, type KitShop, type PandRange, type ShopFacing } from './kitDress.ts';
-import { shopRoomLayers } from '../look/shopRoomAtlas.ts';
+import { shopRoomLayers, shopRoomSharpLayers } from '../look/shopRoomAtlas.ts';
 
 let table: KitShopTable | null = null;
 let tableReady: Promise<KitShopTable | null> | null = null;
@@ -64,7 +64,7 @@ export interface KitDressReport { pands: number; runs: number; vertices: number;
  * After the city look: rooms in the shop pands' ground glass. `chunkPands[i].buildingId` is pand index i's BAG id;
  * `roomBase` the first shop-room layer. Sets the slot look's `shopRoomRange` uniform (`uniforms`) when anything is dressed.
  */
-export function dressKitChunk(THREE: any, scene: any, scan: KitChunkScan, chunkPands: readonly { buildingId?: string }[], roomBase: number, uniforms?: { shopRoomRange?: { value: number[] } }): KitDressReport {
+export function dressKitChunk(THREE: any, scene: any, scan: KitChunkScan, chunkPands: readonly { buildingId?: string }[], roomBase: number, uniforms?: { shopRoomRange?: { value: number[] }; shopRoomSharp?: { value: number } }): KitDressReport {
   const report: KitDressReport = { pands: 0, runs: 0, vertices: 0, glass: scan.glass.length, shopPands: scan.shopPands.size, table: !!table };
   if (!table || !scan.glass.length || !scan.shopPands.size) return report;
   const shops = new Map<number, KitShop | null>();
@@ -104,5 +104,6 @@ export function dressKitChunk(THREE: any, scene: any, scan: KitChunkScan, chunkP
     if (g?.getAttribute('layer') && !g.getAttribute('accent')) g.setAttribute('accent', new THREE.BufferAttribute(new Uint8Array(g.getAttribute('position').count * 4).fill(255), 4, true));
   });
   if (uniforms?.shopRoomRange) uniforms.shopRoomRange.value = [roomBase, roomBase + shopRoomLayers()];
+  if (uniforms?.shopRoomSharp) uniforms.shopRoomSharp.value = shopRoomSharpLayers() ? roomBase + shopRoomLayers() : -1;
   return report;
 }

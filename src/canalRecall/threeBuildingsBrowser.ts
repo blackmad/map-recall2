@@ -85,7 +85,7 @@ import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled, tileBoxOf 
 import { isAerialView } from './rendererShared/aerialView.js';
 import { shellLayerHash } from './world/shellLayers.js';
 import type { BakedEntry } from './engine/bakedCoarse.js';
-import { shopRoomLayers } from './look/shopRoomAtlas.js';
+import { shopRoomLayers, shopRoomSharpLayers } from './look/shopRoomAtlas.js';
 import { GOODS_BASE, VARIETY_BASE, goods2Base, shopRoomBase, retailRealOn } from './retailPages.js';
 import { GOODS_LAYERS, GOODS2_LAYERS } from './retailGoods.js';
 import { LOGO_ATLAS_2_PATH, LOGO_ATLAS_PATH, logoFor, retailLogoLayer } from './retailLogos.js';
@@ -3408,6 +3408,7 @@ export class ThreeBuildings {
         wallGain: { value: litFacadeWallGain(variant.litWallGain) },
         roofLayers: { value: roofLayers }, roofTier: { value: roofTierUniform() }, cellTier: { value: this.cellTierValue() },
         shopRoomRange: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + shopRoomBase(), retailLogoLayer() + shopRoomBase() + shopRoomLayers()] : [-1, -1] },
+        shopRoomSharp: { value: retailGroundOn() && retailRealOn() && shopRoomSharpLayers() ? retailLogoLayer() + shopRoomBase() + shopRoomLayers() : -1 },
         shopGoodsRanges: { value: retailGroundOn() && retailRealOn() ? [retailLogoLayer() + GOODS_BASE, retailLogoLayer() + GOODS_BASE + GOODS_LAYERS, retailLogoLayer() + VARIETY_BASE, retailLogoLayer() + goods2Base() + GOODS2_LAYERS] : [-1, -1, -1, -1] },
       }));
     }
