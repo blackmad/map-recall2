@@ -105,5 +105,5 @@ export function buildBinnenkant4350(_w: number, _d: number, b: BuildingTools) {
   raiseRow(b, raw, q, rings, {
     0: {depth: 11, eaves: 16.85, ridge: 17.8, run: 2.6, rear: 8}, 1: {depth: 12, eaves: 17.0, ridge: 17.4, run: 2.6, rear: 9}, 2: {depth: 12, eaves: 17.5, ridge: 17.9, run: 2.6, rear: 12}, 3: {depth: 13, eaves: 17.7, ridge: 19.4, run: 3, rear: 10},
     4: {depth: 13, eaves: 18.9, ridge: 19.8, run: 3, rear: 10}, 5: {depth: 12, eaves: 17.0, ridge: 19.3, across: true, acrossOnFront: true, rear: 9, steps: [gableSeat(P(X[5], 0), P(X[6], 0), 16.6)]}, 6: {depth: 11.7, eaves: 12.9, ridge: 17.4, across: true, acrossOnFront: true}, 7: {depth: 9.3, eaves: 14.9, ridge: 15.6, run: 2.6},
-  }, {walls: [C.h43, C.h44, C.black, C.cream, C.h47, C.h48, C.black, C.h44], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.iron, C.iron, C.leaf, C.iron, C.leaf]}, [f43, f44, f45, f46, f47, f48, f49, f50], [L0]);
+  }, {walls: [C.h43, C.h44, C.black, C.cream, C.h47, C.h48, C.black, C.h44], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.iron, C.iron, C.leaf, C.iron, C.leaf], plainLeaves: true}, [f43, f44, f45, f46, f47, f48, f49, f50], [L0]);
 }
