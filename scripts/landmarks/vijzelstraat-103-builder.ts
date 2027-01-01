@@ -46,7 +46,7 @@ export function buildVijzelstraat103(b: BuildingTools) {
   const w3 = H3 - H2 - 0.02, s3: ShopFloor = {bays: [[0.25, w3 - 0.25]], top: 3.7, c: C.cream, y: [0.12, 3.2]}, c3 = [0.82, w3 - 0.82], r3: Row[] = ([[3.95, 5.2], [5.95, 7.35], [8.1, 9.35]] as V2[]).map(y => ({s: c3, w: 1.05, y, o: fine, trim: 'case'}));
   const L4 = on(H3 + 0.02, 17.42), c4 = [1.35, 3.0], s4: ShopFloor = {bays: [[0.35, 4.45]], top: 4.6, c: C.green, y: [0.12, 3.35]}, four = (ss: number[], w: number): Row[] => [F1, F2, F3].map(y => ({s: ss, w, y, o: SASH(1, 2, {bar: 0.09}), ...(y === F2 ? {head: 0.18} : {})}));
   // ---- the side street
-  const L5 = round(-CH, D5), sideShop: ShopFloor = {bays: [], top: 4.6, c: C.green, y: [0.12, 3.7], t: [0, 2.75]}, cs = [5.0, 6.75], rs: Row[] = [...four(cs, 1.3).slice(0, 2), {s: [4.72, 5.88, 7.02], w: 0.85, y: F3, o: SASH(1, 2)}, {s: cs, w: 1.3, y: [1.55, 3.95], o: SASH(2, 2), trim: 'sill'}];
+  const L5 = round(-CH, D5), sideShop: ShopFloor = {bays: [[0.17, 2.47]], top: 4.6, c: C.green, y: [0.55, 3.7], t: [0, 2.75]}, cs = [5.0, 6.75], rs: Row[] = [...four(cs, 1.3).slice(0, 2), {s: [4.72, 5.88, 7.02], w: 0.85, y: F3, o: SASH(1, 2)}, {s: cs, w: 1.3, y: [1.55, 3.95], o: SASH(2, 2), trim: 'sill'}];
   const G = round(D5 - 0.02, D6), g = G.L / 2, s5: ShopFloor = {bays: [], top: 3.65, c: C.cream, y: [0.12, 3.2]}, r5: Row[] = [{s: [g - 0.78, g + 0.78], w: 1.02, y: [4.35, 6.15], o: SASH(2, 3), trim: 'case'}, {s: [g], w: 1.7, y: [7.05, 8.35], o: SASH(3, 2), trim: 'case'}];
   const K = round(D6 - 0.02, END), step = K.L / 6, c6 = [0, 1, 2, 3, 4, 5].map(k => (k + 0.5) * step + (k < 3 ? 0.1 : -0.1)), r6: Row[] = ([[4.95, 6.95], [8.15, 10.2], [11.25, 12.85]] as V2[]).map(y => ({s: c6, w: 1.16, y, o: SASH(1, 2, {bar: 0.09}), head: 0.14, trim: 'sill'}));
   const p6: V2[] = c6.map(s => [s - 0.58, s + 0.58]), low6: Win[] = c6.map((s, k) => at(s, 1.16, [0.12, 3.7], k === 2 || k === 3 ? SHOP(1, [2.6]) : DOOR(2.6)));
@@ -79,8 +79,9 @@ export function buildVijzelstraat103(b: BuildingTools) {
       for (let k = 0; k < 6; k++) slab(t, F.f, m, 18.15 + k * 0.32, 1.9 - k * 0.32, 0.32, 1.7 - k * 0.28, C.roof, -0.85 + k * 0.14); slab(t, F.f, m, 20.05, 0.1, 1.3, 0.1, C.green, -0.05);
       shopWood(t, F, {bays: [], top: 4.5, c: C.green, y: [0.12, 3.5], proj: 0.1}, [[0.35, 1.45]]);
     }),
-    front('vzs', L5, [[99, C.yellow]], [...openRows(rs), at(1.32, 2.3, [0.55, 3.6], windowKinds(C.green, C.dark).SHOP(2, [2.75]))], (t, F) => {
-      shopWood(t, F, sideShop, [[0.17, 2.47]]); slab(t, F.f, 1.32, 0, 2.3, 0.5, 0.1, C.green, 0); heads(t, F, cs, 1.3); crown(t, F, 0.35, F.len, [0, 0]); longBand(t, F, 2.75, F.len, 0, 0.9, 0.09, C.trim); for (const y of [1.3, 2.2, 3.1, 4.1]) { longBand(t, F, 2.75, cs[0] - 0.8, y, y + 0.1, 0.05, C.trim); longBand(t, F, cs[1] + 0.8, F.len, y, y + 0.1, 0.05, C.trim); }
+    front('vzs', L5, [[99, C.yellow]], [...openRows(rs), ...shopBays(sideShop)], (t, F) => {
+      // the side-street window is an open bay the live shop furnishes (it had a roomless side bay, a flat picture)
+      shopWood(t, F, sideShop); slab(t, F.f, 1.32, 0, 2.3, 0.5, 0.1, C.green, 0); heads(t, F, cs, 1.3); crown(t, F, 0.35, F.len, [0, 0]); longBand(t, F, 2.75, F.len, 0, 0.9, 0.09, C.trim); for (const y of [1.3, 2.2, 3.1, 4.1]) { longBand(t, F, 2.75, cs[0] - 0.8, y, y + 0.1, 0.05, C.trim); longBand(t, F, cs[1] + 0.8, F.len, y, y + 0.1, 0.05, C.trim); }
       slab(t, F.f, 1.7, 6.05, 1.7, 0.8, 0.08, C.trim, 0); slab(t, F.f, 1.7, 6.18, 1.4, 0.54, 0.05, C.yellow, 0.08); for (const y of [9.6, 12.9]) poly(t, F.f, 1.7, y, [[-0.42, 0], [0, -0.42], [0.42, 0], [0, 0.42]], 0.07, C.trim, 0); slab(t, F.f, 2.85, 0.9, 0.12, 14, 0.12, C.brown, 0);
       for (const [s, w] of [[1.9, 1.2], [5.85, 1.8]]) dormer(t, F, s, TOP, w, 1.35, {trim: C.cream, frame: C.frame, dark: C.dark}, {out: 0.1, deep: 1.7}); hoist(t, F, 5.85, 18.4, C.trim, 1.0);
     }),

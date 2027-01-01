@@ -562138,8 +562138,8 @@
         "depthMetres": 24.36540699005127,
         "depthCoverage": 0.9668812297639393
       },
-      "triangles": 10765,
-      "bytes": 171584,
+      "triangles": 10741,
+      "bytes": 171272,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
         "sourceHash": "dbb98bdc52e0211d",
