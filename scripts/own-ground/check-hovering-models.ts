@@ -7,47 +7,23 @@
 //   npm run check:hovering-models -- --update           lowers the known list to what is measured; it never grows
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
-import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
-import { hoverOf, modelEdge, ownFoot, quantile, type EdgePlacement, type ModelEdge } from '../../src/canalRecall/landmarks/modelEdge.ts';
-import { modelBaseOf, modelRise } from '../../src/canalRecall/ownGround/modelBases.ts';
-import { loadMaterialSoup } from '../landmarks/material-soup.ts';
+import { GroundStore } from '../../src/canalRecall/ownGround/groundStore.ts';
+import { modelBaseOf } from '../../src/canalRecall/ownGround/modelBases.ts';
+import { daylightOf } from './daylight.ts';
 import { ratchet } from '../lib/ratchet.ts';
-import { codeKey, Derived, fileKey } from '../gate/derived.ts';
 
-type V = [number, number];
-interface Spec { id: string; modelUrl: string; assetKind?: string; groundAltitudeMetres?: number; surveyed?: EdgePlacement & { anchor: V }; footprint: { centre: V } }
 const KNOWN = 'scripts/own-ground/check-hovering-models.known.json', SLACK_M = 0.1;
-/** They stand on their banks, on piles or on the water, not on the ground under them. */
-const NOT_GROUNDED = new Set(['blauwbrug', 'magere-brug', 'dorus-theus-brug', 'bloemenmarkt-stalls']);
 const args = process.argv.slice(2), only = args.find(a => a.startsWith('--only='))?.slice(7), update = args.includes('--update');
-const specs = (JSON.parse(readFileSync('src/canalRecall/landmarks/manualCatalogue.json', 'utf8')) as Spec[]).filter(s => !NOT_GROUNDED.has(s.id) && (!only || s.id === only));
-if (!specs.length) { console.error(`no model ${only}`); process.exit(1); }
-
 const read = async (p: string) => { const b = readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); };
 const store = new GroundStore(read, { parks: true, roads: true, rails: true });
 await store.init();
-const edges = new Derived<ModelEdge>('model-edge', codeKey({ files: ['src/canalRecall/landmarks/modelEdge.ts', 'scripts/landmarks/material-soup.ts'] }).key);
-const now: Record<string, number> = {};
-let measured = 0;
-for (const s of specs) {
-  const file = `public/canal-drive/${s.modelUrl.replace('./', '')}`;
-  if (!existsSync(file)) continue;
-  const place = { northOffsetDegrees: s.surveyed?.northOffsetDegrees, mirror: s.surveyed?.mirror, horizontalBasis: s.surveyed?.horizontalBasis };
-  const edge = await edges.through(() => [fileKey(file), place], async () => { const soup = await loadMaterialSoup(file); return modelEdge(soup.positions, soup.indices, place); }, s.id);
-  if (!edge.points.length) continue;
-  const [x, y] = toLocal(...(s.surveyed?.anchor ?? s.footprint.centre)), box = [Infinity, Infinity, -Infinity, -Infinity];
-  for (const [e, n] of [[0, 0] as const, ...edge.points]) { box[0] = Math.min(box[0], x + e); box[1] = Math.min(box[1], y + n); box[2] = Math.max(box[2], x + e); box[3] = Math.max(box[3], y + n); }
-  await store.ensureRelief([box[0] - 20, box[1] - 20, box[2] + 20, box[3] + 20]);
-  let base = Infinity;
-  for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) base = Math.min(base, store.surface.ground(x + dx, y + dy));
-  const fix = modelBaseOf(s.id), foot = ownFoot(edge.lowest);
-  const gaps = edge.points.map(([e, n, low]) => base + modelRise(fix, e, n) + (s.groundAltitudeMetres ?? 0) + low - store.surface.ground(x + e, y + n));
-  const hover = hoverOf(gaps, foot, s.assetKind === 'memorial');
-  measured++;
-  if (hover > 0) now[s.id] = hover;
-  if (only) console.log(`${s.id}: over the ground ${[0.05, 0.5, 0.95, 1].map(f => quantile(gaps, f).toFixed(2)).join(' / ')} m (5 %, half, 95 %, most of its edge), foot ${foot} m, hovers ${hover} m`);
+const { rows, summary } = await daylightOf(store, modelBaseOf, only), measured = rows.length;
+if (only) {
+  for (const r of rows) console.log(`${r.id}: over the ground ${r.gaps.map(g => g.toFixed(2)).join(' / ')} m (5 %, half, 95 %, most of its edge), foot ${r.foot} m, hovers ${r.hover} m${r.need ? `, a foot of ${r.need} m would close it` : ''}`);
+  if (!rows.length) console.error(`no model ${only}`);
+  process.exit(rows.length ? 0 : 1);
 }
-if (only) process.exit(0);
+const now: Record<string, number> = Object.fromEntries(rows.filter(r => r.hover > 0).map(r => [r.id, r.hover]));
 const known = existsSync(KNOWN) ? JSON.parse(readFileSync(KNOWN, 'utf8')) as { note: string; models: Record<string, number> } : null;
 const { fails, next } = ratchet(known?.models ?? null, now, SLACK_M);
 if (update || !known) {
@@ -56,4 +32,4 @@ if (update || !known) {
   writeFileSync(KNOWN, `{\n "note": ${JSON.stringify(note)},\n "models": {\n${rows.join(',\n')}\n }\n}\n`);
 }
 for (const f of fails) if (!(update && f.kind === 'fixed')) { console.error(`FAIL ${f.key}: hovers ${f.why}`); process.exitCode = 1; }
-console.log(`hovering models: ${Object.keys(now).length} of ${measured}, worst ${Math.max(0, ...Object.values(now)).toFixed(1)} m (${edges.summary()})`);
+console.log(`hovering models: ${Object.keys(now).length} of ${measured}, worst ${Math.max(0, ...Object.values(now)).toFixed(1)} m (${summary})`);

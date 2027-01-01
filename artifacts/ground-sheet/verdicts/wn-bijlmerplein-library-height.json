@@ -1,0 +1,18 @@
+{
+ "pair": "wn-bijlmerplein-library-height",
+ "sheet": "wn-daylight",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "in drawing 2 the corner building floats above the ground with a gap under it and pale ground showing through, while in 1 it stands on the paving as in the photo",
+ "valid": true,
+ "after": 1,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "2b04913852afae69779f61e7ee57652a37534a59",
+   "after": "b15b0c7751a32599ee7954e7b6d2d9c4cb018849"
+  }
+ ],
+ "answer": "wn-daylight/answer.txt"
+}

@@ -65,8 +65,8 @@ export function buildHaarlemmerstraat4656(_w: number, _d: number, b: BuildingToo
 
   // ---- 54: shell feet
   const H54 = q.house(rings[4], 5.58, 10.37), b54 = [1.03, 2.38, 3.74], r54 = [pair(4.75, 6.65), pair(7.7, 9.55), pair(10.85, 12.05)], a54 = 2.4;
-  const f54 = front('w203', H54.L, [[4.02, C.white], [4.5, C.hard], [99, C.b54]], [...cells(b54, 0.95, r54, SASH(2, 2)), at(0.78, 0.8, [0.1, 2.45], DOOR(2.35)), shop(1.42, 3.24, 0.12, 3.37, [3.45, 3.72]), at(3.86, 0.78, [0.1, 2.45], DOOR(2.35))], (t, F) => {
-    shopFrame(t, F, [3.42, 3.75, 4.0], [[0.18, 0.3], [1.3, 0.14], [3.35, 0.14], [F.len - 0.2, 0.34]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.3}); for (const [x0, x1] of [[0.4, 1.18], [1.42, 3.24], [3.47, 4.25]]) leaded(t, F, x0, x1, 2.72, 3.36, x1 - x0 > 1 ? 2 : 1);
+  const f54 = front('w203', H54.L, [[4.02, C.white], [4.5, C.hard], [99, C.b54]], [...cells(b54, 0.95, r54, SASH(2, 2)), shop(0.42, 3.5, 0.12, 3.37, [3.45, 3.72]), at(3.86, 0.78, [0.1, 2.45], DOOR(2.35))], (t, F) => {
+    shopFrame(t, F, [3.42, 3.75, 4.0], [[0.18, 0.3], [3.58, 0.14], [F.len - 0.2, 0.34]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.3}); for (const [x0, x1] of [[0.4, 1.18], [1.42, 3.24], [3.47, 4.25]]) leaded(t, F, x0, x1, 2.72, 3.36, x1 - x0 > 1 ? 2 : 1);
     heads(t, F, b54, 0.95, r54, C.b54);
     bellGable(t, F.f, gable(F.len, a54, 0.76, 12.85, 14.55, 14.95, 0.2, 1.0, 15.8), {brick: C.b54, stone: C.white, frame: C.frame, feet: {kind: 'carved', w: 0.85, h: 0.75}, band: 0.12}); faceWindow(t, F, a54, 13.0, 0.75, 1.1, 0.06, {frame: C.frame, dark: C.white}); drawHoistBeam(t, F, a54, 14.65, {c: C.hard, reach: 1.6, out: 0.1});
   });
@@ -82,14 +82,14 @@ export function buildHaarlemmerstraat4656(_w: number, _d: number, b: BuildingToo
   // ---- 50: the 1930s
   const H50 = q.house(rings[2], 14.98, 19.58), b50 = [1.02, 2.3, 3.6], r50 = [pair(4.3, 5.8), pair(7.25, 8.6)];
   const f50 = front('w203', H50.L, [[3.3, C.iron], [99, C.b50]], [...cells(b50, 0.86, r50, SASH(1, 2)), at(0.68, 0.8, [0.1, 2.7], DOOR(2.2)), shop(1.42, 4.35, 0.12, 2.73, [2.98, 3.24])], (t, F) => {
-    shopFrame(t, F, [2.78, 3.12, 3.28], [[0.13, 0.2], [1.25, 0.24], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.iron, cornice: C.hard}, {proj: 0.35}); for (const s of b50) for (const [y0, y1] of r50) { slab(t, F.f, s, y0 - 0.1, 0.96, 0.1, 0.1, C.hard, 0); fan(t, F, s, y1, 0.86, C.b50, 0.2); }
+    shopFrame(t, F, [2.78, 3.12, 3.28], [[0.13, 0.2], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.iron, cornice: C.hard}, {proj: 0.35}); for (const s of b50) for (const [y0, y1] of r50) { slab(t, F.f, s, y0 - 0.1, 0.96, 0.1, 0.1, C.hard, 0); fan(t, F, s, y1, 0.86, C.b50, 0.2); }
     longBand(t, F, 0, F.len, 9.35, 9.6, 0.12, C.white); corniceRun(t, F.f, 0.02, F.len - 0.02, 9.6, 0.45, 0.45, C.white); drawHoistBeam(t, F, 2.4, 10.2, {c: C.hard, reach: 1.3, out: 0.1});
   });
 
   // ---- 48: scrolled feet, red sashes
   const H48 = q.house(rings[1], 19.58, 24.19), a48 = 2.33;
-  const f48 = front('w203', H48.L, [[3.45, C.cream], [99, C.b48]], [...cells([1.32, 3.36], 1.22, [pair(3.98, 5.65)], SASHR(3, 3)), at(1.12, 0.84, [6.32, 7.6], SASHR(2, 3)), at(2.33, 1.22, [6.32, 7.6], SASHR(3, 3)), at(3.54, 0.84, [6.32, 7.6], SASHR(2, 3)), shop(0.45, 2.15, 0.12, 2.95, [2.98, 3.24]), at(2.82, 0.9, [0.1, 2.95], DOOR(2.2)), at(3.92, 0.74, [0.1, 2.95], DOOR(2.2))], (t, F) => {
-    shopFrame(t, F, [3.0, 3.2, 3.43], [[0.2, 0.34], [2.26, 0.14], [3.42, 0.14], [F.len - 0.14, 0.22]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.25});
+  const f48 = front('w203', H48.L, [[3.45, C.cream], [99, C.b48]], [...cells([1.32, 3.36], 1.22, [pair(3.98, 5.65)], SASHR(3, 3)), at(1.12, 0.84, [6.32, 7.6], SASHR(2, 3)), at(2.33, 1.22, [6.32, 7.6], SASHR(3, 3)), at(3.54, 0.84, [6.32, 7.6], SASHR(2, 3)), shop(0.45, 3.42, 0.12, 2.95, [2.98, 3.24]), at(3.92, 0.74, [0.1, 2.95], DOOR(2.2))], (t, F) => {
+    shopFrame(t, F, [3.0, 3.2, 3.43], [[0.2, 0.34], [3.42, 0.14], [F.len - 0.14, 0.22]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.25});
     for (const s of [1.32, 3.36]) { surround(t, F, s, 1.22, 3.98, 5.65); fan(t, F, s, 5.78, 1.4, C.b48, 0.24); }
     for (const y of [6.2, 7.6]) slab(t, F.f, a48, y, 3.5, 0.12, 0.08, C.white, 0); for (const s of [0.64, 1.63, 3.03, 4.02]) slab(t, F.f, s, 6.32, 0.13, 1.28, 0.08, C.white, 0);
     bellGable(t, F.f, gable(F.len, a48, 0.68, 8.35, 9.95, 10.12, 0.16, 0.84, 10.85), {brick: C.b48, stone: C.white, frame: C.frame, feet: {kind: 'scroll', r: 0.27}, band: 0.11}); faceWindow(t, F, a48, 8.3, 0.82, 0.8, 0.06, {frame: C.frame, dark: C.wine}); drawHoistBeam(t, F, a48, 9.85, {c: C.hard, reach: 1.4, out: 0.1});
@@ -97,7 +97,7 @@ export function buildHaarlemmerstraat4656(_w: number, _d: number, b: BuildingToo
 
   // ---- 46: the bracketed cornice, the alley side
   const H46 = q.house(rings[0], 24.19, 28.91), b46 = [1.36, 3.4], r46 = [pair(3.35, 4.9), pair(5.75, 7.35), pair(8.4, 9.95)];
-  const f46 = front('w203', H46.L, [[0.55, C.hard], [99, C.b46]], [...cells(b46, 1.3, r46, SASH(2, 2)), shop(0.45, 2.15, 0.12, 2.6, [2.66, 3.02], 0.14), at(2.85, 0.76, [0.1, 2.6], DOOR(2.1)), at(3.75, 0.76, [0.1, 2.6], DOOR(2.1))], (t, F) => {
+  const f46 = front('w203', H46.L, [[0.55, C.hard], [99, C.b46]], [...cells(b46, 1.3, r46, SASH(2, 2)), shop(0.45, 3.27, 0.12, 2.6, [2.66, 3.02], 0.14), at(3.75, 0.76, [0.1, 2.6], DOOR(2.1))], (t, F) => {
     longBand(t, F, 2.38, 4.24, 2.62, 2.76, 0.1, C.white); for (const s of [2.42, 3.3, 4.19]) slab(t, F.f, s, 0.02, 0.1, 2.6, 0.08, C.white, 0); poly(t, F.f, 1.3, 0, [[-1.05, 2.62], [1.05, 2.62], [1.05, 3.05], [-1.05, 3.05]], 0.12, C.iron, 0);
     heads(t, F, b46, 1.3, r46, C.b46); anchors(t, F, [0.25, 2.38, 4.5], [5.05, 7.8, 10.2]); entablature(t, F, [10.65, 11.0, 12.35], C.white, {proj: 0.7}); for (const s of [0.25, F.len - 0.25]) { slab(t, F.f, s, 11.05, 0.2, 0.8, 0.3, C.white, 0); slab(t, F.f, s, 11.5, 0.24, 0.35, 0.45, C.white, 0); }
     dormer(t, F, 2.6, 12.35, 0.85, 0.7, TRIM, {out: 0.0}); drawHoistBeam(t, F, 2.6, 12.95, {c: C.hard, reach: 1.7, out: 0.1});

@@ -61,7 +61,7 @@ export function buildClercq110Row(_w: number, _d: number, b: BuildingTools) {
   const mk = (a: P2, z: P2) => { const p = new Pen(b, {a, b: z}); return {p, holes: [] as Pt[][]}; };
   // nos. 122 and 124
   { const {p, holes} = mk([-24.16, 15.19], [-16.9, 14.19]); wide(p, holes, 1.35); wide(p, holes, 5.1); vents(p, 1.35, 6.3);
-    house(p, holes, {paint: [[1.0, 7.25]], shops: [{t0: 1.25, t1: 5.35, y0: 0.7, y1: 2.8, col: PAINT, fascia: 0.35}], doors: [{t0: 0.12, t1: 0.82, leaf: OAK}, {t0: 5.7, t1: 6.5, leaf: PAINT}]}, [1.35, 5.1], {pipe: 6.95}); body(b, p.f, K, [], SLOPE); }
+    house(p, holes, {paint: [[1.0, 7.25]], shops: [{t0: 1.45, t1: 6.85, y0: 0.7, y1: 2.8, col: PAINT, fascia: 0.35}], doors: [{t0: 0.12, t1: 0.82, leaf: OAK}]}, [1.35, 5.1], {pipe: 6.95}); body(b, p.f, K, [], SLOPE); }
   // nos. 118 and 120
   { const {p, holes} = mk([-16.9, 14.19], [-9.74, 12.63]); wide(p, holes, 1.25); wide(p, holes, 5.0); vents(p, 0.4, 5.6);
     house(p, holes, {paint: [[0, 5.9]], shops: [{t0: 0.4, t1: 5.3, y0: 0.55, y1: 2.8, col: PAINT, fascia: 0.35}], doors: [{t0: 6.3, t1: 7.0, leaf: OAK}]}, [1.25, 5.0]); body(b, p.f, K, [], SLOPE); }

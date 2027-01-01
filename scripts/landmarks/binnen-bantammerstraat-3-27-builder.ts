@@ -108,7 +108,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   const f3 = front('w01-215', L.b3, [[3.1, C.wood], [99, C.dark2]], [
     ...cells([1.1, 2.8, 4.5], 1.15, [pair(3.35, 5.0), pair(5.4, 7.1)], SASH(2, 3)),
     ...cells([2.22, 3.38], 1.1, [pair(7.8, 8.9)], SASH(2, 2)),
-    bay(1.4, 3.8, 2.7), at(0.65, 0.9, [0.1, 2.7], DOOR(2.1)), at(4.6, 0.9, [0.1, 2.7], DOOR(2.1)),
+    bay(0.45, 4.38, 2.7), at(4.93, 0.8, [0.1, 2.7], DOOR(2.1)),
   ], (t, F) => {
     longBand(t, F, 0, F.len, 2.85, 3.15, 0.1, C.wood);
     bell(t, F, g3, C.dark2, {rollaag: {width: 0.14, colour: C.black}});
@@ -131,7 +131,7 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   // ---- 7: three storeys under the white lijst, the wall anchors ------------------------------------------------------------------
   const f7 = front('w01-215', L.b7, [[3.95, C.green], [99, C.light]], [
     ...cells([1.05, 2.78, 4.5], 1.2, [pair(4.3, 6.2), pair(7.0, 8.45)], SASH(2, 3)),
-    bay(0.7, 3.3, 3.4), at(4.75, 0.9, [0.1, 3.4], DOOR(2.6)),
+    bay(0.3, 4.45, 3.4), at(5.0, 0.75, [0.1, 3.4], DOOR(2.6)),
   ], (t, F) => {
     longBand(t, F, 0, F.len, 3.7, 3.95, 0.1, C.green);
     for (const s of [1.92, 3.64]) for (const y of [6.55, 8.75]) disc(t, F.f, s, y, 0.12, 0.04, C.dark, 0);
@@ -155,9 +155,9 @@ export function buildBinnenBantammerstraat327(_w: number, _d: number, b: Buildin
   // ---- 11: the 1900 shop front, basket arches with keystones and yellow bands, the dormer --------------------------------------------
   const w11: Win[] = cells([1.05, 2.87, 4.7], 1.3, [pair(4.85, 6.95), pair(7.95, 9.95)], SASH(2, 3), 0.3);
   const f11 = front('w01-215', L.b11, [[4.45, C.wood], [99, C.brick]], [
-    ...w11, bay(1.37, 4.37, 3.9), at(0.5, 0.75, [0.1, 3.2], DOOR(2.5)), at(5.2, 0.85, [0.1, 3.2], DOOR(2.5)),
+    ...w11, bay(1.5, 5.55, 3.9), at(0.8, 0.8, [0.1, 3.2], DOOR(2.5)),
   ], (t, F) => {
-    for (const s of [1.2, 4.55]) slab(t, F.f, s, 0, 0.2, 4.15, 0.12, C.white, 0);
+    for (const s of [1.33, F.len - 0.12]) slab(t, F.f, s, 0, 0.2, 4.15, 0.12, C.white, 0);
     longBand(t, F, 0, F.len, 4.15, 4.45, 0.12, C.wood);
     stripesBetween(t, F, [[5.3, 5.42], [5.9, 6.02], [8.4, 8.52], [9.0, 9.12]], w11, C.yellow);
     for (const w of w11) segBand(t, F.f, w.s, w.y[1] - 0.3, w.w + 0.3, 0.32, 0.2, 0.05, C.yellow, 0);

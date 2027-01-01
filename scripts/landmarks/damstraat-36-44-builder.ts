@@ -28,8 +28,8 @@ export function buildDamstraat3644(_w: number, _d: number, b: BuildingTools) {
 
   // ---- 44: the white gable
   const H44 = q.house(rings[0], 0, 3.74), b44 = [1.0, 2.7], r44 = [pair(5.05, 6.9), pair(7.85, 9.7)];
-  const f44 = front('n28', H44.L, [[99, C.stucco]], [...cells(b44, 1.05, r44, SASHD(2, 2)), ...cells([1.12, 2.6], 0.85, [pair(10.35, 11.45)], SASHD(2, 1)), shopBay(0.3, 2.35, [0.12, 3.4], [3.6, 4.08]), at(2.85, 0.8, [0.1, 3.4], DOOR(2.3))], (t, F) => {
-    shopFrame(t, F, [3.45, 4.15, 4.32], [[0.13, 0.24], [2.4, 0.1], [F.len - 0.2, 0.3]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.18});
+  const f44 = front('n28', H44.L, [[99, C.stucco]], [...cells(b44, 1.05, r44, SASHD(2, 2)), ...cells([1.12, 2.6], 0.85, [pair(10.35, 11.45)], SASHD(2, 1)), shopBay(0.3, 3.35, [0.12, 3.4], [3.6, 4.08])], (t, F) => {
+    shopFrame(t, F, [3.45, 4.15, 4.32], [[0.13, 0.24], [F.len - 0.2, 0.3]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.18});
     for (const s of b44) for (const [y0] of r44) slab(t, F.f, s, y0 - 0.11, 1.25, 0.11, 0.14, C.iron, 0); for (const s of [1.12, 2.6]) slab(t, F.f, s, 10.25, 1.0, 0.1, 0.14, C.iron, 0);
     const e = F.len - 0.03; gableFace(t, F.f, [[0.03, 11.62], [e, 11.62], [e, 11.8], [e - 0.3, 11.95], [e - 0.5, 12.3], [e - 0.68, 12.75], [e - 0.8, 13.2], [0.83, 13.2], [0.71, 12.75], [0.53, 12.3], [0.33, 11.95], [0.03, 11.8]], 0.35, C.stucco, 0.05, [{s: 1.87, w: 0.5, y: [12.02, 12.85], frame: C.dark, depth: 0.08}], C.dark);
     slab(t, F.f, 1.87, 13.2, 2.2, 0.1, 0.46, C.white, -0.34); slab(t, F.f, 1.87, 11.9, 0.7, 0.1, 0.16, C.iron, 0); for (const x of [0.2, F.len - 0.2]) slab(t, F.f, x, 11.8, 0.38, 0.09, 0.45, C.white, -0.33); drawHoistBeam(t, F, 1.87, 12.98, {c: C.white, reach: 1.1, out: 0.06});

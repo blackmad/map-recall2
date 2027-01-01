@@ -109,7 +109,7 @@ export function buildSpiegelgracht620(_w: number, _d: number, b: BuildingTools) 
         s: [7.5, 15.5],
         bands: [[3.0, C.stone], [3.6, C.charcoal], [99, C.brick]],
         wins: [
-          bay(8.525, 14.575, 2.7), // the two windows and the shop door between them
+          bay(8.525, 14.575, 3.55), // up to the dark fascia, where Dols & Co's board hangs: the two windows and the shop door between them
           ...cells([9.45, 11.65, 13.95], 1.25, [[4.0, 5.9], [6.9, 8.8], [9.85, 11.75]], SASH(2, 2)),
           ...cells([9.45, 11.65, 13.95], 1.25, [[12.8, 14.0]], SASH(2, 1)),
         ],

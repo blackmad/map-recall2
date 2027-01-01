@@ -89,7 +89,7 @@ export function effectiveChainLook(id: string, opts: { real?: boolean; chainBoar
   if ((CHAIN_TEMPLATES as readonly string[]).includes(id)) {
     const template = id as RetailTemplate, baseLook = TEMPLATE_LOOKS[template];
     const bp = template === 'bestseller' && opts.pand && frontToneOn() ? bestsellerPaletteFor(opts.pand) : null;
-    const look = bp ? { ...baseLook, fascia: bp.fascia, letters: bp.letters, frame: bp.frame, ...(bp.awning ? { awning: bp.awning } : {}) } : baseLook;
+    const look = bp ? { ...baseLook, fascia: bp.fascia, letters: bp.letters, frame: bp.frame } : baseLook;
     const { logoKey, ownBoard } = chainFrontParts(null, template, { ...opts, real });
     const logo = logoKey ? { kind: 'chainPage' as const, key: logoKey } : !ownBoard && logoFor(template) ? { kind: 'atlas' as const, template } : null;
     return {

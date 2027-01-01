@@ -1,6 +1,6 @@
 {
  "city": 133722,
- "covered": 23406,
+ "covered": 23408,
  "kinds": {
   "landmarks": {
    "models": 352,
@@ -8,7 +8,7 @@
   },
   "ordinary": {
    "models": 1713,
-   "buildings": 6918
+   "buildings": 6920
   },
   "rows": {
    "models": 376,
@@ -21,10 +21,10 @@
    "buildings": 203
   }
  },
- "templates": 7386,
+ "templates": 7384,
  "ring": {
   "city": 82651,
-  "covered": 14267,
-  "templates": 7386
+  "covered": 14269,
+  "templates": 7384
  }
 }

@@ -39,7 +39,7 @@ export function buildHaarlemmerdijk6478(_w: number, _d: number, b: BuildingTools
 
   // ---- 70
   const H70 = q.house(rings[3], X[1], X[2]), b70 = [1.16, 3.08], y70 = [pair(4.88, 6.36), pair(7.38, 8.86)];
-  const f70 = front('n223', H70.L, [[4.1, C.cream], [99, C.b70]], [...cells(b70, 1.16, y70, SASHD(3, 3)), shopBay(0.36, 2.72, [0.62, 2.66], [3.72, 3.98]), at(3.3, 0.72, [0.1, 3.55], DOORD(2.35))], (t, F) => {
+  const f70 = front('n223', H70.L, [[4.1, C.cream], [99, C.b70]], [...cells(b70, 1.16, y70, SASHD(3, 3)), shopBay(0.36, 2.72, [0.62, 2.66], [3.72, 3.98]), at(3.3, 0.72, [0.1, 3.55], DOOR(2.35))], (t, F) => {
     shopFrame(t, F, [3.62, 4.02, 4.18], [[0.16, 0.26], [2.86, 0.13], [F.len - 0.2, 0.36]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.26}); lightRow(t, F, 0.3, 2.78, 2.74, 3.56, 3, {frame: C.iron, light: 'glass'}); slab(t, F.f, 1.1, 0.04, 1.5, 0.52, 0.09, C.cream, 0); slab(t, F.f, 1.92, 0.5, 0.09, 2.2, 0.1, C.iron, 0);
     headsAndSills(t, F, b70, 1.16, y70, C.b70, C.white); for (const s of b70) for (const y of y70) surround(t, F, s, 1.16, y, C.white);
     entablature(t, F, [9.28, 9.66, 10.16], C.white, {proj: 0.6}); dormer(t, F, 2.12, 10.16, 0.72, 0.62, TRIM, {out: -0.1}); drawHoistBeam(t, F, 2.12, 11.0, {c: C.hard, reach: 1.3, out: 0.06});
@@ -47,7 +47,7 @@ export function buildHaarlemmerdijk6478(_w: number, _d: number, b: BuildingTools
 
   // ---- 68: the bell gable that stood in scaffolding in 2024
   const H68 = q.house(rings[2], X[2], X[3]), b68 = [1.4, 3.38], a68 = 2.42;
-  const f68 = front('n223', H68.L, [[4.08, C.white], [99, C.b68]], [...cells(b68, 1.16, [pair(5.0, 6.56)], SASHD(3, 3)), shopBay(0.46, 3.2, [0.6, 2.44], [3.72, 3.98], 0.1), at(3.72, 0.7, [0.1, 3.05], DOORD(2.42))], (t, F) => {
+  const f68 = front('n223', H68.L, [[4.08, C.white], [99, C.b68]], [...cells(b68, 1.16, [pair(5.0, 6.56)], SASHD(3, 3)), shopBay(0.46, 3.2, [0.6, 2.44], [3.72, 3.98], 0.1), at(3.72, 0.7, [0.1, 3.05], DOOR(2.42))], (t, F) => {
     shopFrame(t, F, [3.62, 4.02, 4.16], [[0.16, 0.28], [F.len - 0.16, 0.3]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.24}); lightRow(t, F, 0.34, 4.1, 3.16, 3.56, 5, {frame: C.iron, light: 'glass'}); slab(t, F.f, 2.22, 2.5, 3.8, 0.08, 0.1, C.white, 0); slab(t, F.f, 2.22, 3.08, 3.8, 0.08, 0.1, C.white, 0); slab(t, F.f, 2.3, 2.58, 1.86, 0.5, 0.05, C.dark, 0); for (let k = 0; k < 7; k++) slab(t, F.f, 1.42 + k * 0.295, 2.58, 0.075, 0.5, 0.1, C.white, 0); slab(t, F.f, 0.82, 2.58, 0.84, 0.5, 0.05, C.dark, 0);
     for (const s of [1.3, 3.28]) slab(t, F.f, s, 0.04, 0.1, 2.5, 0.12, C.white, 0); slab(t, F.f, 2.3, 0.04, 1.86, 0.55, 0.1, C.white, 0);
     headsAndSills(t, F, b68, 1.16, [pair(5.0, 6.56)], C.b68, C.white); for (const s of b68) surround(t, F, s, 1.16, [5.0, 6.56], C.white); fan(t, F, a68, 9.0, 2.5, C.b68, 0.24, 0.05); pins(t, F, [[2.4, 5.6], [0.3, 6.7], [4.2, 6.7]]);
@@ -66,8 +66,8 @@ export function buildHaarlemmerdijk6478(_w: number, _d: number, b: BuildingTools
 
   // ---- 64: the corner house
   const H64 = q.house(rings[0], X[4], X[5]), b64 = [1.36, 3.42, 5.42], y64 = [pair(5.0, 6.52), pair(7.58, 9.02)], a64 = 3.46;
-  const f64 = front('n223', H64.L, [[4.12, C.iron], [99, C.b64]], [...cells(b64, 1.22, y64, SASH(1, 2)), shopBay(0.36, 5.0, [0.45, 2.94], [3.5, 3.82], 0.16), at(5.78, 0.92, [0.1, 2.94], DOORD(2.3))], (t, F) => {
-    longBand(t, F, 0, F.len, 3.0, 4.1, 0.08, C.iron); slab(t, F.f, F.len / 2, 3.42, F.len, 0.5, 0.15, C.iron, 0); longBand(t, F, 0, F.len, 4.12, 4.3, 0.12, C.white); longBand(t, F, 0, F.len, 4.3, 4.46, 0.34, C.white); for (const s of [0.16, 5.16, 6.44]) slab(t, F.f, s, 0.02, 0.24, 2.96, 0.09, C.b64, 0); slab(t, F.f, F.len - 0.18, 0.02, 0.34, 2.96, 0.09, C.b64, 0); slab(t, F.f, 2.68, 0.04, 4.6, 0.38, 0.09, C.white, 0); slab(t, F.f, 2.68, 2.96, 4.7, 0.1, 0.6, C.iron, 0); slab(t, F.f, 2.68, 2.72, 4.7, 0.24, 0.04, C.iron, 0.56);
+  const f64 = front('n223', H64.L, [[4.12, C.iron], [99, C.b64]], [...cells(b64, 1.22, y64, SASH(1, 2)), shopBay(0.42, 6.6, [0.45, 2.94], [3.5, 3.82], 0.16)], (t, F) => {
+    longBand(t, F, 0, F.len, 3.0, 4.1, 0.08, C.iron); slab(t, F.f, F.len / 2, 3.42, F.len, 0.5, 0.15, C.iron, 0); longBand(t, F, 0, F.len, 4.12, 4.3, 0.12, C.white); longBand(t, F, 0, F.len, 4.3, 4.46, 0.34, C.white); for (const s of [0.16, 6.75]) slab(t, F.f, s, 0.02, 0.24, 2.96, 0.09, C.b64, 0); slab(t, F.f, F.len - 0.18, 0.02, 0.34, 2.96, 0.09, C.b64, 0); slab(t, F.f, 3.5, 0.04, 6.2, 0.38, 0.09, C.white, 0); slab(t, F.f, 3.5, 2.96, 6.3, 0.1, 0.6, C.iron, 0); slab(t, F.f, 3.5, 2.72, 6.3, 0.24, 0.04, C.iron, 0.56);
     headsAndSills(t, F, b64, 1.22, y64, C.b64, C.white); for (const s of b64) for (const y of y64) surround(t, F, s, 1.22, y, C.white); pins(t, F, [[0.38, 9.2], [2.4, 9.25], [4.42, 9.25], [6.5, 9.2]]);
     bellGable(t, F.f, {x0: 0.02, x1: F.len - 0.02, axis: a64, neckHalf: 1.06, shoulderY: 10.02, clawTopY: 12.2, corniceY: 12.72, corniceH: 0.26, corniceHalf: 1.28, apexY: 13.62, thick: 0.35, crown: 'segment'}, {brick: C.b64, stone: C.white, frame: C.frame, footY: 9.42, feet: {kind: 'carved', w: 1.02, h: 0.72}, band: 0.15, lights: [{s: a64, w: 1.26, y: [10.06, 11.36], cols: 2, rows: 1, frame: C.white, depth: 0.01, ring: {w: 0.1, c: C.white}, sill: C.white}]});
     drawHoistBeam(t, F, a64 + 0.05, 12.5, {c: C.cream, reach: 1.3, out: 0.06});

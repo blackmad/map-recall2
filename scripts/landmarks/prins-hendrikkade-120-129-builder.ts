@@ -240,9 +240,10 @@ export function buildPrinsHendrikkade120129(_w: number, _d: number, b: BuildingT
     faceWindow(t, F, a121, 15.75, 0.95, 1.35, 0.05, FD);
     dateStone(t, F, a121, 15.02, {text: '1675', width: 1.15, height: 0.56, ends: 'square', colour: C.white, ink: C.iron, out: 0.05});
     drawHoistBeam(t, F, a121, 18.0, {c: C.white, reach: 1.0, out: 0.05, hood: {pitch: 40, half: 0.28}});
-    awning(t, F.f, F.len / 2, 2.35, F.len - 0.2, 1.65, 1.7, C.cloth);
-    slab(t, F.f, F.len / 2, 2.05, F.len - 0.2, 0.36, 0.06, C.cloth, 1.62);
-    letters(t, F.f, 'CAFE POLLUX', F.len / 2, 2.1, 1.68, 0.036, 0.02, C.ink);
+    // the awning, measured on recording_2025-06-17_08-04-10_03895: under the cornice, its scalloped edge clear of the door
+    awning(t, F.f, F.len / 2, 2.52, F.len - 0.2, 1.42, 1.35, C.cloth);
+    slab(t, F.f, F.len / 2, 2.26, F.len - 0.2, 0.3, 0.06, C.cloth, 1.27);
+    letters(t, F.f, 'CAFE POLLUX', F.len / 2, 2.62, 1.34, 0.05, 0.02, C.iron);
   });
 
   // ---- 120: black with white blocks, round the corner ----------------------------------------------------------------------------------

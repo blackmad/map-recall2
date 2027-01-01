@@ -34,7 +34,14 @@ export const NOTE_FIXES: readonly NoteFix[] = [
   { note: 'c85f5eb1', place: 'Bilderdijkstraat 46H', pand: P('012129802'), why: 'FSQ "Dubble", Bilderdijkstraat 46H, refreshed 2026-10-30 (Monks Roasters before)',
     row: { template: 'coffeeBar', word: 'DUBBLE' } },
   { note: '4470714d', place: 'De Clercqstraat 46-48', pand: P('012159268'), why: 'FSQ "Bestseller" (books and tobacco), De Clercqstraat 46-48, refreshed 2026-10-25; its wide unit was lettered MONKS ROASTERS',
-    row: { template: 'bestseller', word: 'BESTSELLER' }, units: { 1: { template: 'bestseller', word: 'BESTSELLER' } } },
+    // David 2026-12-22 ("why are the signs at different heights"), panorama 2025-07-03: Bestseller fills both streets, the
+    // cut corner is its TOBACCO STORE door, and the last 3.6 m of Bilderdijkstraat is the stair house.
+    row: { template: 'bestseller', word: 'BESTSELLER' },
+    layout: [
+      { template: 'bestseller', word: 'BESTSELLER', s: [4.870255, 52.371049, 4.870292, 52.371161] },
+      { template: 'bestseller', word: 'BESTSELLER', s: [4.870155, 52.371016, 4.870233, 52.371033] },
+      { template: 'tobacco', word: 'TOBACCO STORE', s: [4.870233, 52.371033, 4.870255, 52.371049] },
+    ] },
   { note: '56132337', place: 'Jan van Galenstraat 107', pand: P('012064954'), why: "David: the bay lettered Ram's Roti is a children's clothing shop; FSQ puts Ram's Roti West at 107F, the next bay east",
     row: { template: 'toko', word: "RAM'S ROTI" }, units: { 0: { template: 'kidsClothes', word: '' }, 1: { template: 'toko', word: "RAM'S ROTI" } } },
   { note: '9b7ffa89', place: 'Tweede Hugo de Grootstraat 66-68', pand: P('012236745'), why: 'FSQ "Kringloop West", vintage and thrift, refreshed 2026-09; the 703 m2 BAG unit at no. 68. Sensemillia is round the corner (Gillis van Ledenberchstraat 135). Laid out again 2026-12-22 for the hand-made model from the panoramas of 2025-06-17: Kringloop West holds the three windows round two stairs, Koffie Bar Prut the next one, Marktzicht both sides of the corner',
@@ -529,6 +536,12 @@ export const NOTE_FIXES: readonly NoteFix[] = [
       { template: 'optician', word: '@pearle', s: [4.877552, 52.348679, 4.877543, 52.348625] },
       { template: 'etos', word: '@etos', s: [4.877541, 52.348615, 4.877523, 52.348504] },
     ] },
+  { note: 'awning-gap-20261225a', place: 'Willem de Zwijgerlaan, two houses left of the supermarket', pand: P('012103717'), why: 'the carpet shop Davoud runs on into this house (its third window) and Steakhouse Gely has the one beside the supermarket, on the panoramas of 2025-07-31; the points are the measured windows',
+    row: { template: 'takeaway', word: 'STEAKHOUSE', at: [4.862936, 52.371039] },
+    layout: [{ template: 'homeShop', word: 'DAVOUD', s: [4.862809, 52.371063, 4.862858, 52.371054] }, { template: 'takeaway', word: 'STEAKHOUSE', s: [4.862915, 52.371043, 4.862957, 52.371034] }] },
+  { note: 'awning-gap-20261225b', place: 'Willem de Zwijgerlaan, the house with the round tower', pand: P('012081728'), why: 'one carpet shop, Davoud, behind both windows on the panoramas of 2025-07-31',
+    row: { template: 'homeShop', word: 'DAVOUD', at: [4.862719, 52.371081] },
+    layout: [{ template: 'homeShop', word: 'DAVOUD', s: [4.862647, 52.371094, 4.862691, 52.371086] }, { template: 'homeShop', word: 'DAVOUD', s: [4.862742, 52.371076, 4.862791, 52.371067] }] },
   { note: 'big-stores-20261223c', place: 'Bos en Lommerplein 1', pand: P('012095582'), why: 'Dirk van den Broek is lettered over its doors on the west side and on the Bos en Lommerweg on the panoramas of 2025-10-02 and fills the whole ground floor; opening-hours listings of December 2026 still hold it there. Nothing on the photos names Blaauwe Hoofd in this building',
     row: { template: 'dirk', word: '', at: [4.847496, 52.377997] },
     layout: [{ template: 'dirk', word: '', s: [4.84748, 52.378027, 4.847513, 52.377966] }] },

@@ -29,8 +29,8 @@ export function buildHaarlemmerdijk5561(_w: number, _d: number, b: BuildingTools
 
   // ---- 55
   const H55 = q.house(rings[0], X[0], X[1]), b55 = [0.9, 2.68, 4.46], y55 = [pair(4.42, 6.4), pair(7.25, 8.8)];
-  const f55 = front('n43', H55.L, [[3.86, C.cream], [99, C.b55]], [...cells(b55, 1.08, y55, SASHD(2, 2)), at(0.58, 0.74, [0.1, 3.2], DOORD(2.42)), at(1.52, 0.78, [0.1, 3.2], DOORD(2.42)), shopBay(2.14, 5.12, [0.5, 3.26], [3.4, 3.72])], (t, F) => {
-    shopFrame(t, F, [3.34, 3.74, 3.9], [[1.05, 0.12], [2.02, 0.14]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.24, x0: 0.16, x1: F.len - 0.16}); slab(t, F.f, 3.62, 0.04, 2.95, 0.42, 0.14, C.cream, 0);
+  const f55 = front('n43', H55.L, [[3.86, C.cream], [99, C.b55]], [...cells(b55, 1.08, y55, SASHD(2, 2)), at(0.58, 0.74, [0.1, 3.2], DOORD(2.42)), shopBay(1.38, 5.32, [0.5, 3.26], [3.4, 3.72])], (t, F) => {
+    shopFrame(t, F, [3.34, 3.74, 3.9], [[1.05, 0.12]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.24, x0: 0.16, x1: F.len - 0.16}); slab(t, F.f, 3.35, 0.04, 3.9, 0.42, 0.14, C.cream, 0);
     // the stone consoles beside the shop, a ball on each
     for (const s of [0.11, F.len - 0.13]) { slab(t, F.f, s, 0.02, 0.2, 2.5, 0.16, C.hard, 0); for (const [y, h, d] of [[2.52, 0.5, 0.22], [3.02, 0.6, 0.3], [3.62, 0.42, 0.24]]) slab(t, F.f, s, y, 0.22, h, d, C.hard, 0); slab(t, F.f, s, 4.04, 0.26, 0.1, 0.3, C.hard, 0); slab(t, F.f, s, 4.14, 0.16, 0.26, 0.2, C.hard, 0); }
     headsAndSills(t, F, b55, 1.08, y55, C.b55, C.white); for (const s of b55) for (const y of y55) surround(t, F, s, 1.08, y, C.white); pins(t, F, [[1.78, 8.95], [3.56, 8.95], [0.16, 8.6], [5.3, 6.2]]);

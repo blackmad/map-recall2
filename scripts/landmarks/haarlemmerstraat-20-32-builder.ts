@@ -122,8 +122,8 @@ export function buildHaarlemmerstraat2032(_w: number, _d: number, b: BuildingToo
 
   // ---- 22: near black, white shop
   const H22 = q.house(rings[1], 23.18, 27.72), b22 = [1.58, 3.35], r22 = [pair(4.1, 5.85), pair(7.1, 8.55)];
-  const f22 = front('w204', H22.L, [[3.45, C.white], [99, C.b22]], [...cells(b22, 1.15, r22, SASH(1, 2)), at(1.28, 1.15, [0.5, 2.95], SASH(2, 2)), at(2.38, 0.85, [0.1, 2.95], DOOR(2.1)), shop(2.92, 4.25, 0.12, 2.95, [3.07, 3.26])], (t, F) => {
-    shopFrame(t, F, [3.0, 3.25, 3.43], [[0.26, 0.44], [1.92, 0.08], [2.86, 0.08], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.white, cornice: C.iron}, {proj: 0.35});
+  const f22 = front('w204', H22.L, [[3.45, C.white], [99, C.b22]], [...cells(b22, 1.15, r22, SASH(1, 2)), shop(0.3, 4.14, 0.12, 2.95, [3.07, 3.26])], (t, F) => {
+    shopFrame(t, F, [3.0, 3.25, 3.43], [[0.14, 0.2], [F.len - 0.12, 0.2]], {pier: C.white, fascia: C.white, cornice: C.iron}, {proj: 0.35});
     heads(t, F, b22, 1.15, r22, C.b22); entablature(t, F, [8.75, 9.15, 9.7], C.white, {proj: 0.4});
   });
 

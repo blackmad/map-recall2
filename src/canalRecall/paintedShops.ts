@@ -17,6 +17,7 @@
 // the main thread, Node builds and the mesh workers (engine/workerPool.ts forwards the flag).
 
 import type { ShopKind } from './bayTextures.js';
+import { isPickedColour } from './shopfronts.js';
 
 export function paintedShopsOn(): boolean {
   const g = globalThis as { __canalRecallPaintedShops?: boolean; location?: { search?: string }; process?: { env?: Record<string, string | undefined> } };
@@ -67,11 +68,12 @@ export function paintedShopRow(p: Record<string, unknown>, geometry: unknown, dr
  * awning and blade (shopSignature.ts), carried to the template front that replaces the painted cell: its board in that
  * colour, lettered in the ink that reads on it, and an awning in it where the old look had one (`awning`: the pand had a
  * signature point) or the template draws one (Ferdinand Bolstraat, pand 0363100012161366: the painted café's purple band
- * and awning became a plain dark frame board). Null for no valid colour.
+ * and awning became a plain dark frame board). A colour picked by the name (isPickedColour) goes on the board only: an
+ * awning's colour is a photo's or the brand's to say (David 2026-12-22). Null for no valid colour.
  */
 export function paintedShopColour(colour: unknown, awning: boolean): { board: { fascia: string; letters: string }; awning?: string } | null {
   if (typeof colour !== 'string' || !/^#[0-9a-f]{6}$/i.test(colour)) return null;
   const hex = colour.toLowerCase(), n = parseInt(hex.slice(1), 16);
   const luma = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255;
-  return { board: { fascia: hex, letters: luma > 0.35 ? '#2b2724' : '#f4f1ea' }, ...(awning ? { awning: hex } : {}) };
+  return { board: { fascia: hex, letters: luma > 0.35 ? '#2b2724' : '#f4f1ea' }, ...(awning && !isPickedColour(hex) ? { awning: hex } : {}) };
 }

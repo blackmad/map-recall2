@@ -33,7 +33,7 @@ export function buildHaarlemmerdijk124128(_w: number, _d: number, b: BuildingToo
 
   // ---- 128
   const H128 = q.house(rings[0], X[0], X[1]), low128: [number, number][] = [pair(5.1, 6.7), pair(7.95, 9.62), pair(10.95, 12.5)];
-  const f128 = front('n223', H128.L, [[4.55, C.iron], [99, C.b128]], [...low128.flatMap(y => [at(0.45, 0.42, y, SASH(1, 2)), at(2.22, 0.42, y, SASH(1, 2)), at(3.24, 0.72, y, SASH(1, 2))]), ...[4.72, 7.72, 10.72].map((y, k) => at(1.3, 0.92, [y + 0.06, low128[k][1] + 0.08], SASH(2, 2))), shopBay(0.4, 2.02, [0.6, 2.42], [4.14, 4.42]), at(2.92, 0.78, [0.1, 2.42], DOOR(1.95)), at(2.92, 1.1, [2.66, 3.62], SASH(4, 2))], (t, F) => {
+  const f128 = front('n223', H128.L, [[4.55, C.iron], [99, C.b128]], [...low128.flatMap(y => [at(0.45, 0.42, y, SASH(1, 2)), at(2.22, 0.42, y, SASH(1, 2)), at(3.24, 0.72, y, SASH(1, 2))]), ...[4.72, 7.72, 10.72].map((y, k) => at(1.3, 0.92, [y + 0.06, low128[k][1] + 0.08], SASH(2, 2))), shopBay(0.34, 2.21, [0.6, 2.42], [4.14, 4.42]), at(2.415, 0.3, [0.1, 2.42], DOOR(1.95)), shopBay(2.62, 3.56, [0.6, 2.42]), at(2.92, 1.1, [2.66, 3.62], SASH(4, 2))], (t, F) => {
     // the white shop front: pilasters on blue-grey feet, the pointed tracery over the window
     longBand(t, F, 0.02, F.len - 0.02, 3.98, 4.1, 0.24, C.white); longBand(t, F, 0, F.len, 4.44, 4.56, 0.3, C.iron); for (const s of [0.17, F.len - 0.17]) { slab(t, F.f, s, 0.02, 0.32, 0.92, 0.2, C.foot, 0); slab(t, F.f, s, 0.94, 0.26, 3.04, 0.14, C.white, 0); slab(t, F.f, s, 4.1, 0.24, 1.0, 0.2, C.hard, 0); }
     slab(t, F.f, 1.21, 0.04, 1.7, 0.36, 0.2, C.white, 0); slab(t, F.f, 1.21, 0.4, 1.66, 0.22, 0.08, C.foot, 0); slab(t, F.f, 1.21, 0.64, 1.74, 0.08, 0.16, C.white, 0); slab(t, F.f, 2.22, 0.03, 0.16, 3.95, 0.12, C.white, 0); slab(t, F.f, 1.21, 2.46, 1.72, 0.1, 0.14, C.white, 0);
@@ -58,7 +58,7 @@ export function buildHaarlemmerdijk124128(_w: number, _d: number, b: BuildingToo
   // ---- 124: the stepped gable
   const H124 = q.house(rings[2], X[2], X[3]), a124 = 3.1, b124 = [1.3, a124, 4.93], y124 = [pair(4.86, 6.44), pair(7.34, 8.48)], e = H124.L.L - 0.03;
   const stepsOut: V2[] = [[2.62, 9.55], [2.18, 10.28], [1.8, 11.12], [1.4, 11.94], [0.98, 12.82], [0.58, 13.68], [0.22, 14.46]];
-  const f124 = front('n223', H124.L, [[4.3, C.white], [99, C.b124]], [...cells(b124, 1.14, y124, SASH(3, 2)), shopBay(0.62, 2.86, [0.74, 3.42], [3.52, 3.78]), at(3.95, 1.02, [0.1, 3.46], DOOR(2.4)), at(5.42, 0.8, [0.76, 3.46], SASH(1, 2))], (t, F) => {
+  const f124 = front('n223', H124.L, [[4.3, C.white], [99, C.b124]], [...cells(b124, 1.14, y124, SASH(3, 2)), shopBay(0.41, 2.98, [0.74, 3.42], [3.52, 3.78]), shopBay(3.48, 4.48, [0.1, 3.42]), shopBay(4.98, 5.89, [0.76, 3.42])], (t, F) => {
     shopFrame(t, F, [3.84, 4.06, 4.32], [[0.24, 0.4], [3.14, 0.34], [4.74, 0.3], [F.len - 0.18, 0.3]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.26, x1: F.len - 0.02}); slab(t, F.f, 1.74, 0.03, 2.4, 0.2, 0.08, C.hard, 0); for (const [s, w] of [[1.74, 2.4], [5.42, 0.96]]) slab(t, F.f, s, 0.62, w, 0.1, 0.16, C.white, 0); slab(t, F.f, 1.74, 0.74, 0.08, 2.68, 0.08, C.white, 0);
     longBand(t, F, 0.4, 5.9, 3.78, 3.86, 0.42, C.iron);
     // white bands between relieving arches with white keys

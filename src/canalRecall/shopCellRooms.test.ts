@@ -123,13 +123,41 @@ const buildClub = (mode: 'walls' | 'cellRooms', cut: boolean) => {
   try { return buildChunk([club], origin, mode, clubStreets); } finally { delete g2.__canalRecallShopCellRooms; delete g2.__canalRecallShop3dInteriors; delete g2.__canalRecallCellCutPanes; }
 };
 
+/** Metres of painted shop cell (layer 74) at eye height along the Overtoom front, wider than a pier. */
+function flatShelfM(c: ReturnType<typeof buildClub>): number {
+  const [ax, ay] = local(...CLUB_RING[2]), [bx, by] = local(...CLUB_RING[5]), len = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / len, uy = (by - ay) / len;
+  const wide = new Set<string>();
+  let m = 0;
+  for (let t = 0; t < c.indices.length; t += 3) {
+    const v = [0, 1, 2].map(k => c.indices[t + k]);
+    if (!v.every(i => Math.round(c.layers[i]) === 74 && Math.abs((c.positions[i * 3] - ax) * uy - (c.positions[i * 3 + 1] - ay) * ux) < 1.2)) continue;
+    const along = v.map(i => (c.positions[i * 3] - ax) * ux + (c.positions[i * 3 + 1] - ay) * uy), z = v.map(i => c.positions[i * 3 + 2]), a0 = Math.min(...along), a1 = Math.max(...along);
+    const key = `${a0.toFixed(1)}-${a1.toFixed(1)}`;
+    if (a0 < -0.5 || a1 > len + 0.5 || a1 - a0 < 0.8 || Math.min(...z) > 1 || Math.max(...z) < 2.5 || wide.has(key)) continue;
+    wide.add(key); m += a1 - a0;
+  }
+  return m;
+}
+
 test('Club 204, Overtoom (note ccd27292): the painted cells the front cuts are glass with rooms, not flat shelves', () => {
   const panes = (c: ReturnType<typeof buildClub>) => c.ranges.filter(r => cellPaneBase(r.id) === club.id).reduce((n, r) => n + r.count, 0);
-  const off = buildClub('walls', false), on = buildClub('walls', true);
-  assert.ok(panes(off) > 0, 'the whole cells already draw panes');
-  assert.ok(panes(on) > panes(off), `cut cells add panes: ${panes(off)} -> ${panes(on)}`);
-  const roomsOff = buildClub('cellRooms', false), roomsOn = buildClub('cellRooms', true);
-  assert.ok(roomsOn.vertexCount > roomsOff.vertexCount, `cut cells add rooms: ${roomsOff.vertexCount} -> ${roomsOn.vertexCount}`);
+  const w = globalThis as { __canalRecallWholeFront?: boolean };
+  // A front that stops at its trade's width cuts a painted cell.
+  w.__canalRecallWholeFront = false;
+  try {
+    const off = buildClub('walls', false), on = buildClub('walls', true);
+    assert.ok(panes(off) > 0, 'the whole cells already draw panes');
+    assert.ok(panes(on) > panes(off), `cut cells add panes: ${panes(off)} -> ${panes(on)}`);
+    assert.ok(flatShelfM(off) > 3, `the cut cell was a flat poster (${flatShelfM(off).toFixed(1)} m)`);
+    assert.equal(flatShelfM(on), 0);
+    const roomsOff = buildClub('cellRooms', false), roomsOn = buildClub('cellRooms', true);
+    assert.ok(roomsOn.vertexCount > roomsOff.vertexCount, `cut cells add rooms: ${roomsOff.vertexCount} -> ${roomsOn.vertexCount}`);
+  } finally { delete w.__canalRecallWholeFront; }
+  // A front over the whole wall (wholeFront.ts, the game's default) cuts none: what is left along the Overtoom is still glass with rooms.
+  const whole = buildClub('walls', true);
+  assert.ok(panes(whole) > 0);
+  assert.equal(flatShelfM(whole), 0);
+  assert.ok(buildClub('cellRooms', true).vertexCount > 20000);
 });
 
 test('roomDepthIn: a 14 cm facade step jog (G-Star, P.C. Hooftstraat 26-28) does not collapse room depth to 0', () => {

@@ -65,7 +65,7 @@ export function buildAdmiraal45Row(_w: number, _d: number, b: BuildingTools) {
 export function buildAdmiraal57Row(_w: number, _d: number, b: BuildingTools) {
   const k = DARK, heads: Front['heads'] = ['flat', 'flat', 'field'], high: Slope = {eaves: 14.75, roof: 14.9, lean: 0.5}, side: P2 = [-24.08, -6.91], c0: P2 = [-25.16, -16.27];
   row(b, [[6.76, -6.02], [-1.09, -8.55], [-8.95, -11.07], [-16.8, -13.59]], S45, R45, [
-    {k, heads, slope: high, gutter: 'rail', bays: [{t: 1.85, w: 2.3, door: 1}, {t: 4.6}, {t: 6.7}], tops: [{m: 1.85, half: [[1.84, 15.7], [1.35, 15.8], [0.6, 17.25]], w: 1.1, y: [14.2, 15.5], n: 2}], g: paint(8.2, {shops: [shop(1.6, 5.9, PAINT, 0.7, 2.9, 0.75)], doors: [...doors(0.6), ...doors(6.65)].filter((_, i) => i !== 1 && i !== 3)})},
+    {k, heads, slope: high, gutter: 'rail', bays: [{t: 1.85, w: 2.3, door: 1}, {t: 4.6}, {t: 6.7}], tops: [{m: 1.85, half: [[1.84, 15.7], [1.35, 15.8], [0.6, 17.25]], w: 1.1, y: [14.2, 15.5], n: 2}], g: paint(8.2, {shops: [shop(0.4, 6.4, PAINT, 0.7, 2.9, 0.75)], doors: doors(6.65, 1)})},
     {k, heads, slope: high, gutter: 'rail', bays: [{t: 1.85}, {t: 4.0}, {t: 6.8, w: 2.3, door: 1}], tops: [{m: 6.75, half: [[1.48, 15.8], [1.2, 15.9], [0.62, 16.95]], w: 1.1, y: [14.35, 15.6], n: 2}], g: paint(8.2, {col: 'dark', shops: [shop(1.85, 6.1, 'dark', 0.7, 2.8, 0.8)], doors: [...doors(0.95, 1, 'dark'), ...doors(6.6, 1, 'dark')]})},
     {k, heads, bays: [{t: 1.7}, {t: 3.5, w: 1.1, door: 1}, {t: 5.35}, {t: 7.4}], tops: [horns(3.5, 1.1, 16.15, {w: 1.05, y: [14.0, 15.3], n: 2})], dormers: [6.2], pipe: 0.7, g: paint(8.2, {col: 'dark', shops: [shop(2.45, 6.7, 'dark', 0.7, 2.7, 0.8)], doors: [...doors(1.4, 1, 'dark'), ...doors(7.1, 1, 'red')]})},
   ]);
@@ -87,7 +87,7 @@ export function buildAdmiraal65Row(_w: number, _d: number, b: BuildingTools) {
     {k, bays: [{t: 1.45}, {t: 3.3, w: 1.1, door: 1}, {t: 5.2}, {t: 7.3}], tops: [swan(3.3)], dormers: [6.15], pipe: 0.5, g: wood(8.2, {shops: [sh(1.0, 4.0), sh(5.6, 7.7)], doors: doors(4.45, 1, PAINT)})},
     {k, bays: [{t: 1.55}, {t: 3.65}, {t: 5.5, w: 1.1, door: 1}, {t: 7.25}], tops: [swan(5.5, 16.75)], dormers: [2.65], pipe: 0.3, g: paint(8.2, {col: GREY, shops: [shop(0.6, 3.6), shop(5.4, 7.7)], doors: doors(4.2, 1, 'dark')})},
     {...LIGHT, bays: [{t: 1.5}, {t: 3.1, w: 1.05, door: 1}, {t: 4.8}, {t: 6.7}], tops: [{m: 3.1, half: [[1.62, 16.05], [1.05, 16.2], [0.62, 16.95]], w: 1.05, y: [14.5, 15.8], n: 2}], pipe: 0.5, g: {shops: [shop(1.45, 4.7, 'dark', 0.6, 2.75, 0.5)], doors: doors(6.0, 2, 'red', 0.8)}},
-    {...LIGHT, bays: [{t: 1.2}, {t: 3.3}, {t: 5.15, w: 1.1, door: 1}, {t: 7.0}], tops: [{m: 5.2, half: [[1.75, 16.05], [1.1, 16.2], [0.66, 17.0]], w: 1.05, y: [14.5, 15.85], n: 2}], pipe: 7.95, g: {shops: [shop(1.0, 4.2, 'dark', 0.6, 2.75, 0.5)], doors: [...doors(4.8, 2, 'red'), ...doors(6.7, 1, 'dark')]}},
+    {...LIGHT, bays: [{t: 1.2}, {t: 3.3}, {t: 5.15, w: 1.1, door: 1}, {t: 7.0}], tops: [{m: 5.2, half: [[1.75, 16.05], [1.1, 16.2], [0.66, 17.0]], w: 1.05, y: [14.5, 15.85], n: 2}], pipe: 7.95, g: {shops: [shop(0.4, 7.9, 'dark', 0.6, 2.75, 0.5)]}},
   ]);
 }
 
@@ -138,7 +138,7 @@ export function buildAdmiraal74Row(_w: number, _d: number, b: BuildingTools) {
   const grey = {...BRICK, wall: 'greyBrick', arch: 'greyBrick'} as Look;
   row(b, [[-36.81, -3.18], [-29.2, -0.71], [-21.59, 1.75], [-13.98, 4.21], [-6.37, 6.68], [1.24, 9.14]], S62, R62, [
     {k: grey, band: 'red', bays: [{t: 1.5, w: 2.55, door: 1}, {t: 4.35}, {t: 6.45}], tops: [{...broad(1.55, 1.52, 2), half: [[1.52, 16.0], [0.82, 17.9]]}], dormers: [5.5], pipe: 7.8, g: paint(7.7, {col: STONE, windows: [win(0.7, 1.05, 1.8, 3.4), win(2.25, 1.05, 1.8, 3.4), win(4.6, 1.05, 1.8, 3.4)], doors: doors(5.95, 1, WOOD, 1.0)})},
-    {k: grey, band: 'red', bays: [{t: 0.7}, {t: 2.6}, {t: 5.5, w: 2.45, door: 0}], tops: [broad(5.5)], dormers: [1.6], g: {shops: [shop(4.1, 6.3, 'dark', 0.9, 3.0, 0.7)], windows: [win(2.6, 1.1, 1.5, 3.45)], doors: [...doors(0.15, 2, WOOD, 0.65), ...doors(6.55, 1, 'dark')]}},
+    {k: grey, band: 'red', bays: [{t: 0.7}, {t: 2.6}, {t: 5.5, w: 2.45, door: 0}], tops: [broad(5.5)], dormers: [1.6], g: {shops: [shop(2.65, 3.85, 'dark', 0.9, 3.0, 0.7), shop(4.75, 7.78, 'dark', 0.9, 3.0, 0.7)], doors: doors(0.15, 2, WOOD, 0.65)}},
     {k: grey, band: 'red', bays: [{t: 1.85, w: 2.55, door: 0}, {t: 4.8}, {t: 6.85}], tops: [broad(1.85)], dormers: [5.9], pipe: 7.9, g: {windows: [win(1.1, 1.05), win(2.7, 1.05), win(4.8)], doors: doors(6.2)}},
     {band: 'red', bays: [{t: 0.75}, {t: 2.75}, {t: 5.6, w: 2.55, door: 0}], tops: [broad(5.6, 1.7, 2)], dormers: [1.8], g: {windows: [win(2.75), win(5.6, 2.3)], doors: doors(0.2, 2, 'red')}},
     {band: 'red', bays: [{t: 2.0, w: 2.6, door: 0}, {t: 4.85}, {t: 6.95}], tops: [broad(1.95, 1.8)], pipe: 7.9, g: {windows: [win(1.2, 1.05), win(2.75, 1.05), win(4.85)], doors: doors(6.2)}},

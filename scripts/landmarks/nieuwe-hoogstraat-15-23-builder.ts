@@ -32,7 +32,7 @@ export function buildNieuweHoogstraat1523(_w: number, _d: number, b: BuildingToo
 
   // ---- 15
   const H15 = q.house(rings[0], X[0], X[1]), b15 = [0.68, 2.08, 3.6], y15 = [pair(4.35, 5.9), pair(7.2, 8.75), pair(10.2, 11.75)];
-  const f15 = front('n203', H15.L, [[4.0, C.iron], [99, C.b15]], [...cells(b15, 1.06, y15, SASH(1, 2), 0.14), at(0.72, 0.62, [0.1, 2.95], DOORD(2.3)), shopBay(1.18, 3.42, [0.3, 2.95], [3.3, 3.72]), at(3.95, 0.8, [0.1, 2.95], DOORD(2.3))], (t, F) => {
+  const f15 = front('n203', H15.L, [[4.0, C.iron], [99, C.b15]], [...cells(b15, 1.06, y15, SASH(1, 2), 0.14), shopBay(0.3, 3.42, [0.3, 2.95], [3.3, 3.72]), at(3.95, 0.8, [0.1, 2.95], DOORD(2.3))], (t, F) => {
     shopFrame(t, F, [3.1, 3.78, 3.96], [[0.14, 0.26], [F.len - 0.14, 0.26]], {pier: C.iron, fascia: C.iron, cornice: C.iron}, {proj: 0.4}); slab(t, F.f, 2.3, 0.02, 2.5, 0.24, 0.16, C.hard, 0);
     for (const [y0, y1] of y15) { for (const s of b15) { archBand(t, F, s, y1 + 0.02, 1.3, 0.15, C.b15, 0.3, 0.07); slab(t, F.f, s, y0 - 0.14, 1.25, 0.13, 0.12, C.hard, 0); slab(t, F.f, s, y1 + 0.05, 0.22, 0.6, 0.12, C.white, 0); poly(t, F.f, s, y1 + 0.42, [[-0.17, 0], [0.17, 0], [0.2, 0.26], [-0.2, 0.26]], 0.2, C.white, 0); }
       for (const [x0, x1] of [[0.02, 0.1], [1.26, 1.5], [2.66, 3.02], [4.18, 4.68]]) for (const y of [y0 + 0.45, y0 + 1.0]) longBand(t, F, x0, x1, y, y + 0.1, 0.04, C.hard); for (const s of [0.12, 1.37, 2.85, F.len - 0.2]) { slab(t, F.f, s, y1 + 0.1, 0.05, 0.42, 0.06, C.iron, 0); slab(t, F.f, s, y1 + 0.28, 0.2, 0.05, 0.06, C.iron, 0); } }
@@ -53,8 +53,8 @@ export function buildNieuweHoogstraat1523(_w: number, _d: number, b: BuildingToo
 
   // ---- 19
   const H19 = q.house(rings[2], X[2], X[3]), b19 = [0.82, 2.4, 3.98], y19 = [pair(4.2, 6.35), pair(7.3, 9.15), pair(10.35, 11.85), pair(12.55, 13.7)];
-  const f19 = front('n203', H19.L, [[3.95, C.maroon], [99, C.b19]], [...cells(b19, 1.14, y19, SASH(2, 2)), at(0.72, 1.0, [0.25, 2.95], DOOR(2.1)), shopBay(1.5, 3.55, [0.42, 2.95], [3.12, 3.38]), at(4.12, 0.72, [0.1, 2.95], DOOR(2.1))], (t, F) => {
-    shopFrame(t, F, [3.04, 3.72, 3.95], [[0.12, 0.2], [1.36, 0.12], [3.68, 0.12], [F.len - 0.16, 0.26]], {pier: C.maroon, fascia: C.maroon, cornice: C.maroon}, {proj: 0.4}); for (const [x0, x1] of [[0.2, 1.3], [1.5, 3.1], [3.3, 4.8]]) longBand(t, F, x0, x1, 3.44, 3.62, 0.13, C.white); slab(t, F.f, 2.5, 0.02, 2.3, 0.36, 0.3, C.hard, 0);
+  const f19 = front('n203', H19.L, [[3.95, C.maroon], [99, C.b19]], [...cells(b19, 1.14, y19, SASH(2, 2)), at(0.72, 1.0, [0.25, 2.95], DOOR(2.1)), shopBay(1.34, 4.5, [0.42, 2.95], [3.12, 3.38])], (t, F) => {
+    shopFrame(t, F, [3.04, 3.72, 3.95], [[0.12, 0.2], [F.len - 0.16, 0.26]], {pier: C.maroon, fascia: C.maroon, cornice: C.maroon}, {proj: 0.4}); for (const [x0, x1] of [[0.2, 1.3], [1.5, 3.1], [3.3, 4.8]]) longBand(t, F, x0, x1, 3.44, 3.62, 0.13, C.white); slab(t, F.f, 2.5, 0.02, 2.3, 0.36, 0.3, C.hard, 0);
     headsAndSills(t, F, b19, 1.14, y19, C.b19, C.white); for (const s of [0.13, 1.6, 3.2, F.len - 0.12]) for (const y of [6.7, 9.5, 12.05]) slab(t, F.f, s, y, 0.05, 0.42, 0.06, C.iron, 0);
     entablature(t, F, [14.0, 14.5, 15.05], C.white, {proj: 0.72, dentils: 0.16}); for (const s of [0.6, 1.9, 3.2, 4.4]) slab(t, F.f, s, 14.3, 0.55, 0.16, 0.3, C.white, 0); drawHoistBeam(t, F, 1.65, 15.1, {c: C.white, reach: 1.4, out: 0.1});
   });
@@ -62,7 +62,7 @@ export function buildNieuweHoogstraat1523(_w: number, _d: number, b: BuildingToo
   // ---- 21
   const H21 = q.house(rings[3], X[3], X[4]), b21 = [0.86, 2.5, 4.05], y21 = [pair(4.02, 5.8), pair(6.72, 8.35), pair(9.35, 11.05)];
   const f21 = front('n203', H21.L, [[3.88, C.white], [99, C.b21]], [...cells(b21, 1.14, y21, SASH(1, 2)), at(0.72, 0.95, [0.1, 2.8], SASHD(1, 3)), shopBay(1.75, 3.3, [0.85, 2.8], [2.86, 3.02]), at(4.08, 0.76, [0.1, 2.8], DOORD(2.2))], (t, F) => {
-    shopFrame(t, F, [2.84, 3.06, 3.4], [[0.1, 0.18], [1.48, 0.3], [3.52, 0.24], [F.len - 0.35, 0.3]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.34}); slab(t, F.f, 2.52, 0.1, 1.7, 0.7, 0.09, C.cream, 0); for (const s of [2.12, 2.92]) archBand(t, F, s, 0.18, 0.62, 0.42, C.iron, 0.1, 0.03, 0.09);
+    shopFrame(t, F, [2.84, 3.06, 3.4], [[0.1, 0.18], [3.2, 0.24], [F.len - 0.35, 0.3]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.34}); slab(t, F.f, 2.52, 0.1, 1.7, 0.7, 0.09, C.cream, 0); for (const s of [2.12, 2.92]) archBand(t, F, s, 0.18, 0.62, 0.42, C.iron, 0.1, 0.03, 0.09);
     for (const s of b21) for (const [y0, y1] of y21) { archBand(t, F, s, y1 + 0.02, 1.35, 0.13, C.b21, 0.26, 0.06); slab(t, F.f, s, y1 + 0.03, 0.17, 0.32, 0.13, C.white, 0); for (const sg of [-1, 1]) slab(t, F.f, s + sg * 0.67, y1 - 0.02, 0.15, 0.2, 0.09, C.white, 0); slab(t, F.f, s, y0 - 0.12, 1.32, 0.11, 0.14, C.white, 0); } for (const s of [1.68, 3.27, 4.84]) for (const y of [6.0, 8.6, 11.35]) { slab(t, F.f, s, y - 0.12, 0.05, 0.36, 0.06, C.iron, 0); slab(t, F.f, s, y + 0.02, 0.17, 0.05, 0.06, C.iron, 0); }
     entablature(t, F, [11.62, 12.2, 12.8], C.white, {proj: 0.66}); for (const s of [0.16, 1.68, 3.27, F.len - 0.2]) { slab(t, F.f, s, 11.45, 0.22, 0.85, 0.28, C.white, 0); poly(t, F.f, s, 11.5, [[-0.14, 0], [0, -0.2], [0.14, 0], [0.16, 0.3], [-0.16, 0.3]], 0.34, C.white, 0); corniceRun(t, F.f, Math.max(0.0, s - 0.36), Math.min(F.len, s + 0.36), 12.26, 0.62, 0.88, C.white); } for (const s of [0.9, 2.48, 4.05]) slab(t, F.f, s, 11.86, 0.95, 0.2, 0.11, C.white, 0);
     dormer(t, F, 2.4, 12.7, 1.3, 0.6, TRIM, {out: -0.06}); drawHoistBeam(t, F, 2.4, 12.9, {c: C.white, reach: 1.7, out: 0.1});
@@ -70,7 +70,7 @@ export function buildNieuweHoogstraat1523(_w: number, _d: number, b: BuildingToo
 
   // ---- 23
   const H23 = q.house(rings[4], X[4], X[5]), b23 = [1.18, 3.12], y23 = [pair(3.52, 5.35), pair(6.2, 7.85)];
-  const f23 = front('n203', H23.L, [[3.35, C.cream], [99, C.plaster]], [...b23.flatMap(s => y23.map(y => at(s, 1.36, y, SASHD(2, 2), {head: {spring: y[1] - 0.12, segmental: true}}))), shopBay(0.2, 1.72, [0.4, 2.5], [2.72, 3.08]), at(2.28, 0.78, [0.1, 2.5], DOORD(2.1)), at(3.62, 0.76, [0.1, 2.5], DOORD(2.1))], (t, F) => {
+  const f23 = front('n203', H23.L, [[3.35, C.cream], [99, C.plaster]], [...b23.flatMap(s => y23.map(y => at(s, 1.36, y, SASHD(2, 2), {head: {spring: y[1] - 0.12, segmental: true}}))), shopBay(0.2, 3.0, [0.4, 2.5], [2.72, 3.08]), at(3.62, 0.76, [0.1, 2.5], DOORD(2.1))], (t, F) => {
     shopFrame(t, F, [2.62, 3.14, 3.36], [[0.07, 0.12], [2.98, 0.3], [F.len - 0.28, 0.4]], {pier: C.cream, fascia: C.cream, cornice: C.cream}, {proj: 0.32});
     for (const s of b23) for (const [y0, y1] of y23) { archBand(t, F, s, y1 + 0.02, 1.5, 0.12, C.white, 0.12, 0.06); slab(t, F.f, s, y1 + 0.18, 0.2, 0.28, 0.1, C.white, 0); slab(t, F.f, s, y0 - 0.12, 1.5, 0.11, 0.14, C.white, 0); } for (const [x0, x1] of [[0.02, 0.4], [1.96, 2.34], [3.9, 4.58]]) for (let k = 0; k < 9; k++) longBand(t, F, x0, x1, 3.8 + k * 0.52, 3.83 + k * 0.52, 0.035, C.hard);
     entablature(t, F, [8.45, 9.05, 9.6], C.white, {proj: 0.66}); for (const s of [0.24, 2.15, F.len - 0.3]) { slab(t, F.f, s, 8.55, 0.2, 0.72, 0.32, C.white, 0); leaf(t, F.f, s, 9.0, 0.5, 0.2, -Math.PI / 2, 0.1, C.white, 0.32, 0.1); } dormer(t, F, 2.12, 9.55, 1.1, 0.95, {trim: C.white, frame: C.dark, dark: C.dark}, {out: -0.06, lights: 2}); drawHoistBeam(t, F, 2.12, 10.4, {c: C.white, reach: 1.5, out: 0.1});

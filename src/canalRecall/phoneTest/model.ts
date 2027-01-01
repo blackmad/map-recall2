@@ -77,12 +77,12 @@ export const VIEWS: readonly Variant[] = [
   { id: 'view-eyes', name: "Through the rider's eyes", flags: { cam: 'fps', fpsFov: '82' }, rideS: ABOVE_S },
 ];
 /**
- * House detail built on the ride against ready-made files (`finishedHouses`, on trial since 31 Dec 2026): each twice, the plain
+ * Houses built on the ride against ready-made files (`finishedHouses`, on trial since 31 Dec 2026; the far ones too since 1 Jan): each twice, the plain
  * ride first and last, because a warm phone slows down. The result's `why` begins with how near a house without its doors was.
  */
 export const HOUSES: readonly Variant[] = [
-  { id: 'houses-built', name: 'House detail built on the ride, as now', flags: { cam: 'fps', finishedHouses: '0' }, rideS: ABOVE_S },
-  { id: 'houses-ready', name: 'Ready-made house detail', flags: { cam: 'fps', finishedHouses: '1' }, rideS: ABOVE_S },
+  { id: 'houses-built', name: 'Houses built on the ride, as now', flags: { cam: 'fps', finishedHouses: '0' }, rideS: ABOVE_S },
+  { id: 'houses-ready', name: 'Ready-made houses, near and far', flags: { cam: 'fps', finishedHouses: 'all', restBuilder: '1' }, rideS: ABOVE_S },
 ];
 /**
  * The canvas's own edge smoothing against ours (engine/ownMultisample.ts, 31 Dec 2026): the pictures are the same, so only the

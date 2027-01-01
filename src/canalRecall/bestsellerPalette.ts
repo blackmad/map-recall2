@@ -8,19 +8,20 @@ export type BestsellerPalette = {
   readonly fascia: string;
   readonly letters: string;
   readonly frame: string;
-  readonly awning?: string;
   readonly boardBg: string;
   readonly boardInk: string;
 };
 
-/** Realistic Dutch bookshop storefront palettes (fascia, lettering, pui frame, optional awning, interior sign). */
+/** Realistic Dutch bookshop storefront palettes (fascia, lettering, pui frame, interior sign). No awning: whether
+ *  a shop has one, and its colour, is a photo's or the brand's to say (shopPhotoFronts.ts), never this pick's (David
+ *  2026-12-22, De Clercqstraat 46: a red awning where the shop's are black). */
 export const BESTSELLER_PALETTES: readonly BestsellerPalette[] = [
-  { name: 'grachtengroen', fascia: '#1f3828', letters: '#e8d49c', frame: '#1b2e22', awning: '#1f462e', boardBg: '#1f3828', boardInk: '#f6efe0' },
-  { name: 'oxblood',       fascia: '#4e1e24', letters: '#f4ead8', frame: '#3a1a1e', awning: '#6e2028', boardBg: '#4e1e24', boardInk: '#f4ead8' },
-  { name: 'charcoal',      fascia: '#222428', letters: '#f4f0e6', frame: '#2a2826',                    boardBg: '#222428', boardInk: '#f4f0e6' },
-  { name: 'slateBlue',     fascia: '#24364a', letters: '#f2ece0', frame: '#1e2c3c', awning: '#263c58', boardBg: '#24364a', boardInk: '#f4eee2' },
-  { name: 'warmCream',     fascia: '#ece5d6', letters: '#2c241e', frame: '#4a3424', awning: '#5c3c24', boardBg: '#3a281c', boardInk: '#f6efe0' },
-  { name: 'walnut',        fascia: '#3a281e', letters: '#e6c88a', frame: '#2c1e16',                    boardBg: '#3a281e', boardInk: '#f2e6d0' },
+  { name: 'grachtengroen', fascia: '#1f3828', letters: '#e8d49c', frame: '#1b2e22', boardBg: '#1f3828', boardInk: '#f6efe0' },
+  { name: 'oxblood',       fascia: '#4e1e24', letters: '#f4ead8', frame: '#3a1a1e', boardBg: '#4e1e24', boardInk: '#f4ead8' },
+  { name: 'charcoal',      fascia: '#222428', letters: '#f4f0e6', frame: '#2a2826', boardBg: '#222428', boardInk: '#f4f0e6' },
+  { name: 'slateBlue',     fascia: '#24364a', letters: '#f2ece0', frame: '#1e2c3c', boardBg: '#24364a', boardInk: '#f4eee2' },
+  { name: 'warmCream',     fascia: '#ece5d6', letters: '#2c241e', frame: '#4a3424', boardBg: '#3a281c', boardInk: '#f6efe0' },
+  { name: 'walnut',        fascia: '#3a281e', letters: '#e6c88a', frame: '#2c1e16', boardBg: '#3a281e', boardInk: '#f2e6d0' },
 ];
 
 /** Stable per-shop palette index (FNV-1a) for a Bestseller bookshop id / seed. */

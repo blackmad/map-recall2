@@ -50,6 +50,27 @@ export function modelEdge(positions: ArrayLike<number>, indices: ArrayLike<numbe
 /** How far the game runs a model's walls into the ground by itself (modelFoot.ts): not when it has a foundation of its own. */
 export const ownFoot = (lowest: number): number => (lowest < -FOOT.ownFootM || lowest > FOOT.floorM ? 0 : FOOT.deepM);
 
+/** The model's lowest point somewhere on its edge once the game has run its foot down. `foot`: the depth set for this model (modelBases.json), if any. */
+export function afterFoot(low: number, lowest: number, foot?: number): number {
+  if (foot === undefined || lowest > FOOT.floorM) return low - ownFoot(lowest);
+  if (lowest >= -FOOT.ownFootM) return low - foot;
+  return Math.abs(low) <= FOOT.floorM || low <= lowest + FOOT.floorM ? Math.min(low, -foot) : low; // a foundation of its own (modelFoot.ts)
+}
+
+/** The longest foot a model gets unseen, m: under that a wall is a cellar or a quay, over it the model may stand on the wrong height. */
+export const FOOT_MAX_M = 3;
+
+/**
+ * The foot that closes the daylight under a model: 0.1 m into the lowest ground along its edge, but for the last fiftieth (a stair
+ * well, a hole in the survey). `floor`: its zero over the ground at each of `edge`'s points, m. Undefined where no foot does it.
+ */
+export function footFor(floor: readonly number[], edge: ModelEdge): number | undefined {
+  const need = +(Math.ceil((quantile(floor, 0.98) + 0.1) * 10 - 1e-9) / 10).toFixed(1);
+  if (!(need > FOOT.deepM) || need > FOOT_MAX_M) return undefined;
+  const left = (foot?: number): number => quantile(edge.points.map(([, , low], i) => floor[i] + afterFoot(low, edge.lowest, foot)), 0.95);
+  return left(need) < left() - 0.05 ? need : undefined;
+}
+
 /** The value a share `f` of `values` lies under; NaN for none. */
 export function quantile(values: readonly number[], f: number): number {
   const v = [...values].sort((a, b) => a - b);

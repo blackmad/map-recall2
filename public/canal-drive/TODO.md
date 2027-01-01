@@ -19,9 +19,8 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Left, in order:
 
-- **Ready-made house detail per map square** (HISTORY "Ready-made house detail: a trial, off"): the whole city is built and published by `finished-houses.yml`, behind `?finishedHouses=1`. Left: David's iPhone ride with and without; then on or off for good.
-  The gain in the cloud is moderate (doors some 75 m earlier, the worker 60 % less busy, windows no earlier), 6 to 12 MB more memory. Computers (z16 squares) have no files.
-  David's iPhone, 31 Dec, two rides a side: 53.1 and 49.0 frames a second with files, 48.7 and 46.1 without; pauses 2 and 8 against 9 and 6. A lean, no proof; off until it is ridden once more.
+- **Ready-made houses, near and far** (HISTORY "The far city as light ready-made pieces", "Ready-made house detail: a trial, off"): built and published by `finished-houses.yml`, behind `?finishedHouses=all` (`1` detail, `far` far shells). In the cloud the phone's building worker has next to nothing left to do, and with `?restBuilder=1` it is ended meanwhile (HISTORY "The building worker rests").
+  Left: after the first build with far shells and rooms (index version 2), David rides "Compare ready-made houses" on /phone-test; then on or off for good. Detail alone, 31 Dec, two tests: no clear gain in pauses (24 against 22). Computers (z16 squares) have no files.
 - **Hitches on the phone come first** (David, 31 Dec). Next: fewer memory clean-ups. Kept on the page: 5 million small objects, of them 0.9 million coordinates of building outlines, 1.1 million of data in the buildings bundle, 0.5 million each for the ground and the trees. Safari cleans up a quarter as often since it no longer smooths the canvas itself (HISTORY). Largest source of thrown-away memory: planning the ground on the page (about a quarter); next step, if David's ride still shows pauses, is a plan that comes with the finished ground files. After the fixes of 31 Dec are live: one ride of the phone test, which now names each pause.
 - **The phone's frame under 16.7 ms**: on David's iPhone (31 Dec) half the frames take 17 ms; the slow ones mostly wait for the graphics chip. The far map's streets are skipped from the saddle now. Largest left there, of 265 draws: ground 64, trees 52, houses about 70 with half of all triangles; then the bike's 14 and the HUD's redraw. Ride `?farLines=1` against the plain address on the iPhone.
 - **A start that does not grow with the city**: the building list is 0.58 MB (HISTORY "The building list without its outlines") and still grows about 0.25 KB a building. Next largest: credits 55 KB, ids 32 KB, versions 35 KB.
@@ -332,11 +331,12 @@ Free for Antigravity:
    - Artificial-turf pitches are drawn as asphalt or pale paving: most of the 1.23 km2 drawn paved where the spring photo shows green (52.311755,4.964185; 52.318702,4.891356).
    - Park paths have their own material now (3,748 pieces). Left: about 1,450 pieces along streets where the register says asphalt or gravel; they stay grey on purpose
      (`surfaceLayer`, "why isn't the grey continuous?"). Small tile circles where gravel paths meet have no register row (Vondelpark 52.3602,4.8717).
-   **P1, buildings that stand too deep:** 103 models still have over 30 % of their walls more than 30 cm under the street, and one height does not fit them (Het Veem, note 707193ab):
-   the model needs a sloping or stepped foot. `npm run check:model-bases` lists them.
+   **P1, buildings that stand too deep:** a model follows its street now (HISTORY 2026-12-25, `streetBase.ts`). 126 fronts are still wrong at their street
+   (`scripts/own-ground/stage-model-bases.known.json`, may only shrink): most need a stepped floor. Models with under 6 samples at a street (The Curve, Hilton, IJdock housing) are not judged.
+   Ground faults found on the way: Ceramiquelaan 437, Kadijksplein 17-18, Sint Jacob, Wiborgeiland 76, Bercylaan, Mauritskade 61 (ground lane has the list).
    **P2, the bank under a wide deck that runs along it** (Haarlemmer Houttuinen over the Korte Prinsengracht, 52.38243,4.88990): no quay wall is drawn there, `bankUnderDeck` cannot tell it
    from a water polygon that stops at the bridge's face.
-   **P1, buildings with daylight under a wall** (`npm run check:hovering-models`, 203 models, not one a monument): re-measure with `-- --update` once PR 687 gives walls over a yard or quay a longer foot, then look at the rest.
+   **P2, buildings with daylight under a wall** (`npm run check:hovering-models`, 7 models left): the yard side of Haarlemmerstraat 165 (1.2 m) first; the others are 0.1 to 0.4 m.
    **P1, parts of building models that hang in the air** (`npm run check:floating-parts`, 34 models): Micropia, Social History, Frascati, He Hua temple, Studio K first.
    **P0, after the decks: paving on banks, shards through the green, loose kerbs** (named places from random rides, 2026-12-22, causes not traced; fix by
    cause, city-wide, and use these in the blind sheets). Shards in a green slope: Spoorpad 52.32013,5.02859; Uitdammerdijk 52.38554,5.01833; Akersluis
@@ -445,10 +445,17 @@ Free for Antigravity:
     voc-kade-600, wet-91-99, xavier-zuidas (check on photos where the shop's glass is). Refused for open mode (needs a
     builder void): adr-98-116, haarlemmerdijk-163-175, kinkerstraat-386-392, ove-558-576.
 
-11d. **Shop fronts narrower than their houses** (HISTORY "Shop fronts as wide as their houses"): 733 pands at first count;
-    per-house slots done. Left: 42 block-face models (kit-retail), about 230 hand-made models (hand-block-kit retailBay
-    widths and other builders), each from the photo reading of shop glass and stair doors
-    (/mnt/project-files/retail-bays/narrow-fronts-20261225/). Make the measure a gate whose count may only fall.
+11d. **Shop fronts narrower than their houses** (HISTORY "Shop fronts as wide as their houses" and "Shop glass as wide as
+    the photo's"): 733 pands at first count, but on the first 213 photo readings only about 3 in 10 have more glass in the
+    photo than the model; the rest really are that narrow. Per-house slots, Haarlemmerdijk, Overtoom, Ferdinand Bolstraat,
+    Kinkerstraat and Haarlemmerstraat done, then about 120 more hand-made fronts on 2026-12-26 (637 readings: 75 % of the
+    photo glass covered, 117 fronts under 75 %). Left: 22 block-face fronts (kit-retail:
+    Ceintuurbaan 105-153, Utrechtsestraat 48-76, Damrak 21-27), Kinkerstraat 1-29 / 173 faces with no bay, Kinkerstraat 32,
+    and the other 520 readings as the sign-reading thread delivers them
+    (/mnt/project-files/sign-reading/answers/narrow-fronts.json; compare with
+    /mnt/project-files/retail-bays/narrow-fronts-20261225/photo-vs-bays.py, being ported to typed code). Then make the
+    coverage a gate that may only rise. The script reads bays about 0.35 m off the model anchor, so a correct bay can
+    score below 100 %.
 
 11f. **Shop names from street photos: what is left** (HISTORY "Shop names read from the street photos"): 22 held back until the game's name has
     a date (`heldBack` in names-to-change.json), the listing-backed entries added at 09:10 UTC, 43 photo-only changes and 35 photo-only names (need David's yes on photo-only), and a check for one name
@@ -558,12 +565,6 @@ Free for Antigravity:
 - Remaining in cell `-4_0`: way `168588073` under the A10 viaduct still needs clearance.
 
 
-## Hand-built models in the ground: what is left (updated 2026-12-20)
-
-- 105 models of 908 still have over 30 % of their walls more than 0.3 m under the drawn ground (83 moved; more than the 78 of 2026-12-20 because 234 more are measured; `stage-model-bases.ts` lists why each is left).
-- Models without a catalogue footprint are measured on their own outline since 2026-12-22 (234 of them, 15 lifted). The 22 of those still low are the ones where one lift for
-  the whole building leaves another side hanging (mondriaan-tower, rembrandt-tower, the-movies, koivistokade-24, madame-tussauds): they need a floor per street side, as Het Veem has.
-- Seen in street frames: the 18 most-moved of the initial 51, before and after for 15 (not de-ceuvel, prins-hendrikkade-96-107, wittenburgergracht-5-71), plus #530's 17 newly moved bases.
 ## Paving still under a bridge's grey top (updated 2026-12-20)
 
 - 504 m² at 110 spots citywide (`npm run check:deck-tops -- --city`, down from 827 m² / 179 spots after #537; pinned 6-spot `npm run check:deck-tops` down from 10 m² / 5 spots to 1 m² / 0 spots). Previously flagged locations `BRU2373` (4.87032,52.38743), `OSM7039534` (4.99913,52.35117), `BRU0147` (4.89680,52.38136), `BRU0245` (4.94577,52.34431), and `BRU2013` (4.96699,52.35513) are all now 0.0 m².
@@ -768,6 +769,8 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
   Spec glass tint works but is too faint to see on near-neutral specs (`SPEC_GLASS_TINT` 0.5/0.22).
 - **Curated fits**: Utrechtsestraat 48-76 never draws (attachRetailFit skips chunk-face models); Hirschgebouw arches could
   become open bays for AH/Apple under the landmark safeguard.
+- **Name heights on the five rebuilt Kinkerstraat blocks** (2-30, 31-49, 49-63, 65-87, 112-116): their store bays now end at 2.4 to 3.75 m. On the 2025 panoramas the
+  boards reach 4.1, 4.1, 3.95, 3.75 and 4.6 m, so the live names probably hang too low. 109-161 has letters on the beam on 3 bays, was 7. Look beside the photo first; "Build live retail in custom buildings" offered to do it.
 - **Multi-bay shops on hand-built Kinkerstraat blocks** (109's arcade grid, 227, 142-178, 1-29): each pier bay is its own
   void with lined sides, so one store still shows walls between bays. Decide whether those piers are real architecture;
   where they are only pane divisions, cut one void per business.
@@ -796,10 +799,16 @@ raised-sill bays, 17 PC Hooftstraat brand fronts to live slots (170 models in re
 
 ## Sign bays and overhangs: what is left (P2, 2026-12-22) — HISTORY "One row, one level"
 
-- **33 live name boards behind an awning the model draws** (`npm run check:shop-signs`, `canopy` in `scripts/shop-signs/known.json`): De Clercqstraat 8, six Overtoom rows 13,
-  Ferdinand Bolstraat 4, 8 on six other models. Put the name on the awning's front edge, or above it.
+- **Names behind a flat canopy (2026-12-25)**: `nameOnAwning.ts` moved 30 names to an awning's front edge. 14 still have a board that a canopy half covers (`npm run check:shop-signs`, `canopy` in `scripts/shop-signs/known.json`): Overtoom 460-474, Admiraal de Ruijterweg 57-63, Loogman Maasstraat, Stadhouderskade 105-114 and four more.
+- **Low awnings on models**: `scripts/awnings/census.known.json` lists 103 low or overhanging sheets, most of them arches, boats and roofs; look through the real awnings beside a photo.
 - **Cornelis Schuytstraat 8-10**: the brasserie's one red awning is drawn 0.25 m lower on no. 8 than on no. 10 (`npm run check:row-steps -- --list`, the one step left; lower `scripts/row-levels/steps.json` when it is fixed).
 - **Jan Evertsenstraat 52-56**: the stair window on the row's end wall and the french windows on the quay side are not drawn.
+- **662 shop buildings still show painted shop windows beside a front** (`node --import tsx scripts/sign-line/census.ts --list`): a second business is registered on that wall but has no front of its own. Give it one from `shop-templates.json` units, then lower `scripts/sign-line/max.json`.
+- **Bestseller, De Clercqstraat 46**: the stair-house door beside the shop is not drawn (the home-doors lane covers such doors).
+- **HEMA, Kinkerstraat 265**: the photo's lowest curved balcony has a tall brick front and a rail reaching out over the columns (the game shows a nearly flat wall); on the Jan Pieter Heijestraat side the letters are still 0.33 m tall, the balcony's slab leaves no more room.
+- **Shop signs in the street rows (block faces)**: all 92 other custom models with low store bays were laid over 131 panoramas of 2024-2025 (22 Dec). Most boards are within 0.3 m. Clearly low (0.4-1.2 m): Jan Pieter Heijestraat 97-107 (Weleda, Ekoplaza), 94-106 (My Corner, Makelaar Bert), 123-131 (Aldisco), Dapperstraat side of `swinden-383-581` (Dapper Post, Nura's, Goudexpert, Cosme, Losyana), Utrechtsestraat 4-18 (Pita Queen, Burgermeester), Leidsestraat 2-24 (12, Sophe's Kitchen), Nieuwendijk 161-179 (Cavani), Damrak 21-27 (the supermarket). The board alone cannot move up: the face draws its whole ground storey that much too low, so a board at its real height covers the first-floor windows (tried and dropped). Needs the storey heights in those faces' intents read again and the faces reinstalled. Anadolu (`staalk-orteliusstraat-west-noord`) wants its name on the white fascia over its bay (a `signs` slot), not under it.
+- **Kinkerstraat 168-184**: the boards on the canopy hang about 0.3 m lower than on the photos (3.6 m against 3.9 m); the canopy itself would have to go up.
+- **Kinkerstraat names that differ from the 2025 photos** (nos. 142, 144-150, 176, 182, 208 and others) are listed in the project file `sign-bays/kinkerstraat-signs-read-from-photos.json`; check each against newer listings first.
 - House doors baked into a row model keep the row's level, so on the high side (Jan Evertsenstraat 33, 41, 43-45) their foot is up to 0.4 m under the pavement.
 
 ## Leafy trees: what is left (P2, 2026-12-22) — HISTORY "Leafy trees, one model per kind"

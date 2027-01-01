@@ -205,7 +205,7 @@ test('the memory room test rides both ways twice, as now first and last', () => 
 
 test('the houses test rides both ways twice, plain first and last, and says how near a bare house was', () => {
   assert.deepEqual(planRides('houses', ''), ['houses-built', 'houses-ready', 'houses-ready', 'houses-built']);
-  assert.deepEqual(['houses-built', 'houses-ready'].map(id => new URLSearchParams(rideQuery(id)).get('finishedHouses')), ['0', '1']);
+  assert.deepEqual(['houses-built', 'houses-ready'].map(id => new URLSearchParams(rideQuery(id)).get('finishedHouses')), ['0', 'all']);
   assert.ok(atRiderSpeed('houses-ready'));
   // The Westermarkt lies in 67314/43072; the square two to the east starts about 190 to 370 m away.
   const at = [52.37437, 4.88373] as const, groups = new Map(['near:67314/43072', 'extras:67314/43072', 'extras:67316/43072'].map(k => [k, 1])), tiles = new Set(['67314/43072', '67316/43072', '67317/43072']);

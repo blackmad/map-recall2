@@ -72,8 +72,8 @@ export function buildHaarlemmerstraat128148(_w: number, _d: number, b: BuildingT
   // ---- 142: the tall bell gable
   const H142 = q.house(rings[5], cut, 14.6), a142 = 1.86, b142 = [0.95, 2.62], r142 = [pair(3.5, 5.1), pair(6.05, 7.65)];
   const f142 = front('w223', H142.L, [[3.25, C.white], [99, C.b142]], [...cells(b142, 1.12, r142, SASHD(3, 3)), at(0.88, 0.58, [9.05, 10.35], SASHD(2, 2)), at(a142, 1.05, [8.75, 10.35], SASHD(2, 2)), at(2.76, 0.58, [9.05, 10.35], SASHD(2, 2)), at(a142, 1.05, [11.3, 12.5], SASHD(2, 1)),
-    at(0.68, 0.66, [0.75, 2.75], SASH(1, 2)), at(1.55, 0.78, [0.1, 2.75], DOOR(2.05)), shop(2.08, 3.35, 0.12, 2.75, [2.83, 3.05])], (t, F) => {
-    shopFrame(t, F, [2.8, 3.08, 3.24], [[0.17, 0.3], [2.01, 0.1], [F.len - 0.1, 0.18]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.25});
+    shop(0.25, 3.35, 0.12, 2.75, [2.83, 3.05])], (t, F) => {
+    shopFrame(t, F, [2.8, 3.08, 3.24], [[0.17, 0.3], [F.len - 0.1, 0.18]], {pier: C.white, fascia: C.white, cornice: C.white}, {proj: 0.25});
     heads(t, F, b142, 1.12, r142, C.b142); fan(t, F, a142, 10.42, 2.5, C.b142, 0.26); fan(t, F, a142, 12.55, 1.1, C.b142, 0.22);
     bellGable(t, F.f, gable(F.len, a142, 0.62, 13.0, 14.1, 14.55, 0.2, 0.84, 15.2), {brick: C.b142, stone: C.white, frame: C.frame, crest: {kind: 'palmette', h: 0.7}, feet: {kind: 'vase', h: 0.72}, band: 0.12}); drawHoistBeam(t, F, a142, 14.2, {c: C.white, reach: 1.4, out: 0.05});
   });
@@ -126,8 +126,8 @@ export function buildHaarlemmerstraat128148(_w: number, _d: number, b: BuildingT
 
   // ---- 128-130: keystones and the broken entablature
   const H128 = q.house(rings[0], 35.31, 42.52), b128 = [1.75, 3.85, 5.95], w128 = 1.38, r128 = [pair(5.1, 7.0), pair(7.95, 9.85)], mid = 3.88;
-  const f128 = front('w223', H128.L, [[4.82, C.wine], [99, C.b128]], [...cells(b128, w128, r128, SASH(2, 2)), at(0.85, 0.72, [0.15, 2.25], windowKinds(C.wine, C.dark).DOOR(2.0)), at(2.3, 0.72, [0.15, 2.25], windowKinds(C.wine, C.dark).DOOR(2.0)), shop(2.95, 5.55, 0.12, 2.32, [3.98, 4.52]), at(6.45, 0.76, [0.15, 2.25], windowKinds(C.wine, C.dark).DOOR(2.0))], (t, F) => {
-    shopFrame(t, F, [3.95, 4.55, 4.8], [[0.2, 0.34], [1.55, 0.3], [2.8, 0.16], [5.75, 0.2], [F.len - 0.14, 0.24]], {pier: C.wine, fascia: C.wine, cornice: C.wine}, {proj: 0.32});
+  const f128 = front('w223', H128.L, [[4.82, C.wine], [99, C.b128]], [...cells(b128, w128, r128, SASH(2, 2)), at(0.85, 0.72, [0.15, 2.25], windowKinds(C.wine, C.dark).DOOR(2.0)), shop(1.5, 5.6, 0.12, 2.32, [3.98, 4.52]), at(6.45, 0.76, [0.15, 2.25], windowKinds(C.wine, C.dark).DOOR(2.0))], (t, F) => {
+    shopFrame(t, F, [3.95, 4.55, 4.8], [[0.2, 0.34], [5.75, 0.2], [F.len - 0.14, 0.24]], {pier: C.wine, fascia: C.wine, cornice: C.wine}, {proj: 0.32});
     for (const s of [0.65, 1.1, 2.0, 2.45, 3.2, 3.8, 4.4, 5.0, 6.15, 6.65]) slab(t, F.f, s, 2.55, 0.34, 1.3, 0.05, C.dark, 0); longBand(t, F, 0, F.len, 2.36, 2.48, 0.12, C.wine);
     for (const s of b128) for (const [y0, y1] of r128) { fan(t, F, s, y1, w128, C.b128, 0.3); slab(t, F.f, s, y0 - 0.1, w128 + 0.12, 0.1, 0.11, C.white, 0); slab(t, F.f, s, y1 + 0.08, 0.22, 0.5, 0.12, C.white, 0); slab(t, F.f, s, y1 + 0.44, 0.3, 0.16, 0.16, C.white, 0); }
     for (const [x0, x1] of [[0, mid - 0.95], [mid + 0.95, F.len]] as const) entablature(t, F, [10.95, 11.5, 12.45], C.cream, {proj: 0.75, t0: x0, t1: x1});

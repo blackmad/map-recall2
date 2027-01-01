@@ -25,6 +25,81 @@
 - The ends of balconies had one rail and no bars, seen from the side as a rod in the air: `sideRail` now closes them on every design that uses `iron` or `white`.
 - The white coach house is drawn in two pieces in the city tiles, and only the pand itself was hidden: the plain `tower:` piece still stood inside the new house. `hides` in rows.ts names such a piece; the game, the covers and `check:osm-under-models` all read it (`alsoSuppress`), which also brings two absorbed panden at the Sloterplas into the covers.
 - Measured over all 1,065 houses: five more have a wall on a side street without a drawing (TODO.md).
+
+## The building worker rests when everything comes from files: a trial, off (2027-01-01)
+
+- With near and far houses from files, a phone's building worker still made rooms and boats all ride. Those are in the files too now: shop and living rooms, all houseboats, the landmark parts made by rule (`kit:`). On the phone test's line (25 s, 20 Mbit/s, in the cloud) the workers have 0.4 to 0.6 s of house work left in six rides, against 15.1 s without files in one ride beside them (24 s in an earlier one that recorded as well).
+- `?restBuilder=1` (with `finishedHouses=all`): the page's shared worker is a small one that only reads (`finishedHouses/houseReaderWorker.ts`, 0.2 MB of code against 4.7), and the building worker starts at the first house without a file and ends 4 s after its last (`engine/restingBuilder.ts`). In the two rides where its starts were logged with the final files it ran only behind the loading screen.
+- In Safari's engine (Bun, in the cloud) the building worker takes 75 to 82 MB and 0.16 s before it has built anything, the reader 14 MB and 0.014 s. Safari counts a worker's memory towards the limit above which it cleans the page's memory more often. In Chromium the whole page differs by 400 MB between two rides of the same kind, so nothing can be said there.
+- Detail was ready 162 to 243 m ahead in four rides with it, 211 and 232 m with the files alone, 223 m with neither.
+- Files: what is asked for together comes together, or the host's 20,000 files would not do (`fileOf`): a square's windows with its door detail, the rooms and boats of such a square, the other boats and landmark parts of 1.5 km. The signs stand in the files, so the index is half as long. A chunk with nothing to draw is in its file as well, or the builder would start for it. By 24 squares taken at random the whole city is some 13,500 files, fewer than the 15,800 of the detail alone; joining the shares stops above 19,500.
+- Landmark parts are asked for while some of their buildings are still loading. Their file names the buildings it was made of and fits when the page has no others. Their sign leaves out neighbours, streets and doorways, which they are made without; so does that of the boats.
+- One street view on the phone with and without all this: 785 of 1.3 million pixels differ by more than 12 of 255, one by 30.
+- "Compare ready-made houses" on the phone test rides with it. Index version 2: older files are not read, so the houses are built on the ride until the files are made again.
+
+## The far city as light ready-made pieces for phones: a trial, off (2027-01-01)
+
+- The far shells (the plain houses beyond the detail, `coarse:` per map square and kilometre cell) are about 40 % of the phone's one building worker: 0.6 to 2.4 s each, some built two or three times because border houses arrive late. They were left out of the ready-made houses on 31 Dec for their size: 0.7 MB and more, which held everything else up.
+- `finishedHouses/farChunk.ts` writes them in under half of that: 407 KB for 1,252 houses against 872 in the detail's format and 480 in the computers' (`world/shellMesh.ts`, which also loses the order of the corners). Each number is "the same as so many corners back" or a small step, in streams of their own. Read in 7 to 22 ms in Node. Corners come back within 0.06 mm, all else as it was; the builder compares every file with what the worker made.
+- A shell is asked for before its last border houses are on the page, so it can't be compared as a whole like a detail chunk. The file names what it was made of; each house the page has must be one it knows, houses not there yet are left out, and a neighbour that arrives later changes nothing. A house that changed since refuses the file and the worker builds the shell.
+- Two files at a time, and the houses are marked 3 ms at a time.
+- `?finishedHouses=far` reads these, `1` the detail as before, `all` both. Nothing reads them otherwise. "Compare ready-made houses" on the phone test now rides with `all`.
+- The phone test's line, 25 s at 20 Mbit/s in the cloud, three rides a side in turn: worker 18.2 -> 13.0 s (20.5, 16.0, 18.1 against 12.3, 13.0, 13.6), of it far shells 4 to 8 -> 0.6 s. Near detail is ready as far ahead as before. With `all`, one ride: 7.8 s. Building shapes 4 to 17 MB more at their largest: more of the city is there.
+- One view from above on the phone with and without: no pixel differs by more than 4 of 255. Not ridden on a phone yet.
+- About 1,550 more files for the houses' own project (15,800 now, its limit is 20,000).
+
+## Bridge decks and water come planned with the ready-made ground (2027-01-01)
+
+- The page plans the ground round the rider itself, to know how high everything stands. Ramps, tunnels and the edges of measured decks came from the finished ground files already; the decks of bridges only the map knows, and the water opened under bridges, did not. Measured with Safari's engine (Bun, in the cloud): those two were 85 % of what preparing a square kilometre throws away, and the only reason the page still read its streets, road survey and raw water.
+- Both are in the cell's plan file now (`cellPlan.ts`, `<cell>.plan.all`). Its tables are read as views of one block of numbers. A cell without a file, or an older file, is planned on the page as before.
+- Preparing five cells of the centre, two runs a side: 840 and 985 -> 130 MB thrown away, 1,460 and 1,470 -> 215 ms of the main thread on a cloud machine, 8.1 -> 3.4 MB read. On the phone test's ride (Chromium, 20 s, one ride a side) the whole page throws away 1,554 -> 1,214 MB. Not ridden on a phone yet.
+- The ground is the same: ten cells prepared both ways gave the same 338 decks, the same water and 1.9 million equal heights, also with one file missing; a test does this for two cells. The surfaces of the squares come out byte for byte the same.
+- The files are rebuilt once after this lands (the ground's code changed); until then pages build their own ground.
+
+## No daylight under a hand-built building (2027-01-01)
+
+- **Cause:** a model stands on one height; where the ground beside it falls to a yard, a quay or a lower street, the 0.6 m its walls run on into the ground was too short. 128 models showed daylight.
+- **Rule, city-wide** (`footFor` in `landmarks/modelEdge.ts`): `stage:model-bases` gives every model that still shows daylight the foot that reaches the ground under 98 % of its edge, up to 3 m (117 models).
+  Deeper than that the model may stand on the wrong height, so a person looks at it.
+- **The four deeper ones:** the library on the Bijlmerplein and the Andreas Ensemble are buildings on two levels whose anchor lies on a raised garden, so they stood 4.2 and 5 m too high (the height survey and
+  their builders' own zero agree: -2.9 and -0.65 m NAP). They are set to their lower street (`SET`); the raised road passes them a storey up. Pieter de Hoochstraat 13 and the WTC have a pit beside them: a foot by hand.
+- **Tried and dropped:** counting wall parts that start 5 to 35 cm up as daylight. It named 25 more models; the two looked at in the game (De Clercqstraat 126-136, IJdock) are closed, by the shop's own step and the quay.
+- The list (`check:hovering-models`) is 7 long now, the worst 1.2 m, at the yard of Haarlemmerstraat 165.
+
+## Awnings clear heads, and carry the name they would hide (2026-12-25)
+
+- **Asked** by David on the Willem de Zwijgerlaan picture ("real awning gap?"), and by the ride note on Café Pollux (23 December), whose awning hung across the top half of the door.
+- **The gap was ours, the awning real.** On the panorama of 31 July 2025 the supermarket's cloth does run past its glass. The house to its left is no separate house: the purple
+  terrace runs on over two more registered buildings. `willem-de-zwijgerlaan-17-terrace.ts` draws them in the same model (round oriel, round tower, terraces, stairs to the flats and the shops: Davoud in blue, Steakhouse Gely in green).
+- **Measured, the whole city.** Live shops: 585 awnings, each hung 0.7 m down from under its board whatever the shop's height, so 431 ended under 2.2 m and 260 under 1.9 m.
+  Hand-made models: 507 sheets that look like an awning, compared with their wall; a handful low, of which three were wrong (the corner pub on the Vijzelgracht, now 2.2 m; beside the photo Café Pollux, now 2.26 m, and the
+  bookshop at Haarlemmerdijk 92, whose awning is rolled up). Width and distance from the wall were right.
+- **Rule** (`awningFit.ts`): 2.2 m stays clear under the cloth. A lower shop gets a flatter awning with a shorter drop; where even that does not fit (211 shops) it is rolled up in its case.
+- **Names:** 30 store bays had their board behind an awning their own model draws. `retailBays/nameOnAwning.ts` finds that from the model's triangles when `retail-bays.json` is
+  built and gives the bay a sign place on the awning's front edge, so the live name hangs there.
+- `check:awnings` runs in the gate: no live awning under 2.2 m in two shopping tiles, and the list of low or overhanging sheets on models may only shrink (it holds arches, boats
+  and roofs too, which look like awnings to it). `check:sign-line` no longer counts houses a hand-made model stands in for: 47 split fronts, was 69.
+
+## Hand-built buildings follow their street (2026-12-25)
+
+- **Cause:** a model stood on the lowest ground within 3 m of its anchor, often the yard. Around the canals and on raised streets the yard lies 1 to 1.5 m under the street, so
+  doors and shop windows stood in the pavement. `stage-model-bases.ts` weighed the ground on all sides alike, and gave up where one lift did not suit street and yard both.
+- **Checked first:** the drawn ground against the national height survey at 103 models. It agrees at about 93; the buildings were wrong, not the street.
+- **Rule** (`ownGround/streetBase.ts`): where the front is wrong, the floor (and for a row its slope) fits the samples beside a road or pavement alone, and the walls run down to the
+  yard (`foot` in `modelBases.json`, `landmarks/modelFoot.ts`). Maasstraat 1-23 stood up to 1.6 m deep; Wladiwostok goes up 1.3 m.
+- **Looked at** before and after beside the street photo: 86 models that stood still move, and 2 move a little more or less. Eight came out worse and changed the rule: Zaandammerplein stood on a blank foot of 2.4 m along its low
+  street (`plinthShare`: a building between a high and a low street stays), the Moulin Rouge followed the alleys because the road map leaves over 4 m of its quay out (a street is
+  now looked for up to 10 m out, past no building and level with the wall), and five stay by hand (`KEEP`): Hotel de l'Europe, where a
+  blind reviewer saw a blank white base under its verandas, and Singel 381-385, Wibautstraat 31
+  and two blocks of 1986 on the Ferdinand Bolstraat, whose doors or windows sank into the pavement. The Rijksmuseum has its own height (`SET`), measured for its new model.
+- Het Veem (note 707193ab) is not in it: its rebuilt model (landmarks batch 3) has the raised floor and the steps itself.
+- A model without a footprint is judged by its own outline (`modelOutline.ts`), whose points now also say which way the wall faces.
+- `check:model-bases` runs in the gate and holds the fronts that are still wrong in a list that may only shrink (105). A floor its builder states or a person set by hand does not count: a raised floor over a basement is no fault.
+- A model with a foundation of its own (floor lower than 0.49 m under zero) ignored its longer `foot`, so raised it showed daylight over the yard; `sinkFoot` now runs that bottom down too. `check:hovering-models`
+  reads the same depth: 128 on its list, was 150. The boat club at Hobbemakade 122 stays low by hand.
+- **Brought up to date on 2027-01-01** with a week of new houses: the rule moved ten more canal rows of that week, up to 0.64 m (Prinsengracht 120-124), so 102 models now move 0.1 m or more. Main had rebuilt eight of the
+  Kinkerstraat rows from photos in the meantime; those stand as rebuilt, with their own sign heights. Two Loogman shop windows end under their canopy slab, which hid their names.
+
 ## The canals have their real wall colours (2027-01-01)
 
 - David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.
@@ -2668,6 +2743,27 @@ Found while tracing why a ride with 338 new canal houses (PR 776) was rougher th
   So this is not the crash fix. What it gives is less work: garbage is not what fills the page at 10 s, and what it holds there is spread over many parts.
 - Fewer hand-made models (33 for 179) or `?atlasWorker=0`, `?earlyLoad=0` do not lower the peak; `?texCompress=0` nearly doubles it.
 
+## More shop glass as wide as the photo's (2026-12-26)
+
+With 637 fronts read, a second pass widened about 120 fronts in hand-made models (De Clercqstraat rows, Vijzelgracht,
+Sportstraat, the old centre, the canal ring, west and south). Measured against the published bays
+(`photo-vs-bays.py` now reads public retail-bays.json, so block faces count): photo glass covered 75 %, fronts under 75 %
+117 of 631, 42 of them block faces where the kit put the shop and the stair door on the wrong sides. Not done: shops with
+no retail bay on that front (Bos en Lommerweg 357, Kinkerstraat 1-29 / 31-49 / 173, Panamalaan 10, Stadhouderskade
+105-114 and others), generated or office glazing (Gratama blocks, Nobelweg 27), Overtoom 250-262 and Bee 105-119 stop
+where the openings gate allows. Nieuwe Amstel Churchill-west: one upper window moved 0.2 m so a fresh build passes the
+openings gate, not from a photo. Gotcha: a picture of a widened bay needs the spot world compile to have installed
+(`git status` shows world-v1 changed); without it the new void shows bare brick behind no glass.
+
+## Shop glass as wide as the photo's (2026-12-25)
+
+The sign-reading thread read the shop glass, shop doors and stair doors of the narrow fronts off the 2025 panoramas, in
+metres along each front. On the first 213 fronts the photo glass was covered 64 % by the models' live bays; most fronts
+measured "narrow" really are (a stair door, a porch, brick piers), so the old 70 % width measure overstated the fault.
+Widened where the photo had more glass: Kinkerstraat 120-124 (both bays had been drawn at the stair doors), 48 fronts on
+the Haarlemmerdijk, 36 on the Overtoom and Ferdinand Bolstraat, 11 on the Kinkerstraat and Haarlemmerstraat: 77 % covered,
+fronts under 75 % from 125 to 28 (22 of them block faces, still to do). Ove 444-458 stops 0.6 m short at its keyhole stair
+porch. Gotcha: a bay that starts within a few cm of a modelled door can drop out of the sidecar; leave a gap.
 ## Ground squares arrive finished (2026-12-25)
 
 - **Why:** a full ground square takes 5 to 8 s of one worker's time on David's Mac, and asking for its files sooner changed nothing (PR 764). So the worker's result is built beforehand and fetched.
@@ -4791,6 +4887,34 @@ David: "when I click a business, I want the info card to be info about the busin
 - **Spoilers:** on a ride with questions the address, Google Maps and OpenStreetMap follow the map labels' rule: only for a street already told or known,
   never the asked one. A delivery round never shows them.
 - **Outline:** one frame round the shop's front (`HighlightFocus.front`); the old highlight traced every window bar and washed the pavement.
+
+## Kinkerstraat: the signs hang where the photos show them (2026-12-22)
+
+David: "are signs fixed across kinker?" They were not. Every sign the game draws on both sides was listed (name, height, size) and laid over 95 street photos of June to October 2025.
+
+- **Cause:** the custom blocks cut every store bay to 3.25-3.35 m, a guess for the whole street, and left a blank band of wall over it up to the first windows. The live front hangs its board 0.4 m under the bay's top, so the names sat at 2.8-2.9 m where the boards hang at 3.1-4.5 m, up to 1.2 m too low.
+- **Fix:** the bay now reaches up to the board the photo shows, block by block: 1-29, 2-30 and 31-49 4.1 m, 86-110 4.05, 49-63 3.95, 288-332 3.85, 65-87 3.75-3.8, 186-202 and 315-359 3.75, 142-166 3.7, 206-242 3.55. 244-286 and 334-380 were right and stay. Heights are good to about 0.3 m (shop foot to sign on the panorama, distance from the BAG wall).
+- **112-116:** Knip je Knap has a tall front with its board at 4.1 m; 112-114 has three raised windows over cellar lights, not a second shopfront. LOT61 is only the corner.
+- **109-161:** SSE Telecom, vanHaren, Dorita's and Best Styles have their letters on the gallery's concrete beam, as Hoogstins and KPN already had. The stone piers run through that beam, so a slot for loose letters can now say where it is clear (`SignSlot.clearM`): the name stands between two piers, never across one.
+- **HEMA:** against the columns' height the capitals are 0.4 m, which is what they already were (an earlier note here said half again as large; that compared pictures at two zooms). The concrete beam behind them was too thin: 0.86 m high now, with the letters low on it. A slot for loose letters may be taller than a fascia's 0.5 m cap (`BEAM_LETTER_H`).
+- Pinned in `arcade-kit.test.ts`.
+- **The rest of the city:** every other custom model with a low store bay (92) was laid over panoramas the same way. Most were right. Raised to their photographed board: Dols & Co (Spiegelgracht 6-20, whose dark fascia stood empty over the name), Love Boutique (Oudezijds Achterburgwal 74-82), Roche Bobois (Valkenburgerstraat 69) and the six shops of `loogman-maasstraat`. Eight street rows draw their whole ground storey too low; see TODO.
+
+## One shop, one front: no more filler windows beside the real shopfront (2026-12-22)
+
+David on Bestseller (De Clercqstraat 46): "why is besteseller's awning red, why are the signs at different heights"; on Captain Candy (Kalverstraat): "why not go the whole bay (or have residential door)"; on Bershka (Kalverstraat): "doesn't quite look continuous".
+
+- **Cause:** a shop's front stopped at its trade's cap (6.5, 9 or 16 m, `shopExtent.ts`) and the rest of the wall drew painted shop windows with the same goods: another board height, sill, frame and room. 3,621 of the city's 10,982 shop buildings had such a split front (39 km of filler windows), 4,447 showed boards at two heights.
+- **Whole fronts (`wholeFront.ts`, `?wholeFront=0`):** a shop with the wall to itself fronts all of it between two 0.3 m piers, up to 20 m (14 m for a one-room trade, 25 m for a supermarket). Shops sharing a wall close the gap between them up to 5 m. On a longer wall, a block's, what lies past the front is the homes' wall. Red-light houses keep their row of windows. 662 split fronts are left: walls where a second registered business has no front of its own.
+- **One sign line (`signLine.ts`, `?signLine=0`):** where painted windows remain beside a front, they carry its board on at its height. Uneven boards: 4,447 to 0.
+- **Names:** a front wider than its trade's usual width keeps its name on the board; letters on the glass left Captain Candy's long board empty. A name on the glass is never shortened to its first word.
+- **Awning colours** come from a photo or the brand. The oxblood on Bestseller was a random scheme for bookshops.
+- **Bestseller from its photo (`shopPhotoFronts.ts`):** two shop units with one light board and black lettered awnings, the tobacco shop on the corner, plain wall for the rest.
+- **Measured (`npm run check:sign-line`, `scripts/sign-line/census.ts`):** split fronts and uneven boards on two shopping tiles; `max.json` may only fall. Without `--check` it counts the whole city (15 minutes).
+
+## HEMA on the Kinkerstraat: letters on the beam (2026-12-22)
+
+David on the arcade picture: "hema sign looks wrong place". The letters stood on the brick of the balcony (4.0-4.6 m). The June 2025 panoramas show them on the concrete under it: on the beam's belly on the Kinkerstraat, and on the flat beam below a thin belly on the Jan Pieter Heijestraat. Only this block placed letters by the balcony: 109 and 173 have theirs on the beam, 227 has none there.
 ## Pieces hanging in open air: Frascati, Bloemgracht 121-129 and six more (2026-12-23)
 
 The floating-parts count (`check:floating-parts`, PR 601) lists 34 models. Bloemgracht 121-129 had its canal front drawn on a wall of the inner

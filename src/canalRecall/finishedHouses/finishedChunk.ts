@@ -56,3 +56,6 @@ export function readChunk(bytes: Uint8Array, decoder: ChunkDecoder): Chunk {
   }
   return { ...rest, positions, uvs, layers, tints, accents, indices, ...(thins ? { thin: thins } : {}) } as unknown as Chunk;
 }
+
+/** A chunk with nothing in it: a room without a pane, a square without boats. */
+export const emptyChunk = (): Chunk => ({ positions: new Float32Array(0), uvs: new Float32Array(0), layers: new Uint8Array(0), tints: new Uint8Array(0), accents: new Uint8Array(0), indices: new Uint32Array(0), ranges: [], vertexCount: 0, quadCount: 0, wallCount: 0, buildingCount: 0 });
