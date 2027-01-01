@@ -35,3 +35,9 @@ Write one line per sheet: the sheet's name, then the codes in order, separated b
 Every wall that is not plain brown, red or yellow brick is read twice, by a reader who does not know the first answer: a white or
 black house in a brown row is what a rider notices first. On 27 December 2026, of 919 walls 613 got the same code and 167 the shade
 next to it (the first reading stays, plain brown wins over dark or grey-brown). The other 139 were set to `-`.
+
+## Whole rows (2027-01-01)
+
+`scripts/look/row-photos.ts` shows up to ten old houses on one winter photo from across the water, each outlined and numbered. Judge a front
+against its neighbours: `K` is clearly blacker than the brown houses beside it, `D` is between. White under the first floor is a shopfront,
+not the wall. Write `rows/<name>/<photo>` and a code per number. These readings replace older ones made from a photo of one house.
