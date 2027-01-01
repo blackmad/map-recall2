@@ -17,6 +17,8 @@ export const WALL: Col = 'brick', ARCH: Col = 'greyBrick', WHITE: Col = 'ochre',
 const SLOTS: Partial<Record<Col, Slot>> = {brick: 'brick', greyBrick: 'brick', red: 'brick', gold: 'brick', blue: 'brick', ochre: 'paint', white: 'paint', concrete: 'paint', dark: 'paint', green: 'paint', frame: 'frame', bronze: 'door', stone: 'stone', slate: 'slate', copper: 'bitumen', pink: 'paint', canopyGlass: 'paint', glass: 'glass'};
 const TINTS: Partial<Record<Col, string>> = {brick: '#7d5548', greyBrick: '#654a42', red: '#85543f', gold: '#b39c70', blue: '#454c4c', ochre: '#dfdbcd', white: '#d5cfbf', concrete: '#6d7478', dark: '#1f2422', green: '#2b2f2e', frame: '#e2dfd4', bronze: '#33302d', stone: '#a5a49c', slate: '#53565a', copper: '#5d5d5e', pink: '#8f8b80', canopyGlass: '#aab0ae', glass: '#46545c'};
 
+/** From, to, foot, top. */
+export type Box = [number, number, number, number];
 /** How a window is finished: its head and the marks round it. */
 export interface Win {rise?: number; /** thickness of the arch */ th?: number; /** a white keystone */ key?: boolean; /** white blocks at both ends of the arch */ blocks?: boolean; /** one post below the transom */ post?: boolean; /** brick between the frame and the arch */ gap?: number; fill?: Col; /** a dark sash in the light frame */ dark?: boolean; /** a low rail before it */ rail?: boolean; /** no arch, a flat brick course */ flat?: boolean; bare?: boolean}
 export interface Design {
@@ -35,6 +37,8 @@ export class House {
   readonly p: Pen;
   readonly k: Look = {wall: WALL, arch: ARCH, frame: FRAME, sash: FRAME, sill: SILL, iron: IRON, trim: WHITE, roof: SLATE, glass: 'glass'};
   readonly holes: Pt[][] = [];
+  /** its front doors and porches, [from, to, foot, top]: a course stops beside them, and frontFaults.ts measures them */
+  readonly entrances: [number, number, number, number][] = [];
   /** the wall from the pavement up, in strips of one material: [top, colour] */
   zones: [number, Col][] = [];
   /** where a porch runs on into the house next door */
@@ -69,6 +73,7 @@ export class House {
   /** A front door; `light` the pane over it, `arch` a round head to it. */
   door(t0: number, t1: number, foot: number, top: number, o: {light?: number; arch?: boolean; leaf?: Col; frame?: Col; panes?: boolean} = {}) {
     const {p} = this, leaf = o.leaf ?? LEAF, fr = o.frame ?? FRAME, w = t1 - t0, t = (t0 + t1) / 2, spring = top - w * 0.42, head = o.light ? top - o.light : top - 0.06;
+    this.entrances.push([t0, t1, foot, top]);
     this.holes.push(o.arch ? [[t0, foot], [t1, foot], ...archPoints(t, w, spring, top).reverse()] : rect(t0, t1, foot, top));
     p.face(rect(t0, t1, foot, top), [], -0.22, fr);
     p.slab(rect(t0 + 0.05, t1 - 0.05, foot + 0.03, head - 0.03), -0.22, -0.17, leaf, o.panes ? [rect(t0 + 0.2, t1 - 0.2, foot + (head - foot) * 0.5, head - 0.18)] : [], {rim: false});
@@ -80,6 +85,7 @@ export class House {
   /** A dark recess with a stair up to a door. */
   porch(t0: number, t1: number, foot: number, top: number, floor: number, o: {arch?: boolean; col?: Col; leaf?: Col; /** the stone of its stairs */ step?: Col; half?: boolean} = {}) {
     const {p} = this, w = t1 - t0, t = (t0 + t1) / 2, B = 1.5, ring: Pt[] = o.arch ? [[t0, foot], [t1, foot], ...archPoints(t, w, top - w / 2 + 0.02, top).reverse()] : rect(t0, t1, foot, top);
+    this.entrances.push([t0, t1, foot, top]);
     this.holes.push(ring); if (o.half) this.share(ring, B);
     this.cheeks(ring, 0.2, B, o.col ?? WALL);
     p.face(rect(t0, t1, floor, top), [], -B, o.leaf ?? LEAF); p.face(rect(t0 + 0.1, t1 - 0.1, floor + 2.15, Math.min(top - 0.1, floor + 2.7)), [], -B + 0.02, 'glass');
@@ -143,11 +149,12 @@ export class House {
   /** Something the design cuts and fills itself. */
   hole(ring: Pt[]) { this.holes.push(ring); }
   box(t0: number, t1: number, y0: number, y1: number, out: number, c: Col = WHITE, from = 0) { this.p.box(t0, t1, y0, y1, from, out, c); }
-  /** A course over the whole width. */
-  course(y: number, h = 0.16, out = 0.05, c: Col = WHITE) { this.box(this.l, this.r, y, y + h, out, c); }
-  /** Courses that stop at the windows. */
+  /** A course over the whole width, but for the doors and porches drawn before it. */
+  course(y: number, h = 0.16, out = 0.05, c: Col = WHITE) { let a = this.l; for (const [q, n] of [...this.entrances.filter(([, , foot, top]) => y > foot + 0.05 && y + h < top - 0.05), [this.r, Infinity]].sort((u, v) => u[0] - v[0])) { if (q - a > 0.02) this.box(a, q, y, y + h, out, c); a = Math.max(a, n); } }
+  /** Courses that stop at the windows, and at every door, porch and other opening drawn before them. */
   stripes(ts: number[], w: number, ys: number[], h = 0.16, c: Col = WHITE) {
-    for (const y of ys) { let a = this.l; for (const t of [...ts, Infinity]) { const z = Math.min(this.r, t - w / 2); if (z - a > 0.08) this.box(a, z, y, y + h, 0.035, c); a = t + w / 2; } }
+    const clear = (y: number): Pt[] => this.holes.filter(q => q.some(v => v[1] > y + 0.01) && q.some(v => v[1] < y + h - 0.01)).map(q => q.map(v => v[0])).map((t): Pt => [Math.min(...t), Math.max(...t)]).filter(([q, r]) => !ts.some(t => t > q - 0.05 && t < r + 0.05));
+    for (const y of ys) { let a = this.l; for (const [q, n] of [...ts.map((t): Pt => [t - w / 2, t + w / 2]), ...clear(y), [Infinity, Infinity] as Pt].sort((u, v) => u[0] - v[0])) { const z = Math.min(this.r, q); if (z - a > 0.08) this.box(a, z, y, y + h, 0.035, c); a = Math.max(a, n); } }
   }
   /** The wooden cornice: its board from `foot` up to the roof edge, blocks under the gutter at these places. */
   cornice(foot: number, o: {blocks?: number[]; every?: number; out?: number; l?: number; r?: number; e?: number; dentils?: number} = {}) {
@@ -189,7 +196,7 @@ export class House {
 export {archedLight, archPoints, dormer, stripes, cornice, course, rect};
 
 /** The design as one mesh: the front at +z, its middle at x 0, the pavement at y 0. */
-export function unitOf(d: Design, ground: string, mirror = false, tint?: string): {mesh: MeshBuilder; nominal: {L0: number; W0: number; E0: number}; /** the side where its porch runs on into the house next door: 1 is right, seen from the street */ half?: 1 | -1} {
+export function unitOf(d: Design, ground: string, mirror = false, tint?: string): {mesh: MeshBuilder; nominal: {L0: number; W0: number; E0: number}; /** the side where its porch runs on into the house next door: 1 is right, seen from the street */ half?: 1 | -1; /** for frontFaults.ts: every opening and every front door as [from, to, foot, top], from its middle and the pavement */ openings: Box[]; entrances: Box[]} {
   const D = d.deep ?? 11, l = d.left ?? 0, r = l + d.W, base = d.base ?? 0, mesh = new MeshBuilder(), v = new T.Vector3(), s = mirror ? -1 : 1;
   const colour = (c: Col) => (c === WALL && tint) || d.tints?.[c] || TINTS[c];
   const add = (g0: T.BufferGeometry, c: Col) => {
@@ -212,5 +219,6 @@ export function unitOf(d: Design, ground: string, mirror = false, tint?: string)
     if (w) { fan([[x, foot, -D], [x, foot, 0], [x, w.y0, 0], [x, w.y0, -D]]); fan([[x, w.y0, -D], [x, w.y0, -w.depth], [x, w.y1, -w.depth], [x, w.y1, -D]]); }
   }
   q([l, top, -lean], [r, top, -lean], [r, top, -D], [l, top, -D], FLAT);
-  return {mesh, nominal: {L0: d.W, W0: D, E0: +(d.e - base).toFixed(2)}, ...(h.shared.length ? {half: ((h.shared[0].x === r) !== mirror ? 1 : -1) as 1 | -1} : {})};
+  const flip = ([a, z, y0, y1]: Box): Box => { const [q, n] = [s * (a - (l + r) / 2), s * (z - (l + r) / 2)]; return [Math.min(q, n), Math.max(q, n), y0 - base, y1 - base]; }, round = (h: Pt[]): Box => { const t = h.map(v => v[0]), y = h.map(v => v[1]); return [Math.min(...t), Math.max(...t), Math.min(...y), Math.max(...y)]; };
+  return {mesh, openings: h.holes.map(q => flip(round(q))), entrances: h.entrances.map(flip), nominal: {L0: d.W, W0: D, E0: +(d.e - base).toFixed(2)}, ...(h.shared.length ? {half: ((h.shared[0].x === r) !== mirror ? 1 : -1) as 1 | -1} : {})};
 }

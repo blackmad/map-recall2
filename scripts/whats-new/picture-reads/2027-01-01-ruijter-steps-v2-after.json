@@ -1,0 +1,14 @@
+{
+  "pic": "2027-01-01-ruijter-steps-v2-after",
+  "sha": "56cc300e8afb06b0",
+  "at": "52.37873,4.85707,113",
+  "photo": "of one of these houses, not the same spot",
+  "faults": [
+    {
+      "kind": "detail",
+      "where": "stepped-brick-block (0-71 % from the left)",
+      "what": "doors are plain black slabs in a very shallow reveal, little depth",
+      "answer": "not a fault: plain dark doors 12 cm back, as on the photo"
+    }
+  ]
+}

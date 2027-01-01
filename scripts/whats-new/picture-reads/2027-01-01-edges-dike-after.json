@@ -1,0 +1,26 @@
+{
+  "pic": "2027-01-01-edges-dike-after",
+  "sha": "2290cb6250e223a7",
+  "at": "52.39144,4.92915,41",
+  "photo": "of two of these houses, not the same spot",
+  "faults": [
+    {
+      "kind": "blank wall",
+      "where": "blind-side-wall (10-26 % from the left)",
+      "what": "no window or door; the photo does not show it, so look at another photo",
+      "answer": "not a fault: the end wall of the row has no windows"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "blind-side-wall (10-26 % from the left)",
+      "what": "tall blank side wall with no window or door (photo does not show it)",
+      "answer": "not a fault: same end wall"
+    },
+    {
+      "kind": "off centre",
+      "where": "house-2 (54-65 % from the left)",
+      "what": "20 % of the front is wall left of the windows, 5 % right",
+      "answer": "not a fault: measured at a slant"
+    }
+  ]
+}

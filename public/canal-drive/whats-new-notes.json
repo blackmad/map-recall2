@@ -3,6 +3,78 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Doors with depth, straight gutters and smooth edges",
+      "text": "We went over every house drawn from a street photo for faults you can spot from the saddle. Front doors now stand back in the wall on 58 houses, no stripe runs across a door any more, gutters run on straight from house to house, and the white edges on the Nassaukade are smooth strips, as they are in the street.",
+      "where": [
+        4.87618,
+        52.37588
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-edges-nassaukade-before.jpg",
+          "alt": "The Nassaukade from the saddle: stepped white corner blocks that stop where the next house turns white.",
+          "caption": "Nassaukade — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-nassaukade-after.jpg",
+          "alt": "The same spot: smooth white strips from the gutter down to the ground storey, one house with a pale stone foot and a deep arched porch.",
+          "caption": "Nassaukade — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-parnassusweg-before.jpg",
+          "alt": "The Parnassusweg: brick stripes that run straight across the porches.",
+          "caption": "Parnassusweg — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-parnassusweg-after.jpg",
+          "alt": "The same spot: the stripes stop beside the porches, and you look in at stone steps and dark doors.",
+          "caption": "Parnassusweg — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-dike-before.jpg",
+          "alt": "The Nieuwendammerdijk: a white gutter that steps up or down at every house.",
+          "caption": "Nieuwendammerdijk — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-dike-after.jpg",
+          "alt": "The same spot: one straight white gutter along the row.",
+          "caption": "Nieuwendammerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The Valeriusstraat, no two houses the same",
+      "text": "Thirty-one houses in the Valeriusstraat in Oud-Zuid now follow their street photos. Look for the red house with the dark window frames, the blue-black one a few doors on, and the white wooden bays on stone brackets.",
+      "where": [
+        4.86563,
+        52.35331
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-valerius-red-before.jpg",
+          "alt": "The Valeriusstraat from the saddle: one long brown front that repeats the same white bays.",
+          "caption": "Red and blue-black — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-valerius-red-after.jpg",
+          "alt": "The same spot: a brown house with two small wooden doors, a red house with dark windows and a bay on stone brackets, and a blue-black house further on.",
+          "caption": "Red and blue-black — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-valerius-doors-before.jpg",
+          "alt": "Further west: a red brick front with the same black balconies on every house.",
+          "caption": "Bays and balconies — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-valerius-doors-after.jpg",
+          "alt": "The same spot: darker brick houses, pairs of wooden doors under cream stones, a white wooden bay and iron balconies on stone brackets.",
+          "caption": "Bays and balconies — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "All round the Sarphatipark",
       "text": "Twenty-nine houses round the Sarphatipark in De Pijp now follow their street photos. Look for the black house with pale stone balconies, the tall gable with a wooden glass bay beside it, and the fronts with a row of tile pictures under the top windows.",
       "where": [
@@ -135,23 +207,23 @@
       ],
       "images": [
         {
-          "src": "whats-new/2027-01-01-cornelis-corner-before.jpg",
+          "src": "whats-new/2027-01-01-cornelis-corner-v2-before.jpg",
           "alt": "A crossing in the Cornelis Anthoniszstraat from the saddle: a plain brick corner building with parked bikes before it.",
           "caption": "A corner halfway the street — Before"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-corner-after.jpg",
-          "alt": "The same spot: the corner building has a white ground storey with green boards round the corner, a blind brick corner above and French balconies.",
+          "src": "whats-new/2027-01-01-cornelis-corner-v2-after.jpg",
+          "alt": "The same spot: the corner building has a white ground storey under dark green iron beams with pale bolts, a blind brick corner above and French balconies.",
           "caption": "A corner halfway the street — After"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-porch-before.jpg",
+          "src": "whats-new/2027-01-01-cornelis-porch-v2-before.jpg",
           "alt": "Further on in the same street: plain brick houses.",
           "caption": "Beside the crossing — Before"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-porch-after.jpg",
-          "alt": "The same spot: two open stair porches with stone steps and dark doors, balconies above them, white bands and arches, and a white corner shop.",
+          "src": "whats-new/2027-01-01-cornelis-porch-v2-after.jpg",
+          "alt": "The same spot: two open stair porches with stone steps and dark doors, a dark landing behind the arch above, balconies over them, white bands and arches, and a white corner shop.",
           "caption": "Beside the crossing — After"
         }
       ]
@@ -166,12 +238,12 @@
       ],
       "images": [
         {
-          "src": "whats-new/2027-01-01-cornelis-south-before.jpg",
+          "src": "whats-new/2027-01-01-cornelis-south-v2-before.jpg",
           "alt": "The south side of the Cornelis Anthoniszstraat from the saddle: plain brick houses in a row.",
           "caption": "South side — Before"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-south-after.jpg",
+          "src": "whats-new/2027-01-01-cornelis-south-v2-after.jpg",
           "alt": "The same spot: number 48 with its black shop front, between brown houses with round porches, iron balconies and white blocks over the windows.",
           "caption": "South side — After"
         },
@@ -269,12 +341,12 @@
           "caption": "Marnixstraat — After"
         },
         {
-          "src": "whats-new/2027-01-01-ruijter-steps-before.jpg",
+          "src": "whats-new/2027-01-01-ruijter-steps-v2-before.jpg",
           "alt": "The Admiraal de Ruijterweg from the saddle: one long plain front of red brick with green doors.",
           "caption": "Admiraal de Ruijterweg — Before"
         },
         {
-          "src": "whats-new/2027-01-01-ruijter-steps-after.jpg",
+          "src": "whats-new/2027-01-01-ruijter-steps-v2-after.jpg",
           "alt": "The same spot: yellow-brown brick below and red brick above, the line between them stepping down like a stair on every house, pairs of black doors below.",
           "caption": "Admiraal de Ruijterweg — After"
         }
@@ -290,22 +362,22 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-31-dijk-houses-before.jpg",
+          "src": "whats-new/2026-12-31-dijk-houses-v2-before.jpg",
           "alt": "The Nieuwendammerdijk from the saddle: tall plain brick houses of three storeys with loose climbing plants.",
           "caption": "Nieuwendammerdijk — Before"
         },
         {
-          "src": "whats-new/2026-12-31-dijk-houses-after.jpg",
+          "src": "whats-new/2026-12-31-dijk-houses-v2-after.jpg",
           "alt": "The same spot: a low row of dark brick houses, broad white windows in three parts under a white gutter, chimneys on the tiled roofs.",
           "caption": "Nieuwendammerdijk — After"
         },
         {
-          "src": "whats-new/2026-12-31-parnassusweg-before.jpg",
+          "src": "whats-new/2026-12-31-parnassusweg-v2-before.jpg",
           "alt": "The Parnassusweg from the saddle: a long flat front of red brick with rows of the same white windows.",
           "caption": "Parnassusweg — Before"
         },
         {
-          "src": "whats-new/2026-12-31-parnassusweg-after.jpg",
+          "src": "whats-new/2026-12-31-parnassusweg-v2-after.jpg",
           "alt": "The same spot: brick bays above one long brick balcony, a pale foot with brick stripes, and porches with steps under a stone lid.",
           "caption": "Parnassusweg — After"
         }
@@ -521,13 +593,13 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-28-nassaukade-row-before.jpg",
+          "src": "whats-new/2026-12-28-nassaukade-row-v2-before.jpg",
           "alt": "A row of similar brown brick houses with white bands",
           "caption": "Nassaukade — Before"
         },
         {
-          "src": "whats-new/2026-12-28-nassaukade-row-after.jpg",
-          "alt": "The same row, each house with its own bands, corner stones, balconies and doors",
+          "src": "whats-new/2026-12-28-nassaukade-row-v2-after.jpg",
+          "alt": "The same row, each house with its own bands, smooth white or brick strips along its edges, balconies and doors",
           "caption": "Nassaukade — After"
         },
         {
