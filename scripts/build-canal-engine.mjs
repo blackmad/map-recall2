@@ -3,6 +3,7 @@
 // elsewhere (lanes test without touching public/canal-drive/js).
 import { build } from 'esbuild';
 import { resolve } from 'node:path';
+import { plusNumbers } from './lib/plus-for-number.mjs';
 
 const shim = resolve('public/canal-drive/js/three-global-shim.cjs');
 const outArg = process.argv.find(a => a.startsWith('--outdir='));
@@ -15,6 +16,6 @@ await build({
   outfile: `${outdir}/engine.bundle.js`,
   sourcemap: 'external',
   minify: !process.argv.includes('--no-minify'), // --no-minify: readable names for a profile
-  plugins: [{ name: 'share-three', setup(b) { b.onResolve({ filter: /^three$/ }, () => ({ path: shim })); } }],
+  plugins: [{ name: 'share-three', setup(b) { b.onResolve({ filter: /^three$/ }, () => ({ path: shim })); } }, plusNumbers()],
 });
 console.log(`built ${outdir}/engine.bundle.js`);

@@ -147,7 +147,7 @@ export class Reader {
     return this.fail('varint too long');
   }
   zvar(): number { const u = this.uvar(); return u % 2 === 0 ? u / 2 : -(u + 1) / 2; }
-  count(max = MAX_COUNT, what = 'count'): number { const n = this.uvar(); if (n > max) this.fail(`${what} ${n} exceeds ${max}`); return n; }
+  count(max = MAX_COUNT, what = 'count'): number { const n = this.uvar(); if (n > max) this.fail(`${what} ${n} exceeds ${max}`); return n | 0; } // as a whole number: Safari keeps a product or sum as a fraction, and throws `new Array(n)`'s code away for it
   f64(): number { const b = this.take(8); return new DataView(b.buffer, b.byteOffset, 8).getFloat64(0, true); }
   end() { if (this.pos !== this.buf.length) this.fail(`${this.buf.length - this.pos} trailing bytes`); }
 }

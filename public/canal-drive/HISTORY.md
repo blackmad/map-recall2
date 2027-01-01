@@ -7,6 +7,19 @@
 - **A pale line under every floor of every old house.** It was painted into the window picture itself (`bayTextures.ts`), for canal houses and those of the 19th century alike, and a share got a second band on top. On the photos 1 of 52 canal houses has courses and 3 of 24 of the 19th century. The painted line is gone. The `floor-cornices` and `string-courses` extras still draw courses: on 5 % and 2 % of canal houses, and as before on 20 % and 45 % of 19th-century ones, where only these two canals were counted.
 - **82 fronts read**, one in five black or very dark. `scripts/look/row-photos.ts` makes one winter photo of up to ten numbered neighbours from across the water; `front-walls.ts --readings` takes them as `rows/<name>/<photo>`. A row photo beats a photo of the house alone: of 9 houses read both ways 3 had been called white for a white shopfront or a back wall.
 
+## Room between memory clean-ups, on trial (2027-01-01)
+
+- On David's iPhone each of the nine complete memory clean-ups of two rides of 25 s was a stop one could see (build 757e5b9, 12:42 UTC). WebKit's `Heap.cpp` says why they are so many: once the process uses more than half its limit (about 2 GB there), the heap may grow by 24 % before the next clean-up, and every second one is a complete one. The iPhone simulator pretends to have another amount of memory; `JSC_forceRAMSize=2147483648` and `JSC_criticalGCMemoryThreshold=100` make it follow the phone.
+- `?gcRoom=1` (off without it; `engine/gcRoom.ts`) keeps WebAssembly memory that nobody touches: 256 MB on the page, 32 in the building worker. Safari counts it as heap, so 24 % of it is extra room, and it costs no real memory. The room itself does fill with garbage before a clean-up.
+- "Compare memory room" on the phone test rides both ways twice.
+
+## `Number(x)` is written as `+x` in the building and engine bundles (2027-01-01)
+
+- Safari's optimiser expects a whole number from `Number(x)`. For a fraction it throws the optimised code away, and makes the same guess again: 183,759 times in 400,000 calls of one line of `threeBuildingFeatures.ts` in Safari's own engine on the Mac, 41 ns a call against 3 to 4 with `+x`. On a ride in the simulator at least 235,000 of 718,000 such throw-aways are of this kind.
+- `scripts/lib/plus-for-number.mjs` does it while the bundle is made; a file that names BigInt is left alone. 32 blocks of houses from a real ride are the same, byte for byte.
+- `cellFormat.ts` counts are whole numbers now: `new Array(n)` threw its code away for an `n` that was a product.
+- Not done: the sort by distance in `coplanar.ts` and in `quayCap.ts` (the ground worker, 101,000 a ride) is the next largest; why is not settled.
+
 ## The phone test waits by the clock after a stopped ride (2027-01-01)
 
 - David reloaded a ride by hand while it loaded; the page called it a crash and stood at "in 28 s" ("Stuck here"). The count of 30 s ran on timers, which stand still behind another app. It goes by the clock now, with "Go on now" and "Start over" beside it, and says "a crash, unless you reloaded it": Safari reloads a page that died by itself, so the two look the same when no goodbye was written.

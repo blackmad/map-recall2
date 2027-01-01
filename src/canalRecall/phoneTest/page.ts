@@ -103,6 +103,7 @@ $('stutter').addEventListener('click', () => void start('stutter'));
 $('views').addEventListener('click', () => void start('views'));
 $('edges').addEventListener('click', () => void start('edges'));
 $('hitches').addEventListener('click', () => void start('hitches'));
+$('room').addEventListener('click', () => void start('room'));
 $('houses').addEventListener('click', () => void start('houses'));
 $('search').addEventListener('click', () => void start('search'));
 $('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });

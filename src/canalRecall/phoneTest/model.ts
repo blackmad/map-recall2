@@ -92,6 +92,11 @@ export const EDGES: readonly Variant[] = [
   { id: 'edges-old', name: 'Edges smoothed by the browser, as before', flags: { cam: 'fps', ownSmoothing: '0' }, rideS: ABOVE_S },
   { id: 'edges-new', name: 'Edges smoothed by the game, as now', flags: { cam: 'fps', ownSmoothing: '1' }, rideS: ABOVE_S },
 ];
+/** Room between two memory clean-ups (engine/gcRoom.ts, 1 Jan 2027): the same picture, fewer stops expected. Each twice, as now first and last. */
+export const ROOM: readonly Variant[] = [
+  { id: 'room-without', name: 'As phones get the game now', flags: { cam: 'fps', gcRoom: '0' }, rideS: ABOVE_S },
+  { id: 'room-with', name: 'With more room between memory clean-ups', flags: { cam: 'fps', gcRoom: '1' }, rideS: ABOVE_S },
+];
 /** Two rides as phones get the game, for the list of hitches (watch.ts). */
 export const HITCHES: readonly Variant[] = [{ id: 'hitches', name: 'As phones get the game now', flags: { cam: 'fps' }, rideS: ABOVE_S }];
 export interface HousesLike { detailTiles?: ReadonlySet<string>; sourceGroups?: ReadonlyMap<string, unknown>; chunks?: ReadonlyMap<string, unknown>; finishedHouses?: { stats: { used: number; otherSign: number; noFile: number; failed: number }; off: string | null } }
@@ -114,9 +119,9 @@ export function housesText(looks: ReadonlyArray<number | null>, from?: HousesLik
   return `bare houses within 50 m ${near(50)}, 100 m ${near(100)}, 200 m ${near(200)} of ${looks.length} looks${files}`;
 }
 /** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
-export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES, ...EDGES, ...HITCHES].some(v => v.id === id);
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id) ?? EDGES.find(v => v.id === id) ?? HITCHES.find(v => v.id === id);
-export const TEST_KINDS = ['quick', 'compare', 'search', 'stutter', 'views', 'houses', 'edges', 'hitches'] as const;
+export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES, ...EDGES, ...HITCHES, ...ROOM].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id) ?? EDGES.find(v => v.id === id) ?? HITCHES.find(v => v.id === id) ?? ROOM.find(v => v.id === id);
+export const TEST_KINDS = ['quick', 'compare', 'search', 'stutter', 'views', 'houses', 'edges', 'hitches', 'room'] as const;
 export type TestKind = typeof TEST_KINDS[number];
 /** `phone-test?start=edges` starts that test by itself, for a phone that a computer opens it on; null for any other address. */
 export const startAsked = (search: string): TestKind | null => TEST_KINDS.find(k => k === new URLSearchParams(search).get('start')) ?? null;
@@ -128,6 +133,7 @@ export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
   if (kind === 'houses') return ['houses-built', 'houses-ready', 'houses-ready', 'houses-built'];
   if (kind === 'edges') return ['edges-old', 'edges-new', 'edges-new', 'edges-old'];
+  if (kind === 'room') return ['room-without', 'room-with', 'room-with', 'room-without'];
   if (kind === 'hitches') return ['hitches', 'hitches'];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
