@@ -9,6 +9,19 @@
 - iPhone simulator, two rides of 90 s a side: the longest single compile 485 and 477 ms -> 147 and 196 ms; compiles of 0.1 s or more 22 and 15 -> 4 and 5; compiling 279 and 231 -> 193 and 183 ms per second of ride. The worker builds houses as fast as before (68 and 65 -> 62 and 65 ms of processor per answer).
 - The simulator shows no difference in the page's own pauses (24 to 47 of 50 ms or more before, 24 to 29 after). That the phone's longest stops go away with it is an expectation until David's iPhone is recorded again.
 - The pieces are still thrown away and compiled again as often, only each is cheap now. What is left over 0.1 s are full optimisations of small functions: the piece with the contacts and recesses, `planRoof`, `dressWall`.
+
+## Seven house faults David stopped at, each fixed everywhere (2027-01-01)
+
+- Measured on every building type by `scripts/twins/frontFaults.ts` and `gutters.ts`, in `test:building-types`, so a design that has one of these no longer lands.
+- Stripes across a front door on 35 houses (Parnassusweg 25) and across windows on four: `stripes` and `course` now stop at every opening drawn before them. `check:flat-doors` looks at custom models only, and the picture reader's form never asked about doors.
+- Front doors painted on the wall on 58 houses of 40 designs: `archPorch` is a real hole of 45 cm, `inset` does coach doors and garages.
+- Black boxes on the Cornelis Anthoniszstraat corner: signs that had gone by 2025; the newest photo shows green iron beams with bolts. `check:nameless-bays` covers live shops only.
+- Gutters: every house stood on its own bit of pavement, so 162 of 807 joined pairs stepped 5 to 26 cm. `place.ts` gives joined houses one level. Two steps stay on the Parnassusweg, where the pavement climbs 20 and 26 cm.
+- The picture reader, now asked about dark boards, found one more: 161511's black ground storey was builders' hoarding of 2024. Its cream front comes from the photos of 2016 to 2023.
+- White corner blocks on the Nassaukade: two houses had stepped white stones and six stepped brick where photos of 2024 and 2025 show smooth or banded strips (`strips` in `line.ts`); 159346 got its stone ground storey. No number finds this, so a test counts the uses of `quoins`.
+- The two bricks of the Admiraal de Ruijterweg are right, the contrast was too strong. Nothing measures that; the README asks for a photo in shade and one in sun.
+- The city's panorama search was down that day; its picture host was not. `altc.mts` in the project's twins tools finds photos through the saved records.
+
 ## The Valeriusstraat (2027-01-01)
 
 - 31 houses from 23 designs in `scripts/twins/designs/valeriusstraat.ts`, homes of 1899 to 1905. `house()` holds what they share (two windows and a pair of doors below, three storeys, a gable or parapet); `north()` is the lower row across the street with the wooden balusters. Bays, balconies, gables, doors and brick are read off each photo.

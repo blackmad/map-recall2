@@ -28,9 +28,9 @@ export const designs: Design[] = [...blasiusstraat, ...huidekoperstraat, ...west
 export const lines: LineHouse[] = [...nassaukade, ...nassaukade2, ...frederikHendrik, ...weteringschans, ...vondelstraat, ...cornelisAnthonisz, ...cornelisAnthonisz2, ...cornelisCorners];
 
 /** What place.ts and the tests need of a design, however it is written. */
-export interface Made {id: string; W: number; deep: number; grounds: string[]; /** how many street walls it has, or house fronts side by side; long walls count for one every nine metres */ fronts: number; unit: (ground: string, mirror?: boolean, tint?: string) => ReturnType<typeof unitOf>}
+export interface Made {id: string; W: number; deep: number; grounds: string[]; /** how many street walls it has, or house fronts side by side; long walls count for one every nine metres */ fronts: number; /** its roof edge over the pavement */ high: () => number; unit: (ground: string, mirror?: boolean, tint?: string) => ReturnType<typeof unitOf>}
 export const made: Made[] = [
-  ...designs.map((d): Made => ({id: d.id, W: d.W, deep: d.deep ?? 11, grounds: Object.keys(d.grounds), fronts: Math.max(1, Math.round(d.W / 9)), unit: (g, m, t) => unitOf(d, g, m, t)})),
-  ...lines.map((d): Made => ({id: d.id, W: d.W, deep: d.deep ?? 11.5, grounds: ['home'], fronts: d.side ? Math.max(2, Math.round((d.W + (d.deep ?? 11.5)) / 9)) : 1, unit: (_g, m, t) => unitOfLine(d, m, t)})),
-  {id: 'cornelis-pair', W: cornelisPair[0].W + cornelisPair[1].W, deep: 11.5, grounds: ['home'], fronts: 2, unit: (_g, m, t) => pairOfLines(...cornelisPair, m, t)},
+  ...designs.map((d): Made => ({id: d.id, W: d.W, deep: d.deep ?? 11, grounds: Object.keys(d.grounds), fronts: Math.max(1, Math.round(d.W / 9)), high: () => +(d.e - (d.base ?? 0)).toFixed(2), unit: (g, m, t) => unitOf(d, g, m, t)})),
+  ...lines.map((d): Made => ({id: d.id, W: d.W, deep: d.deep ?? 11.5, grounds: ['home'], fronts: d.side ? Math.max(2, Math.round((d.W + (d.deep ?? 11.5)) / 9)) : 1, high: () => d.line.e, unit: (_g, m, t) => unitOfLine(d, m, t)})),
+  {id: 'cornelis-pair', W: cornelisPair[0].W + cornelisPair[1].W, deep: 11.5, grounds: ['home'], fronts: 2, high: () => Math.max(...cornelisPair.map(q => q.line.e)), unit: (_g, m, t) => pairOfLines(...cornelisPair, m, t)},
 ];
