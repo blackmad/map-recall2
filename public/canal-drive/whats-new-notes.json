@@ -1,6 +1,53 @@
 {
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
+  {
+   "date": "2027-01-01",
+   "title": "Cellar bars and glass doors on 67 more buildings",
+   "text": "More black openings are gone. The cellar windows of the American Hotel and the Lloyd Hotel have their bars, the long office on the Strawinskypad has glass along the street, and schools, churches and blocks of flats have doors with panels. About a third of the black openings that were left are done; for many of the others we have no clear photo of the door.",
+   "where": [
+    4.88078,
+    52.36389
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-01-american-cellars-before.jpg",
+     "alt": "The American Hotel on the Leidsekade with a row of flat black cellar windows",
+     "caption": "American Hotel — Before",
+     "guard": {
+      "target": [
+       0.14,
+       0.425,
+       0.57,
+       0.1
+      ]
+     }
+    },
+    {
+     "src": "whats-new/2027-01-01-american-cellars-after.jpg",
+     "alt": "The same front with bars in every cellar window",
+     "caption": "American Hotel — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-lloyd-cellars-before.jpg",
+     "alt": "The Lloyd Hotel with seven empty black cellar windows in white frames",
+     "caption": "Lloyd Hotel — Before",
+     "guard": {
+      "target": [
+       0.11,
+       0.455,
+       0.64,
+       0.11
+      ]
+     }
+    },
+    {
+     "src": "whats-new/2027-01-01-lloyd-cellars-after.jpg",
+     "alt": "The same wall with pale bars in the seven cellar windows",
+     "caption": "Lloyd Hotel — After"
+    }
+   ]
+  },
     {
       "date": "2027-01-01",
       "title": "Corner shops open up round the corner",

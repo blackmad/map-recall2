@@ -7,6 +7,15 @@
 - Recompiled and installed 23 faces (87 new bays; flat side bays 49 -> 22). Each matched its installed triangle count before the change, so nothing else moved. The install replaces a face's chunks.json row whole, so each face's lod2 was rebuilt; `helmers-2-10` and `ruysdaelkade-3-13` had lost theirs earlier and got them back. Shards were written per face, not by `install-entries --import` (that renumbers all 251).
 - Windows the photo reads as shop glass with no known tenant open as the plain vacant front.
 
+## Doors on 67 more buildings, and what is left without a photo (2027-01-01)
+
+- Fifth batch of the black doorways (David, 1 Jan: "finish?"). Every free model that still had a dark patch was held against a street photo: schools and hotels first, then the 133 with one to three patches. 67 models changed; `check:flat-doors` went from 1,403 patches on 235 models to 927 on 172.
+- The city's panorama API was down all day. Camera positions came from the map server (WFS `amsterdam:panorama_new`), the pictures from the image server, which both stayed up.
+- New look `field`: one raised panel, for a patch that is only part of a door leaf. Large glazed ground floors (Strawinskypad 100, the Conservatorium van Amsterdam) got panes instead of a black band.
+- American Hotel: its builder drew three black bars on black in each cellar window, and a stone course ran across them. The bars come from the dresser now and the course lies above the windows. Two windows were still missed on the curved front: a long, slightly turned wall beside them counted as detail on them. `exact: true` in `DRESSED_DOORS` measures that cell by cell. Only this model uses it: on for all, the check counts 97 more patches on 23 more models, which nobody has looked at yet.
+- Left as it was where dressing failed a check: Driekoningenstraat 1-17 and Singel 20-34 (openings), the tram depot in the Lekstraat (flicker), the Raadhuisstraat arcade (window stickers).
+- What is left: about 50 buildings of which no photo shows the door, 34 that wait for other open pull requests, and a dozen where the photo shows something else than the model (Het Schip has a dark band where there is brick and glass; the doors of Haarlemmermeerstation, DeLaMar, Oost-Indisch Huis and the tram depot need their own colour in the builder).
+
 ## The canals have their real wall colours (2027-01-01)
 
 - David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.

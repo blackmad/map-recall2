@@ -380,7 +380,7 @@ export function buildAmericanHotel(_w: number, _d: number, b: BuildingTools & {m
     // courses edge by edge
     fs.forEach(({f, len}) => {
       band(f, 0, len, 0, W.plinth[1], 0.22);
-      for (const y of [0.65, 1.3]) band(f, 0, len, y, 0.05, 0.27);
+      for (const y of [0.98, 1.3]) band(f, 0, len, y, 0.05, 0.27);   // above the cellar windows, never across them
       band(f, 0, len, W.plinth[1], 0.22, 0.3);
       band(f, 0, len, W.string[0], 0.12, 0.2);
       band(f, 0, len, W.ledge[0], W.ledge[1] - W.ledge[0], 0.4);
@@ -390,7 +390,7 @@ export function buildAmericanHotel(_w: number, _d: number, b: BuildingTools & {m
     for (let k = 0; k < W.bay.count; k++) {
       const u = u0 + P * k, {f, t} = at(u);
       // basement window, ground window under its striped hood (door in the door bay)
-      win(own(shift(f, 0.22)), t, W.basementWindows.y[0], W.basementWindows.w, W.basementWindows.y[1] - W.basementWindows.y[0], {head: 'flat', bars: 3, rows: 0, glass: 'dark', frame: 'dark', surround: false, sill: false});
+      win(own(shift(f, 0.22)), t, W.basementWindows.y[0], W.basementWindows.w, W.basementWindows.y[1] - W.basementWindows.y[0], {head: 'flat', bars: 0, rows: 0, glass: 'dark', frame: 'dark', surround: false, sill: false});
       if (k === W.bay.doorBay) {
         win(f, t, 2.1, 1.3, 2.3, {head: {seg: 0.3}, bars: 1, rows: 0, glass: 'dark', frame: 'dark', sill: false});
       } else {
@@ -560,7 +560,7 @@ export function buildAmericanHotel(_w: number, _d: number, b: BuildingTools & {m
     for (const [f, bay, tt] of [[fL, W.leftBay, tL], [fR, W.rightBay, tR]] as [Frame, typeof W.leftBay, (s: number) => number][]) {
       const ax = tt(bay.axis), gw = bay.groundWindow;
       win(f, tt((gw.s[0] + gw.s[1]) / 2), gw.y[0], gw.s[1] - gw.s[0], gw.y[1] - gw.y[0], {bars: 1, rows: 1});
-      win(own(shift(f, 0.22)), tt((gw.s[0] + gw.s[1]) / 2), 0.4, 1.2, 0.6, {head: 'flat', bars: 3, rows: 0, glass: 'dark', frame: 'dark', surround: false, sill: false});
+      win(own(shift(f, 0.22)), tt((gw.s[0] + gw.s[1]) / 2), 0.4, 1.2, 0.6, {head: 'flat', bars: 0, rows: 0, glass: 'dark', frame: 'dark', surround: false, sill: false});
       const n = bay.lights.n, lw = (bay.lights.s[1] - bay.lights.s[0]) / n;
       for (let k = 0; k < n; k++) win(f, tt(bay.lights.s[0] + lw * (k + 0.5)), bay.lights.y[0], lw - 0.18, bay.lights.y[1] - bay.lights.y[0], {bars: 0, rows: 1, surround: false, sill: false, frame: 'stone'});
       slab(b, f, tt((bay.lights.s[0] + bay.lights.s[1]) / 2), bay.lights.y[0] - 0.25, bay.lights.s[1] - bay.lights.s[0] + 0.2, 0.18, 0.25, 'stone');
