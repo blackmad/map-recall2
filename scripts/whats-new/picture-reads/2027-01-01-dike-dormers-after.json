@@ -1,0 +1,32 @@
+{
+  "pic": "2027-01-01-dike-dormers-after",
+  "sha": "513cd3d67753dcba",
+  "at": "52.39150,4.92980,206",
+  "photo": "2025, 0 m away",
+  "faults": [
+    {
+      "kind": "blank wall",
+      "where": "row-end-side-wall (33-51 % from the left)",
+      "what": "no window or door; photo: home",
+      "answer": "known: the white render and the dormer on the side are not drawn; the type only has a street front"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "black-cottage-2 (88-95 % from the left)",
+      "what": "door reads as a narrow dark empty slot in its frame, with no door leaf detail or transom light",
+      "answer": "not a fault: it is the black front door set back in its frame, seen at an angle"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "far-brick-block (87-100 % from the left)",
+      "what": "flat-roofed three-storey block where the photo shows a lower house with a pitched roof and chimney",
+      "answer": "known: a plain house next to the new ones, not touched here"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "far-brick-block (87-100 % from the left)",
+      "what": "upper windows have jagged frame lines sticking out past the openings",
+      "answer": "known: a plain house next to the new ones, not touched here"
+    }
+  ]
+}

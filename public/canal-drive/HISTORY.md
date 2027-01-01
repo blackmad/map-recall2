@@ -1,11 +1,16 @@
 # Canal Recall — what is built
 
+## The low houses of the Nieuwendammerdijk, and the side walls beside them (2027-01-01)
+
+- 17 houses on 14 designs in `scripts/twins/designs/dike.ts`, between the finished rows of 31 December. Left out: 166857, 158100, 156100 (not seen from the street) and 156545, 155529 (no sharp photo).
+- A plain house beside a building model had no side wall above it when the model was lower than the plain body it replaces: that hidden body still counted as the neighbour in front of the wall, and the sky showed under the roof. `place.ts --publish` now writes the height of each model's wall to `model-heights.json`, the tiles carry it as `modelWallM`, and `wallTopHeightM` ends the hidden body there (`src/canalRecall/buildingTypes/modelHeights.ts`). The pre-built city has to be compiled again for it. Only the houses of `scripts/twins` are in the table, not the 13,500 older building types.
+
 ## 36 more houses on the Nassaukade (2027-01-01)
 
 - Fourth round of "filling out" the city: 36 houses on 33 designs in `scripts/twins/designs/nassaukade-2.ts`. These are the least repeated groups so far, so nearly every house has its own design; they share parts (garlands, bowed lights, iron beam ends, white pilasters, stairs behind an arch).
 - The panoramas of 22 March 2021 (TMX7316010203-002055) stand in the wrong place along the quay: photos cut from them are about 1.25 times too large or show the house next door. All 36 were measured again on photos of 2022 to 2025. Check the date before measuring a house there.
 - A ground storey in paint showed brick inside its doors and windows; `cheeks` paints those sides too.
-- Left in the project's `twins/` list: 459 groups, 1,116 houses, plus the 16 of the Nieuwendammerdijk that are drawn and follow.
+- Left in the project's `twins/` list: 459 groups, 1,116 houses.
 
 ## 72 houses on the Admiraal de Ruijterweg and the Marnixstraat (2027-01-01)
 
