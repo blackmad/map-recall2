@@ -1,5 +1,5 @@
 /** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
-import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
+import { type Outcome, STATE_KEY, type TestState, newTest, nextRide, parseState, startAsked, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
 import { deviceLabel, sendResults, sends } from './send.ts';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -37,11 +37,14 @@ function card(o: Outcome, n: number, again: boolean): HTMLElement {
     const row = (k: string, v: string) => { const d = el('div', ''); d.append(el('dt', '', k), el('dd', '', v)); dl.append(d); };
     row('Frames a second', String(Math.round(f.fps)));
     row('Slowest 5 %', `${Math.round(f.p95Ms)} ms`);
+    if (f.hitches !== undefined) row('Hitches over 0.05 s', String(f.hitches));
     row('Pauses over 0.1 s', String(f.pauses));
+    if (f.late !== undefined) row('Late frames', String(f.late));
     row('Longest pause', `${(f.longestMs / 1000).toFixed(1)} s`);
     row('Loading', `${Math.round(f.loadS)} s`);
     if (f.dprStart != null && f.dprEnd != null) row('Sharpness', f.dprStart === f.dprEnd ? `${f.dprEnd.toFixed(1)}×` : `${f.dprStart.toFixed(1)}× to ${f.dprEnd.toFixed(1)}×`);
     box.append(dl);
+    if (f.each) box.append(el('p', 'why', f.each));
     if (f.why) box.append(el('p', 'why', f.why));
   } else {
     box.append(el('p', 'verdict bad', o.kind === 'crashed' ? `The page crashed ${o.phase === 'loading' ? 'while loading' : 'during the ride'}, after ${o.s} s${o.step ? ` (${o.step})` : ''}.`
@@ -88,6 +91,7 @@ $('compare').addEventListener('click', () => void start('compare'));
 $('stutter').addEventListener('click', () => void start('stutter'));
 $('views').addEventListener('click', () => void start('views'));
 $('edges').addEventListener('click', () => void start('edges'));
+$('hitches').addEventListener('click', () => void start('hitches'));
 $('houses').addEventListener('click', () => void start('houses'));
 $('search').addEventListener('click', () => void start('search'));
 $('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });
@@ -98,6 +102,9 @@ if (found) {
   const s = settleUnfinished(found);
   write(s);
   void show(s);
+} else {
+  const kind = startAsked(location.search);
+  if (kind) void start(kind);
 }
 // Back from the ride page through the browser's own memory of this one: read the state afresh.
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });

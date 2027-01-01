@@ -213,6 +213,9 @@ export class HitchRecorder {
   }
   now(): number { return this.clock === null ? performance.now() : this.clock(); }
 
+  /** How long after its time the frame in progress began, ms. */
+  get lagMs(): number { return this.lag[this.row] / 50; }
+
   // ---- frame hooks (FrameHost.frame) ----
   /** At callback entry: `stamp` is the rAF timestamp. */
   frameBegin(stamp: number): void {
