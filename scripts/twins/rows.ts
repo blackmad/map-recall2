@@ -383,4 +383,9 @@ export const rows: Row[] = [
   sisters('twins-cornelis-3', 'cornelis-plain-low-arches', 'home', '159040 164470m'),
   sisters('twins-cornelis-3', 'cornelis-plain-pointed-dormer', 'home', '158092'),
   sisters('twins-cornelis-3', 'cornelis-plain-strips', 'home', '159956 157250m'),
+  // its corners; the register starts some of their walls past the corner itself
+  row('twins-cornelis-2', 'cornelis-corner-white-foot', {pand: '0363100012162100', ground: 'home', grow: [1.27, 0]}),
+  row('twins-cornelis-2', 'cornelis-corner-cream-shops', {pand: '0363100012160975', ground: 'home'}),
+  row('twins-cornelis-4', 'cornelis-corner-yellow-stones', {pand: '0363100012153540', ground: 'home', grow: [0, 0.93]}),
+  row('twins-cornelis-4', 'cornelis-corner-white-bands', {pand: '0363100012063666', ground: 'home', grow: [0.84, 0]}),
 ];

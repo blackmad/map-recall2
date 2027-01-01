@@ -29,7 +29,7 @@ export interface Design {
   grounds: Record<string, (h: House) => void>;
 }
 /** One house that takes a design. */
-export interface Twin {pand: string; no?: string; ground?: string; mirror?: boolean; /** another wall colour on this house */ tint?: string}
+export interface Twin {/** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** another wall colour on this house */ tint?: string}
 
 export class House {
   readonly p: Pen;

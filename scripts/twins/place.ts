@@ -44,6 +44,7 @@ for (const t of all) {
     const u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], o = a, along = fp.ring.map(p => f.fromRd(p)).map(([x, z]) => (x - o[0]) * u[0] + (z - o[1]) * u[1]), lo = Math.min(...along), hi = Math.max(...along);
     [a, b, len] = [[o[0] + u[0] * lo, o[1] + u[1] * lo], [o[0] + u[0] * hi, o[1] + u[1] * hi], hi - lo];
   }
+  if (t.grow) { const [l, r] = t.grow, u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len]; [a, b, len] = [[a[0] - u[0] * l, a[1] - u[1] * l], [b[0] + u[0] * r, b[1] + u[1] * r], len + l + r]; }
   const sx = len / d.W;
   if (Math.abs(sx - 1) > STRETCH) { wrong.push(`${name}: front of ${len.toFixed(2)} m for a design of ${d.W} m`); continue; }
   // out of the wall towards the street, in east and south
