@@ -26,6 +26,14 @@
 - Left out, because the door needs its real colour in the builder first: Haarlemmermeerstation (red), Oost-Indisch Huis (light wood). Peters' open stairs on the Amstelveenseweg and Haparandaweg 8-338 fail the openings check when dressed.
 - What is left: 79 models dressed before with patches nobody has judged (Amsterdams Lyceum 96, Spinoza Lyceum 55), models without a usable photo, and about 58 that other open pull requests are rebuilding.
 
+## Xenos's Bilderdijkstraat windows are real shop rooms (2027-01-01)
+
+- Ride note ee5ffaf3 ("why blurry?"): the Bilderdijkstraat side of Xenos (pand 152566) drew a flat picture over the whole wall. Cause: it had no open bays of its own, so `side-bays.json` gave it roomless side bays (`clearM: 0`), and `fillPanes` draws a picture where a bay has no room.
+- The builder (`kinkerstraat-56-84-builder.ts`) now opens its two windows of glass as bays of its own (2.45-5.85 and 9.0-20.95 m, the old glass spans), so the live shop furnishes them.
+- `retail-bays/build.ts` gives no side bay to a side a model already opened itself (`sideAlreadyOpen` in `sideBays.ts`: an open bay parallel to the side, within 0.6 m of its line). Side bays citywide 52 -> 50.
+- The same rule also ends the side bays of mid-32-42, haarlemmerdijk-95-113 and leidsestraat-2, whose sides already had open bays. Vijzelstraat 103 (Vlaamsch Broodhuys) opens its side-street window as a bay (`vijzelstraat-103-builder.ts`, sill 0.55 m as on the old glass). Side bays citywide 52 -> 49, all of them on block faces now.
+- Still roomless side bays: 33 block faces (45 pands, 49 bays). See TODO.
+
 ## Very large functions are split while the site is built (2027-01-01)
 
 - David's iPhone was recorded with Instruments on a ride of the live site (1 Jan, 09:18 UTC): 34 of 37 stops of 0.1 s or more hold the end of a memory clean-up on the page, none a busy graphics chip or a shader. In the longest, 0.17 to 0.27 s, the collector was done and for 50 to 125 ms only one of Safari's compiler threads ran before the clean-up ended.

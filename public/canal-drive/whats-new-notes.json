@@ -3,6 +3,64 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Round the corner at the Vlaamsch Broodhuys",
+      "text": "On the Vijzelstraat corner by the Keizersgracht, the Vlaamsch Broodhuys window in the side street is now a real shop you can see into, with its bread on the shelves and its name above the glass, where a flat picture with an awning stood over the green frame.",
+      "where": [
+        4.89224,
+        52.36297
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-vijzel-broodhuys-side-before.jpg",
+          "alt": "A flat picture of a café with an awning, standing over the green shop frame of a corner house.",
+          "caption": "Vlaamsch Broodhuys, side street — Before",
+          "guard": {
+            "target": [
+              0.25,
+              0.25,
+              0.5,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-vijzel-broodhuys-side-after.jpg",
+          "alt": "The same window: a bakery room with shelves of bread behind the glass and the name on a dark board above it.",
+          "caption": "Vlaamsch Broodhuys, side street — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Into Xenos from the Bilderdijkstraat",
+      "text": "The Xenos on the corner of the Kinkerstraat now has real shop windows on the Bilderdijkstraat side too: shelves, lamps and goods you can see into, where a blurry picture of a shop stood on the whole wall. The door between the two windows is back where the building has it.",
+      "where": [
+        4.87222,
+        52.36749
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-xenos-side-rooms-before.jpg",
+          "alt": "The Bilderdijkstraat side of Xenos: one long strip of blurry windows under the name.",
+          "caption": "Xenos, Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.35,
+              0.9,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-xenos-side-rooms-after.jpg",
+          "alt": "The same side: two shop windows full of shelves and coloured goods, a door between them.",
+          "caption": "Xenos, Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The Vondelpark's Picasso, drawn right",
       "text": "Picasso's concrete bird in the Vondelpark now carries its real lines: wings, tail, two eyes, a beak and two clawed feet, traced from a photo. It also stands at its measured height of six metres, where it was under four and a half, and the dark stone shows through the concrete.",
       "where": [
