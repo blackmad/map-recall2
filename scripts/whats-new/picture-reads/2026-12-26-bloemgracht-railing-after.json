@@ -1,0 +1,44 @@
+{
+ "pic": "2026-12-26-bloemgracht-railing-after",
+ "sha": "105eb2c93d247790",
+ "at": "52.374404,4.879192,89.4",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "left-playback (1-8 % from the left)",
+   "what": "13 % of the front is wall left of the windows, 1 % right",
+   "answer": "known: a house front, not part of this bridge change; in TODO \"Fronts by the Bloemgracht bridge\""
+  },
+  {
+   "kind": "strip",
+   "where": "left-playback (1-8 % from the left)",
+   "what": "broad darker brown vertical band running up the brick above the shop, between the window columns (photo does not show it)",
+   "answer": "known: a house front, not part of this bridge change; in TODO \"Fronts by the Bloemgracht bridge\""
+  },
+  {
+   "kind": "off centre",
+   "where": "left-drukkerij (8-15 % from the left)",
+   "what": "13 % of the front is wall left of the windows, 0 % right",
+   "answer": "known: a house front, not part of this bridge change; in TODO \"Fronts by the Bloemgracht bridge\""
+  },
+  {
+   "kind": "wrong use",
+   "where": "right-dark-red-door (65-69 % from the left)",
+   "what": "game: none (home); photo: cafe or shop with awnings, cream and red ground floor",
+   "answer": "known: a house front, not part of this bridge change; in TODO \"Fronts by the Bloemgracht bridge\""
+  },
+  {
+   "kind": "wrong use",
+   "where": "right-dark-white-door (69-74 % from the left)",
+   "what": "game: none (home); photo: cafe or shop with awnings",
+   "answer": "known: a house front, not part of this bridge change; in TODO \"Fronts by the Bloemgracht bridge\""
+  },
+  {
+   "kind": "wrong use",
+   "where": "right-red-blue-door (74-82 % from the left)",
+   "what": "game: none (home); photo: business with a lettered sign on a cream ground floor (\"unreadable\")",
+   "answer": "known: a house front, not part of this bridge change; in TODO \"Fronts by the Bloemgracht bridge\""
+  }
+ ]
+}

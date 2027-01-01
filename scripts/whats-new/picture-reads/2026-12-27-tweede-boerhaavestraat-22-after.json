@@ -1,0 +1,14 @@
+{
+ "pic": "2026-12-27-tweede-boerhaavestraat-22-after",
+ "sha": "f89e18dbc2315b8c",
+ "at": "52.359068,4.911517,212",
+ "photo": "2025, 0 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "school-tall-bay (18-51 % from the left)",
+   "what": "26 % of the front is wall left of the windows, 12 % right; the photo has them centred",
+   "answer": "not a fault: laid flat beside the 2024 photo the three windows stand where the photo has them; the wall is seen at a slant here"
+  }
+ ]
+}

@@ -23,7 +23,7 @@ async function send(page: Page, text: string) {
 
 test('every entry, photo and model card has one feedback button', async ({ page }) => {
   await openPage(page);
-  const entries = page.locator('#changes > li');
+  const entries = page.locator('#changes .changes > li');
   await expect(page.locator('#changes .entry-fb')).toHaveCount(await entries.count());
   await expect(page.locator('#changes .shots .fb')).toHaveCount(await page.locator('#changes .shots > li').count());
   await expect(page.locator('#feed article .fb')).toHaveCount(await page.locator('#feed article').count());
@@ -35,7 +35,7 @@ test('every entry, photo and model card has one feedback button', async ({ page 
 
 test('notes say which entry, photo or model they are about', async ({ page }) => {
   await openPage(page);
-  const entry = page.locator('#changes > li', { has: page.locator('.shots') }).first();
+  const entry = page.locator('#changes .changes > li', { has: page.locator('.shots') }).first();
   const title = await entry.locator('b').textContent();
 
   await entry.locator('.entry-fb').click();

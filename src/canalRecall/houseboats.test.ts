@@ -302,3 +302,17 @@ test('look off is the mesh of before; an unread boat takes a colour that was rea
   const pale = lights.filter((d) => luma(d.wall) > 0.6).length / lights.length;
   assert.ok(pale > 0.25 && pale < 0.55, `${(pale * 100).toFixed(0)} % pale, as photographed`);
 });
+
+test('houseboatsByTile and nearbyBoatTiles at zoom 16 cut touch boat coverage while keeping nearby waterfront boats', () => {
+  const by14 = houseboatsByTile(boats, 14);
+  const by16 = houseboatsByTile(boats, 16);
+  const rider: [number, number] = [4.87123, 52.36603];
+  const near14 = nearbyBoatTiles(by14, rider, 1, 14);
+  const near16 = nearbyBoatTiles(by16, rider, 2, 16);
+  const boats14 = near14.flatMap((t) => by14.get(t) ?? []);
+  const boats16 = near16.flatMap((t) => by16.get(t) ?? []);
+  for (const id of ['w276372359', 'w276372355', 'w276372351']) {
+    assert.ok(boats16.some((b) => b.id === id), `Bilderdijkgracht boat ${id} is covered at zoom 16`);
+  }
+  assert.ok(boats16.length < boats14.length * 0.6, `zoom 16 (${boats16.length} boats) cuts zoom 14 (${boats14.length} boats) by >40%`);
+});

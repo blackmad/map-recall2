@@ -59,10 +59,10 @@ declare global {
   }
 }
 
-async function openCarRoute(page: Page): Promise<void> {
+async function openCarRoute(page: Page, metBefore = false): Promise<void> {
   // Submit through the form so the driving harness is independent of mobile
   // scroll/zoom hit-testing; mobile setup tap targets have separate UI tests.
-  await openRoute(page, { travelMode: 'car', viewMode: 'north' });
+  await openRoute(page, { travelMode: 'car', viewMode: 'north', metBefore });
 }
 
 test('boots and starts a route from the setup form', async ({ page }) => {
@@ -80,8 +80,8 @@ test('typed road guard bundle is loaded by Canal Recall', async ({ page }) => {
   await expect.poll(() => page.evaluate(() => typeof window.CanalRecallCar?.constrainCarToRoad)).toBe('function');
 });
 
-test('HUD hides a new street before the delayed question opens', async ({ page }) => {
-  await openCarRoute(page);
+test('HUD hides a street met before until its question opens', async ({ page }) => {
+  await openCarRoute(page, true);
   const hudCall = await page.evaluate(() => {
     const game = window.canalRecallGame;
     game.quizCurrentName = 'Previous Street';
@@ -105,7 +105,7 @@ test('HUD hides a new street before the delayed question opens', async ({ page }
 // premise, and on the iPhone profile it is a nameless cycle path beside the
 // Amstel (Amsteldijk), where there is no street name to withhold.
 test('HUD withholds an unanswered street even when the bike is turned across it', async ({ page }) => {
-  await openCarRoute(page);
+  await openCarRoute(page, true);
   const hudCall = await page.evaluate(() => {
     const game = window.canalRecallGame as any;
     const spans = (game.track.segments as Array<{ name?: string; points: Array<{ x: number; y: number }> }>)
@@ -116,7 +116,6 @@ test('HUD withholds an unanswered street even when the bike is turned across it'
     if (!span) return null;
     const pts = span.points, i = Math.floor((pts.length - 1) / 2);
     const at = game.track.getNearestRoad((pts[i].x + pts[i + 1].x) / 2, (pts[i].y + pts[i + 1].y) / 2);
-    game.maxAsksPerMinute = 0;
     Object.assign(game.player, { x: at.x, y: at.y, vx: 0, vy: 0, speed: 0, angle: at.angle });
     const road = game.track.getRoadName(game.player.x, game.player.y, game.player.angle);
     game.player.angle = at.angle + Math.PI / 2; // turned across the street
@@ -208,10 +207,10 @@ test('curated POI identity wins over an unnamed building hit', async ({ page }) 
 
 // Premise changed 2026-10-10 (7f4d1e818, user: "why does this building not
 // let me click on it?"): every drawn building answers a click with what the
-// register knows. A nameless year-only footprint now replaces the previous
-// selection with its own "Built <year>" card; it must never fall back to an
-// "Unnamed building" title or keep the previous museum lit.
-test('anonymous year-only buildings open their own year card, never "Unnamed building"', async ({ page }) => {
+// register can tell. A bare year is not that (user 2026-12-30): a nameless
+// year-only footprint says there is no story yet, but it still replaces the
+// previous selection, and never titles itself "Unnamed building".
+test('anonymous year-only buildings open their own card without the year, never "Unnamed building"', async ({ page }) => {
   await openCarRoute(page);
   const result = await page.evaluate(() => {
     const game = window.canalRecallGame as any;
@@ -232,8 +231,7 @@ test('anonymous year-only buildings open their own year card, never "Unnamed bui
     inspector._inspectBuildingAt(rect.left + rect.width / 2, rect.top + rect.height / 2);
     return { card: game._landmarkNotice, active };
   });
-  expect(result.card).toMatchObject({ id: 'clicked-anonymous-footprint', type: 'building', name: 'Built 1887' });
-  expect(result.card.detail).toContain('1887');
+  expect(result.card).toMatchObject({ id: 'clicked-anonymous-footprint', type: 'building', name: 'This building', detail: 'No story here yet.' });
   expect(result.active).toEqual(result.card);
   await expect(page.locator('text=Unnamed building')).toHaveCount(0);
 });
@@ -357,10 +355,12 @@ test('a learned street can open its encyclopedia card and article', async ({ pag
 
 test('a named bridge card says what the city bridge register records (Blauwbrug, Magere Brug)', async ({ page }) => {
   await openCarRoute(page);
-  // The register arrives after the ride starts, with the street-name origins.
+  // The register arrives during the start, the name origins once the ride has begun (facts/rideText.ts). The card
+  // below is read at once, so both have to be in; in the game a card opened earlier takes its text when they arrive.
   await expect.poll(() => page.evaluate(() => {
     const game = window.canalRecallGame;
-    return Boolean(game.streetKnowledge.get(`bridge:${game._normaliseCanalName('Blauwbrug')}`)?.structureFact);
+    const entry = (name: string) => game.streetKnowledge.get(`bridge:${game._normaliseCanalName(name)}`);
+    return Boolean(entry('Blauwbrug')?.structureFact && entry('Magere Brug')?.nameOrigin);
   }), { timeout: 20_000 }).toBe(true);
   const cards = await page.evaluate(() => {
     const game = window.canalRecallGame;
@@ -375,7 +375,8 @@ test('a named bridge card says what the city bridge register records (Blauwbrug,
   });
   expect(cards.blauw?.type).toBe('bridge');
   expect(cards.blauw?.longDetail).toContain("Bridge 236: a steel bridge for road traffic, dated 1884 in the city's bridge register.");
-  expect(cards.magere?.detail, 'the name origin still leads').toMatch(/^Around 1670/);
+  // The stories are ranked against the name's line (facts/factOrder.ts), and here a story explains the name better.
+  expect(cards.magere?.detail, 'the best story leads').toMatch(/^Magere means skinny\./);
   expect(cards.magere?.longDetail).toMatch(/Bridge 242: a movable wooden bridge\.$/);
 });
 

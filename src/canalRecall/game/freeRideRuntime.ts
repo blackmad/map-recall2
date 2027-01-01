@@ -38,6 +38,7 @@ import type { LandmarkHost } from './host';
 import type { Hud, Track } from './collaborators';
 import { StreetOriginCue } from './freeRideTrivia';
 import { routeKnowledgeFor } from './routeKnowledge';
+import { rideHudOn } from './rideHud';
 import { DEFAULT_NOTICE_CONFIG, type NoticeHold } from './landmarkNotice';
 import type { NoticeSource } from './driveByTrigger';
 import type { LandmarkNotice, WorldPoint } from './worldTypes';
@@ -80,7 +81,7 @@ import { fpsPinCullOn, fpsPinShown, PinSightCache, type PinSightTest } from './f
 
 /** A tap within this many world px of a way's edge names it (~5 m). */
 const WAY_TAP_SLOP_PX = 15;
-const BRIDGE_COLOUR = '#2f6f9f';
+const NO_PLACES: ReadonlyMap<string, unknown> = new Map();
 
 export interface FreeRideHost extends LandmarkHost {
   state: number;
@@ -104,6 +105,7 @@ export interface FreeRideHost extends LandmarkHost {
   _freeRideOriginCue?: StreetOriginCue | null;
   /** What the street sign says (presentationRuntime.ts). */
   _lastPlaqueName?: string;
+  _rideTextReady?: boolean;
   _freeRideRestore?: { labels: boolean } | null;
   _freeRideLabels?: { labels: unknown; names: Set<string>; index: StreetLabelCandidates<StreetLabelAnchor> } | null;
   /** The collection (freeRideCollection.ts); null unless `?collection=1` (off by default, F1 #311). */
@@ -115,7 +117,7 @@ export interface FreeRideHost extends LandmarkHost {
   _toWorld?(lat: number, lon: number): WorldPoint | null;
 
   _showLandmarkNotice(notice: LandmarkNotice, hold: NoticeHold, source?: NoticeSource): void;
-  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean): void;
+  _showStreetKnowledge(name: string, type?: 'street' | 'water' | 'bridge' | 'line', replaceOpenCard?: boolean, originTold?: boolean): void;
   _ensureLandmarkImage(landmark: LandmarkNotice | null): void;
   _inspectBuildingAt(clientX: number, clientY: number): void;
   _hudRects(): HudLayout;
@@ -230,7 +232,8 @@ export class GameFreeRideRuntime {
         index: new StreetLabelCandidates<StreetLabelAnchor>(),
       };
     }
-    const knowledge = { mapLabelNames: cache.names, knownPlaces: new Map<string, unknown>() };
+    // One map for every frame: a new one read as changed knowledge, and the whole city's names were sorted again.
+    const knowledge = { mapLabelNames: cache.names, knownPlaces: NO_PLACES };
     const index = cache.index;
     const maxReach = FREE_RIDE_LABEL_REACH_M * PIXELS_PER_METER;
     return (anchors, cx, cy, reach) => index.candidates(anchors, knowledge, cx, cy, Math.min(reach, maxReach));
@@ -282,6 +285,7 @@ export class GameFreeRideRuntime {
     if (this._freeRideRefresh > 0) return;
     this._freeRideRefresh = FREE_RIDE_REFRESH_SECONDS;
     const catalog = this._freeRideCatalog();
+    const byId = this._freeRideLandmarksById();
     this._freeRideNearby = this._freeRideOnLand(nearbyPlaces(this.player, catalog, {
       radiusPx: FREE_RIDE_MARKER_RADIUS_M * PIXELS_PER_METER,
       bridgeRadiusPx: FREE_RIDE_BRIDGE_RADIUS_M * PIXELS_PER_METER,
@@ -293,12 +297,12 @@ export class GameFreeRideRuntime {
         radius: TOKEN_RADIUS_M * PIXELS_PER_METER,
         prefer: new Set(progress?.remaining ?? []),
       });
-      if (collection.token) this._ensureLandmarkImage(this.landmarks.find(l => l.id === collection.token!.key) ?? null);
+      if (collection.token) this._ensureLandmarkImage(byId.get(String(collection.token.key)) ?? null);
     }
     // The photo is ready by the time the rider taps.
     for (const place of this._freeRideNearby) {
       if (place.kind !== 'landmark') continue;
-      this._ensureLandmarkImage(this.landmarks.find(landmark => landmark.id === place.key) ?? null);
+      this._ensureLandmarkImage(byId.get(String(place.key)) ?? null);
     }
   }
 
@@ -425,11 +429,10 @@ export class GameFreeRideRuntime {
     const nearby = this._freeRideNearby;
     if (!this.freeRide || !this.player) { for (const key of fade.leftovers()) fade.drop(key); return; }
     const ctx = this.ctx;
-    const surface = window.CanalRecallUi.hudSurface;
+    const { hudSurface: surface, plateTheme } = window.CanalRecallUi;
     const compact = this.viewport?.mode === 'compact';
-    const fontSize = compact ? 13 : 12;
-    const height = compact ? 26 : 22;
-    const font = `700 ${fontSize}px ${surface.fontUi}`;
+    const height = compact ? 28 : 24;
+    const font = `600 ${compact ? 15 : 14}px ${plateTheme.font}`;
     ctx.save();
     ctx.font = font;
     const requests: Array<MarkerRequest & { label: string; kind: FreeRideNearby['kind'] }> = [];
@@ -450,7 +453,7 @@ export class GameFreeRideRuntime {
       if (hidesOffView(at)) continue;
       if (!fpsPinShown({ fps, on: fpsPinCullOn(), key: place.key, x: place.inside?.x ?? place.x, y: place.inside?.y ?? place.y, now, cache: sight, test: sightTest })) continue;
       const label = markerLabel(place.name, undefined, text => ctx.measureText(text).width);
-      const width = Math.ceil(ctx.measureText(label).width) + height + 8;
+      const width = Math.ceil(ctx.measureText(label).width) + 18;
       requests.push({ key: place.key, kind: place.kind, label, anchorX: at.x, anchorY: at.y, width, height });
       last.set(place.key, { x: place.x, y: place.y, label, kind: place.kind, width, height });
     }
@@ -467,8 +470,10 @@ export class GameFreeRideRuntime {
       this._landmarkCardBounds,
       { x: vehicle.x - 28, y: vehicle.y - 40, w: 56, h: 60 },
     ].filter((r): r is ScreenRect => !!r);
-    const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked);
     const activeId = this._landmarkNotice?.id || '';
+    // A phone names one place at a time: the one whose card is up, else the one already named, else the nearest.
+    if (compact) requests.sort((a, b) => Number(b.key === activeId) - Number(a.key === activeId));
+    const placed = layoutMarkers(requests, { width: CANVAS_W, height: CANVAS_H }, blocked).slice(0, compact ? 1 : undefined);
     const collection = this._freeRideCollection;
     // Markers fade with distance (user 2026-10-30), with the collection on or off (F1, #311).
     const distanceOf = new Map((nearby || []).map(place => [place.key, place.distance / PIXELS_PER_METER]));
@@ -476,7 +481,6 @@ export class GameFreeRideRuntime {
     const draw = (key: string, kind: FreeRideNearby['kind'], label: string, anchorX: number, anchorY: number, box: ScreenRect, rawAlpha: number) => {
       const alpha = rawAlpha * (activeId === key ? 1 : far(key));
       const active = activeId === key || (kind === 'bridge' && this._landmarkNotice?.name === nearby?.find(p => p.key === key)?.name);
-      const dot = kind === 'bridge' ? BRIDGE_COLOUR : surface.arrow;
       // Stem and the anchor dot on the place itself.
       ctx.strokeStyle = surface.ink;
       ctx.globalAlpha = 0.55 * alpha;
@@ -486,7 +490,7 @@ export class GameFreeRideRuntime {
       ctx.lineTo(anchorX, anchorY);
       ctx.stroke();
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = dot;
+      ctx.fillStyle = surface.ink;
       ctx.beginPath();
       ctx.arc(anchorX, anchorY, 3.5, 0, Math.PI * 2);
       ctx.fill();
@@ -495,21 +499,17 @@ export class GameFreeRideRuntime {
       ctx.shadowBlur = 6;
       ctx.shadowOffsetY = 1;
       ctx.fillStyle = active ? surface.ink : surface.cardSolid;
-      roundRect(ctx, box.x, box.y, box.w, box.h, box.h / 2);
+      roundRect(ctx, box.x, box.y, box.w, box.h, 4);
       ctx.fill();
       ctx.shadowColor = 'transparent';
       ctx.strokeStyle = active ? surface.ink : surface.border;
       ctx.lineWidth = 1;
       ctx.stroke();
-      ctx.fillStyle = dot;
-      ctx.beginPath();
-      ctx.arc(box.x + box.h / 2, box.y + box.h / 2, box.h * 0.2, 0, Math.PI * 2);
-      ctx.fill();
       ctx.fillStyle = active ? surface.cardSolid : surface.ink;
       ctx.font = font;
-      ctx.textAlign = 'left';
+      ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(label, box.x + box.h - 2, box.y + box.h / 2 + 0.5);
+      ctx.fillText(label, box.x + box.w / 2, box.y + box.h / 2 + 0.5);
       ctx.globalAlpha = 1;
     };
     // Markers fade in and out over LABEL_FADE_MS (user 2026-10-30: "they at least need a fade").
@@ -546,13 +546,14 @@ export class GameFreeRideRuntime {
     if (!collection || !this.player) return;
     collection.tokenScreen = null;
     collection.tokenHidden = null;
+    const shownWidth = (this as unknown as { _canvasCssWidth?(): number })._canvasCssWidth?.() || this.canvas.getBoundingClientRect().width;
     const collected = collection.collected;
     if (collected) {
       const t = (performance.now() - collected.at) / COLLECT_FLIP_MS;
       if (t >= 1) collection.collected = null;
       else {
         const at = this.camera.worldToScreen(collected.x, collected.y) as ScreenPointMaybeOff;
-        const size = TOKEN_NEAR_PX_CSS / Math.max(0.01, this.canvas.getBoundingClientRect().width / CANVAS_W);
+        const size = TOKEN_NEAR_PX_CSS / Math.max(0.01, shownWidth / CANVAS_W);
         if (!hidesOffView(at)) drawCollectedToken(this.ctx, at.x, at.y, size, t);
       }
     }
@@ -566,8 +567,7 @@ export class GameFreeRideRuntime {
     if (!token || collection.opened.has(token.key)) return;
     const live = Math.hypot(token.x - this.player.x, token.y - this.player.y) / PIXELS_PER_METER;
     // The size cap is in CSS px; the canvas may be drawn larger or smaller than it is shown.
-    const shown = this.canvas.getBoundingClientRect().width;
-    const cssPerCanvas = shown > 0 ? shown / CANVAS_W : 1;
+    const cssPerCanvas = shownWidth > 0 ? shownWidth / CANVAS_W : 1;
     const size = tokenSizePx(live) / cssPerCanvas;
     const alpha = distanceAlpha(live);
     const at = this.camera.worldToScreen(token.x, token.y) as ScreenPointMaybeOff;
@@ -587,23 +587,79 @@ export class GameFreeRideRuntime {
     return (x, y) => map.isWater(x, y, this.osmLoader);
   }
 
+  _freeRideLandmarksById(): Map<string, any> {
+    const list = this.landmarks || [];
+    const c = (this as any)._freeRideLandmarkIndex as { list: any; len: number; map: Map<string, any>; own: Map<string, WorldPoint> } | undefined;
+    if (c && c.list === list && c.len === list.length) return c.map;
+    const map = new Map<string, any>(), own = new Map<string, WorldPoint>();
+    for (const landmark of list) {
+      const id = String(landmark.id);
+      map.set(id, landmark);
+      if (Number.isFinite(landmark.ownX) && Number.isFinite(landmark.ownY)) own.set(id, { x: landmark.ownX!, y: landmark.ownY! });
+    }
+    (this as any)._freeRideLandmarkIndex = { list, len: list.length, map, own };
+    return map;
+  }
+
+  _freeRideBridgesByKey(): Map<string, any> {
+    const list = this.bridges || [];
+    const c = (this as any)._freeRideBridgeIndex as { list: any; len: number; map: Map<string, any> } | undefined;
+    if (c && c.list === list && c.len === list.length) return c.map;
+    const map = new Map<string, any>();
+    for (const bridge of list) map.set(`bridge:${bridge.id}`, bridge);
+    (this as any)._freeRideBridgeIndex = { list, len: list.length, map };
+    return map;
+  }
+
   /** Marker anchors off open water (lane S2, #314): a bridge on its deck where it reaches land at the end nearer the
    *  rider, a landmark whose point lies in a canal on the nearest quay; a place with no land in reach gets no marker. */
   _freeRideOnLand(nearby: FreeRideNearby[]): FreeRideNearby[] {
     const isWater = this._freeRideIsWater();
     if (!this.player) return nearby;
-    const out: FreeRideNearby[] = [];
-    const own = new Map<string, WorldPoint>();
-    for (const landmark of this.landmarks || []) {
-      if (Number.isFinite(landmark.ownX) && Number.isFinite(landmark.ownY)) own.set(String(landmark.id), { x: landmark.ownX!, y: landmark.ownY! });
+    let fast = (this as any)._fastFreeRide as boolean | undefined;
+    if (fast === undefined) {
+      try { fast = new URLSearchParams(window.location?.search ?? '').get('fastFreeRide') !== '0'; } catch { fast = true; }
+      (this as any)._fastFreeRide = fast;
     }
+    this._freeRideLandmarksById();
+    const own: Map<string, WorldPoint> = (this as any)._freeRideLandmarkIndex.own;
+    const bridgesByKey = this._freeRideBridgesByKey();
     const map = this.vectorMap;
     const inFootprint = map?.isFootprint && this.osmLoader ? (x: number, y: number) => map.isFootprint!(x, y, this.osmLoader) : null;
+    const residentRef = (map as any)?._completeCity?.residentFeatures?.() ?? null;
+    const envToken = `${isWater ? 1 : 0}|${inFootprint ? 1 : 0}|${residentRef ? residentRef.length : -1}`;
+    let anchorCache = (this as any)._freeRideAnchorCache as { token: string; ref: unknown; entries: Map<string, { final: WorldPoint; inside?: WorldPoint } | null> } | undefined;
+    if (!fast) anchorCache = undefined;
+    else if (!anchorCache || anchorCache.token !== envToken || anchorCache.ref !== residentRef) {
+      anchorCache = { token: envToken, ref: residentRef, entries: new Map() };
+      (this as any)._freeRideAnchorCache = anchorCache;
+    }
+    const out: FreeRideNearby[] = [];
     for (const placed of nearby) {
+      if (placed.kind === 'landmark' && anchorCache) {
+        const key = String(placed.key);
+        let cached = anchorCache.entries.get(key);
+        if (cached === undefined) {
+          const ownPoint = own.get(key);
+          const place = ownPoint ? { ...placed, x: ownPoint.x, y: ownPoint.y } : placed;
+          const at = landAnchor(place, isWater);
+          if (!at) cached = null;
+          else {
+            const final = ownPoint && inFootprint ? facadeNudge(at, isWater, inFootprint).point : at;
+            cached = { final, ...(final !== at ? { inside: { x: at.x, y: at.y } } : {}) };
+          }
+          anchorCache.entries.set(key, cached);
+        }
+        if (!cached) continue;
+        out.push(cached.final.x === placed.x && cached.final.y === placed.y && !cached.inside
+          ? placed
+          : { ...placed, x: cached.final.x, y: cached.final.y, ...(cached.inside ? { inside: cached.inside } : {}) });
+        continue;
+      }
       // A landmark's pin stands at its own point (S5, #333); the catalogue keeps the snapped point for routing and tokens.
       const ownPoint = placed.kind === 'landmark' ? own.get(String(placed.key)) : undefined;
       const place = ownPoint ? { ...placed, x: ownPoint.x, y: ownPoint.y } : placed;
-      const bridge = place.kind === 'bridge' ? this.bridges?.find(b => `bridge:${b.id}` === place.key) : null;
+      const bridge = place.kind === 'bridge' ? bridgesByKey.get(place.key) ?? null : null;
       const at = bridge ? bridgeMarkerAnchor(bridge.lines, place, this.player, isWater) : landAnchor(place, isWater);
       if (!at) continue;
       // A landmark pin that stands inside a footprint moves to open ground within 15 m (S5, #333).
@@ -709,17 +765,19 @@ export class GameFreeRideRuntime {
     return true;
   }
 
-  /** The origin of the name on the street sign, when no place nearby has the card (freeRideTrivia.ts). */
+  /** What is known of the street on the sign besides its name's origin, which stands under the sign, when no place in view has the card (freeRideTrivia.ts). */
   _freeRideStreetOrigin(): void {
+    // The reasons behind the names are still on their way: the cue keeps the name.
+    if (this._rideTextReady === false) return;
     const cue = (this._freeRideOriginCue ||= new StreetOriginCue());
     const name = cue.due(this._lastPlaqueName || '', this.raceTime);
     if (!name) return;
     const before = this._landmarkNotice;
     cue.tell(name);
     const type = isBoat(this.travelMode) ? 'water' : 'street';
-    if (!routeKnowledgeFor(this.streetKnowledge, name, type, value => this._normaliseCanalName(value))?.nameOrigin) return;
+    if (!(routeKnowledgeFor(this.streetKnowledge, name, type, value => this._normaliseCanalName(value)))) return;
     // The caller has checked that an open card has had its time (`mayReplaceNotice`).
-    this._showStreetKnowledge(name, type, true);
+    this._showStreetKnowledge(name, type, true, rideHudOn());
     if (this._landmarkNotice !== before) this._lastDriveByAt = this.raceTime;
   }
 

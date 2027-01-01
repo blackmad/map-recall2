@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "moermanskkade-500",
+ "pand": "0363100012245742",
+ "brief": "scripts/landmarks/moermanskkade-500-brief.md",
+ "signature": [
+  "mk500-boxes"
+ ],
+ "walls": [
+  {
+   "tag": "w01-162",
+   "bearing": 162,
+   "lengthM": 42.7,
+   "centre": [
+    4.8698575,
+    52.3994335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-342",
+   "bearing": 342,
+   "lengthM": 40.9,
+   "centre": [
+    4.869723,
+    52.399656
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-252",
+   "bearing": 252,
+   "lengthM": 26.4,
+   "centre": [
+    4.869499,
+    52.3994855
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001584_pano_0000_002652",
+   "capturedAt": "2020-01-22",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-72",
+   "bearing": 72,
+   "lengthM": 22.7,
+   "centre": [
+    4.8701025,
+    52.399591
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00547",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "mk500-boxes",
+     "kind": "other",
+     "where": "glass boxes pushed out over each other",
+     "approxSizeM": [
+      26,
+      19.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_29_07_54_42_00541",
+     "how": "five stacked masses"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

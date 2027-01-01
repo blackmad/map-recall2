@@ -8,7 +8,7 @@
 //   PW_PORT=4673 npx playwright test tests/e2e/card-poi-name.spec.ts --project=desktop --workers=1
 //   SHOT_DIR=/some/dir … also writes <SHOT_DIR>/card-poi-<state>-<desktop|phone>.png
 import { test, expect, type Page } from '@playwright/test';
-import { openRoute } from './helpers';
+import { installHouseChunks, openRoute } from './helpers';
 
 const CAM = ['jumpTo', 'easeTo', 'flyTo', 'setCenter', 'setZoom', 'setBearing', 'setPitch'];
 const GURDWARA = { name: 'Shri Guru Nanak Gurdwara Sahib', center: [4.849011, 52.390768] as [number, number] };
@@ -21,8 +21,9 @@ async function boot(page: Page) {
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false });
   await page.waitForFunction(() => {
     const vm = (window as any).canalRecallGame.vectorMap;
-    return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size > 3;
-  }, null, { timeout: 120_000 });
+    return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size + vm._threeBuildings.bakedEntries.size > 3;
+  }, null, { timeout: 240_000 });
+  await installHouseChunks(page);
   await page.evaluate((cam) => {
     const g = (window as any).canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;
     for (const k of cam) { map['__' + k] = map[k]; map[k] = () => map; }
@@ -33,6 +34,7 @@ async function lookAt(page: Page, center: [number, number], zoom = 17.2, pitch =
   await page.evaluate(({ center, zoom, pitch, bearing }) => {
     const g = (window as any).canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;
     g._clearLandmarkNotice();
+    g._touchHintShowing = () => false; // a phone's hint to set off lies mid-screen, and no name is placed under it
     map.__jumpTo.call(map, { center, zoom, pitch, bearing });
   }, { center, zoom, pitch, bearing });
 }
@@ -59,7 +61,7 @@ async function roofPoint(page: Page, id: string) {
   return page.evaluate((id) => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, tb = vm._threeBuildings, T = w.CanalRecallThree.THREE;
     const canvas = vm.frameCanvas(), W = canvas.width, H = canvas.height;
-    for (const [key, chunk] of tb.chunks) {
+    for (const [key, chunk] of (window as any).__houseChunks()) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
       const f = chunk.source.find((x: any) => String(x.properties.id) === id);
       if (!f || !chunk.ranges.has(id)) continue;
@@ -76,8 +78,7 @@ async function roofPoint(page: Page, id: string) {
 
 async function resident(page: Page, id: string) {
   await expect.poll(() => page.evaluate((id) => {
-    const tb = (window as any).canalRecallGame.vectorMap._threeBuildings;
-    return [...tb.chunks.values()].some((c: any) => c.mesh && c.ranges.has(id));
+    return (window as any).__houseChunks().some(([, c]: [string, any]) => c.mesh && c.ranges.has(id));
   }, id), { timeout: 90_000 }).toBe(true);
   await page.waitForTimeout(1500);
 }
@@ -102,22 +103,33 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
   console.log('booted');
 
   // 1. The gurdwara's label.
-  await lookAt(page, GURDWARA.center, 17.3, 50, 0);
   // The own engine draws labels on a canvas (labelLayer.ts, frame px); the legacy map as DOM (labelOverlay.ts, CSS px).
   const findLabel = (name: string) => page.evaluate((name) => {
     const vm = (window as any).canalRecallGame.vectorMap;
     const placed = vm._labels?.placed?.find((p: any) => p.text === name && p.x !== undefined);
-    if (placed) return { frame: true, x: placed.x, y: placed.y };
+    // Labels are placed in the frame's CSS size; the drawing buffer is smaller or larger than that.
+    if (placed) {
+      const r = vm.frameCanvas().getBoundingClientRect(), size = vm.host.viewport();
+      return { x: r.left + placed.x * r.width / size.width, y: r.top + placed.y * r.height / size.height };
+    }
     for (const el of vm._labelOverlay?.elements?.values?.() ?? []) {
       if ((el as HTMLElement).textContent?.trim() !== name) continue;
       const r = (el as HTMLElement).getBoundingClientRect();
-      if (r.width) return { frame: false, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+      if (r.width) return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
     }
     return null;
   }, name);
-  await expect.poll(() => findLabel(GURDWARA.name), { timeout: 60_000 }).not.toBeNull();
-  const label = (await findLabel(GURDWARA.name))!;
-  if (label.frame) await clickFrame(page, label.x, label.y); else await page.mouse.click(label.x, label.y);
+  // Placed, and still there a while later: names come and go while the city arrives. Looking north the houses in front
+  // hide it once they are there (engine/labelOcclusion.ts), so it is looked for from the other sides too.
+  let label = null as Awaited<ReturnType<typeof findLabel>>;
+  for (const bearing of [180, 90, 270, 0]) {
+    await lookAt(page, GURDWARA.center, 17.3, 50, bearing);
+    await expect.poll(async () => { if (!await findLabel(GURDWARA.name)) return false; await page.waitForTimeout(4000); return !!(label = await findLabel(GURDWARA.name)); }, { timeout: 25_000 }).toBe(true).catch(() => {});
+    if (label) break;
+  }
+  expect(label, 'the gurdwara is named on the map from some side').not.toBeNull();
+  if (!label) throw new Error('unreachable');
+  await page.mouse.click(label.x, label.y);
   const gurdwara = await notice(page);
   console.log('gurdwara card', JSON.stringify(gurdwara));
   expect(gurdwara.name).toBe(GURDWARA.name);
@@ -126,9 +138,10 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
   await shot(page, 'gurdwara');
 
   // 2. A nameless house nearby with no POI: the first resident pand within ~200 m whose card is untitled.
-  const nameless = await page.evaluate((center) => {
-    const g = (window as any).canalRecallGame, tb = g.vectorMap._threeBuildings;
-    for (const [key, chunk] of tb.chunks) {
+  // The label can be up before its houses are, so the house is waited for.
+  const findNameless = () => page.evaluate((center) => {
+    const g = (window as any).canalRecallGame;
+    for (const [key, chunk] of (window as any).__houseChunks()) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
       for (const f of chunk.source) {
         const id = String(f.properties.id);
@@ -142,15 +155,15 @@ test('a tapped POI label, a named canal house, a nameless house and a landmark e
     }
     return null;
   }, GURDWARA.center);
-  expect(nameless).not.toBeNull();
+  let nameless: string | null = null;
+  await expect.poll(async () => (nameless = await findNameless()), { timeout: 90_000 }).not.toBeNull();
   await page.evaluate(() => (window as any).canalRecallGame._clearLandmarkNotice());
   const p2 = await roofPoint(page, nameless!);
   await clickFrame(page, p2!.x, p2!.y);
   const plain = await notice(page);
   console.log('nameless card', JSON.stringify(plain));
   expect(plain.type).toBe('building');
-  if (plain.name === 'No building details') expect(plain.detail).toMatch(/no name or date/);
-  else expect(plain.detail).not.toMatch(/no name/);
+  expect(`${plain.name} ${plain.detail}`).not.toMatch(/no name|[Bb]uilt (in )?\d{4}/);
   await shot(page, 'nameless');
 
   // 3. A canal house the register names.

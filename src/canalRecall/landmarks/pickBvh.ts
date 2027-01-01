@@ -20,6 +20,7 @@
 // range, the groups or the material sides change.
 
 import * as THREE from 'three';
+import { withVertexData } from '../rendererShared/vertexReadBack.ts';
 
 export interface PickHit {
   object: THREE.Object3D;
@@ -93,7 +94,7 @@ export function meshBvh(mesh: THREE.Mesh): TriangleBvh | null {
   if (!plainMesh(mesh)) return null;
   const current = currentBvh(mesh);
   if (current) return current;
-  const bvh = buildBvh(mesh);
+  const bvh = withVertexData(mesh.geometry, () => buildBvh(mesh));
   (mesh as any)[BVH] = bvh;
   return bvh;
 }
@@ -278,7 +279,10 @@ export function nearestVisibleHit(root: THREE.Object3D, raycaster: THREE.Raycast
       if (tree) raycastMesh(object as THREE.Mesh, tree, raycaster, objectRank, best);
       else {
         others.length = 0;
-        if ((object.raycast as any)(raycaster, others) === false) propagate = false;
+        const test = () => (object.raycast as any)(raycaster, others);
+        // Positions let go (touch screens) come back for this one test; its BVH, queued by the caller, keeps its own.
+        const needsReadBack = plain || ((object as any).isInstancedMesh && !!(object as THREE.Mesh).geometry);
+        if ((needsReadBack ? withVertexData((object as THREE.Mesh).geometry, test) : test()) === false) propagate = false;
         // three sorts stably by distance: of equal distances the first pushed wins.
         for (let i = 0; i < others.length; i++) {
           const h = others[i];

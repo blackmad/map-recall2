@@ -1,0 +1,36 @@
+{
+ "id": "prinsengracht-249-253",
+ "name": "Prinsengracht 249-253",
+ "heightMetres": 15.6,
+ "galleryView": {
+  "yawDeg": -60,
+  "pitchDeg": 10
+ },
+ "bagYear": 1720,
+ "surveyedSource": "BAG pand 0363100012169061 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012169061 Prinsengracht 251; 0363100012172419 Prinsengracht 249-253",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#40393f",
+  "ochre": "#74564f",
+  "bronze": "#6a524e",
+  "red": "#a3543c"
+ },
+ "attribution": {
+  "title": "Prinsengracht 249-253",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  30,
+  121
+ ]
+}

@@ -22,6 +22,10 @@
    "gable": "neck",
    "hoist": false,
    "id": "front0",
+   "panes": [
+    2,
+    2
+   ],
    "shopfront": {
     "colour": "#2a2a2a",
     "fascia": false,

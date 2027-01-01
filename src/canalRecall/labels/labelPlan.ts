@@ -74,13 +74,19 @@ export const MAJOR_ART_RANK = 45;
 export const MAJOR_HEALTH_RANK = 45;
 /** Galleries (55), libraries (55), attractions and music venues (50) and nightclubs (35) without a Wikidata entry (+25)
  *  are small businesses behind their own named front, like the "Gallery 100" text floating over the Haarlemmerstraat
- *  (David 2026-12-18, "why the gallery 100 label?"); theatres (70), cinemas (65), arts centres (60) and museums (80) keep
- *  theirs. Post offices (25) sit inside shops: civic below 30 goes too. */
-export const MAJOR_CULTURE_RANK = 60;
-export const MAJOR_CIVIC_RANK = 30;
+ *  (David 2026-12-18, "why the gallery 100 label?"); theatres (70), cinemas (65) and museums (80) keep theirs.
+ *  Arts centres (60) went on 2026-12-26: all 40 are studios nobody outside knows (Kunstkerk, dé Beeldhouwschool). Post offices
+ *  (25) sit inside shops, and community centres (30, 38 for a whole building) are as little known: civic below 40 goes. */
+export const MAJOR_CULTURE_RANK = 61;
+export const MAJOR_CIVIC_RANK = 40;
+/** Daycares (10, 18): the pharmacy's case again (note d9aac962). Schools (40 and up) keep their names. */
+export const MAJOR_EDUCATION_RANK = 40;
+/** Playgrounds, allotments, gyms and padel halls (8 to 38) without a Wikidata entry; parks (53 and up) and stadiums keep theirs. */
+export const MAJOR_LEISURE_RANK = 40;
 /** Per category, the rank below which the storefront sign replaces the floating label. */
 const MINOR_BELOW: Readonly<Record<string, number>> = {
   lodging: MAJOR_HOTEL_RANK, art: MAJOR_ART_RANK, health: MAJOR_HEALTH_RANK, culture: MAJOR_CULTURE_RANK, civic: MAJOR_CIVIC_RANK,
+  education: MAJOR_EDUCATION_RANK, leisure: MAJOR_LEISURE_RANK,
 };
 /** A label candidate the storefront sign replaces: an OSM POI of a storefront category, a minor upstairs lodging/street-art POI, or a branded chain shop. */
 export const signedByStorefront = (source: 'own' | 'brand', category?: string, rank?: number): boolean =>
@@ -95,6 +101,9 @@ export function categoryClass(category: PoiCategory | string | undefined): Label
   }
 }
 
+/** CSS px²: every phone, upright or on its side; no tablet. */
+export const PHONE_AREA = 450_000;
+
 /**
  * How many labels may be in view. Riding (≈2 m) six: a street's worth of
  * cues; from 250 m twelve. Scaled by screen area against the 1440×900
@@ -105,6 +114,8 @@ export function labelBudget(cameraHeightM: number, viewportArea = 1440 * 900): n
   const t = Math.min(1, Math.log2(h / 2) / Math.log2(250 / 2));
   const base = 6 + (BUDGET_AT_250M - 6) * Math.max(0, t);
   const area = Math.min(1, Math.max(0.2, viewportArea / (1440 * 900)));
+  // A phone has the street sign, the map and the buttons to show as well: half as many names (David, 2026-12-31: "this UI is chaos").
+  if (viewportArea <= PHONE_AREA) return Math.max(2, Math.round(base * Math.sqrt(area) / 2));
   return Math.max(4, Math.round(base * Math.sqrt(area)));
 }
 

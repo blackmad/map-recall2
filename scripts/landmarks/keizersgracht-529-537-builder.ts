@@ -6,6 +6,7 @@ import {houseShells, isParty} from './canal-ensemble-kit';
 import {gableSeat, scrollNeckGable} from './canal-gables';
 import source from './keizersgracht-529-537-footprints.json';
 import {stoop} from './canal-front-kit';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Keizersgracht 529, 535 and 537 (monument ensembles, lane mon-keizersgracht-529-537-20261211), on the inner side of the
@@ -38,7 +39,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (frame: Col, cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame, cols, rows, ...more});
+const SASH = (frame: Col, cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.16, edge: 0.07, bar: 0.045, frame, cols, rows, ...slimSash(cols, rows), ...more});
 const DOOR = (transom?: number): OpenOpts =>
   ({depth: 0.22, edge: 0.08, bar: 0.06, frame: C.frame, cols: 1, bars: transom === undefined ? [] : [transom], back: C.dark});
 const cells = (cols: number[], w: number, ys: [number, number][], o: OpenOpts): Win[] => ys.flatMap(y => cols.map(s => ({s, w, y, o})));

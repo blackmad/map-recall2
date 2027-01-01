@@ -4,7 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { GroundStore, toLocal, fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { footprintBase, frontBase, drapeFoot, type Vec2 } from '../../src/canalRecall/ownGround/placement.ts';
-import { FRONT_SPOTS } from '../../src/canalRecall/ownGround/frontRegressions.ts';
+import { FRONT_SPOTS, LOW_SPOTS } from '../../src/canalRecall/ownGround/frontRegressions.ts';
 
 const HELP = `audit-building-fronts — ground above the building base along open walls (lane F4)
 
@@ -16,7 +16,7 @@ under the footprint) and the new one (placement.ts frontBase). A wall is buried 
 ${'0.3'} m over the base; a building counts when at least 2 m of its open walls are. Also reports the plinth the new rule
 shows (base above the draped wall foot) and the named fronts (frontRegressions.ts).
 --named: only the buildings within 200 m of the named fronts (seconds, not minutes; the check:ground-spots pin).
---check: exit 1 when a named front stays buried under the new rule, or (whole city) the count rises above FRONTS_CEILING.`;
+--check: exit 1 when a named front stays buried under the new rule, a named low building is lifted, or (whole city) the count rises above FRONTS_CEILING.`;
 if (process.argv.includes('--help')) { console.log(HELP); process.exit(0); }
 const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : undefined; };
 const OUT = arg('out') ?? 'artifacts/f4/fronts.json', CHECK = process.argv.includes('--check'), NAMED = process.argv.includes('--named');
@@ -30,6 +30,10 @@ const BURIED_WALL_M = 2;
 const OUT_M = 0.6, STEP_M = 1;
 /** Pinned ceiling for --check: buildings buried under the new rule (lane F4's measured count + 5 %). */
 const CITY_BURIED_CEILING = Number(process.env.FRONTS_CEILING ?? 0);
+
+/** A building this low, raised by more than this share of its height, reads as a tower. The city's count may only fall. */
+const LOW_M = 4.5, LIFTED_SHARE = 0.5;
+const CITY_LIFTED_CEILING = 129;
 
 type B = { id: string; ring: Vec2[]; bb: [number, number, number, number]; height: number };
 const buildings: B[] = [], seen = new Set<string>();
@@ -55,14 +59,14 @@ const insideOther = (x: number, y: number, self: number) => (grid.get(`${Math.fl
 const store = new GroundStore(read, { parks: true, roads: true, rails: true });
 await store.init();
 const all = buildings.reduce((m, b) => [Math.min(m[0], b.bb[0]), Math.min(m[1], b.bb[1]), Math.max(m[2], b.bb[2]), Math.max(m[3], b.bb[3])], [Infinity, Infinity, -Infinity, -Infinity]);
-const spots = FRONT_SPOTS.map(s => toLocal(s.lng, s.lat));
+const spots = [...FRONT_SPOTS, ...LOW_SPOTS].map(s => toLocal(s.lng, s.lat));
 const nearSpot = (b: B) => spots.some(([x, y]) => Math.hypot(b.bb[0] - x, b.bb[1] - y) < 200);
 if (NAMED) for (const [x, y] of spots) await store.ensureRelief([x - 300, y - 300, x + 300, y + 300]);
 // Relief in 2 km blocks (ensureRelief loads the RD tiles under a rect).
 else for (let x = all[0]; x < all[2]; x += 2000) for (let y = all[1]; y < all[3]; y += 2000) await store.ensureRelief([x - 5, y - 5, x + 2005, y + 2005]);
 const ground = (x: number, y: number) => (store.reliefCovered(x, y) && store.hasRelief(x, y) ? store.surface.ground(x, y) : NaN);
 
-type Row = { id: string; lng: number; lat: number; oldBase: number; newBase: number; openM: number; buriedOldM: number; buriedNewM: number; maxOld: number; maxNew: number; plinthMax: number };
+type Row = { id: string; height: number; lng: number; lat: number; oldBase: number; newBase: number; openM: number; buriedOldM: number; buriedNewM: number; maxOld: number; maxNew: number; plinthMax: number };
 const rows: Row[] = [];
 let covered = 0;
 buildings.forEach((b, i) => {
@@ -95,7 +99,7 @@ buildings.forEach((b, i) => {
   }
   if (!openM) return;
   const [lng, lat] = fromLocal(b.ring[0][0], b.ring[0][1]);
-  rows.push({ id: b.id, lng: +lng.toFixed(6), lat: +lat.toFixed(6), oldBase: +lo.base.toFixed(2), newBase: +fb.base.toFixed(2), openM: Math.round(openM), buriedOldM: Math.round(buriedOldM), buriedNewM: Math.round(buriedNewM), maxOld: +maxOld.toFixed(2), maxNew: +maxNew.toFixed(2), plinthMax: +plinthMax.toFixed(2) });
+  rows.push({ id: b.id, height: b.height, lng: +lng.toFixed(6), lat: +lat.toFixed(6), oldBase: +lo.base.toFixed(2), newBase: +fb.base.toFixed(2), openM: Math.round(openM), buriedOldM: Math.round(buriedOldM), buriedNewM: Math.round(buriedNewM), maxOld: +maxOld.toFixed(2), maxNew: +maxNew.toFixed(2), plinthMax: +plinthMax.toFixed(2) });
 });
 
 const buriedOld = rows.filter(r => r.buriedOldM >= BURIED_WALL_M), buriedNew = rows.filter(r => r.buriedNewM >= BURIED_WALL_M);
@@ -106,6 +110,9 @@ const named = FRONT_SPOTS.map(s => {
   const r = rows.find(x => x.id === s.pand);
   return { ...s, row: r ?? null, ok: !!r && r.buriedNewM < BURIED_WALL_M && r.maxNew <= BURIED_M + 0.2 };
 });
+// The opposite fault: a low building lifted by the ground beside it, so its draped walls read as a tower.
+const lifted = rows.filter(r => r.height > 0 && r.height <= LOW_M && r.newBase - r.oldBase > r.height * LIFTED_SHARE);
+const low = LOW_SPOTS.map(s => { const r = rows.find(x => x.id === s.pand), raise = r ? r.newBase - r.oldBase : NaN; return { ...s, raise, ok: raise <= s.maxRaiseM }; });
 const report = {
   buildings: buildings.length, covered, measured: rows.length,
   buried: { old: buriedOld.length, new: buriedNew.length, rule: `>= ${BURIED_WALL_M} m of open wall with relief > ${BURIED_M} m over the base` },
@@ -113,7 +120,7 @@ const report = {
   raise: { mean: +(raise.reduce((s, v) => s + v, 0) / raise.length).toFixed(3), over03: raise.filter(v => v > 0.3).length, over1: raise.filter(v => v > 1).length, over2: raise.filter(v => v > 2).length, atCap: raise.filter(v => v > 2.99).length },
   plinth: hist(r => r.plinthMax, [0, 0.3, 1, 2, 3]),
   topOld: top(buriedOld, 'maxOld'), topNew: top(buriedNew, 'maxNew'), topPlinth: top(rows, 'plinthMax'),
-  named,
+  named, low, lifted: lifted.length,
 };
 mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(report, null, 1));
@@ -122,8 +129,11 @@ console.log('top 20 buried before (id lng,lat maxOld→maxNew buriedOld→New m,
 for (const r of report.topOld) console.log(`  ${r.id} ${r.lng},${r.lat} ${r.maxOld}→${r.maxNew} ${r.buriedOldM}→${r.buriedNewM} m, base ${r.oldBase}→${r.newBase}`);
 console.log('top 20 buried after:');
 for (const r of report.topNew) console.log(`  ${r.id} ${r.lng},${r.lat} ${r.maxOld}→${r.maxNew} ${r.buriedOldM}→${r.buriedNewM} m, base ${r.oldBase}→${r.newBase}`);
-console.log('named fronts:');
 let failed = 0;
+console.log(`low buildings lifted by over half their height: ${lifted.length}`);
+for (const s of low) { console.log(`  ${s.ok ? 'ok  ' : 'FAIL'} ${s.id} (${s.pand}): raised ${s.raise.toFixed(2)} m, at most ${s.maxRaiseM}`); if (!s.ok) failed++; }
+if (CHECK && !NAMED && lifted.length > CITY_LIFTED_CEILING) { console.log(`FAIL city: ${lifted.length} low buildings lifted > ${CITY_LIFTED_CEILING}`); failed++; }
+console.log('named fronts:');
 for (const s of named) { console.log(`  ${s.ok ? 'ok  ' : 'FAIL'} ${s.id} (${s.pand}): ${s.row ? `max ${s.row.maxOld}→${s.row.maxNew} m, buried ${s.row.buriedOldM}→${s.row.buriedNewM} m, base ${s.row.oldBase}→${s.row.newBase}` : 'not measured'}`); if (!s.ok) failed++; }
 if (CHECK && !NAMED && CITY_BURIED_CEILING && buriedNew.length > CITY_BURIED_CEILING) { console.log(`FAIL city: ${buriedNew.length} buried > ${CITY_BURIED_CEILING}`); failed++; }
 console.log(`wrote ${OUT}`);

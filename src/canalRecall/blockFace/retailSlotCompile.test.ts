@@ -16,13 +16,13 @@ import * as T from 'three';
 import {houseIntents} from './intent.ts';
 import {fitIntent} from '../buildingRecipe/fit.ts';
 import {compileCanalHouseRecipe, type CanalHouseRecipe} from '../canalhouseRecipes.ts';
-import {RETAIL_VOID, retailVoidDepth, retailVoidFit} from '../buildingRecipe/retailSlot.ts';
+import {RETAIL_VOID, retailPiers, retailVoidDepth, retailVoidFit} from '../buildingRecipe/retailSlot.ts';
 import {cutNativeFacadeAperture} from '../canalhouseNativeAperture.ts';
 import type {BuildingFacts} from '../buildingRecipe/facts.ts';
 
 const F = 'scripts/block-face/faces';
-const fitOf = (face: string, pand: string) => {
-  const intent = houseIntents(JSON.parse(fs.readFileSync(`${F}/${face}/intent.json`, 'utf8'))).find(i => i.pandId === pand)!;
+const fitOf = (face: string, pand: string, file = `${F}/${face}/intent.json`) => {
+  const intent = houseIntents(JSON.parse(fs.readFileSync(file, 'utf8'))).find(i => i.pandId === pand)!;
   return fitIntent(intent, JSON.parse(fs.readFileSync(`${F}/${face}/pands/${pand}/facts.json`, 'utf8')) as BuildingFacts);
 };
 
@@ -97,11 +97,20 @@ test('cutNativeFacadeAperture whole: a wall over a bay keeps its width; a triang
   assert.equal(cutNativeFacadeAperture(side, new T.Matrix4(), box, true, true, true).geometry, side, 'untouched: same geometry');
 });
 
+// The house has a model of its own since 27 December 2026: its intent of before stays as a fixture.
 test('Vijzelstraat 105-111A: a lintel on a measured brick facing stands its projection proud of the facing, not of the plane', () => {
-  const {recipe} = fitOf('vijzel-83-103', '0363100012165079');
+  const {recipe} = fitOf('vijzel-83-103', '0363100012165079', 'src/canalRecall/blockFace/fixtures/shopfront-intents/vijzelstraat-105-111a.json');
   for (const e of recipe.elevations) {
     const bands = e.bands?.value ?? [], facing = bands.find(b => b.id === 'facing');
     for (const l of bands.filter(b => b.id.startsWith('retail-lintel-'))) assert.equal(l.depthM, +(RETAIL_VOID.lintelDepthM + (facing ? facing.depthM! : 0)).toFixed(3), `${e.id}/${l.id}`);
   }
   assert.ok(recipe.elevations.some(e => e.bands?.value.some(b => b.id === 'facing')) && recipe.elevations.some(e => !e.bands?.value.some(b => b.id === 'facing')));
+});
+
+test('a void\'s pier never covers the door beside it, and an open wall keeps the full pier', () => {
+  const shop = {leftM: 1.4, widthM: 4, bottomM: 0, heightM: 3.4, void: true};
+  const door = {leftM: 0.12, widthM: 1.1, bottomM: 0, heightM: 2.6, trimWidthM: 0.08}, window = {leftM: 1.2, widthM: 1, bottomM: 3.8, heightM: 2, trimWidthM: 0.1};
+  assert.deepEqual(retailPiers(shop, [door, shop, window], 5.52), {leftM: 0.1, rightM: 0.12});
+  assert.deepEqual(retailPiers({...shop, leftM: 1.25}, [door], 5.52), {leftM: 0, rightM: 0.12});
+  assert.deepEqual(retailPiers(shop, [shop], 8), {leftM: RETAIL_VOID.pierM, rightM: RETAIL_VOID.pierM});
 });

@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "maranathakerk",
+ "pand": "0363100012089044",
+ "brief": "scripts/landmarks/maranathakerk-brief.md",
+ "signature": [
+  "mk-hall",
+  "mk-glass",
+  "mk-mural"
+ ],
+ "walls": [
+  {
+   "tag": "w01-185",
+   "bearing": 185,
+   "lengthM": 17.8,
+   "centre": [
+    4.90522,
+    52.342134
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-95",
+   "bearing": 95,
+   "lengthM": 17.6,
+   "centre": [
+    4.905394,
+    52.34226
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-5",
+   "bearing": 5,
+   "lengthM": 14.7,
+   "centre": [
+    4.9050835,
+    52.342195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-275",
+   "bearing": 275,
+   "lengthM": 14.5,
+   "centre": [
+    4.9052725,
+    52.342252
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-14_11-01-54_02048",
+   "capturedAt": "2025-07-14",
+   "checked": true,
+   "items": [
+    {
+     "id": "mk-hall",
+     "kind": "other",
+     "where": "eight-sided brick hall with concrete corner piers and a tent roof",
+     "approxSizeM": [
+      4,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_11-01-54_02046",
+     "how": "All round"
+    },
+    {
+     "id": "mk-glass",
+     "kind": "window-shape",
+     "where": "tall steel windows of twelve rows on three sides",
+     "approxSizeM": [
+      4,
+      7.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_11-01-54_02046",
+     "how": "South-east, south-west and north-west sides"
+    },
+    {
+     "id": "mk-mural",
+     "kind": "other",
+     "where": "scratched picture in grey tones on the brick",
+     "approxSizeM": [
+      4,
+      8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-14_11-01-54_02046",
+     "how": "North-east side"
+    }
+   ]
+  },
+  {
+   "tag": "w05-275",
+   "bearing": 275,
+   "lengthM": 11,
+   "centre": [
+    4.90497,
+    52.3421505
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-348",
+   "bearing": 348,
+   "lengthM": 8.6,
+   "centre": [
+    4.9052695,
+    52.3425305
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-33",
+   "bearing": 33,
+   "lengthM": 8.5,
+   "centre": [
+    4.905396,
+    52.3425175
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-77",
+   "bearing": 77,
+   "lengthM": 8.5,
+   "centre": [
+    4.905471,
+    52.342453
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-212",
+   "bearing": 212,
+   "lengthM": 8.4,
+   "centre": [
+    4.9052185,
+    52.342343
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-303",
+   "bearing": 303,
+   "lengthM": 8.4,
+   "centre": [
+    4.905165,
+    52.342485
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-77",
+   "bearing": 77,
+   "lengthM": 5.9,
+   "centre": [
+    4.905418,
+    52.34214
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-94",
+   "bearing": 94,
+   "lengthM": 4.9,
+   "centre": [
+    4.9050875,
+    52.342118
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-168",
+   "bearing": 168,
+   "lengthM": 4.8,
+   "centre": [
+    4.9053935,
+    52.3421095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

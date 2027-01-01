@@ -1,0 +1,33 @@
+{
+  "pic": "2027-01-01-nassau-arches-after",
+  "sha": "3f2119975fbc50e3",
+  "at": "52.36881,4.87556,236",
+  "photo": "2025, 7 m away",
+  "faults": [
+    {
+      "kind": "broken or missing",
+      "where": "left-bay (0-29 % from the left)",
+      "what": "arched door is a flat blank grey panel with no leaf, glazing or handle; bus hides this spot in the photo (photo does not show it)",
+      "answer": "not a fault: another street photo, without the bus, shows a closed grey door in a stone arch here"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "left-bay (0-29 % from the left)",
+      "what": "small step in the stone base and its cornice at about 29% where it meets the next bay (photo does not show it)",
+      "answer": "not a fault: two houses meet here"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "stair-portals (57-81 % from the left)",
+      "what": "pillar between the two stairs is doubled/stepped, with two offset edges, stone bands and cap (about 66-71%); photo shows one plain pillar",
+      "answer": "known: each house brings its own half of the pillar, a few centimetres out of line with the other"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "stair-portals (57-81 % from the left)",
+      "what": "right portal has a single arch and crenellated lintel copied from the left; photo shows a pair of small arches over a plain lintel on the right",
+      "answer": "fixed: the right stair has its two small arches over a plain lintel now"
+    }
+  ],
+  "note": "read before the second stair got its double arch and both stairs their white tiled walls; nothing else in the picture changed"
+}

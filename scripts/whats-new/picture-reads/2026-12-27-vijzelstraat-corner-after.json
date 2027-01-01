@@ -1,0 +1,20 @@
+{
+ "pic": "2026-12-27-vijzelstraat-corner-after",
+ "sha": "77c36bc81c099529",
+ "at": "52.36274,4.89185,46",
+ "photo": "2025, 6 m away",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "left-colonnade-block (0-17 % from the left)",
+   "what": "no window or door; photo: unreadable",
+   "answer": "not a fault: the columns of the gallery hide the front behind them from this spot, in the photo too"
+  },
+  {
+   "kind": "wrong use",
+   "where": "big-brown-brick (68-100 % from the left)",
+   "what": "game: framed pictures and shelves, home-like; photo: supermarket (\"Albert Heijn\")",
+   "answer": "known: the 1940 Albert Heijn block (pand 0363100012180192) is still drawn by rule; next in TODO, weak-model pass"
+  }
+ ]
+}

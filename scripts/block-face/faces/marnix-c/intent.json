@@ -44,7 +44,8 @@
       "crownSteps": 3,
       "crownRise": 1.37,
       "crownFinial": true,
-      "windowProportion": "tall"
+      "windowProportion": "tall",
+      "windowShare": 0.6
      }
     ],
     "roof": {

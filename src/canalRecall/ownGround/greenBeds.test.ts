@@ -22,6 +22,15 @@ test('a bed enclosed by a sidewalk comes up under its level as a whole, and keep
   for (const i of layers.park.indices) assert.ok(Math.abs(p[i * 3 + 2] - (0.14 - BED_UNDER_M + p[i * 3] * 0.05)) < 0.013, `${p[i * 3 + 2]}`);
 });
 
+test('a bed of bare soil or sand in the pavement comes up too', () => {
+  for (const soil of ['bare', 'sand'] as const) {
+    const layers = { paving: round(() => 0.14), [soil]: quad(emptyMesh(), 8, 8, 12, 12, () => 0.02) };
+    assert.equal(raiseGreenBeds(layers, rect).beds, 1, soil);
+    const { positions: p, indices } = layers[soil];
+    for (const i of indices) assert.ok(Math.abs(p[i * 3 + 2] - (0.14 - BED_UNDER_M)) < 0.013, soil);
+  }
+});
+
 test('a bed open on one side, level with its paving, or under a real step keeps its height', () => {
   for (const [z, open] of [[0.14, true], [0.04, false], [0.6, false]] as const) {
     const layers = { paving: round(() => z, open), park: quad(emptyMesh(), 8, 8, 12, 12, () => 0.02) };

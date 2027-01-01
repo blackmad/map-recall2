@@ -13,6 +13,10 @@ export interface GameCamera {
   targetX?: number; targetY?: number;
   /** Chase only: 0 (the usual framing) .. 1 (moved in while riding a street), set by the ride (drive/chaseCloseness.ts). */
   closeness?: number;
+  /** How much closer the world view draws than `zoom` says (aboveView.ts); 1 elsewhere. Set by the engine. */
+  viewZoomScale?: number;
+  /** The world view's own turn of a chase ride (radians) for the rider's angle; null leaves it to camera.js. Set by the engine (aboveView.ts). */
+  turnView?: ((angle: number, dtS: number) => number | null) | null;
 }
 export interface LoaderFrame { _lastCenterLng: number; _lastCenterLat: number; _lastOffsetX: number; _lastOffsetY: number }
 

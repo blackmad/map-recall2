@@ -77,6 +77,10 @@ export function buildOve47Row(_w: number, _d: number, b: BuildingTools) {
     // no. 55 (1936): dark brick, a white canted bay on each floor, a tiled roof
     {k: {...BROWN, wall: 'sandstone', arch: 'sandstone'}, S: storeys([5.0, 8.05, 11.25], [6.75, 9.8, 12.95]), e: 15.0, slope: roof(15, 1.6, 1.7), foot: 3.9, heads: FLAT, bays: at([1.15], 1.05), lucarnes: [{t: 4.3, w: 0.8, flat: true, h: 0.8}], more: all(cornice(15, 0.5, 0.35), ...[[4.75, 6.9], [7.9, 10.15], [11.1, 13.6]].map(([a, z]) => bay(b, WHITE, [[2.75, 0], [3.2, 0.6], [5.4, 0.6], [5.85, 0]], [[a + 0.25, z - 0.3]], a, z))), g: {paint: [[0, 6.33]], col: 'dark', shops: [shop(1.6, 4.9, 'dark', 0.5, 2.8, 0.8)], doors: [...doors(0.4, 1, 'red', 0.95), ...doors(5.1, 1, 'red', 0.95)]}},
   ]);
+  // no. 47 runs through to the street behind: white below, tall white windows in brick over the garage doors
+  loose(b, STREET, [[[-26.45, 38.67], [-24.05, 44.55]]], [
+    {k: BROWN, S: storeys([4.7, 8.3], [7.4, 10.6]), e: 12.2, slope: roof(12.2, 0.6, 1.0), foot: 4.3, heads: ARCH, deep: 12, bays: at([1.1, 3.25, 5.3], 1.35), more: all(cornice(12.2, 0.4, 0), p => p.box(0.35, 4.75, 3.05, 3.2, 0, 0.08, TRIM)), g: {street: 'Palamedesstraat', paint: [[0, 6.35]], col: TRIM, windows: [win(1.1, 1.3, 2.15, 3.0), win(2.95, 1.05, 2.15, 3.0), win(4.05, 1.05, 2.15, 3.0)], doors: [...doors(0.45, 1, 'green', 1.3), ...doors(2.42, 2, 'green', 1.04), ...doors(5.3, 1, 'green', 0.75)]}, doorTop: 2.05},
+  ]);
 }
 
 export function buildOve89Row(_w: number, _d: number, b: BuildingTools) {

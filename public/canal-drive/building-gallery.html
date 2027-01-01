@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head>
-<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building assets</title>
+<meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Building parts · Ride Amsterdam</title>
 <style>
 :root{--bg:#f4f1e8;--ink:#2b2622;--mut:#6d655b;--card:#fffdf8;--line:#ddd5c4}
 @media (prefers-color-scheme:dark){:root{--bg:#1f1c18;--ink:#eee8da;--mut:#a39a8a;--card:#2a2621;--line:#3b362e}}
@@ -14,9 +14,20 @@ figure canvas,figure img,figure iframe{display:block;border-radius:6px;max-width
 a.tilelink{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;color:var(--ink);text-decoration:none;max-width:420px}a.tilelink b{color:#9a4a2e;font-size:16px;display:block}a.tilelink:hover{border-color:#9a4a2e}
 figcaption{margin-top:6px;color:var(--mut);max-width:300px}figcaption b{color:var(--ink)}
 .sw{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;width:100%}.sw .row{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}.sw span{width:32px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,.15)}
-</style></head><body>
-<header><h1>Building assets</h1><p>Every custom facade, roof, shopfront, palette and landmark kit used by the Photo building look. Generated live from the same code the game runs. Not linked from the app.</p></header>
-<main></main>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="css/enamel.css" rel="stylesheet">
+<link href="css/tool-page.css" rel="stylesheet">
+<style>
+html.tool main{padding-bottom:48px}html.tool figure{border-radius:10px}
+</style>
+</head><body>
+<script src="js/tool-page.bundle.js"></script>
+<header class="tool-head">
+  <h1>Building parts</h1>
+  <p class="tool-lede">Ordinary houses are put together from these windows, doors, walls, roofs and shopfronts. Everything here is drawn by the same code as the ride.</p>
+</header>
+<main class="tool-main"></main>
 <script src="js/three.bundle.js"></script><script src="js/building-gallery.bundle.js"></script>
 <script src="js/feedback/browser.js"></script>
 </body></html>

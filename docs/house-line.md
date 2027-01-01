@@ -3013,7 +3013,7 @@ Masks (identical on both halves): everything under 1.5 m above the wall foot is 
 stoops and stallrisers go with it); leaf pixels of either half, dilated 3 px, are grey on both; each half's own sky is
 painted one flat colour (a union would draw the photo's skyline into the game half, and the skyline is evidence). The
 wall outline is drawn on both. The fooled-rate is the share of answered pairs where the critic named the photo as the game
-(0.5 = cannot tell them apart). Archive every round's photo/game pairs to the source-data repo
+(0.5 = cannot tell them apart). Keep every round's photo/game pairs in the source-data archive on the SSD, and commit only the labels and verdicts
 (`experiments/facade-benchmark/round-N/`): J3 could not re-run likeness because its render sources had been pruned.
 
 ### Round 0 (2026-11-12, baseline before F1)

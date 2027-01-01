@@ -125,6 +125,10 @@ export const GROUND_TRIALS = [
   'streetDips',
   /** Lane ground-patchiness-20261220 (TODO P0 #6): settle lower ground layers under higher cover (levels/settle.ts settleLayers), smooth drape normals from the relief gradient (gradientNormals), and tone open-ground meadows away from courtyard grey-green (groundLook.ts MEADOW_TONE) independently of ?levels=1. Default off (`?groundSettle=1`). */
   'groundSettle',
+  /** The gaps-and-flicker plan's last pass (groundResolver.ts): one owner per spot, shared points, a face at every step. It replaces the seam skirts and the drape seal, which patched pairs of layers. */
+  'groundWhole',
+  /** The same cell, left for its builder to repair: build-finished-ground.ts first asks whether the live files hold it already. */
+  'groundWholeLater',
 ] as const;
 export type GroundTrial = (typeof GROUND_TRIALS)[number];
 export type GroundTrialFlags = Partial<Record<GroundTrial, boolean>>;
@@ -136,6 +140,9 @@ export const TRIAL_DEFAULTS_ON: ReadonlySet<GroundTrial> = new Set<GroundTrial>(
 export function trialOn(flags: GroundTrialFlags | undefined, t: GroundTrial): boolean {
   return flags?.[t] ?? TRIAL_DEFAULTS_ON.has(t);
 }
+
+/** Whether a cell is left unrepaired for its builder ('groundWholeLater'). Only near squares, and not a phone's: the pass makes its files half as large again and gives them half as many triangles again. */
+export const repairLater = (flags: GroundTrialFlags | undefined, lod: 0 | 1, detail: 'full' | 'touch'): boolean => lod === 0 && detail === 'full' && trialOn(flags, 'groundWholeLater');
 
 /** The trials the page set away from their defaults; only those are listed. */
 export function groundTrialFlags(search = (globalThis as { location?: { search?: string } }).location?.search ?? ''): GroundTrialFlags {

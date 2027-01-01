@@ -303,48 +303,6 @@ export interface DuePlace {
   center: [number, number];
 }
 
-/**
- * A review ride can end on a due street instead of at a landmark: a
- * cul-de-sac or court cannot be ridden through as a via, but it can be ridden
- * to. The street's name is the answer, so until arrival the destination shows
- * only as this label, and the POI carries a blank name.
- */
-export const REVIEW_STOP_LABEL = 'the mystery street';
-/** Seconds arrival may wait inside the finish radius for the stop's question
- *  to open (it opens after `QUIZ_CANDIDATE_DELAY` on the street). */
-export const REVIEW_STOP_MAX_WAIT = 2.5;
-
-export interface ReviewStopPoi extends RoutePoi {
-  /** The due street the ride ends on; `name` stays blank until arrival. */
-  reviewStop: string;
-}
-
-export function reviewStopPoi(place: { name: string; lat: number; lng: number }): ReviewStopPoi {
-  return { id: `review-stop:${place.name}`, name: '', lat: place.lat, lng: place.lng, reviewStop: place.name };
-}
-
-export function isReviewStop(poi: unknown): poi is ReviewStopPoi {
-  return !!poi && typeof (poi as ReviewStopPoi).reviewStop === 'string';
-}
-
-/**
- * Whether arrival at a review stop waits: while a question is open, and
- * briefly before the stop's question opens, so a short court cannot end the
- * ride before its review. Never once the name is revealed, and never past
- * `REVIEW_STOP_MAX_WAIT` (the question may be suppressed there).
- */
-export function reviewStopHoldsArrival(input: {
-  stop: string | null | undefined;
-  promptOpen: boolean;
-  revealed: boolean;
-  waitedSeconds: number;
-}): boolean {
-  if (!input.stop) return false;
-  if (input.promptOpen) return true;
-  if (input.revealed) return false;
-  return input.waitedSeconds < REVIEW_STOP_MAX_WAIT;
-}
-
 export interface ReviewRouteInput {
   pois: readonly RoutePoi[];
   due: readonly DuePlace[];
@@ -357,8 +315,6 @@ export interface ReviewRouteInput {
   recentIds?: readonly string[];
   /** The rider's practised places, for the fame tier (none = a new rider). */
   samples?: readonly MasterySample[];
-  /** False: the ride may not end on a due street whose name is hidden (teachFirst.ts). Default true. */
-  allowStop?: boolean;
 }
 
 export interface ReviewRoutePick {
@@ -369,10 +325,6 @@ export interface ReviewRoutePick {
   /** A due name off every line, ridden through on the way. Its name is for
    *  the count only; the briefing never shows it. */
   via?: DuePlace;
-  /** A due name off every line that the ride ends on (`to` is then a
-   *  `ReviewStopPoi`). Offered as the last runner-up, for when the planner
-   *  refuses the via (a cul-de-sac). */
-  stop?: DuePlace;
   /** Runner-up pairs by straight-line count, for `choosePlannedReview`: the
    *  line is only a guess at what the router will ride. */
   alternatives?: Array<Omit<ReviewRoutePick, 'alternatives'>>;
@@ -482,23 +434,9 @@ function pickReviewRouteUnfiltered(input: ReviewRouteInput): ReviewRoutePick | n
       }
     }
   }
-  // Ending the ride on an uncovered name, for when its via is refused. The
-  // best such pair travels as the last runner-up, so it is planned only when
-  // nothing ahead of it rides as many due names.
-  let stopPair: Pair | null = null;
-  // Teach first: a ride always ends at a named place, so an uncovered name waits for a ride that passes it.
-  if (input.allowStop !== false) for (const from of froms) {
-    for (const place of uncovered) {
-      const km = kmBetween(from, place);
-      if (km < REVIEW_MIN_TRIP_KM || km > maxKm) continue;
-      const names = new Set([place.name]);
-      for (const other of due) if (kmToSegment(other, from, place) <= REVIEW_CORRIDOR_KM) names.add(other.name);
-      if (stopPair && (names.size < stopPair.dueNear.length || (names.size === stopPair.dueNear.length && km >= stopPair.km))) continue;
-      stopPair = { from, to: reviewStopPoi(place), dueNear: [...names].sort(), km, stop: { name: place.name, center: [place.lat, place.lng] } };
-    }
-  }
   const strip = ({ km: _km, ...pick }: Pair) => pick;
-  if (!pairs.length) return stopPair ? { ...strip(stopPair), alternatives: [] } : null;
+  // A due name nothing passes waits for a ride that does: every ride ends at a named place.
+  if (!pairs.length) return null;
   let chosen: Pair;
   if (input.from) {
     const floor = Math.max(1, Math.ceil(best * REVIEW_COUNT_SHARE));
@@ -553,7 +491,7 @@ function pickReviewRouteUnfiltered(input: ReviewRouteInput): ReviewRoutePick | n
   // is offered again with that name as a via, planned right after the direct
   // ride and dropped there when the direct ride already passes every name.
   // (2026-10-13: Avenhornstraat, beside the line ending at Kazerne Zebra.)
-  if (!chosen.via && !chosen.stop) {
+  if (!chosen.via) {
     const centreOf = new Map(due.map(place => [place.name, place]));
     const missed = chosen.dueNear.map(name => centreOf.get(name)).filter((place): place is (typeof due)[number] => !!place)
       .slice(0, REVIEW_MISSED_VIA_TRIES);
@@ -562,10 +500,6 @@ function pickReviewRouteUnfiltered(input: ReviewRouteInput): ReviewRoutePick | n
     }));
     alternatives.unshift(...viaAlternatives);
     while (alternatives.length > REVIEW_PLANNED_CANDIDATES - 1) alternatives.pop();
-  }
-  if (stopPair) {
-    if (alternatives.length >= REVIEW_PLANNED_CANDIDATES - 1) alternatives.pop();
-    alternatives.push(strip(stopPair));
   }
   return { ...strip(chosen), alternatives };
 }
@@ -617,9 +551,6 @@ export function choosePlannedReview<P, V = P>(
     if (!tries.length) planned = plan(start, finish);
     if (!planned) continue;
     const dueOnPath = [...(planned.dueNamesOnPath ?? [])];
-    // A stop the path does not reach (a court outside the routing graph)
-    // would send the ride to a finish it cannot ride to.
-    if (candidate.stop && !dueOnPath.includes(candidate.stop.name)) continue;
     if (!best || dueOnPath.length > best.dueOnPath.length) {
       const { alternatives: _alternatives, ...bare } = candidate as ReviewRoutePick;
       best = { pick: bare, start, finish, dueOnPath, ...(via && planned.viaUsed ? { via } : {}) };
@@ -741,12 +672,16 @@ export function rankRetargetCandidates(
 export const LIVE_ROUTE_OFF_ROUTE_DIST = 140;
 /** Seconds between reroute attempts. */
 export const LIVE_ROUTE_REROUTE_INTERVAL = 2;
+/** px a rider moves before the same spot is worth planning from again. */
+export const LIVE_ROUTE_REPLAN_MOVE = 12;
 
 export interface LiveRouteState {
   /** Index of the route vertex the line currently starts from. */
   index: number;
   /** Seconds until another reroute may be attempted. */
   rerouteTimer: number;
+  /** The last replanning: where the rider was, and the route it gave. */
+  replanned?: { x: number; y: number; route: readonly WorldPoint[] } | null;
 }
 
 export interface LiveRouteDecision {
@@ -791,7 +726,9 @@ export function nearestRouteIndex(
  * Whether the drawn line still describes the trip.
  *
  * A reroute is rationed by a timer so that a player cutting a corner does not
- * trigger a fresh Dijkstra every frame.
+ * trigger a fresh Dijkstra every frame. A rider standing still far from any
+ * street keeps the route planned from there: planning it again every two
+ * seconds gave the same line, and redrew the ground for it (2026-12-28).
  */
 export function advanceLiveRoute(
   state: LiveRouteState,
@@ -801,11 +738,14 @@ export function advanceLiveRoute(
 ): LiveRouteDecision {
   const rerouteTimer = Math.max(0, state.rerouteTimer - dt);
   const nearest = nearestRouteIndex(route, player);
-  const shouldReroute = nearest.distance > LIVE_ROUTE_OFF_ROUTE_DIST && rerouteTimer <= 0;
+  const last = state.replanned;
+  const plannedHere = !!last && last.route === route && Math.hypot(player.x - last.x, player.y - last.y) < LIVE_ROUTE_REPLAN_MOVE;
+  const shouldReroute = nearest.distance > LIVE_ROUTE_OFF_ROUTE_DIST && rerouteTimer <= 0 && !plannedHere;
   return {
     state: {
       index: state.index,
       rerouteTimer: shouldReroute ? LIVE_ROUTE_REROUTE_INTERVAL : rerouteTimer,
+      replanned: last ?? null,
     },
     shouldReroute,
     nearestIndex: nearest.index,
@@ -841,6 +781,7 @@ export {
   resolveGpsOrigin,
 } from './gpsOrigin.ts';
 export { quickStartPatch } from './teachFirst.ts';
+export { isSadPlace, placesForRide } from './firstRidePlaces.ts';
 export { FREE_RIDE_START_ROTATION, freeRideGpsStart, nextFreeRideStart } from './freeRideStart.ts';
 
 // Today's ride (dailyRide.ts): the surprise picker's draws seeded by the date,

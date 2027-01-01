@@ -32,6 +32,14 @@ test('riding and the flight tuck; menus, pause, setup and open panels keep the u
   assert.equal(utilityVisibility({ state: S.FINISHED, utilityOpen: true }), 'none');
 });
 
+test('a phone rides with one pause button; the pause card holds the rest (David 2026-12-31, "this UI is chaos")', () => {
+  assert.equal(utilityVisibility({ state: S.RACING, utilityOpen: false, phone: true }), 'pause-button');
+  assert.equal(utilityVisibility({ state: S.PAUSED, utilityOpen: false, phone: true }), 'none');
+  assert.equal(utilityVisibility({ state: S.PAUSED, utilityOpen: true, phone: true }), 'none');
+  assert.equal(utilityVisibility({ state: S.MENU, utilityOpen: false, phone: true }), 'shown');
+  assert.equal(utilityVisibility({ state: S.FINISHED, utilityOpen: false, phone: true }), 'none');
+});
+
 test('a ride on the bike opens with a reveal; the overview flight does not', () => {
   assert.equal(revealOnEnter(true, false), true);
   assert.equal(revealOnEnter(true, true), false);

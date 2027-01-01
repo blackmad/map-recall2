@@ -1,0 +1,86 @@
+{
+ "bee-81-91": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "da-costakade-146": {
+  "slits": 2,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "eldering-dacostaplein-noordoost": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "geldersekade-2-16": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "kinkerstraat-142-178": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "kinkerstraat-2-30": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "kinkerstraat-244-286": {
+  "slits": 3,
+  "why": "a window hangs over the step between two houses: move the window in the builder first"
+ },
+ "kinkerstraat-31-49": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "kinkerstraat-315-359": {
+  "slits": 3,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "kinkerstraat-49-63": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "kloveniersburgwal-117-143": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "kuipers-zaanhof-zaanstraat-noord": {
+  "slits": 3,
+  "why": "the walls beside it are plain in the model: read their windows from a photo first (check:blank-walls)"
+ },
+ "loogman-slingerbeekstraat": {
+  "slits": 1,
+  "why": "the middle strip of the front has no wall behind its windows, to be fixed in the builder"
+ },
+ "modern-wibautstraat-noord": {
+  "slits": 1,
+  "why": "a strip behind the balcony doors, to be judged with a photo"
+ },
+ "raadhuisstraat-galerij": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "roode-bioscoop": {
+  "slits": 2,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "sint-jacob-plantage": {
+  "slits": 3,
+  "why": "open loggias: seen on 26 December 2026, no missing wall"
+ },
+ "sportstraat-gratama-noord": {
+  "slits": 2,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "staalk-orteliusstraat-west-noord": {
+  "slits": 5,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "theseusstraat-gratama-zuid": {
+  "slits": 3,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ },
+ "universiteitstheater": {
+  "slits": 1,
+  "why": "changed in an open pull request on 26 December 2026, to be closed after it lands"
+ }
+}

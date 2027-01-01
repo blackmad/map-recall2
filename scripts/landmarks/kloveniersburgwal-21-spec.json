@@ -1,0 +1,36 @@
+{
+ "partyWallBearings": [30, 209],
+ "partyWallNote": "30: against Kloveniersburgwal 19 (BAG). 209: on a gated alley about 1.3 m wide; panorama b_20250108_1041_Track23_Sphere_00045 shows plain brick with a few small slits.",
+ "id": "kloveniersburgwal-21",
+ "name": "Kloveniersburgwal 21",
+ "heightMetres": 16.5,
+ "galleryView": {
+  "yawDeg": 180,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012182776 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012182776 Kloveniersburgwal 21 (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#5f4c43",
+  "stone": "#d3cfc0",
+  "dark": "#2b3236",
+  "glass": "#4b555a",
+  "bronze": "#23282b",
+  "slate": "#4c4b4b",
+  "blue": "#292d31",
+  "greyBrick": "#4b5056"
+ },
+ "attribution": {
+  "title": "Kloveniersburgwal 21",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.8997,
+  52.371666
+ ]
+}

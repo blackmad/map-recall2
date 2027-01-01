@@ -2,7 +2,7 @@ import type {BuildingTools} from './cultural-builders';
 import {disc, letters, poly, slab} from './nearbar-kit';
 import type {Col, FR} from './modern-front-kit';
 import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
-import {front, line, pair, windowKinds} from './canal-monument-row-kit';
+import {front, line, pair, SLIM, windowKinds} from './canal-monument-row-kit';
 import {cantedBayOn} from './canted-bay-kit';
 import {gableFace, gableSeat, volute, type V2} from './canal-gables';
 import {archBand, at, dormer, entablature, fan, ironRail, joinRow, quayRow, raiseRow, ribbon, stoop, surround, urn, type RowSource} from './quay-row-kit';
@@ -18,7 +18,7 @@ import source from './oude-waal-17-21-footprints.json';
  * The niches' figures and the carving are plain relief; rear walls are inferred.
  */
 const C = {dark: 'dark', b21: 'bronze', glazed: 'sandstone', grey: 'greyBrick', yellow: 'gold', b18: 'red', b17: 'brick', cream: 'ochre', pier: 'blue', leaf: 'green', white: 'stone', hard: 'concrete', frame: 'frame', slate: 'slate', iron: 'iron'} as const satisfies Record<string, Col>;
-const {SASH: SASHD, DOOR: DOORD, SHOP: SHOPD} = windowKinds(C.dark, C.dark), {SASH: SASHY} = windowKinds(C.yellow, C.dark);
+const {SASH: SASHD, DOOR: DOORD, SHOP: SHOPD} = windowKinds(C.dark, C.dark, SLIM), {SASH: SASHY} = windowKinds(C.yellow, C.dark);
 const round = (s: number, w: number, y: [number, number], o: Win['o']): Win => at(s, w, y, o, {head: {spring: y[1] - w * 0.48, seg: 7}});
 
 export function buildOudeWaal1721(_w: number, _d: number, b: BuildingTools) {

@@ -1,0 +1,251 @@
+{
+ "schemaVersion": 1,
+ "id": "el-hijra-mosque",
+ "pand": "0363100012143236",
+ "brief": "scripts/landmarks/el-hijra-mosque-brief.md",
+ "signature": [
+  "eh-bell",
+  "eh-fins",
+  "eh-round"
+ ],
+ "walls": [
+  {
+   "tag": "w01-106",
+   "bearing": 106,
+   "lengthM": 18.1,
+   "centre": [
+    4.828806,
+    52.3760435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-303",
+   "bearing": 303,
+   "lengthM": 12.3,
+   "centre": [
+    4.8282285,
+    52.3760875
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-335",
+   "bearing": 335,
+   "lengthM": 12.3,
+   "centre": [
+    4.828358,
+    52.376158
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-155",
+   "bearing": 155,
+   "lengthM": 11.7,
+   "centre": [
+    4.8283445,
+    52.3760105
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-49",
+   "bearing": 49,
+   "lengthM": 8.7,
+   "centre": [
+    4.828481,
+    52.3761525
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-142",
+   "bearing": 142,
+   "lengthM": 6.7,
+   "centre": [
+    4.8287325,
+    52.375946
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-157",
+   "bearing": 157,
+   "lengthM": 6.7,
+   "centre": [
+    4.828649,
+    52.375915
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-269",
+   "bearing": 269,
+   "lengthM": 6.7,
+   "centre": [
+    4.8284555,
+    52.37599
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-338",
+   "bearing": 338,
+   "lengthM": 6.6,
+   "centre": [
+    4.8285995,
+    52.3761285
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w10-195",
+   "bearing": 195,
+   "lengthM": 6.3,
+   "centre": [
+    4.8285595,
+    52.37591
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-231",
+   "bearing": 231,
+   "lengthM": 6.2,
+   "centre": [
+    4.828486,
+    52.3759385
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001635_pano_0002_000014",
+   "capturedAt": "2020-02-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "eh-bell",
+     "kind": "tower",
+     "where": "green copper bell frame of two leaning legs and a beam on the ridge",
+     "approxSizeM": [
+      3.4,
+      5.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_12-13-00_00600",
+     "how": "On the roof"
+    },
+    {
+     "id": "eh-fins",
+     "kind": "window-shape",
+     "where": "tall window behind eight upright concrete fins",
+     "approxSizeM": [
+      3.7,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_12-13-00_00600",
+     "how": "Both long sides, at the corners"
+    },
+    {
+     "id": "eh-round",
+     "kind": "other",
+     "where": "many-sided prayer hall with concrete columns and wooden slats over a band of glass",
+     "approxSizeM": [
+      23,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-06-18_12-13-00_00600",
+     "how": "East side"
+    }
+   ]
+  },
+  {
+   "tag": "w12-14",
+   "bearing": 14,
+   "lengthM": 6.2,
+   "centre": [
+    4.828689,
+    52.3761335
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-15",
+   "bearing": 15,
+   "lengthM": 4.8,
+   "centre": [
+    4.828794,
+    52.3761195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

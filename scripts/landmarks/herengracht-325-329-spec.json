@@ -1,0 +1,36 @@
+{
+ "id": "herengracht-325-329",
+ "name": "Herengracht 325-329",
+ "heightMetres": 17.2,
+ "galleryView": {
+  "yawDeg": -87,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012171900 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 3 panden",
+ "identity": {
+  "addresses": "panden 0363100012171900 Herengracht 329; 0363100012171899 Herengracht 325-329",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6f5a52",
+  "ochre": "#75615a",
+  "green": "#9aa7b0",
+  "bronze": "#a9aaa5"
+ },
+ "attribution": {
+  "title": "Herengracht 325-329",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  186,
+  97
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-426-428",
+ "pand": "0363100012176845",
+ "brief": "scripts/landmarks/singel-426-428-brief.md",
+ "signature": [
+  "frame-428",
+  "front-426"
+ ],
+ "walls": [
+  {
+   "tag": "w01-334",
+   "bearing": 334,
+   "lengthM": 16.8,
+   "centre": [
+    4.8876455,
+    52.368327
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002045_pano_0001_001909",
+   "capturedAt": "2021-03-17",
+   "checked": true,
+   "items": [
+    {
+     "id": "anchors-426",
+     "kind": "other",
+     "where": "426: plastered side wall on the bridge with long iron anchors",
+     "approxSizeM": [
+      11,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002045_pano_0001_001909",
+     "how": "poly"
+    }
+   ]
+  },
+  {
+   "tag": "w02-50",
+   "bearing": 50,
+   "lengthM": 12.5,
+   "centre": [
+    4.8878191,
+    52.36832
+   ],
+   "evidence": "photo",
+   "panoId": "b_20250120_0926_Track18_Sphere_00016",
+   "capturedAt": "2025-01-20",
+   "checked": true,
+   "items": [
+    {
+     "id": "frame-428",
+     "kind": "other",
+     "where": "428: concrete posts and beams, the top cut off at a slant",
+     "approxSizeM": [
+      6,
+      17.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001178_pano_0001_000113",
+     "how": "slab, poly"
+    },
+    {
+     "id": "front-426",
+     "kind": "other",
+     "where": "426: cream wooden restaurant front in a grey stone case",
+     "approxSizeM": [
+      6.4,
+      6.1
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20250120_0926_Track18_Sphere_00016",
+     "how": "slab, retailBay"
+    }
+   ]
+  },
+  {
+   "tag": "w03-232",
+   "bearing": 232,
+   "lengthM": 6.4,
+   "centre": [
+    4.8876487,
+    52.3682274
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

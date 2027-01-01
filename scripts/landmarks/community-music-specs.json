@@ -4,6 +4,21 @@
     "name": "OT301 / former Film Academy",
     "landmarkId": "extract_landmarks_1988238017",
     "modelUrl": "./models/ot301.glb",
+    "materialOverrides": {
+      "brick": "#585251",
+      "ochre": "#b9ab95",
+      "greyBrick": "#54453f",
+      "bronze": "#47352f",
+      "red": "#8b7364",
+      "stone": "#e6e3da",
+      "frame": "#e9e6db",
+      "concrete": "#a9aaa6",
+      "copper": "#8f9b9a",
+      "slate": "#55575a",
+      "paintBlack": "#26282a",
+      "blue": "#34424c",
+      "glass": "#6d8a99"
+    },
     "suppressOsmIds": [
       "w276420914",
       "NL.IMBAG.Pand.0363100012138646"

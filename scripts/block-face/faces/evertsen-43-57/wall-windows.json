@@ -1,3 +1,5 @@
 {"walls": [
-  {"at": [4.8562, 52.370812], "bearing": 75, "width": 17.5, "photo": "b_20241206_0806_Track40_Sphere_00068", "date": "2024-12-06", "rows": [{"sill": 0.5, "h": 2.6, "w": 3, "n": 1, "kind": "shop", "from": 0.7, "to": 1}, {"sill": 0, "h": 2.4, "w": 1.1, "n": 1, "kind": "door", "from": 0.35, "to": 0.45}]}
+  {"at": [4.8562, 52.370812], "bearing": 75, "width": 17.5, "photo": "b_20241206_0806_Track40_Sphere_00068", "date": "2024-12-06", "rows": [{"sill": 0.5, "h": 2.6, "w": 3, "n": 1, "kind": "shop", "from": 0.7, "to": 1}, {"sill": 0, "h": 2.4, "w": 1.1, "n": 1, "kind": "door", "from": 0.35, "to": 0.45}]},
+  {"at": [4.8562011, 52.3708086], "bearing": 80, "width": 16.35, "photo": "b_20241206_0806_Track40_Sphere_00068", "date": "2024-12-06", "rows": [{"sill": 0, "h": 2.4, "w": 1.4, "n": 1, "kind": "door", "from": 0.16, "to": 0.28, "fill": "#26292b"}, {"sill": 0.2, "h": 2.6, "w": 3.6, "n": 1, "kind": "board", "from": 0.42, "to": 0.68, "fill": "#6c6f70"}, {"sill": 0.3, "h": 2.6, "w": 2.6, "n": 1, "kind": "shop", "from": 0.81, "to": 0.99}]},
+  {"at": [4.8555127, 52.3707448], "bearing": 260, "width": 12.07, "photo": "b_20241206_0806_Track35_Sphere_00315", "date": "2024-12-06", "rows": [{"sill": 0.4, "h": 2.4, "w": 2.9, "n": 3, "kind": "shop", "from": 0.08, "to": 0.97}]}
 ]}

@@ -8,6 +8,7 @@ const bay = (s0: number, s1: number, top: number): Win => retailBay((s0 + s1) / 
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import {gableSeat, scrollNeckGable} from './canal-gables';
 import source from './westermarkt-1-17-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Westermarkt 1-17 with Keizersgracht 200 (monument ensembles, lane mon-keizersgracht-218-20261211): the south side of the
@@ -75,7 +76,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const WHITE = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows});
+const WHITE = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.frame, cols, rows, ...slimSash(cols, rows)});
 const DARKW = (cols = 2, rows = 2): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.045, frame: C.dark, cols, rows});
 const REDW = (h: number): OpenOpts => ({depth: 0.17, edge: 0.07, bar: 0.05, frame: C.rframe, cols: 2, bars: [h - 0.45], sill: C.stone});
 const DOOR = (transom?: number, frame: Col = C.frame, back: Col = C.dark): OpenOpts =>

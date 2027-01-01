@@ -32,5 +32,6 @@ test('buttresses do not break a plain wall up', () => {
 test('windows the shader paints and glass count as openings, brick does not', () => {
   assert.equal(surfaceClass({name: 'brick', slot: 'wall', windowGrid: true}), 'opening');
   assert.equal(surfaceClass({name: 'glass', slot: 'glass'}), 'opening');
+  assert.equal(surfaceClass({name: 'leafpaint-40413f', slot: 'paint'}), 'opening'); // the panels of a door
   assert.equal(surfaceClass({name: 'brick', slot: 'wall'}), 'wall');
 });

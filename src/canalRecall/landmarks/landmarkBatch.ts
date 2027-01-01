@@ -14,6 +14,7 @@
 // The JS adapter (signature-landmarks-source.js) only calls add / remove / setMatrix / setVisible / setDepthBias.
 
 import {concatPandRanges} from '../streetChunks/mergeRanges.ts';
+import {positionsInto} from '../rendererShared/fastBounds.ts';
 
 export interface BatchStats {
   batches: number;
@@ -36,8 +37,13 @@ export interface LandmarkBatchOptions {
   origin: readonly [number, number, number];
   /** The material for a key (one per batch). */
   material(key: string): any;
-  /** Called once per new batch mesh (shadows, precompile). */
-  configure?(mesh: any, key: string): void;
+  /**
+   * Called once per new batch mesh (shadows, precompile). A promise: its shader is being built, and the batch stays out of
+   * the picture until then (`drawn`).
+   */
+  configure?(mesh: any, key: string): void | Promise<unknown>;
+  /** The batch of `key` waited for its shader and draws from now on: the models in it stop drawing themselves. */
+  onDrawn?(key: string): void;
   /** First reservation; grows by reallocation (sized from modelLods.json lod2 totals for the resident cap). */
   initialInstances?: number;
   initialVertices?: number;
@@ -45,7 +51,7 @@ export interface LandmarkBatchOptions {
 }
 
 interface Slot { key: string; geometry: any; geometryId: number; instanceId: number; vertices: number; indices: number; visible: boolean }
-interface Batch { mesh: any; vertices: number; indices: number }
+interface Batch { mesh: any; vertices: number; indices: number; configured: boolean }
 
 /** Room a batch needs for `vertices`/`indices` more: grow to 1.5x what is then live, at least 1.5x today. */
 export function grownCapacity(current: number, live: number, need: number): number {
@@ -54,7 +60,7 @@ export function grownCapacity(current: number, live: number, need: number): numb
 
 export class LandmarkBatch {
   private readonly THREE: any;
-  private readonly o: Required<Omit<LandmarkBatchOptions, 'configure'>> & Pick<LandmarkBatchOptions, 'configure'>;
+  private readonly o: Required<Omit<LandmarkBatchOptions, 'configure' | 'onDrawn'>> & Pick<LandmarkBatchOptions, 'configure' | 'onDrawn'>;
   private readonly batches = new Map<string, Batch>();
   private readonly slots = new Map<string, Slot>();
   private readonly scratch: any;
@@ -97,7 +103,26 @@ export class LandmarkBatch {
     batch.vertices += vertices; batch.indices += indices;
     this.slots.set(id, { key, geometry, geometryId, instanceId, vertices, indices, visible: true });
     this.setMatrix(id, matrixInParent);
+    if (!batch.configured) { batch.configured = true; this.prepare(batch, key); }
     return true;
+  }
+
+  /**
+   * Does the batch of `key` draw? Not while its shader is being built: drawn at once, the frame waited for it, 0.4 s in
+   * Safari. The adapter lets a model draw itself until then.
+   */
+  drawn(key: string): boolean { return this.batches.get(key)?.mesh.visible ?? false; }
+
+  private prepare(batch: Batch, key: string): void {
+    const building = this.o.configure?.(batch.mesh, key);
+    if (typeof building?.then !== 'function') return;
+    batch.mesh.visible = false;
+    const show = () => {
+      if (this.batches.get(key) !== batch) return; // thrown away meanwhile
+      batch.mesh.visible = true;
+      this.o.onDrawn?.(key);
+    };
+    building.then(show, show);
   }
 
   /** Take a model out (its level changed, it was evicted, or the card lights it). */
@@ -129,6 +154,7 @@ export class LandmarkBatch {
 
   /** The suppression depth bias (signature-landmarks-source.js `_applySuppression`), as the per-model materials take it. */
   setDepthBias(bias: number): void {
+    if (bias === this.depthBias) return; // every arrival asks again; a material marked changed is looked up anew
     this.depthBias = bias;
     for (const batch of this.batches.values()) this.applyDepthBias(batch.mesh.material);
   }
@@ -172,9 +198,8 @@ export class LandmarkBatch {
     // Instances are culled one by one; the batch's own bounds would need recomputing on every add.
     mesh.frustumCulled = false;
     mesh.perObjectFrustumCulled = true;
-    this.o.configure?.(mesh, key);
     this.o.parent.add(mesh);
-    batch = { mesh, vertices: 0, indices: 0 };
+    batch = { mesh, vertices: 0, indices: 0, configured: false };
     this.batches.set(key, batch);
     return batch;
   }
@@ -440,24 +465,27 @@ export function batchingAware(vertexShader: string): string {
 #include <begin_vertex>`);
 }
 
-/** Exact layout key: names, item sizes, array types and normalisation of every attribute, and whether it is indexed. */
+const storedArray = (a: any) => a.isInterleavedBufferAttribute ? a.data.array : a.array;
+/** Whether a stored attribute reads as plain numbers in the shader: floats, or integers normalised to them. */
+const readsAsFloat = (a: any) => a.normalized || storedArray(a) instanceof Float32Array;
+
+/** Exact layout key: names, item sizes, array types and normalisation of every attribute, and whether it is indexed.
+ *  Positions that read as floats share a key: `modelFoot.ts` writes the ones it lowers as Float32 and leaves the rest. */
 function exactLayoutOf(geometry: any): string {
   return `${geometry.getIndex() ? 'i' : 'n'}|` + Object.keys(geometry.attributes).sort().map(name => {
-    const a = geometry.getAttribute(name), array = a.isInterleavedBufferAttribute ? a.data.array : a.array;
-    return `${name}:${a.itemSize}:${a.normalized}:${array.constructor.name}`;
+    const a = geometry.getAttribute(name);
+    return name === 'position' && readsAsFloat(a) ? `position:${a.itemSize}` : `${name}:${a.itemSize}:${a.normalized}:${storedArray(a).constructor.name}`;
   }).join(',');
-}
-
-/** One vertex component as stored (no normalisation applied), plain or interleaved. */
-function rawComponent(a: any, vertex: number, c: number): number {
-  return a.isInterleavedBufferAttribute ? a.data.array[vertex * a.data.stride + a.offset + c] : a.array[vertex * a.itemSize + c];
 }
 
 /**
  * Full and lod1 levels under the city look (lane R4-B #244): a landmark GLB is one node of ~8 primitives, and the
  * look gives them 1–3 shared city materials, so ~8 draws draw what 1–3 could. Sibling meshes (same parent, same local
  * matrix, same material object, same exact attribute layout) are merged into one: the stored vertex values copied as
- * they are (quantised streams stay quantised), indices offset, the transform and material kept. The GPU sees the same
+ * they are (quantised streams stay quantised), indices offset, the transform and material kept. Positions stored in two
+ * ways become Float32, the numbers the GPU reads from the quantised ones: since the foot of a model runs on into the
+ * ground (modelFoot.ts), its walls are Float32 and the rest is not, which cost nearly every model a second draw
+ * (100 of the 118 in view on two canals, 2026-12-25). The GPU sees the same
  * vertices through the same matrices and program, so the pixels are the same; only the draw count changes.
  * Morph targets, skins, instancing, groups and multi-material meshes are left alone. Returns meshes before and after.
  */
@@ -486,22 +514,29 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
     for (const m of meshes) { const n = m.geometry.getAttribute('position').count; vertices += n; indices += indexed ? m.geometry.getIndex().count : n; }
     const geometry = new THREE.BufferGeometry();
     for (const name of names) {
-      const a = first.getAttribute(name), Array_ = (a.isInterleavedBufferAttribute ? a.data.array : a.array).constructor, size = a.itemSize;
+      const a = first.getAttribute(name), size = a.itemSize, stored = meshes.map(m => m.geometry.getAttribute(name));
+      const mixed = stored.some(b => b.normalized !== a.normalized || storedArray(b).constructor !== storedArray(a).constructor);
+      const Array_ = mixed ? Float32Array : storedArray(a).constructor;
       const out = new Array_(vertices * size);
       let vo = 0;
       for (const m of meshes) {
         const src = m.geometry.getAttribute(name), n = src.count;
-        if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
-        else for (let v = 0; v < n; v++) for (let c = 0; c < size; c++) out[(vo + v) * size + c] = rawComponent(src, v, c);
+        // Only positions come in two kinds (exactLayoutOf), and those read as floats.
+        if (mixed) positionsInto(src, out, vo * size);
+        else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
+        else {
+          const from = src.data.array, stride = src.data.stride;
+          for (let v = 0, i = src.offset, o = vo * size; v < n; v++, i += stride, o += size) for (let c = 0; c < size; c++) out[o + c] = from[i + c];
+        }
         vo += n;
       }
-      geometry.setAttribute(name, new THREE.BufferAttribute(out, size, a.normalized));
+      geometry.setAttribute(name, new THREE.BufferAttribute(out, size, !mixed && a.normalized));
     }
     const index = vertices > 65535 ? new Uint32Array(indices) : new Uint16Array(indices);
     let vo = 0, io = 0;
     for (const m of meshes) {
       const g = m.geometry, n = g.getAttribute('position').count, idx = g.getIndex();
-      if (idx) for (let i = 0; i < idx.count; i++) index[io + i] = vo + idx.getX(i);
+      if (idx) { const from = idx.array; for (let i = 0; i < idx.count; i++) index[io + i] = vo + from[i]; }
       else for (let i = 0; i < n; i++) index[io + i] = vo + i;
       io += idx ? idx.count : n; vo += n;
     }
@@ -521,4 +556,88 @@ export function mergeSiblingsByMaterial(root: any, THREE: any): { before: number
     after -= meshes.length - 1;
   }
   return { before, after };
+}
+
+type MergeStep = () => void | readonly MergeStep[];
+
+function collectSiblingMergeGroups(root: any): Map<string, any[]> {
+  const groups = new Map<string, any[]>();
+  const parents = new Map<any, number>();
+  root.traverse((child: any) => {
+    if (!child.isMesh) return;
+    if (child.isInstancedMesh || child.isSkinnedMesh || child.isBatchedMesh || Array.isArray(child.material) || !child.material) return;
+    const g = child.geometry;
+    if (!g?.attributes?.position || g.morphAttributes && Object.keys(g.morphAttributes).length || g.groups?.length || child.children.length) return;
+    if (!parents.has(child.parent)) parents.set(child.parent, parents.size);
+    child.updateMatrix();
+    const key = `${parents.get(child.parent)}|${child.material.uuid}|${child.matrix.elements.join(',')}|${child.castShadow}|${child.receiveShadow}|${child.renderOrder}|${child.visible}|${exactLayoutOf(g)}${g.userData?.liftOnly ? '|liftOnly' : ''}`;
+    let list = groups.get(key);
+    if (!list) groups.set(key, list = []);
+    list.push(child);
+  });
+  return groups;
+}
+
+function mergeOneSiblingGroupSteps(meshes: any[], THREE: any): MergeStep {
+  return () => {
+    if (meshes.length < 2) return;
+    const first = meshes[0].geometry, names = Object.keys(first.attributes), indexed = !!first.getIndex();
+    let vertices = 0, indices = 0;
+    for (const m of meshes) { const n = m.geometry.getAttribute('position').count; vertices += n; indices += indexed ? m.geometry.getIndex().count : n; }
+    const geometry = new THREE.BufferGeometry();
+    const buildAttr = (name: string) => () => {
+      const a = first.getAttribute(name), size = a.itemSize, stored = meshes.map(m => m.geometry.getAttribute(name));
+      const mixed = stored.some(b => b.normalized !== a.normalized || storedArray(b).constructor !== storedArray(a).constructor);
+      const Array_ = mixed ? Float32Array : storedArray(a).constructor;
+      const out = new Array_(vertices * size);
+      let vo = 0;
+      for (const m of meshes) {
+        const src = m.geometry.getAttribute(name), n = src.count;
+        if (mixed) positionsInto(src, out, vo * size);
+        else if (!src.isInterleavedBufferAttribute) out.set(src.array.subarray(0, n * size), vo * size);
+        else {
+          const from = src.data.array, stride = src.data.stride;
+          for (let v = 0, i = src.offset, o = vo * size; v < n; v++, i += stride, o += size) for (let c = 0; c < size; c++) out[o + c] = from[i + c];
+        }
+        vo += n;
+      }
+      geometry.setAttribute(name, new THREE.BufferAttribute(out, size, !mixed && a.normalized));
+    };
+    const finishGroup = () => {
+      const index = vertices > 65535 ? new Uint32Array(indices) : new Uint16Array(indices);
+      let vo = 0, io = 0;
+      for (const m of meshes) {
+        const g = m.geometry, n = g.getAttribute('position').count, idx = g.getIndex();
+        if (idx) { const from = idx.array; for (let i = 0; i < idx.count; i++) index[io + i] = vo + from[i]; }
+        else for (let i = 0; i < n; i++) index[io + i] = vo + i;
+        io += idx ? idx.count : n; vo += n;
+      }
+      geometry.setIndex(new THREE.BufferAttribute(index, 1));
+      const ranges = concatPandRanges(meshes.map(m => ({ ranges: m.geometry.userData?.pandRanges, triangles: (m.geometry.getIndex() ? m.geometry.getIndex().count : m.geometry.getAttribute('position').count) / 3 })));
+      if (ranges) geometry.userData.pandRanges = ranges;
+      if (meshes.every(m => m.geometry.userData?.liftOnly)) geometry.userData.liftOnly = true;
+      const keep = meshes[0];
+      const freed = new Set<any>(meshes.map(m => m.geometry));
+      keep.geometry = geometry;
+      keep.name = `${keep.name} +${meshes.length - 1}`;
+      for (const m of meshes.slice(1)) m.parent?.remove(m);
+      for (const g of freed) g.dispose();
+    };
+    if (vertices > 8000) {
+      return [...names.map(buildAttr), finishGroup];
+    }
+    for (const name of names) buildAttr(name)();
+    finishGroup();
+    return undefined;
+  };
+}
+
+/** Sliced sibling merge for `_inTurns`: yields between material groups and per-attribute copies on large street chunks. */
+export function mergeSiblingsByMaterialSteps(root: any, THREE: any): MergeStep[] {
+  const groups = collectSiblingMergeGroups(root);
+  const steps: MergeStep[] = [];
+  for (const meshes of groups.values()) {
+    if (meshes.length >= 2) steps.push(mergeOneSiblingGroupSteps(meshes, THREE));
+  }
+  return steps;
 }

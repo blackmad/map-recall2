@@ -1,0 +1,101 @@
+{
+ "schemaVersion": 1,
+ "id": "keizersgracht-596",
+ "pand": "0363100012165045",
+ "brief": "scripts/landmarks/keizersgracht-596-brief.md",
+ "signature": [
+  "k596-door",
+  "k596-attic",
+  "k596-rounds"
+ ],
+ "walls": [
+  {
+   "tag": "w01-13",
+   "bearing": 13,
+   "lengthM": 14.3,
+   "centre": [
+    4.8894215,
+    52.3640315
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-21-55_00382",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "k596-door",
+     "kind": "other",
+     "where": "white doorcase that climbs through the first floor to a shell",
+     "approxSizeM": [
+      2.9,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001681_pano_0000_007003",
+     "how": "slab, poly, volute"
+    },
+    {
+     "id": "k596-attic",
+     "kind": "crest",
+     "where": "high white lijst and attic round the corner",
+     "approxSizeM": [
+      14.3,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001681_pano_0000_007003",
+     "how": "lijst"
+    },
+    {
+     "id": "k596-rounds",
+     "kind": "other",
+     "where": "four round windows in white rings one above the other",
+     "approxSizeM": [
+      1.3,
+      8.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001681_pano_0000_007003",
+     "how": "ringSlab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-299",
+   "bearing": 299,
+   "lengthM": 8.3,
+   "centre": [
+    4.88929,
+    52.364013
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-283",
+   "bearing": 283,
+   "lengthM": 5,
+   "centre": [
+    4.889467,
+    52.363935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

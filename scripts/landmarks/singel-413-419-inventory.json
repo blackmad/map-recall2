@@ -1,0 +1,86 @@
+{
+ "schemaVersion": 1,
+ "id": "singel-413-419",
+ "pand": "0363100012175034",
+ "brief": "scripts/landmarks/singel-413-419-brief.md",
+ "signature": [
+  "neck-413",
+  "neck-419",
+  "lijst-417"
+ ],
+ "walls": [
+  {
+   "tag": "w01-231",
+   "bearing": 231,
+   "lengthM": 19.9,
+   "centre": [
+    4.8891215,
+    52.368106
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_06-42-40_00613",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "neck-413",
+     "kind": "crest",
+     "where": "413: neck gable, carved wings, crest and shoulder vases",
+     "approxSizeM": [
+      4.9,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002932_pano_0001_000248",
+     "how": "scrollNeckGable, clawLeaves"
+    },
+    {
+     "id": "neck-419",
+     "kind": "crest",
+     "where": "419: low neck gable with a shell head",
+     "approxSizeM": [
+      4.9,
+      3.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002932_pano_0001_000250",
+     "how": "scrollNeckGable"
+    },
+    {
+     "id": "lijst-417",
+     "kind": "crest",
+     "where": "415 and 417: high white lijst with consoles and dentils",
+     "approxSizeM": [
+      9.9,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002932_pano_0001_000248",
+     "how": "lijst"
+    }
+   ]
+  },
+  {
+   "tag": "w02-327",
+   "bearing": 327,
+   "lengthM": 7.4,
+   "centre": [
+    4.889074,
+    52.3681935
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

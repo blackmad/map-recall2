@@ -1,0 +1,306 @@
+{
+ "schemaVersion": 1,
+ "id": "bos-en-lommerplein-146",
+ "pand": "0363100012150733",
+ "brief": "scripts/landmarks/bos-en-lommerplein-146-brief.md",
+ "signature": [
+  "tower",
+  "glass-wall",
+  "bridge",
+  "balconies",
+  "slats"
+ ],
+ "walls": [
+  {
+   "tag": "w01-73",
+   "bearing": 73,
+   "lengthM": 50.86,
+   "centre": [
+    4.84657,
+    52.3792
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00074",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "homes",
+     "kind": "window-shape",
+     "where": "wide and narrow french windows in turn, no floor like the next",
+     "approxSizeM": [
+      3.1,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00075",
+     "how": "homeWindows()"
+    },
+    {
+     "id": "balconies",
+     "kind": "balcony-ironwork",
+     "where": "a balcony along every floor of the homes",
+     "approxSizeM": [
+      48,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00074",
+     "how": "balcony()"
+    },
+    {
+     "id": "vomar",
+     "kind": "other",
+     "where": "two red shop fronts",
+     "approxSizeM": [
+      6.8,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00077",
+     "how": "east()"
+    },
+    {
+     "id": "strip",
+     "kind": "window-shape",
+     "where": "band of windows over the shops, one of them 23 m long",
+     "approxSizeM": [
+      22.8,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00074",
+     "how": "east()"
+    },
+    {
+     "id": "bridge",
+     "kind": "other",
+     "where": "homes and a glazed gallery over the stairs to the square",
+     "approxSizeM": [
+      15,
+      7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00085",
+     "how": "east()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-343",
+   "bearing": 343,
+   "lengthM": 34.22,
+   "centre": [
+    4.84622,
+    52.37937
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00063",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "small-windows",
+     "kind": "window-shape",
+     "where": "narrow french windows, no floor like the next, behind balconies",
+     "approxSizeM": [
+      0.95,
+      2.2
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00063",
+     "how": "north()"
+    },
+    {
+     "id": "entrance",
+     "kind": "other",
+     "where": "glass entrance to the homes in two storeys",
+     "approxSizeM": [
+      7.1,
+      6.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00063",
+     "how": "north()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-356",
+   "bearing": 356,
+   "lengthM": 27.73,
+   "centre": [
+    4.84577,
+    52.37932
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00045",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "tower",
+     "kind": "other",
+     "where": "tower of blue glass on a pale grid, a row of windows on every floor",
+     "approxSizeM": [
+      36,
+      33
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00043",
+     "how": "tower()"
+    },
+    {
+     "id": "louvres",
+     "kind": "window-shape",
+     "where": "long window behind red-brown slats over the hotel entrance",
+     "approxSizeM": [
+      12.2,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00045",
+     "how": "north()"
+    },
+    {
+     "id": "hotel",
+     "kind": "lettering",
+     "where": "black board BLUE TOWER over the entrance",
+     "approxSizeM": [
+      6.4,
+      1.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00045",
+     "how": "letters()"
+    },
+    {
+     "id": "round-corner",
+     "kind": "other",
+     "where": "brick corner in a curve, with slats",
+     "approxSizeM": [
+      6.5,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00045",
+     "how": "north()"
+    }
+   ]
+  },
+  {
+   "tag": "w04-163",
+   "bearing": 163,
+   "lengthM": 59.74,
+   "centre": [
+    4.8461,
+    52.37887
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_25_11_23_59_00129",
+   "capturedAt": "2025-09-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-wall",
+     "kind": "window-shape",
+     "where": "glass wall of narrow panes between red-brown posts",
+     "approxSizeM": [
+      45,
+      6.9
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00129",
+     "how": "glassWall()"
+    },
+    {
+     "id": "slats",
+     "kind": "other",
+     "where": "roof edge of steel slats that stands out from the wall",
+     "approxSizeM": [
+      45,
+      0.6
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00129",
+     "how": "slatEdge()"
+    },
+    {
+     "id": "terrace",
+     "kind": "other",
+     "where": "roof terrace behind the posts at the east end",
+     "approxSizeM": [
+      8,
+      2.1
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00129",
+     "how": "square()"
+    },
+    {
+     "id": "buurtteam",
+     "kind": "lettering",
+     "where": "red letters Buurtteam Amsterdam in the top row",
+     "approxSizeM": [
+      16.5,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00129",
+     "how": "letters()"
+    },
+    {
+     "id": "portal",
+     "kind": "lettering",
+     "where": "timber beam with BOLO over the way from the station",
+     "approxSizeM": [
+      7,
+      1.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002850_pano_0003_000006",
+     "how": "letters()"
+    },
+    {
+     "id": "stairs-windows",
+     "kind": "window-shape",
+     "where": "two tall windows in plain brick beside the stairs under the bridge",
+     "approxSizeM": [
+      1.35,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "2025_09_25_11_23_59_00083",
+     "how": "east()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-269",
+   "bearing": 269,
+   "lengthM": 20.53,
+   "centre": [
+    4.84551,
+    52.37919
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002850_pano_0003_000004",
+   "capturedAt": "2022-12-12",
+   "checked": true,
+   "items": [
+    {
+     "id": "foot",
+     "kind": "other",
+     "where": "brick foot of the tower with louvres and doors",
+     "approxSizeM": [
+      17.8,
+      9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002850_pano_0003_000004",
+     "how": "tower()"
+    }
+   ]
+  }
+ ]
+}

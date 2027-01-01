@@ -33,7 +33,7 @@ export interface RideHudModel {
   /** A portrait phone: the goal card under the sign, not across from it. */
   stacked: boolean;
   here: RideHudSign | null;
-  notes: Array<{ id: 'score' | 'rule' | 'feedback'; text: string }>;
+  notes: Array<{ id: 'story' | 'score' | 'rule' | 'feedback'; text: string }>;
   goal: RideHudGoal | null;
 }
 
@@ -45,6 +45,8 @@ export interface RideHudInput {
   neighborhood: string;
   lead?: string;
   reveal: boolean;
+  /** Why the street is called that (streetStory.ts), for the moments after turning into it. */
+  story?: string;
   /** Written by the caller in the rider's language; null when this ride has no score (Free Ride, a delivery). */
   score: string | null;
   attempts: number;
@@ -71,6 +73,7 @@ export function signSub(name: string, neighborhood: string): string | undefined 
 
 export function rideHudModel(input: RideHudInput): RideHudModel {
   const notes: RideHudModel['notes'] = [];
+  if (input.story && input.street && !input.hidden && !input.lead) notes.push({ id: 'story', text: input.story });
   if (input.rule) notes.push({ id: 'rule', text: input.rule });
   if (input.feedback) notes.push({ id: 'feedback', text: input.feedback });
   if (input.score && input.attempts > 0) notes.push({ id: 'score', text: input.score });
@@ -114,6 +117,8 @@ export function measureRideCards(canvas: HTMLCanvasElement | null | undefined, c
   };
   const here = rectOf('.ride-here > *');
   const goal = rectOf('.ride-goal');
+  // On an upright phone the notes hang under the goal, so what is above and below it is `here`'s and the rest is not.
+  if (here && goal && goal.y > here.y && goal.y + goal.height < here.y + here.height) here.height -= goal.height + 8 * sy;
   return { here: here?.height ?? 0, goal: goal?.height ?? 0, rects: [here, goal].filter((r): r is Rect => !!r) };
 }
 
@@ -128,7 +133,8 @@ export function signLines(name: string): string[] {
   return breaks.reduce((best, lines) => (Math.max(...lines.map(l => l.length)) < Math.max(...best.map(l => l.length)) ? lines : best));
 }
 
-/** Letters in a name's longest word: what the sign sizes its type by, so that it never breaks a word in the middle. */
+/** Width of a name's longest word in capitals (an M or W counts for 1.4): what the sign sizes its type by, so that it never
+ *  breaks a word in the middle. */
 export function longestWord(name: string): number {
-  return Math.max(1, ...name.split(/[\s-]+/).map(word => word.length));
+  return Math.max(1, ...name.split(/[\s-]+/).map(word => word.length + .4 * (word.match(/[mw]/gi)?.length ?? 0)));
 }

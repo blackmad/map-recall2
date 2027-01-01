@@ -7,14 +7,18 @@
 // rather than a rendering one: it belongs here, tested, next to the rest of
 // the recall model.
 //
-// Three rules, in order of how much they matter:
+// Four rules, in order of how much they matter:
 //
 //   1. Something you have not been told beats something you have. A repeat
 //      teaches nothing and reads as a bug.
-//   2. Vary the kind. Three construction dates in a row down one canal is
+//   2. The better story first: `Fact.rank`, where the stories of a place were
+//      compared with each other, else its grade (`Fact.interest`). Most places
+//      are passed once or twice, so a tale kept behind an architect's name is a
+//      tale never told.
+//   3. Vary the kind. Three construction dates in a row down one canal is
 //      technically four facts and feels like one; a naming story, then a
 //      person, then an oddity, is the same information and stays awake.
-//   3. When everything has been seen, come back to the oldest. That is the
+//   4. When everything has been seen, come back to the oldest. That is the
 //      same spacing principle the street recall uses, applied to prose.
 
 import type { Fact, FactKind } from './factTypes';
@@ -38,6 +42,13 @@ export interface RotationState {
 export function emptyRotationState(): RotationState {
   return { history: {}, shown: 0, recentKinds: [] };
 }
+
+/** What the editor made of a fact; one nobody graded sits in the middle. */
+const interestOf = (fact: Pick<Fact, 'interest'>): number => fact.interest ?? 2;
+
+/** Below zero when `a` is the better story. A story nobody compared comes after those that were. */
+const byWorth = (a: Pick<Fact, 'rank' | 'interest'>, b: Pick<Fact, 'rank' | 'interest'>): number =>
+  (a.rank ?? 99) - (b.rank ?? 99) || interestOf(b) - interestOf(a);
 
 /** How many recent kinds the variety rule looks back over. Two is enough to
  *  break a run without starving a feature that only has `history` facts. */
@@ -116,14 +127,21 @@ export function chooseFact(
   scored.sort((a, b) =>
     // Unseen first; then among seen, the one shown longest ago; then appeal.
     Number(b.score > 0 && !b.seen) - Number(a.score > 0 && !a.seen)
+    || (a.seen || b.seen ? 0 : byWorth(a.fact, b.fact))
     || (a.seen && b.seen ? a.lastShown - b.lastShown : 0)
     || b.score - a.score);
   const best = scored[0];
   return { fact: best.fact, key: best.key, repeat: best.seen };
 }
 
+/** What the rotation needs to know of a sentence that was told: a fact, or a name origin on its turn. */
+export interface ToldSentence {
+  key: string;
+  fact: Pick<Fact, 'kind'>;
+}
+
 /** Commit a shown fact to the rotation state, returning a new state. */
-export function recordShown(state: RotationState, choice: FactChoice): RotationState {
+export function recordShown(state: RotationState, choice: ToldSentence): RotationState {
   const shown = state.shown + 1;
   return {
     history: { ...state.history, [choice.key]: shown },
@@ -134,7 +152,7 @@ export function recordShown(state: RotationState, choice: FactChoice): RotationS
 
 /**
  * The facts to put on the expanded card, best first, without repeating the one
- * already on the collapsed card. Ordered by appeal rather than by rotation,
+ * already on the collapsed card. Ordered by worth rather than by rotation,
  * because the expanded card is a deliberate read rather than a glance.
  */
 export function expandedFacts(
@@ -145,7 +163,7 @@ export function expandedFacts(
   return facts
     .filter((fact) => fact.text !== shownText)
     .slice()
-    .sort((a, b) => KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind])
+    .sort((a, b) => byWorth(a, b) || KIND_APPEAL[b.kind] - KIND_APPEAL[a.kind])
     .slice(0, limit);
 }
 

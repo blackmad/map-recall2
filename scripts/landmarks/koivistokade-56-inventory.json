@@ -1,0 +1,90 @@
+{
+ "schemaVersion": 1,
+ "id": "koivistokade-56",
+ "pand": "0363100012241970",
+ "brief": "scripts/landmarks/koivistokade-56-brief.md",
+ "signature": [
+  "kk56-lean"
+ ],
+ "walls": [
+  {
+   "tag": "w01-330",
+   "bearing": 330,
+   "lengthM": 30.3,
+   "centre": [
+    4.8730728,
+    52.3972317
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00991",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [
+    {
+     "id": "kk56-lean",
+     "kind": "other",
+     "where": "three storeys of glass that lean out to the floor above",
+     "approxSizeM": [
+      30,
+      10
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-22_06-34-31_02058",
+     "how": "sloping panes between ledges"
+    }
+   ]
+  },
+  {
+   "tag": "w02-150",
+   "bearing": 150,
+   "lengthM": 30.3,
+   "centre": [
+    4.8732583,
+    52.397035
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w03-240",
+   "bearing": 240,
+   "lengthM": 25.3,
+   "centre": [
+    4.872973,
+    52.3970653
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00570",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w04-62",
+   "bearing": 62,
+   "lengthM": 24.2,
+   "centre": [
+    4.8733512,
+    52.3972049
+   ],
+   "evidence": "photo",
+   "panoId": "2025_10_02_10_23_36_00588",
+   "capturedAt": "2025-10-02",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -19,6 +19,9 @@ export type WallRow = {
   omit?: number[];
   /** The part of the wall the row fills, 0-1 from the left as seen from the street (default all of it). */
   from?: number; to?: number;
+  /** Measured places instead of an even row: the centre of each opening, metres from the wall's middle, right positive as seen from the
+   *  street (what a photo flattened onto the wall shows). `n` is then their count. */
+  at?: number[];
   /** Metres further out than the wall at its middle: past a plinth, or clear of a panel a few centimetres in front. */
   proud?: number;
   /** Brick jambs, head and sill of this width (m) in the wall's palette colour `surround.c`, standing 16 cm out so the glass lies back in them. */
@@ -41,6 +44,7 @@ export function windowWallProblems(walls: unknown): string[] {
     if (!Array.isArray(w?.rows) || !w.rows.length) { out.push(`[${i}].rows: at least one row`); return; }
     w.rows.forEach((r, j) => {
       if (!(num(r.sill, 0, 100) && num(r.h, 0.2, 20) && num(r.w, 0.2, 20) && num(r.n, 1, 200) && Number.isInteger(r.n))) out.push(`[${i}].rows[${j}]: sill, h, w in metres and a whole n`);
+      if (r.at !== undefined && !(Array.isArray(r.at) && r.at.length === r.n && r.at.every(u => num(u, -200, 200)))) out.push(`[${i}].rows[${j}].at: n centres in metres from the wall's middle`);
       if (r.kind !== undefined && !KINDS.includes(r.kind)) out.push(`[${i}].rows[${j}].kind: ${KINDS.join(', ')}`);
     });
   });
@@ -68,10 +72,18 @@ export function cast(tris: Float32Array, colours: string[], o: T.Vector3, dir: T
   return best;
 }
 
+/** Metres from one opening of a row to the next (the smallest gap of measured places), Infinity for a single one: what its frame may fill. */
+export function rowPitch(row: WallRow, width: number): number {
+  if (row.n < 2) return Infinity;
+  if (!row.at) return ((row.to ?? 1) - (row.from ?? 0)) * width / row.n;
+  const at = [...row.at].sort((a, b) => a - b);
+  return Math.min(...at.slice(1).map((u, i) => u - at[i]));
+}
+
 /** Row -> centre positions along the wall (metres from its middle, left negative as seen from the street) and heights. */
 export function rowOpenings(row: WallRow, width: number): {u: number; y: number}[] {
   const a = (row.from ?? 0) * width - width / 2, b = (row.to ?? 1) * width - width / 2, out: {u: number; y: number}[] = [];
-  for (let s = 0; s < (row.storeys ?? 1); s++) for (let i = 0; i < row.n; i++) out.push({u: a + (b - a) * (i + 0.5) / row.n, y: row.sill + s * (row.storey ?? 3)});
+  for (let s = 0; s < (row.storeys ?? 1); s++) for (let i = 0; i < row.n; i++) out.push({u: row.at?.[i] ?? a + (b - a) * (i + 0.5) / row.n, y: row.sill + s * (row.storey ?? 3)});
   return out;
 }
 

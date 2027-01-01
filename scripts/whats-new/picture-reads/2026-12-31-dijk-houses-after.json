@@ -1,0 +1,32 @@
+{
+ "pic": "2026-12-31-dijk-houses-after",
+ "sha": "f7624a7f3e3809b1",
+ "at": "52.39144,4.92915,41",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "strip",
+   "where": "far-left-brick-block (0-11 % from the left)",
+   "what": "cream panels under the upper windows (photo does not show it)",
+   "answer": "not a fault: that is the block behind the row, not part of this change"
+  },
+  {
+   "kind": "strip",
+   "where": "far-left-brick-block (0-11 % from the left)",
+   "what": "grey brick block at ground floor, right (photo does not show it)",
+   "answer": "not a fault: that is the block behind the row, not part of this change"
+  },
+  {
+   "kind": "blank wall",
+   "where": "end-house-side-wall (10-26 % from the left)",
+   "what": "no window or door; photo: home (ivy-covered side wall)",
+   "answer": "known: the photo has ivy on this side wall, noted with the climbing plants in TODO.md"
+  },
+  {
+   "kind": "off centre",
+   "where": "house-2 (54-65 % from the left)",
+   "what": "19 % of the front is wall left of the windows, 6 % right; the photo has them centred",
+   "answer": "not a fault: in the photo the window beside the door also stands off centre"
+  }
+ ]
+}

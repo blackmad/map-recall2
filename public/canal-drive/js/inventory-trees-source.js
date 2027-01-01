@@ -2,18 +2,21 @@ import {treeTypology,setTreeShaper,normalizedTreeName} from '../da-costa-block/t
 // `?treeShape=1` (lane T-shape #371): measured crown silhouettes with per-tree jitter; off, the typology is unchanged.
 import {treeShaper,heightClassRange,measuredWidthRatio} from '../../../src/canalRecall/trees/treeShape.ts';
 // `?treeStyle=clean|leafy|lush` (trees/treeModels.ts, default lush, `0` the old crowns): authored trees, a crown of leaf clumps on limbs, one model per kind of tree.
-import {treeStyle,modelOf,modelMesh,modelScale,variantsOf} from '../../../src/canalRecall/trees/treeModels.ts';
+import {treeStyle,modelOf,modelMesh,modelScale,variantsOf,farModelsAhead} from '../../../src/canalRecall/trees/treeModels.ts';
 // Near, far and speck models blended by distance, and how far trees stand (trees/treeReach.ts).
 import {treeReachHere,reachScale,focalOf,STREET_FOCAL} from '../../../src/canalRecall/trees/treeReach.ts';
 import {trainedRows} from '../../../src/canalRecall/trees/trainedRows.ts';
 import {leafAtlas,LEAF_ALPHA_TEST} from '../../../src/canalRecall/trees/leafAtlas.ts';
 // EZ-Tree's crowns, grown here (`?freePlants=0` or a touch device: our own models).
 import {freePlantsOn,loadPicture,KEEP_NORMAL} from '../../../src/canalRecall/freePlants/pack.ts';
-import {GROWN,grow,grownTree,withLeaf,LEAF_GLSL} from '../../../src/canalRecall/freePlants/grownTrees.ts';
+import {crownFoot,LIFT_DECL,LIFT_GLSL,LEAF_AT_GLSL,LEAF_NEAR_DECL,LEAF_NEAR} from '../../../src/canalRecall/trees/crownClearance.ts';
+import {GROWN,grow,grownTree,grownShapeId,dropGrownShape,withLeaf,LEAF_GLSL} from '../../../src/canalRecall/freePlants/grownTrees.ts';
+import {releasesPixels} from '../../../src/canalRecall/rendererShared/pixelRelease.ts';
 setTreeShaper(treeShaper);
 import {allotmentCanopyTrees,scopeAllotmentCrown} from './allotment-canopy.js';
 import {ViewResidency,GridResidency} from '../../../src/canalRecall/viewResidency.ts';
 import {foliageDisplayHex} from '../../../src/canalRecall/look/palette.ts';
+import {softLeafEdges} from '../../../src/canalRecall/look/leafEdges.ts';
 import {calmFoliage,treeCalmFlag} from '../../../src/canalRecall/look/calmTones.ts';
 // `?realLook=trees` (look/realLook.ts, default off): crowns in the sampled species colour with a per-tree spread, smooth-shaded.
 import {realLookOn,realFoliageHex} from '../../../src/canalRecall/look/realLook.ts';
@@ -61,6 +64,8 @@ const meets=(a,b)=>a.west<=b.east&&a.east>=b.west&&a.south<=b.north&&a.north>=b.
 function treesGridFlag() {try{const v=new URLSearchParams(globalThis.location?.search??'').get('treesGrid');return v==='1'||v==='on'||v==='true';}catch(_){return false;}}
 // `?treesLiftCheck=0`: every ground revision rebuilds, as before (no lift check).
 function treesLiftCheckFlag() {try{const v=new URLSearchParams(globalThis.location?.search??'').get('treesLiftCheck');return !(v==='0'||v==='off'||v==='false');}catch(_){return true;}}
+// `?treeShadowCap=0`: keep the full 450 m tree shadow reach even when SharedFrame caps shadow casters closer.
+function treeShadowCapFlag() {try{const v=new URLSearchParams(globalThis.location?.search??'').get('treeShadowCap');return !(v==='0'||v==='off'||v==='false');}catch(_){return true;}}
 
 // realLook trees: a crown's normals point out from its centre, so the 20/80-triangle icosahedron shades as a soft round
 // crown instead of flat facets (same triangles, same draws).
@@ -86,15 +91,17 @@ function freshGreen(c) {
   const o=c.getHSL({},THREE.SRGBColorSpace);
   return o.h>.15&&o.h<.5&&o.l<.42?c.setHSL(o.h,o.s,o.l+(.42-o.l)*.6,THREE.SRGBColorSpace):c;
 }
-// Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only.
-function barkColours(material,bothSides=false) {
-  material.onBeforeCompile=shader=>{if(bothSides)shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));shader.vertexShader='attribute float bark;\n'+shader.vertexShader.replace('#include <color_vertex>',`#include <color_vertex>${LEAF_GLSL(bothSides)}\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);`);};
+// Where `bark` is 1 the vertex colour is the bark itself, so the species colour tints the leaves only. `foot`: trees/crownClearance.ts.
+function barkColours(material,bothSides=false,foot=0) {
+  material.onBeforeCompile=shader=>{if(bothSides)shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',KEEP_NORMAL(THREE.ShaderChunk.normal_fragment_begin));shader.uniforms.crownFoot={value:foot};shader.fragmentShader=LEAF_NEAR_DECL+shader.fragmentShader.replace('#include <clipping_planes_fragment>',`#include <clipping_planes_fragment>${LEAF_NEAR}`);shader.vertexShader='attribute float bark;\n'+LIFT_DECL+shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>${LIFT_GLSL}`).replace('#include <project_vertex>',`#include <project_vertex>${LEAF_AT_GLSL}`).replace('#include <color_vertex>',`#include <color_vertex>${LEAF_GLSL(bothSides)}\n vColor.rgb = mix(vColor.rgb, color.rgb, bark);`);};
   material.customProgramCacheKey=()=>bothSides?'canal-tree-bark-both':'canal-tree-bark';
 }
 
 async function growAll() {for(const shape of GROWN){grow(shape);await new Promise(done=>setTimeout(done));}}
 
 /** Stream real municipal tree positions; at most seven instanced draws for the visible canopy. */
+// What is left of a modelled tree's typology (shapeOf), one record per archetype.
+const archetypeRecords=new Map(),archetypeOnly=archetype=>archetypeRecords.get(archetype)||(archetypeRecords.set(archetype,{archetype}),archetypeRecords.get(archetype));
 export class InventoryTrees {
   constructor(map, maplibregl, onReady = () => {}, options = {}) {
     this.map=map; this.camera=options.camera||worldCameraOf(map); this.maplibregl=maplibregl; this.onReady=onReady;
@@ -113,13 +120,15 @@ export class InventoryTrees {
     // `?arrivalPace=trees` (lane R4-E #248): from the air at most one rebuild a second (engine/arrivalPace.ts).
     // The mark's id is the reason (view, tile, tile-drop, ground, thin, setting; '+'-joined when several share a run).
     // A run asked for by ground revisions alone first checks the lifts it would change (groundUnchanged): none, no rebuild.
-    this.liftCheckOn=treesLiftCheckFlag();this.debugLiftSkips=0;this.debugTileSkips=0;
+    this.liftCheckOn=treesLiftCheckFlag();this.treeShadowCap=treeShadowCapFlag();this.debugLiftSkips=0;this.debugTileSkips=0;
     try{this.dropRebuild=new URLSearchParams(location.search).get('treesDropRebuild')==='1';}catch(_){this.dropRebuild=false;}
     this.rebuilds=new RebuildCoalescer(reason=>{if(this.enabled&&this.ready){
       if(reason==='ground'&&this.liftCheckOn){hitchBegin();let same=false;try{same=this.groundUnchanged();}finally{hitchEnd('tree-rebuild',0,same?'ground-unchanged':'ground-check');}if(same){this.debugLiftSkips++;return;}}
       hitchBegin();try{this.rebuild();}finally{hitchEnd('tree-rebuild',0,reason);}}},undefined,extrasRebuildSync(),treeRebuildGap(this.camera));
     // Keep GPU geometry and shaders warm while streamed instance buffers change.
     this.geometries=new Map();this.materials=new Map();
+    try{this.releaseShapes=releasesPixels()&&new URLSearchParams(location.search).get('treeShapes')!=='1';}catch(_){this.releaseShapes=false;}
+    this.shapesReleased=false;
     // `?treesIncremental=1` (lane R4-F #249, rendererShared/treeInstances.ts): from the air a rebuild assembles per-tile
     // compiled instance arrays instead of walking every tree (`=all`: everywhere); off, the rebuild below is unchanged.
     this.incremental=treesIncrementalFlag();this.groundRevision=0;
@@ -150,7 +159,20 @@ export class InventoryTrees {
     this.transform=new THREE.Matrix4().makeTranslation(this.origin.x,this.origin.y,this.origin.z).scale(new THREE.Vector3(this.scale,-this.scale,this.scale));
     this._unregister=this.sharedFrame?.register('trees',{
       root:this.scene,
+      lateRoot:()=>this.scene,
       mercatorFromLocal:()=>this.transform.elements,
+      onContextRestored:()=>{
+        if(!this.shapesReleased)return;
+        this.shapesReleased=false;
+        this.releaseHandoff();this.disposeMeshes();this.flushFades();
+        for(const geometry of new Set(this.geometries.values()))geometry.dispose();
+        this.geometries.clear();
+        if(this.enabled&&this.ready&&this.tiles.size){
+          if(this.tilesOn)this.resetCells(this.cellBuildKey());
+          else{this.residency.invalidate();this.rebuilds.request('restore');}
+        }
+        this.map.triggerRepaint?.();
+      },
       beforeRender:ctx=>{
         // Each sub-step over HOOK_MARK_MS is marked `tree-rebuild` with a `hook-*` id (the recorder's bpTop names only
         // the layer); every hook's ms goes to a ring the perf harness reads (debugHook).
@@ -174,17 +196,25 @@ export class InventoryTrees {
         return live&&(this.meshes.length>0||this.leaving.length>0||!!this.handoff);
       },
     },{order:options.sharedOrder??30});
-    this.move=()=>this.update();map.on('moveend',this.move);
+    this.moveTimer=0;this.lastMoveAt=-Infinity;
+    let throttleMove=true;try{throttleMove=new URLSearchParams(location.search).get('throttleTreeMove')!=='0';}catch(_){/* no location */}
+    this.move=throttleMove?()=>{
+      const now=performance.now(),elapsed=now-this.lastMoveAt;
+      if(elapsed>=100){if(this.moveTimer){clearTimeout(this.moveTimer);this.moveTimer=0;}this.lastMoveAt=now;this.update();return;}
+      if(!this.moveTimer)this.moveTimer=setTimeout(()=>{this.moveTimer=0;this.lastMoveAt=performance.now();this.update();},Math.max(16,100-elapsed));
+    }:()=>this.update();
+    map.on('moveend',this.move);
   }
   /** Leave the frame and free every geometry and material (what the legacy layer's onRemove did). */
   remove() {
+    if(this.moveTimer){clearTimeout(this.moveTimer);this.moveTimer=0;}
     if(this.cellIdleHandle){try{(typeof cancelIdleCallback==='function'?cancelIdleCallback:clearTimeout)(this.cellIdleHandle);}catch(_){}this.cellIdleHandle=0;}
     clearTimeout(this.cellGroundTimer);this._unregister?.();this._unregister=null;
     this.generation++;this.enabled=false;this.ready=false;
     this.clear();this.flushFades();this.map.off('moveend',this.move);
-    for(const geometry of this.geometries.values())geometry.dispose();
+    for(const geometry of new Set(this.geometries.values()))geometry.dispose();
     for(const material of this.materials.values())material.dispose();
-    this.geometries.clear();this.materials.clear();this.leafMap?.dispose();this.leafMap=null;this.grownMap?.dispose();this.grownMap=null;
+    this.geometries.clear();this.materials.clear();this.crownFeet?.clear();this.leafMap?.dispose();this.leafMap=null;this.grownMap?.dispose();this.grownMap=null;
   }
   async load(root) {
     const generation=++this.generation;
@@ -203,6 +233,7 @@ export class InventoryTrees {
       if (index.version!==1 || index.zoom!==15 || !Array.isArray(index.tiles) || !index.sourceUrl?.startsWith('https://maps.amsterdam.nl/')) throw Error('Invalid municipal tree index');
       this.leafPicture=await leafPicture;if(generation!==this.generation)return;
       this.index=index;this.meta=new Map(index.tiles.map(t=>[t.key,t]));
+      if(this.style)void farModelsAhead(this.style,()=>new Promise(done=>setTimeout(done)));
       this.ready=true;this.onReady(true);
       if(this.tilesOn){this.queueCellSource(allotmentCanopyTrees,'canopy');this.queueCellSource(this.roseRecords(),'rose');}
       this.update();
@@ -347,8 +378,11 @@ export class InventoryTrees {
     const x=(point.x-this.origin.x)/this.scale,south=(point.y-this.origin.y)/this.scale;
     const native=treeTypology({...tree,position:[x,south]});const t=variant?scopeAllotmentCrown(tree,native):native;
     const crownHex=t?(realLookOn('trees')?realFoliageHex(t.foliage,tree.id??`${tree.lng},${tree.lat}`):foliageDisplayHex(t.foliage)):null;
+    const model=t&&this.style?this.modelShape(tree,t,crownHex):null;
+    // A modelled tree is drawn from its model alone: its old crown (some 25 small objects a tree) is not kept.
+    if(model)return shapes[variant]={x,south,t:archetypeOnly(t.archetype),lobeColours:null,bark:null,model};
     const lobeColours=t?t.lobes.map(l=>new THREE.Color().set(treeCalmFlag()?calmFoliage(crownHex):crownHex).multiplyScalar([1,1.10,.86][l.tone])):null;
-    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:t&&this.style?this.modelShape(tree,t,crownHex):null};
+    return shapes[variant]={x,south,t,lobeColours,bark:t?new THREE.Color(t.bark):null,model:null};
   }
   // `?treeStyle`: the tree's authored model, its size (the tree's own measured height and crown width,
   // trees/treeSize.ts; without them a height inside the inventory class and the species' width) and its crown colour, or null for the old crown.
@@ -545,7 +579,7 @@ export class InventoryTrees {
   syncCellMeshes() {
     for(const [key,b] of this.cellSet.batches){
       let c=this.cellCulls.get(key);
-      if(!c){const model=/^tree-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(key,'shadow').material,bands:this.reach.bands,shadowM:()=>this.reach.shadowM*this.reachM/this.reachEdge[3],make:['far','speck'].map(l=>(cap,fades)=>this.cellMesh(key,cap,fades,l)),release:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
+      if(!c){const model=/^tree-/.test(key);c=new BatchCull(THREE,b,(cap,fades)=>this.cellMesh(key,cap,fades,model?'near':undefined),true,model?this.modelGeometry(key,'shadow'):this.groupDrawing(key).geometry,model?{shadowMaterial:this.groupDrawing(key,'shadow').material,bands:this.reach.bands,shadowM:()=>Math.min(this.reach.shadowM*this.reachM/this.reachEdge[3],this.treeShadowCap?(this.sharedFrame?.getShadowCasterM?.()??Infinity):Infinity),make:['far','speck'].map(l=>(cap,fades)=>this.cellMesh(key,cap,fades,l)),release:m=>{if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}}:null);c.bySegment=this.segCull;this.cellCulls.set(key,c);this.culls.push(c);this.meshes.push(c.mesh);this.scene.add(c.mesh);if(c.shadow)this.scene.add(c.shadow);continue;}
       const r=c.regrown();if(!r)continue;
       for(const m of r.old){this.scene.remove(m);m.dispose?.();if(m.geometry?.userData?.treeFadeShared)releaseFadeGeometry(m.geometry);}
       this.meshes=this.meshes.filter(m=>!r.old.includes(m));this.meshes.push(c.mesh);for(const m of r.now)this.scene.add(m);
@@ -664,7 +698,10 @@ export class InventoryTrees {
     const set=this.cellsActive?this.cellSet:null;
     // About a millisecond; three while nothing is placed yet (a first landing: no drawn trees to protect); more on a
     // machine with no idle time at all, or the street stays bare for minutes (treeIdleBudgetMs).
-    const t0=performance.now(),budget=treeIdleBudgetMs(deadline,!!set&&set.instances>0,t0-(this.cellIdleAt??t0)),left=()=>performance.now()-t0<budget;
+    const t0=performance.now(),coarseTouch=typeof window!=='undefined'&&!!window.matchMedia?.('(pointer: coarse)')?.matches;
+    const rawBudget=treeIdleBudgetMs(deadline,!!set&&set.instances>0,t0-(this.cellIdleAt??t0));
+    const budget=coarseTouch&&!!set&&set.instances>0?Math.min(rawBudget,2.5):rawBudget,left=()=>performance.now()-t0<budget;
+    const compileBatch=coarseTouch?4:8;
     this.cellIdleAt=t0;
     this.debugCells.idleSlices++;
     hitchBegin();let changed=false;
@@ -677,7 +714,7 @@ export class InventoryTrees {
           this.cellQueue.sort((a,b)=>d(a)-d(b));
           const q=this.cellQueue.shift();if(q.variant!==this.cellVariant())continue;
           const isRose=q.kind==='rose';
-          this.cellJob={...q,it:compileCellSource(++this.cellIds,q.trees,isRose?this.roseEmit:this.cellEmit,k=>this.baseSphere(k),isRose?0:-.05,8)};
+          this.cellJob={...q,it:compileCellSource(++this.cellIds,q.trees,isRose?this.roseEmit:this.cellEmit,k=>this.baseSphere(k),isRose?0:-.05,compileBatch)};
         }
         const r=this.cellJob.it.next();this.debugCells.compileSlices++;
         if(r.done){
@@ -715,33 +752,67 @@ export class InventoryTrees {
     this.grownMap??=Object.assign(new THREE.Texture(this.leafPicture),{flipY:false,anisotropy:4,needsUpdate:true});
     return new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,side:THREE.DoubleSide,map:this.grownMap,alphaTest:lod==='near'?.35:.2});
   }
+  releaseGeometryArrays(g) {
+    if(!this.releaseShapes||g.userData?.treeReleaseMarked)return g;
+    g.userData.treeReleaseMarked=true;
+    if(!g.boundingSphere)g.computeBoundingSphere();
+    const self=this;
+    for(const attr of [...Object.values(g.attributes||{}),...(g.index?[g.index]:[])]){
+      if(!attr||attr.isInterleavedBufferAttribute)continue;
+      attr.onUpload(function(){if(!this.array?.length)return;this.array=new this.array.constructor(0);self.shapesReleased=true;});
+    }
+    return g;
+  }
   modelGeometry(key,lod) {
-    const id=`${key}/${lod}`;let g=this.geometries.get(id);
+    const id=`${key}/${lod}`;let g=this.geometries.get(id);if(g)return g;
+    const gs=this.leafPicture?grownShapeId(key,lod):null;
+    const canon=gs?`grown:${gs.shape}/${gs.lod}`:id;
+    g=this.geometries.get(canon);
     if(!g){const d=this.grownMesh(key,lod)??modelMesh(key,this.style??'clean',lod);g=new THREE.BufferGeometry();
+      if(lod==='near'){
+        const f=crownFoot(key.split('-')[1],{positions:d.positions,bark:d.bark});
+        (this.crownFeet??=new Map()).set(gs?`grown:${gs.shape}`:key,f);
+      }
       for(const [name,a] of [['position',d.positions],['normal',d.normals],['color',d.colours]])g.setAttribute(name,new THREE.BufferAttribute(a,3));
       g.setAttribute('bark',new THREE.BufferAttribute(d.bark,1));
       if(d.uvs)g.setAttribute('uv',new THREE.BufferAttribute(d.uvs,2));
-      this.geometries.set(id,g);}
+      g.computeBoundingSphere();
+      if(gs&&this.releaseShapes)dropGrownShape(gs.shape,gs.lod);
+      this.releaseGeometryArrays(g);
+      this.geometries.set(canon,g);}
+    this.geometries.set(id,g);
     return g;
+  }
+  // All of a tree's models rise alike, by where the leaves of the nearest one begin.
+  crownFootOf(key) {
+    const gs=this.leafPicture?grownShapeId(key,'near'):null,fk=gs?`grown:${gs.shape}`:key;
+    const map=(this.crownFeet??=new Map());
+    if(map.has(fk))return map.get(fk);
+    const g=this.modelGeometry(key,'near');
+    if(map.has(fk))return map.get(fk);
+    const f=crownFoot(key.split('-')[1],{positions:g.getAttribute('position').array,bark:g.getAttribute('bark').array});
+    map.set(fk,f);return f;
   }
   groupDrawing(key,lod='far') {
     if(/^tree-/.test(key)){
       // One material a model: each knows between which distances it is drawn.
-      const grown=this.grownMesh(key,lod),leaves=this.style==='lush'&&lod!=='shadow',name=`${grown?'grown':'tree'}-${lod}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
+      const grown=!!(this.leafPicture&&grownShapeId(key,lod)),leaves=this.style==='lush'&&lod!=='shadow',foot=this.crownFootOf(key),name=`${grown?'grown':'tree'}-${lod}-${foot}`,band=this.reach.bands[['near','far','speck'].indexOf(lod)];
       if(!this.materials.has(name)){
         const mat=grown?this.grownMaterial(lod):new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,vertexColors:true,...(leaves?{map:this.leafTexture(),alphaTest:LEAF_ALPHA_TEST}:{})});
-        barkColours(mat,!!grown);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
-        this.materials.set(name,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);
+        barkColours(mat,grown,foot);if(band&&this.tilesOn)patchTreeBandMaterial(mat,{value:band});
+        const faded=this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat;
+        // The shadow's own material keeps its plain cut: three would cast a softened leaf with a bar of 0.5, thinner than the tree.
+        this.materials.set(name,lod==='shadow'?faded:softLeafEdges(faded));
       }
       return {wood:false,geometryKey:`${key}/${lod}`,geometry:this.modelGeometry(key,lod),material:this.materials.get(name)};
     }
     const wood=key==='wood',cone=key.startsWith('cone-'),rose=key.startsWith('rose-');
     const geometryKey=wood?'wood':cone?'cone':rose?key:this.camera.zoom()>=18?'faceted-detail':'faceted';
-    if(!this.geometries.has(geometryKey))this.geometries.set(geometryKey,
+    if(!this.geometries.has(geometryKey))this.geometries.set(geometryKey,this.releaseGeometryArrays(
       wood?trunkGeometry(THREE)
         :cone?new THREE.ConeGeometry(1,2,8).rotateX(Math.PI/2)
         :rose?roseBushGeometry()
-        :realLookOn('trees')?sphereNormals(new THREE.IcosahedronGeometry(1,this.camera.zoom()>=18?1:0)):new THREE.IcosahedronGeometry(1,this.camera.zoom()>=18?1:0));
+        :realLookOn('trees')?sphereNormals(new THREE.IcosahedronGeometry(1,this.camera.zoom()>=18?1:0)):new THREE.IcosahedronGeometry(1,this.camera.zoom()>=18?1:0)));
     const materialKey=wood?'wood':rose?'rose':'foliage';
     if(!this.materials.has(materialKey)){const mat=rose?roseBushMaterial():new THREE.MeshStandardMaterial({color:'#ffffff',roughness:.93,flatShading:!(materialKey==='foliage'&&realLookOn('trees'))});this.materials.set(materialKey,this.fadeOn?patchTreeFadeMaterial(mat,this.fadeNow,TREE_FADE_MS):mat);}
     return {wood,geometryKey,geometry:this.geometries.get(geometryKey),material:this.materials.get(materialKey)};

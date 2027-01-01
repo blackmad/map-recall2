@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { landingFixtureEntries } from '../../src/canalRecall/landing/landingFixtures';
-import { useEngine } from './helpers';
+import { metBefore, useEngine } from './helpers';
 
 // #281 — the landmark question must not ask about a building whose name was
 // just on screen. Ride review #280 defect 1: at the start of Today's ride for
@@ -75,18 +75,20 @@ function checkInvariants(log: Frame[]) {
     expect(leaks.map(f => f.t), `"${name}" drawn while it was the candidate or under question`).toEqual([]);
   }
   // Fades: a name entering the withheld set while drawn.
-  const fades: { name: string; ms: number; steps: number }[] = [];
+  const fades: { name: string; ms: number; steps: number; frameMs: number }[] = [];
   for (let i = 1; i < log.length; i++) {
     const prior = new Set([...log[i - 1].approach, ...log[i - 1].withheld]);
     for (const name of new Set([...log[i].approach, ...log[i].withheld])) {
       if (prior.has(name) || !(log[i - 1].labels[name] > 0.5)) continue;
       let j = i, steps = 0;
       while (j < log.length && (log[j].labels[name] ?? 0) > 0.01) { if (log[j].labels[name] < 0.95) steps++; j++; }
-      fades.push({ name, ms: (log[j]?.t ?? log[log.length - 1].t) - log[i - 1].t, steps });
+      const ms = (log[j]?.t ?? log[log.length - 1].t) - log[i - 1].t;
+      fades.push({ name, ms, steps, frameMs: Math.round(ms / (j - i + 1)) });
     }
   }
   for (const fade of fades) {
-    expect(fade.steps, `"${fade.name}" popped instead of fading: ${JSON.stringify(fade)}`).toBeGreaterThanOrEqual(2);
+    // A machine drawing under ten frames a second (the nightly one) catches a fade of 300 ms once; a name that pops shows no step at any speed.
+    expect(fade.steps, `"${fade.name}" popped instead of fading: ${JSON.stringify(fade)}`).toBeGreaterThanOrEqual(fade.frameMs > 100 ? 1 : 2);
     expect(fade.ms, `"${fade.name}" fade too short: ${JSON.stringify(fade)}`).toBeGreaterThanOrEqual(150);
   }
   return { asked: [...asked.keys()], candidates: [...candidateSince.keys()], fades };
@@ -132,11 +134,11 @@ test('a label on screen as the rider turns toward its landmark: not asked within
   await page.goto('/canal-drive/?ride=daily&dailyDate=2026-11-09&landmarkQuestions=1');
   await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame?.state ?? -1), { timeout: 150_000 }).toBe(4);
   await startSampler(page);
-  // Stand 60 m east of the Brakke Grond facing east: the building is behind
+  // Stand 60 m west of the Brakke Grond facing west: the building is behind
   // the rider (outside the question's cone) and the chase camera, which sits
-  // behind the bike, has its label in the frame. Probed 2026-11-09: at this
-  // pose the overlay draws "Vlaams Cultuurhuis de Brakke Grond"; side-on at
-  // 120 m (70° off) it is occluded and not drawn.
+  // behind the bike, has its label in the frame. Probed 2026-12-26: the label
+  // is drawn from the west and the south; from the east, where this test stood
+  // until then, houses now stand in front of it and it is rightly hidden.
   const place = (heading: number, metres: number) => page.evaluate(([h, m]) => {
     const game = (window as any).canalRecallGame;
     const lm = game.landmarks.find((l: any) => /brakke grond/i.test(l.name));
@@ -145,17 +147,21 @@ test('a label on screen as the rider turns toward its landmark: not asked within
     game.quizFeedback = ''; game.quizCandidateName = ''; game._silentPass = null; game._questionBudget = { asks: [] };
     game._landmarkAsked = new Set(); game._seenLandmarks = new Set(); game._landmarkSightingsCache = {};
     game._clearLandmarkNotice?.();
-    // The rider stands `m` metres due east of the landmark, facing `h`.
-    Object.assign(game.player, { x: lm.x + (m as number) * 3, y: lm.y, angle: h, speed: 0, vx: 0, vy: 0 });
+    // The rider stands `m` metres due west of the landmark, facing `h`.
+    Object.assign(game.player, { x: lm.x - (m as number) * 3, y: lm.y, angle: h, speed: 0, vx: 0, vy: 0 });
     return lm.name;
   }, [heading, metres] as [number, number]);
-  const name = await place(0, 60);
+  // A phone looks down on the bike and sees less far behind it: there the label is in the frame from 40 m.
+  const name = await place(Math.PI, dev() === 'phone' ? 40 : 60);
   test.skip(!name, 'no Brakke Grond in this extract');
   // Its label on screen (a few label plans).
   await expect.poll(async () => (await frames(page)).slice(-5).some(f => shown(f, BRAKKE).length), { timeout: 15_000 }).toBe(true);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/label-on-screen-${dev()}.png` });
+  // Teach first asks only names the rider has met, so only a met building can be skipped for its label. Not before this:
+  // a rider who has met everything is asked about a building to the west, which may take this name as a wrong answer.
+  await metBefore(page);
   // Turn round toward it: 60 m ahead, inside the cone and the question radius.
-  await place(Math.PI, 60);
+  await place(0, 60);
   await page.waitForTimeout(5000);
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/turned-${dev()}.png` });
   const log = await frames(page);

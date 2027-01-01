@@ -3,37 +3,37 @@
  "face": "utrechtse-48-76",
  "chunks": [
   {
-   "seq": 191,
+   "seq": 252,
    "entry": {
     "id": "chunk-face-utrechtse-48-76",
     "category": "street-survey",
     "name": "face-utrechtse-48-76",
-    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=97b598ff8ba4179a",
-    "sha256": "97b598ff8ba4179aa15692a9660d6d0aaed8e4b3626b11bf20657b8039ee9e97",
-    "bytes": 478512,
-    "triangles": 19014,
-    "primitives": 47,
+    "modelUrl": "./models/ordinary-buildings/chunks/chunk-face-utrechtse-48-76.glb?asset=9cf098719beb7f3b",
+    "sha256": "9cf098719beb7f3b59a843fa022b3c364f2476de99969683bb099df62eba70d1",
+    "bytes": 366964,
+    "triangles": 14116,
+    "primitives": 40,
     "instance": {
      "anchor": [
-      4.898444642975669,
-      52.363227560539606
+      4.898449451883403,
+      52.36321488039078
      ],
-     "northOffsetDegrees": 256.7518,
+     "northOffsetDegrees": 256.7942,
      "mirror": false
     },
     "bounds": {
      "min": [
-      -35.875,
+      -34.435,
       0,
-      -26.557
+      -26.538
      ],
      "max": [
-      39.593,
-      18.016,
-      1.119
+      41.041,
+      17.986,
+      1.131
      ]
     },
-    "height": 18.016,
+    "height": 17.986,
     "suppress": [
      "NL.IMBAG.Pand.0363100012178784",
      "NL.IMBAG.Pand.0363100012178704",
@@ -41,7 +41,6 @@
      "NL.IMBAG.Pand.0363100012178707",
      "NL.IMBAG.Pand.0363100012169207",
      "NL.IMBAG.Pand.0363100012169208",
-     "NL.IMBAG.Pand.0363100012178875",
      "NL.IMBAG.Pand.0363100012178876",
      "NL.IMBAG.Pand.0363100012178874",
      "NL.IMBAG.Pand.0363100012178865"
@@ -53,7 +52,6 @@
      "ordinary-0363100012178707",
      "ordinary-0363100012169207",
      "ordinary-0363100012169208",
-     "ordinary-0363100012178875",
      "ordinary-0363100012178876",
      "ordinary-0363100012178874",
      "ordinary-0363100012178865"
@@ -248,50 +246,6 @@
       [
        [
         [
-         4.8982026,
-         52.36341
-        ],
-        [
-         4.8980765,
-         52.363392
-        ],
-        [
-         4.8981295,
-         52.3632487
-        ],
-        [
-         4.8981543,
-         52.3632522
-        ],
-        [
-         4.8981715,
-         52.3632109
-        ],
-        [
-         4.8984361,
-         52.3632494
-        ],
-        [
-         4.8983991,
-         52.3633449
-        ],
-        [
-         4.8983829,
-         52.3633893
-        ],
-        [
-         4.8983819,
-         52.3633892
-        ],
-        [
-         4.8983666,
-         52.363434
-        ]
-       ]
-      ],
-      [
-       [
-        [
          4.8981228,
          52.3634457
         ],
@@ -378,23 +332,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012178784",
       "address": "Utrechtsestraat 76",
       "frontage": {
-       "x0": -35.356,
-       "x1": -28.948,
+       "x0": -33.908,
+       "x1": -27.5,
        "widthM": 6.408
       },
       "bounds": {
        "min": [
-        -35.875,
+        -34.435,
         0,
-        -11.701
+        -11.675
        ],
        "max": [
-        -28.947,
-        18.016,
-        0.161
+        -27.498,
+        17.986,
+        0.192
        ]
       },
-      "triangles": 1162,
+      "triangles": 1178,
       "ranges": [
        {
         "primitive": 0,
@@ -402,42 +356,42 @@
         "triangleCount": 60
        },
        {
-        "primitive": 17,
+        "primitive": 10,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 19,
+        "primitive": 12,
         "firstTriangle": 0,
-        "triangleCount": 103
+        "triangleCount": 110
        },
        {
-        "primitive": 20,
+        "primitive": 13,
         "firstTriangle": 0,
         "triangleCount": 8
        },
        {
-        "primitive": 25,
+        "primitive": 18,
         "firstTriangle": 0,
         "triangleCount": 72
        },
        {
-        "primitive": 31,
+        "primitive": 24,
         "firstTriangle": 0,
         "triangleCount": 788
        },
        {
-        "primitive": 35,
+        "primitive": 28,
         "firstTriangle": 0,
         "triangleCount": 108
        },
        {
-        "primitive": 36,
+        "primitive": 29,
         "firstTriangle": 0,
-        "triangleCount": 8
+        "triangleCount": 17
        },
        {
-        "primitive": 38,
+        "primitive": 31,
         "firstTriangle": 0,
         "triangleCount": 3
        }
@@ -449,23 +403,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012178704",
       "address": "Utrechtsestraat 74A-74B",
       "frontage": {
-       "x0": -28.948,
-       "x1": -24.724,
+       "x0": -27.5,
+       "x1": -23.275,
        "widthM": 4.225
       },
       "bounds": {
        "min": [
-        -29.103,
+        -27.666,
         0,
-        -14.869
+        -14.843
        ],
        "max": [
-        -24.415,
-        11.172,
-        0.572
+        -22.974,
+        11.142,
+        0.595
        ]
       },
-      "triangles": 1344,
+      "triangles": 1315,
       "ranges": [
        {
         "primitive": 0,
@@ -473,42 +427,42 @@
         "triangleCount": 120
        },
        {
-        "primitive": 9,
+        "primitive": 5,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 18,
+        "primitive": 11,
         "firstTriangle": 0,
-        "triangleCount": 456
+        "triangleCount": 425
        },
        {
-        "primitive": 27,
+        "primitive": 20,
         "firstTriangle": 0,
         "triangleCount": 72
        },
        {
-        "primitive": 30,
+        "primitive": 23,
         "firstTriangle": 0,
         "triangleCount": 584
        },
        {
-        "primitive": 32,
+        "primitive": 25,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 35,
+        "primitive": 28,
         "firstTriangle": 108,
         "triangleCount": 72
        },
        {
-        "primitive": 41,
+        "primitive": 34,
         "firstTriangle": 0,
-        "triangleCount": 4
+        "triangleCount": 6
        },
        {
-        "primitive": 46,
+        "primitive": 39,
         "firstTriangle": 0,
         "triangleCount": 12
        }
@@ -520,23 +474,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012178705",
       "address": "Utrechtsestraat 70-72",
       "frontage": {
-       "x0": -24.724,
-       "x1": -16.392,
+       "x0": -23.275,
+       "x1": -14.944,
        "widthM": 8.331
       },
       "bounds": {
        "min": [
-        -24.724,
+        -23.275,
         0,
-        -26.557
+        -26.538
        ],
        "max": [
-        -15.824,
-        15.462,
-        0.266
+        -14.391,
+        15.432,
+        0.289
        ]
       },
-      "triangles": 2891,
+      "triangles": 2884,
       "ranges": [
        {
         "primitive": 0,
@@ -544,47 +498,47 @@
         "triangleCount": 60
        },
        {
-        "primitive": 22,
+        "primitive": 15,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 24,
+        "primitive": 17,
         "firstTriangle": 0,
-        "triangleCount": 216
+        "triangleCount": 211
        },
        {
-        "primitive": 25,
+        "primitive": 18,
         "firstTriangle": 72,
         "triangleCount": 272
        },
        {
-        "primitive": 29,
+        "primitive": 22,
         "firstTriangle": 0,
         "triangleCount": 1048
        },
        {
-        "primitive": 32,
+        "primitive": 25,
         "firstTriangle": 12,
         "triangleCount": 972
        },
        {
-        "primitive": 35,
+        "primitive": 28,
         "firstTriangle": 180,
         "triangleCount": 234
        },
        {
-        "primitive": 41,
-        "firstTriangle": 4,
-        "triangleCount": 25
+        "primitive": 34,
+        "firstTriangle": 6,
+        "triangleCount": 23
        },
        {
-        "primitive": 43,
+        "primitive": 36,
         "firstTriangle": 0,
         "triangleCount": 5
        },
        {
-        "primitive": 46,
+        "primitive": 39,
         "firstTriangle": 12,
         "triangleCount": 47
        }
@@ -596,23 +550,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012178707",
       "address": "Utrechtsestraat 68",
       "frontage": {
-       "x0": -16.392,
-       "x1": -12.53,
+       "x0": -14.944,
+       "x1": -11.082,
        "widthM": 3.862
       },
       "bounds": {
        "min": [
-        -16.393,
+        -14.944,
         0,
-        -11.647
+        -11.632
        ],
        "max": [
-        -12.379,
-        12.378,
-        1.073
+        -10.939,
+        12.348,
+        1.088
        ]
       },
-      "triangles": 1174,
+      "triangles": 1170,
       "ranges": [
        {
         "primitive": 0,
@@ -620,37 +574,37 @@
         "triangleCount": 60
        },
        {
-        "primitive": 2,
+        "primitive": 1,
         "firstTriangle": 0,
-        "triangleCount": 224
+        "triangleCount": 220
        },
        {
-        "primitive": 28,
+        "primitive": 21,
         "firstTriangle": 0,
         "triangleCount": 48
        },
        {
-        "primitive": 31,
+        "primitive": 24,
         "firstTriangle": 788,
         "triangleCount": 732
        },
        {
-        "primitive": 32,
+        "primitive": 25,
         "firstTriangle": 984,
         "triangleCount": 24
        },
        {
-        "primitive": 35,
+        "primitive": 28,
         "firstTriangle": 414,
         "triangleCount": 76
        },
        {
-        "primitive": 36,
-        "firstTriangle": 8,
+        "primitive": 29,
+        "firstTriangle": 17,
         "triangleCount": 8
        },
        {
-        "primitive": 38,
+        "primitive": 31,
         "firstTriangle": 3,
         "triangleCount": 2
        }
@@ -662,23 +616,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012169207",
       "address": "Utrechtsestraat 66",
       "frontage": {
-       "x0": -12.53,
-       "x1": -8.129,
+       "x0": -11.082,
+       "x1": -6.681,
        "widthM": 4.401
       },
       "bounds": {
        "min": [
-        -12.531,
+        -11.083,
         0,
-        -15.861
+        -15.848
        ],
        "max": [
-        -7.891,
-        13.882,
-        1.119
+        -6.453,
+        13.852,
+        1.131
        ]
       },
-      "triangles": 1305,
+      "triangles": 1301,
       "ranges": [
        {
         "primitive": 0,
@@ -686,37 +640,37 @@
         "triangleCount": 60
        },
        {
-        "primitive": 2,
-        "firstTriangle": 224,
-        "triangleCount": 231
+        "primitive": 1,
+        "firstTriangle": 220,
+        "triangleCount": 227
        },
        {
-        "primitive": 28,
+        "primitive": 21,
         "firstTriangle": 48,
         "triangleCount": 48
        },
        {
-        "primitive": 31,
+        "primitive": 24,
         "firstTriangle": 1520,
         "triangleCount": 732
        },
        {
-        "primitive": 32,
+        "primitive": 25,
         "firstTriangle": 1008,
         "triangleCount": 144
        },
        {
-        "primitive": 35,
+        "primitive": 28,
         "firstTriangle": 490,
         "triangleCount": 76
        },
        {
-        "primitive": 36,
-        "firstTriangle": 16,
+        "primitive": 29,
+        "firstTriangle": 25,
         "triangleCount": 8
        },
        {
-        "primitive": 38,
+        "primitive": 31,
         "firstTriangle": 5,
         "triangleCount": 6
        }
@@ -728,23 +682,23 @@
       "buildingId": "NL.IMBAG.Pand.0363100012169208",
       "address": "Utrechtsestraat 62",
       "frontage": {
-       "x0": -8.129,
-       "x1": 2.499,
+       "x0": -6.681,
+       "x1": 3.948,
        "widthM": 10.628
       },
       "bounds": {
        "min": [
-        -8.129,
+        -6.681,
         0,
-        -20.489
+        -20.48
        ],
        "max": [
-        2.5,
-        16.112,
-        0.629
+        3.949,
+        16.082,
+        0.64
        ]
       },
-      "triangles": 1728,
+      "triangles": 1706,
       "ranges": [
        {
         "primitive": 0,
@@ -752,145 +706,49 @@
         "triangleCount": 120
        },
        {
-        "primitive": 21,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 23,
-        "firstTriangle": 0,
-        "triangleCount": 329
-       },
-       {
-        "primitive": 26,
-        "firstTriangle": 0,
-        "triangleCount": 72
-       },
-       {
-        "primitive": 31,
-        "firstTriangle": 2252,
-        "triangleCount": 932
-       },
-       {
-        "primitive": 34,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 35,
-        "firstTriangle": 566,
-        "triangleCount": 180
-       },
-       {
-        "primitive": 42,
-        "firstTriangle": 0,
-        "triangleCount": 31
-       },
-       {
-        "primitive": 44,
-        "firstTriangle": 0,
-        "triangleCount": 10
-       },
-       {
-        "primitive": 45,
-        "firstTriangle": 0,
-        "triangleCount": 30
-       }
-      ]
-     },
-     {
-      "recipeId": "uface-178875",
-      "pandId": "0363100012178875",
-      "buildingId": "NL.IMBAG.Pand.0363100012178875",
-      "address": "Utrechtsestraat 54-60",
-      "frontage": {
-       "x0": 2.499,
-       "x1": 23.572,
-       "widthM": 21.072
-      },
-      "bounds": {
-       "min": [
-        2.474,
-        0,
-        -20.38
-       ],
-       "max": [
-        23.574,
-        15.489,
-        0.489
-       ]
-      },
-      "triangles": 4822,
-      "ranges": [
-       {
-        "primitive": 0,
-        "firstTriangle": 480,
-        "triangleCount": 240
-       },
-       {
-        "primitive": 1,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 5,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 6,
-        "firstTriangle": 0,
-        "triangleCount": 300
-       },
-       {
-        "primitive": 8,
-        "firstTriangle": 0,
-        "triangleCount": 12
-       },
-       {
-        "primitive": 10,
-        "firstTriangle": 0,
-        "triangleCount": 244
-       },
-       {
         "primitive": 14,
         "firstTriangle": 0,
-        "triangleCount": 564
+        "triangleCount": 12
        },
        {
         "primitive": 16,
         "firstTriangle": 0,
-        "triangleCount": 308
+        "triangleCount": 317
+       },
+       {
+        "primitive": 19,
+        "firstTriangle": 0,
+        "triangleCount": 72
+       },
+       {
+        "primitive": 24,
+        "firstTriangle": 2252,
+        "triangleCount": 932
        },
        {
         "primitive": 27,
-        "firstTriangle": 72,
-        "triangleCount": 216
-       },
-       {
-        "primitive": 31,
-        "firstTriangle": 3184,
-        "triangleCount": 2404
-       },
-       {
-        "primitive": 33,
         "firstTriangle": 0,
-        "triangleCount": 36
+        "triangleCount": 12
+       },
+       {
+        "primitive": 28,
+        "firstTriangle": 566,
+        "triangleCount": 180
        },
        {
         "primitive": 35,
-        "firstTriangle": 746,
-        "triangleCount": 396
+        "firstTriangle": 0,
+        "triangleCount": 21
        },
        {
-        "primitive": 36,
-        "firstTriangle": 24,
-        "triangleCount": 33
+        "primitive": 37,
+        "firstTriangle": 0,
+        "triangleCount": 10
        },
        {
         "primitive": 38,
-        "firstTriangle": 11,
-        "triangleCount": 45
+        "firstTriangle": 0,
+        "triangleCount": 30
        }
       ]
      },
@@ -900,72 +758,72 @@
       "buildingId": "NL.IMBAG.Pand.0363100012178876",
       "address": "Utrechtsestraat 52",
       "frontage": {
-       "x0": 23.572,
-       "x1": 28.635,
+       "x0": 25.02,
+       "x1": 30.083,
        "widthM": 5.063
       },
       "bounds": {
        "min": [
-        23.544,
+        24.984,
         0,
-        -15.778
+        -15.794
        ],
        "max": [
-        28.654,
-        14.948,
-        0.47
+        30.09,
+        14.918,
+        0.445
        ]
       },
-      "triangles": 1056,
+      "triangles": 1066,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 720,
+        "firstTriangle": 480,
         "triangleCount": 60
        },
        {
-        "primitive": 7,
+        "primitive": 4,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 15,
+        "primitive": 9,
         "firstTriangle": 0,
-        "triangleCount": 140
+        "triangleCount": 150
        },
        {
-        "primitive": 27,
-        "firstTriangle": 288,
+        "primitive": 20,
+        "firstTriangle": 72,
         "triangleCount": 48
        },
        {
-        "primitive": 31,
-        "firstTriangle": 5588,
+        "primitive": 24,
+        "firstTriangle": 3184,
         "triangleCount": 612
        },
        {
-        "primitive": 33,
-        "firstTriangle": 36,
+        "primitive": 26,
+        "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 35,
-        "firstTriangle": 1142,
+        "primitive": 28,
+        "firstTriangle": 746,
         "triangleCount": 122
        },
        {
-        "primitive": 36,
-        "firstTriangle": 57,
+        "primitive": 29,
+        "firstTriangle": 33,
         "triangleCount": 32
        },
        {
-        "primitive": 37,
+        "primitive": 30,
         "firstTriangle": 0,
         "triangleCount": 6
        },
        {
-        "primitive": 38,
-        "firstTriangle": 56,
+        "primitive": 31,
+        "firstTriangle": 11,
         "triangleCount": 12
        }
       ]
@@ -976,71 +834,71 @@
       "buildingId": "NL.IMBAG.Pand.0363100012178874",
       "address": "Utrechtsestraat 50",
       "frontage": {
-       "x0": 28.635,
-       "x1": 33.9,
+       "x0": 30.083,
+       "x1": 35.348,
        "widthM": 5.265
       },
       "bounds": {
        "min": [
-        28.635,
+        30.076,
         0,
-        -20.188
+        -20.205
        ],
        "max": [
-        33.923,
-        16.931,
-        0.32
+        35.357,
+        16.901,
+        0.302
        ]
       },
-      "triangles": 1957,
+      "triangles": 1959,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 780,
+        "firstTriangle": 540,
         "triangleCount": 60
        },
        {
-        "primitive": 3,
+        "primitive": 2,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 11,
+        "primitive": 6,
         "firstTriangle": 0,
-        "triangleCount": 194
+        "triangleCount": 196
        },
        {
-        "primitive": 26,
+        "primitive": 19,
         "firstTriangle": 72,
         "triangleCount": 564
        },
        {
-        "primitive": 31,
-        "firstTriangle": 6200,
+        "primitive": 24,
+        "firstTriangle": 3796,
         "triangleCount": 672
        },
        {
-        "primitive": 32,
+        "primitive": 25,
         "firstTriangle": 1152,
         "triangleCount": 252
        },
        {
-        "primitive": 35,
-        "firstTriangle": 1264,
+        "primitive": 28,
+        "firstTriangle": 868,
         "triangleCount": 128
        },
        {
-        "primitive": 41,
+        "primitive": 34,
         "firstTriangle": 29,
         "triangleCount": 39
        },
        {
-        "primitive": 43,
+        "primitive": 36,
         "firstTriangle": 5,
         "triangleCount": 4
        },
        {
-        "primitive": 46,
+        "primitive": 39,
         "firstTriangle": 59,
         "triangleCount": 32
        }
@@ -1052,71 +910,71 @@
       "buildingId": "NL.IMBAG.Pand.0363100012178865",
       "address": "Utrechtsestraat 48",
       "frontage": {
-       "x0": 33.9,
-       "x1": 39.591,
+       "x0": 35.348,
+       "x1": 41.04,
        "widthM": 5.692
       },
       "bounds": {
        "min": [
-        33.9,
+        35.348,
         0,
-        -8.746
+        -8.771
        ],
        "max": [
-        39.593,
-        17.158,
-        0.597
+        41.041,
+        17.128,
+        0.575
        ]
       },
-      "triangles": 1575,
+      "triangles": 1537,
       "ranges": [
        {
         "primitive": 0,
-        "firstTriangle": 840,
+        "firstTriangle": 600,
         "triangleCount": 60
        },
        {
-        "primitive": 4,
+        "primitive": 3,
         "firstTriangle": 0,
         "triangleCount": 12
        },
        {
-        "primitive": 12,
+        "primitive": 7,
         "firstTriangle": 0,
-        "triangleCount": 295
+        "triangleCount": 272
        },
        {
-        "primitive": 13,
+        "primitive": 8,
         "firstTriangle": 0,
-        "triangleCount": 31
+        "triangleCount": 16
        },
        {
-        "primitive": 27,
-        "firstTriangle": 336,
+        "primitive": 20,
+        "firstTriangle": 120,
         "triangleCount": 48
        },
        {
-        "primitive": 31,
-        "firstTriangle": 6872,
+        "primitive": 24,
+        "firstTriangle": 4468,
         "triangleCount": 938
        },
        {
-        "primitive": 34,
+        "primitive": 27,
         "firstTriangle": 12,
         "triangleCount": 14
        },
        {
-        "primitive": 35,
-        "firstTriangle": 1392,
+        "primitive": 28,
+        "firstTriangle": 996,
         "triangleCount": 160
        },
        {
-        "primitive": 39,
+        "primitive": 32,
         "firstTriangle": 0,
         "triangleCount": 4
        },
        {
-        "primitive": 40,
+        "primitive": 33,
         "firstTriangle": 0,
         "triangleCount": 13
        }
@@ -1124,10 +982,10 @@
      }
     ],
     "lod2": {
-     "sourceHash": "97b598ff8ba4179a",
+     "sourceHash": "9cf098719beb7f3b",
      "buildVersion": 4,
-     "bytes": 51064,
-     "triangles": 1500
+     "bytes": 50704,
+     "triangles": 1470
     }
    }
   }

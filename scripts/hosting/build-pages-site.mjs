@@ -1,5 +1,6 @@
 // Cloudflare Pages output for rideamsterdam.nl, derived from the Firebase build.
 //   node scripts/hosting/build-pages-site.mjs [--src=dist-canalrecall] [--out=dist-pages]
+// Also writes `<out>-<project>/` for each project of src/canalRecall/modelProjects.json: the building models, deployed first.
 // Clones the assembled Firebase site (copy-on-write where the filesystem allows), drops
 // the files firebase.json's `ignore` keeps off Hosting, and writes `_redirects` and
 // `_headers` from pages-rules.json beside this file.
@@ -69,6 +70,35 @@ const walk = (dir) => {
 };
 walk(out);
 
+// The models' own projects (src/canalRecall/modelHost.ts): their files go to `<out>-<project>/`, each a deploy of its own.
+const { stage, projects, limit: MODEL_LIMIT } = JSON.parse(fs.readFileSync(arg('projects', 'src/canalRecall/modelProjects.json'), 'utf8'));
+const held = new Map(projects.map((p) => [p, []]));
+for (const rel of files) {
+  const posix = rel.split(path.sep).join('/');
+  const project = posix.endsWith('.glb') && projects.find((p) => posix.startsWith(p.folder));
+  if (project) held.get(project).push(rel);
+}
+for (const [{ name }, models] of held) {
+  const dir = `${out}-${name}`;
+  fs.rmSync(dir, { recursive: true, force: true });
+  if (models.length > MODEL_LIMIT) throw new Error(`${name} would hold ${models.length} files, more than ${MODEL_LIMIT}: open a further project in modelProjects.json`);
+  for (const rel of models) {
+    fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
+    // A moved file, or a second name for the same bytes: 800 MB are not written twice.
+    (stage === 'only' ? fs.renameSync : fs.linkSync)(path.join(out, rel), path.join(dir, rel));
+  }
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, '_headers'), '/*\n  Access-Control-Allow-Origin: *\n  X-Robots-Tag: noindex\n  Cache-Control: public, max-age=600\n/*.glb\n  Content-Type: application/x-protobuf\n');
+  fs.writeFileSync(path.join(dir, '404.html'), '<!doctype html><title>Not found</title>\n');
+  // Says which release the project holds.
+  if (fs.existsSync(path.join(out, 'deployment.json'))) fs.copyFileSync(path.join(out, 'deployment.json'), path.join(dir, 'deployment.json'));
+  console.log(`${dir}: ${models.length} models`);
+}
+if (stage === 'only') {
+  const moved = new Set([...held.values()].flat());
+  files.splice(0, files.length, ...files.filter((rel) => !moved.has(rel)));
+}
+
 const splat = (source) => source.replace(/\/\*\*$/, '/*');
 const pagesDestination = (destination) =>
   destination.replace(/\/index\.html$/, '/').replace(/^(\/.+)\.html$/, '$1');
@@ -79,6 +109,15 @@ for (const r of rules.redirects) {
   // have no `source` glob and do not belong in Pages' own `_redirects`.
   if (!r.source) continue;
   redirects.push(`${splat(r.source)} ${r.destination} ${r.type ?? 301}`);
+}
+// A model asked at its old address (a tool page, a page opened before the release) is sent on. Rules come before files, so what
+// stays in such a folder is passed through first.
+if (stage === 'only') {
+  for (const { folder } of projects) for (const rel of files) {
+    const p = `/${rel.split(path.sep).join('/')}`;
+    if (p.startsWith(`/${folder}`) && !redirects.includes(`${p} ${p} 200`)) redirects.push(`${p} ${p} 200`);
+  }
+  for (const { name, folder } of projects) redirects.push(`/${folder}* https://${name}.pages.dev/${folder}:splat 302`);
 }
 for (const r of rules.rewrites) {
   const destination = pagesDestination(r.destination);

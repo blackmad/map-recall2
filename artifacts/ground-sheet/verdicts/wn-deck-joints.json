@@ -1,0 +1,23 @@
+{
+ "pair": "wn-deck-joints",
+ "sheet": "two places, two frames each, shuffled; reviewer (Opus, not the builder) saw only the pictures",
+ "n": 2,
+ "outcome": "win",
+ "why": "after more like a real street at both places",
+ "reason": "before: a grey spike hangs from the deck to the ground, under an open slot with sky; after: the deck is closed and the spike is gone. Still wrong: featureless brown underside, a sliver at the island's kerb tip",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "deck-joint",
+   "before": "150c365392a78cf7238f35205b75ae620c2337a9",
+   "after": "e57c202ffef13c3cfb3b2fb7638a9aaea1443f8c"
+  },
+  {
+   "row": "deck-joint-2",
+   "before": "1fe0a137c4595b2a82d0df5eec25144ade174181",
+   "after": "10c3b3b3e328f47958626ea16d928f679e9e4a91"
+  }
+ ],
+ "answer": "place 1 A (after), place 2 B (after)"
+}

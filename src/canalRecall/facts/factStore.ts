@@ -16,6 +16,7 @@ import {
   pruneHistory,
   recordShown,
   type FactChoice,
+  type ToldSentence,
   type RotationState,
 } from './factRotation';
 import { similarity } from './factQuality';
@@ -29,20 +30,37 @@ export interface FeatureFactEntry {
   opening?: string;
   /** The Dutch article's own lede sentence, when there is a Dutch fact. */
   openingNl?: string;
+  /** The card has a description of our own, which follows the facts (`FeatureFacts.alsoFor`). */
+  ownDescription?: boolean;
 }
 
 /** Facts by feature id, as the runtime holds them. */
 export type FactIndex = Map<string, FeatureFactEntry>;
 
+/** Above this two records of one place tell the same story (Westerpark, Weesperplein: 0.65 and up; different stories stay under 0.6). */
+const SAME_STORY = 0.6;
+
 export function buildFactIndex(file: FactsFile | null | undefined): FactIndex {
   const index: FactIndex = new Map();
   for (const feature of file?.features || []) {
     if (feature?.id && feature.facts?.length) {
-      index.set(feature.id, {
+      const entry: FeatureFactEntry = {
         facts: feature.facts,
-        opening: feature.opening?.trim() || undefined,
+        // '' stays '': the editor's "no framing line", not a missing one.
+        opening: feature.opening?.trim(),
         openingNl: feature.openingNl?.trim() || undefined,
-      });
+      };
+      index.set(feature.id, entry);
+    }
+  }
+  for (const feature of file?.features || []) {
+    const entry = feature?.alsoFor && index.get(feature.id);
+    if (entry) for (const id of feature.alsoFor!) {
+      const own = index.get(id);
+      // The Vondelpark is a park and a street name: its card tells what is known under either, the same story once.
+      index.set(id, own
+        ? { ...own, facts: [...own.facts, ...entry.facts.filter((fact) => own.facts.every((known) => similarity(fact.text, known.text) < SAME_STORY))] }
+        : { ...entry, ownDescription: true });
     }
   }
   return index;
@@ -187,7 +205,7 @@ export function factCardText(
   const factBody = dutchFact ? choice.fact.textNl! : choice.fact.text;
   const composed = composeFactWithOpening(
     factBody,
-    dutchFact ? entry.openingNl : (entry.opening || fallbackOpening),
+    dutchFact ? entry.openingNl : (entry.opening ?? fallbackOpening),
   );
   const others = expandedFacts(entry.facts, choice.fact.text);
   const all = composed.opening
@@ -218,7 +236,7 @@ export function keepDutchLede(fact: Pick<Fact, 'textNl'>, ledeLang: string | und
 export function commitShownFact(
   storage: FactStorage | null | undefined,
   state: RotationState,
-  choice: FactChoice,
+  choice: ToldSentence,
 ): RotationState {
   const next = recordShown(state, choice);
   saveRotationState(storage, next);

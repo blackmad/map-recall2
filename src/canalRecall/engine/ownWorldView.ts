@@ -16,6 +16,7 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { ownSmoothingWanted } from './ownMultisample';
 import { pageLoadsEarly } from '../earlyLoad.js';
 import { DEFAULT_CENTRE, headingCentre, isDefaultCentre, linkedStart } from './startCentre.js';
 import { frontPointsOf } from '../ownGround/shopBase.js';
@@ -28,6 +29,7 @@ import { PerfHud, type PerfSnapshot } from './perfHud';
 import { latOfFrameMercatorY, lngOfFrameMercatorX } from '../rendererShared/worldFrame';
 import { SharedFrame } from '../rendererShared/sharedFrame';
 import { hazeV2Flag, mapLibreSky, SKY } from '../look/sunny';
+import { TIME } from '../look/timeOfDay';
 import { FrameHost, type FrameSimulation } from './frameHost';
 import { guardFrameHost } from './frameGuards';
 import { SETTLE_GROUND_RADIUS_M, settleChecks } from './settle';
@@ -37,22 +39,22 @@ import { censusGrid, coveredFrameMs, startHoldEnabled, startHoldFramesEnabled, s
 import { cellBounds, cellKeyOf, cellOf, parseCellKey } from '../world/cellGrid';
 import { isTouchPointer, START_SETTLE_GROUND_RADIUS_M, START_SETTLE_LEGACY_CAP_MS, StartSettleHold, startSettleCoveredFrameMs, startSettleGates, startSettleCapMs, startSettleEnabled, type StartSettleStep } from './startSettle';
 import { anchorInView, CameraMap, EngineCamera, unitsPerMetre, mercatorX, mercatorY, lngOfMercatorX, latOfMercatorY } from './cameraMap';
+import type { RoadArrowView } from '../roadArrow';
 import { GameCameraSolver, lngLatToWorld, worldToLngLat, type GameCamera, type LoaderFrame } from './gameCamera';
-import { bikeViewDistanceScale } from '../game/vehicleZoomScale';
-import { clearCamera, clearanceResidents, residentIndex } from './cameraClearance';
-import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
+import { BIKE_REAL_SCALE, bikeViewDistanceScale } from '../game/vehicleZoomScale';
+import { clearCamera, sightlineBlocker } from './cameraClearance';
+import { IdleClearanceList } from './idleClearance';
+import { clearEye, coverAheadPoints, easePullIn, eyeInsideBuilding, footprintsNear, footprintTopM, outerWalls, type LngLatPair, nearPlaneReachM, EYE_WALL_MARGIN_M, type Eye } from './streetVisibility';
 import { RiderCoverTracker } from './riderCover';
 import { markLoadStep } from '../loadSteps';
 import { idleScheduler } from './idleBoxGrid';
 import { coverRouteFlag, footprintContains, routeAheadPoints, type LngLat as CoverLngLat } from '../coveredPassage';
-import { decodeOverviewBytes, fetchOverviewBytes, OverviewLayer, overviewTileGrid, OVERVIEW_TILE_MIN_TRIANGLES } from './overviewLayer';
-import { overviewFromPool } from '../ownMap/overviewPool';
-import { awaitWorkerPool } from './workerPool';
+import { loadOverviewParts, OverviewLayer } from './overviewLayer';
 import type { JumpOptions, ScreenPoint, WorldCamera, WorldViewOracles } from './worldViewApi';
 import { FlatLines, type LngLatLine } from './overlays/flatLines';
 import { FarShells, farCellOrigin, farShellsEnabled } from './farShells';
 import { BakedCoarse, bakedCoarseEnabled, bakedBytesEnabled, bakedReleaseM } from './bakedCoarse';
-import { FAR_LEVEL_PRISM_RADIUS_M, NOTCH_NAMES, TIER_BUDGETS, farLevelsAlwaysFlag, frameBudgetFlag, notchSettings, pinnedNotch, predictedMs, weightedTriangles, type NotchSettings } from './frameBudget';
+import { FAR_LEVEL_PRISM_RADIUS_M, NOTCH_NAMES, SHADOW_CASTER_M, TIER_BUDGETS, farLevelsAlwaysFlag, frameBudgetFlag, notchSettings, pinnedNotch, predictedMs, weightedTriangles, type NotchSettings } from './frameBudget';
 import { DetailGovernor, governDetail } from './detailGovernor';
 import { GovernorExcuse } from './governorExcuse';
 import { UPLOAD_LIMIT_DESKTOP_BYTES, UPLOAD_LIMIT_TOUCH_BYTES, uploadCoordinator } from './uploadCoordinator';
@@ -74,6 +76,7 @@ import { boatHudFromQuery } from './boatHud';
 import { COVER_POLL_MS, isCoveredState } from '../labels/coveredState';
 import { AERIAL_POI_MAX, LabelLayer, type PointLabel } from './overlays/labelLayer';
 import { gameLabelContext, type LabelContext } from '../ownMap/labelPolicy';
+import { hudBoxes } from './hudBoxes';
 import { cardWithheldNames, textSpoils } from '../game/cardSpoilers';
 import { buildSpoilerIndex, type SpoilerIndex } from '../orientationPois';
 import type { MarkedPlace } from '../labels/labelDedupe';
@@ -90,13 +93,15 @@ import { groundEye, LabelOcclusion } from './labelOcclusion';
 import { withLabelPand } from './labelPand';
 import { SpoilerSources } from './spoilerSources';
 import { groundCentre, groundViewFlag } from '../ownGround/groundResidency';
-import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewRequested, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
+import { ABOVE_BIKE_SCALE, ABOVE_BOAT_SCALE, aboveCentre, abovePitch, aboveFromQuery, aboveInSight, abovePinch, aboveStart, aboveZoom, chooseAside, offWay, stepAboveTurn, type AboveTurn } from './aboveView';
+import { clearBackM, fpsNearDivisor, clearTowardRoad, dragFpsLook, releaseFpsLook, turnFpsLook, FPS_LOOK_DOWN_DEG, type FpsLook, fpsLabelCapsFromQuery, fpsLensFromQuery, fpsPose, fpsSpeedScaleFromQuery, easeSpeedToCap, camViewAtStart, followBackM, followSide, stepToward, FOLLOW_SIDE_M_S, followEyeHeightM, followFromQuery, followLens, isPhoneScreen, FOLLOW_HIDE_RIDER_M, FOLLOW_OUT_M_S, FOLLOW_YAW_TAU_S, nextCamView, CLOSE_CHASE_PITCH_DEG, CLOSE_CHASE_ZOOM_EXTRA, type CamView, fpsZoomFov, headBobM, stepFpsYaw, FPS_FAR_CAP_M, FPS_NEAR_DIVISOR, type FpsPose } from './fpsCamera';
 import { DEFAULT_FOV_DEG, MAX_PITCH_DEG } from '../ownMap/mapCamera';
 import { shaderFacadesEnabled } from '../look/facadeShader';
 import type { FacadeRecordSet } from '../world/facadeStreams';
 import { activeViewPriority, publishViewPriority, viewPriorityMode, viewRank, viewSamples, wantsViewPriority, type ViewPriority } from './viewPriority';
 import { LANDMARK_BASE_HALF_M } from '../retailBays/types';
 import { withLooks } from '../houseboatLook';
+import { urlParams } from '../urlParams';
 
 declare const CANVAS_W: number;
 declare const CANVAS_H: number;
@@ -159,6 +164,35 @@ const parseAerialPois = (): 'all' | number => {
 };
 const coarse = () => !!W().matchMedia?.('(pointer: coarse)')?.matches;
 
+/**
+ * Default WebGL multisampling (`?msaa=1|0` overrides). Kept on unless the device reports ≤ 3 GB (`vector-map.js`
+ * `canalRecallAntialias`): phones draw at DPR 1.0 (402x874), so turning MSAA off changes visible edges and stays
+ * opt-in (`?msaa=0`) until approved on phone-size comparisons.
+ */
+export function defaultAntialias(env: { deviceMemory?: unknown; coarse?: boolean } = {}): boolean {
+  const memory = Number(env.deviceMemory);
+  return !(Number.isFinite(memory) && memory > 0 && memory <= 3);
+}
+
+/**
+ * Shadow-caster distance cap (`?shadowCasterM=0|off` disables, `?shadowCasterM=<m>` sets metres). Touch screens cap
+ * horizontal ground shadow-caster reach to SHADOW_CASTER_M (150 m) at notch 0 too: phone-size (402x874) comparisons
+ * match full shadows while cutting `above` shadow triangles by 47% and preventing 143 ms notch-0 shadow spikes from
+ * tripping the render governor into dropping sun shadows for the rest of the ride.
+ */
+export function resolveShadowCasterM(notchM: number | null, search = '', touch = false): number | null {
+  try {
+    const raw = new URLSearchParams(search).get('shadowCasterM');
+    if (raw === '0' || raw === 'off' || raw === 'false') return null;
+    if (raw !== null && raw !== '') {
+      const asked = Number(raw);
+      if (Number.isFinite(asked) && asked > 0) return asked;
+    }
+  } catch (_) { /* malformed query */ }
+  if (touch) return notchM === null ? SHADOW_CASTER_M : Math.min(notchM, SHADOW_CASTER_M);
+  return notchM;
+}
+
 const OWN_GROUND_BUNDLE = 'js/own-ground-game.bundle.js?v=20261030-rails-tunnels';
 const OWN_GROUND_WORKER = 'js/own-ground-worker.bundle.js?v=20261030-rails-tunnels';
 
@@ -187,6 +221,9 @@ export const UNIMPLEMENTED = [
 ] as const;
 
 type Vehicle = any;
+
+/** How much of the painted arrow shows through the trees over it, seen from above. */
+const ROAD_ARROW_GHOST = 0.45;
 
 export class OwnWorldView implements WorldViewOracles {
   readonly engine = 'own' as const;
@@ -324,6 +361,10 @@ export class OwnWorldView implements WorldViewOracles {
    * nearest chunk first (rendererShared/baseRefreshBudget.ts). Street-level rides keep the 400 ms throttled re-base.
    */
   private readonly groundBasesAerialOn = flag('groundBasesAerial', '__canalRecallGroundBasesAerial', true);
+  /** Slice street-level building base refreshes across frames (`?groundBasesStreet=0` restores one-shot refresh). */
+  private readonly groundBasesStreetOn = flag('groundBasesStreet', '__canalRecallGroundBasesStreet', true);
+  /** A street-level sliced re-base is under way (one slice per frame). */
+  private streetBasesSlicing = false;
   /** A revision arrived while aerial and is not applied yet. */
   private groundBasesHeld = false;
   /** The catch-up re-base is under way (one slice per frame). */
@@ -359,31 +400,44 @@ export class OwnWorldView implements WorldViewOracles {
    * on the iPhone profile; lane E6 #219). `?clearanceIdle=0`: built at the first clearance walk, as before.
    */
   private readonly clearanceIdle = flag('clearanceIdle', '__canalRecallClearanceIdle', true);
+  private readonly fastClearance = flag('fastClearance', '__canalRecallFastClearance', true);
+  private readonly fastLabelIndex = flag('fastLabelIndex', '__canalRecallFastLabelIndex', true);
+  private readonly idleClearance = new IdleClearanceList();
   private clearanceWarmFor: unknown = null;
+  private clearanceFeatures(): readonly any[] {
+    return this.idleClearance.current(this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null, this.fastClearance);
+  }
   private prewarmClearance(): void {
     const city = this._completeCity;
     if (!this.clearanceIdle || !city?.sampleFeatures || !city.residentFeatures) return;
     const list = city.residentFeatures();
     if (list === this.clearanceWarmFor) return;
     this.clearanceWarmFor = list;
-    idleScheduler(() => {
-      const c = this._completeCity;
-      if (c?.sampleFeatures) residentIndex(clearanceResidents(c as { sampleFeatures(limit: number): any[] }));
-    });
+    this.idleClearance.prewarm(city as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] }, this.fastClearance);
+  }
+
+  private labelOcclusionRadiusM(): number {
+    return this.fpsDrawn ? 300 : 600;
   }
 
   private prewarmLabelOcclusion(landing?: readonly [number, number]): void {
     const city = this._completeCity;
     if (!this.labelIndexIdle || this.labelIndexScheduled || !this.labelOcclusionOn || !city?.residentFeatures) return;
     const centre = (): [number, number] => { if (landing) return [landing[0], landing[1]]; const e = this.cameraMap.camera.eye(); return [e.lng, e.lat]; };
-    if (!this.labelOcclusion.needsIndex(city.residentFeatures(), centre())) return;
+    const radiusM = this.fastLabelIndex ? this.labelOcclusionRadiusM() : undefined;
+    if (!this.labelOcclusion.hasPending && !this.labelOcclusion.needsIndex(city.residentFeatures(), centre(), radiusM)) return;
     this.labelIndexScheduled = true;
-    idleScheduler(() => {
+    const step = () => {
       this.labelIndexScheduled = false;
       if (!this.labelOcclusionOn || !this._completeCity?.residentFeatures) return;
       this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
-      this.labelOcclusion.index(this._completeCity.residentFeatures(), centre());
-    });
+      this.labelOcclusion.index(this._completeCity.residentFeatures(), centre(), this.fastLabelIndex ? this.labelOcclusionRadiusM() : undefined, this.fastLabelIndex ? 2.5 : undefined);
+      if (this.labelOcclusion.hasPending && !this.labelIndexScheduled) {
+        this.labelIndexScheduled = true;
+        idleScheduler(step);
+      }
+    };
+    idleScheduler(step);
   }
   get labelOcclusionOn(): boolean { return this._labelOcclusionOn; }
   /** The A/B switch: a still frame is not redrawn (render-on-change), so the switch asks for the frame that re-places the labels. */
@@ -406,16 +460,17 @@ export class OwnWorldView implements WorldViewOracles {
     const three = W().CanalRecallThree;
     if (!three?.THREE) throw new Error('OwnWorldView needs window.CanalRecallThree');
     const THREE = three.THREE;
-    // MSAA unless the device reports ≤ 3 GB (vector-map.js canalRecallAntialias); phones cap at 1.25× (PHONE_PIXEL_RATIO).
-    const memory = Number(W().navigator?.deviceMemory);
-    const antialias = flag('msaa', '__canalRecallMsaa', !(Number.isFinite(memory) && memory > 0 && memory <= 3));
+    // MSAA unless the device reports ≤ 3 GB (vector-map.js canalRecallAntialias); phones draw one pixel a point and keep it:
+    // on David's iPhone (27 Dec 2026) 1.25x stepped down to 0.75x within 20 s, each step a pause of up to 0.3 s, and rode at
+    // 23 frames a second; a steady 1x rode at 31.
+    const antialias = flag('msaa', '__canalRecallMsaa', defaultAntialias({ deviceMemory: W().navigator?.deviceMemory, coarse: coarse() }));
     const smaa = smaaFlag(), water = copiesFrame();
     const dpr = W().devicePixelRatio || 1;
-    let cap = coarse() ? 1.25 : dpr;
+    let cap = coarse() ? 1 : dpr;
     const askedDpr = Number(new URLSearchParams(W().location?.search ?? '').get('dpr'));
     if (Number.isFinite(askedDpr) && askedDpr > 0) cap = askedDpr;
     const sky = mapLibreSky() as Record<string, unknown> | null;
-    const clearHex = hazeV2Flag() ? SKY.haze : (typeof sky?.['sky-color'] === 'string' ? sky['sky-color'] : '#bfd8ee');
+    const clearHex = TIME ? TIME.sky.haze : hazeV2Flag() ? SKY.haze : (typeof sky?.['sky-color'] === 'string' ? sky['sky-color'] : '#bfd8ee');
     const clear = new THREE.Color(clearHex).getHex();
     this.host = new FrameHost(THREE, container, {
       render: () => this.renderFrame(),
@@ -434,7 +489,7 @@ export class OwnWorldView implements WorldViewOracles {
         if (water) this._ownGround?.afterFrame?.(renderer, width, height);
         if (corridor) (this.corridorPost ??= new CorridorPost(THREE)).apply(renderer, width, height);
       } } : {}),
-    }, { antialias, pixelRatio: Math.min(dpr, cap), clearColor: clear, renderOnChange: flag('renderOnChange', '__canalRecallRenderOnChange', true), clearGuard: flag('skyClear', '__canalRecallSkyClear', true), maxFps: fpsCap(fpsCapFromQuery(W().location?.search ?? ''), W().__canalRecallFpsCap) });
+    }, { antialias, ownSmoothing: ownSmoothingWanted({ search: W().location?.search, userAgent: W().navigator?.userAgent }), pixelRatio: Math.min(dpr, cap), clearColor: clear, renderOnChange: flag('renderOnChange', '__canalRecallRenderOnChange', true), clearGuard: flag('skyClear', '__canalRecallSkyClear', true), maxFps: fpsCap(fpsCapFromQuery(W().location?.search ?? ''), W().__canalRecallFpsCap), maxSubsteps: coarse() && flag('touchSubstepsCap', '__canalRecallTouchSubstepsCap', true) ? 4 : 8 });
     // GL work counters (engine/glCounters.ts, the P4 counters gate): opt-in, on window.__canalPerf.gl.
     if (flag('glCounters', '__canalRecallGlCounters', false)) {
       // three uploads geometry and links programs lazily inside its draw of an object: name that object as the owner.
@@ -531,6 +586,8 @@ export class OwnWorldView implements WorldViewOracles {
     // Once the cold-start hold is armed (holdRidePose), and until the loading screen goes, it owns the ground question: settle.ts's 300 m box, judged at
     // the racing pose, held 5/5 cold desktop starts to the 6 s cap with no ground cell built (R5-B2 #261).
     for (const [name, busy] of settleChecks(this)) this.cameraMap.addIdleCheck(name, name === 'ownGround' ? () => (this.startHoldOwnsGround() ? false : busy()) : busy);
+    // Something new waits for its shader (rendererShared/lateParts.ts): the picture is not whole yet.
+    this.cameraMap.addIdleCheck('lateParts', () => !!this._sharedFrame?.late?.held);
     // ?startSettle=0 registers nothing here: the hold is today's settleChecks alone (startSettle.ts).
     if (this.startSettleOn) this.cameraMap.addIdleCheck('startSettle', () => this.startSettleBusy());
     // Lane S1 (#313): under the loading screen, no stand-in (far prisms where a baked cell is still coming, a runtime
@@ -545,6 +602,9 @@ export class OwnWorldView implements WorldViewOracles {
       shadowRamp: flag('transition', '__canalRecallTransition', true) && three.blendAtZoom ? (z: number) => three.blendAtZoom(z) : undefined,
     });
     this._sharedFrame.shadowStandIns = settings.standIns;
+    // Phones redraw the sun's shadows at most twice a second (`?shadowGap=<ms>`, 0: at every arrival, as before).
+    const gap = urlParams(W().location?.search ?? '').get('shadowGap');
+    this._sharedFrame.shadowGapMs = gap !== null && Number(gap) >= 0 ? Number(gap) : coarse() ? 500 : 0;
     (this.cameraMap as any)._canalSharedFrame = this._sharedFrame;
     this._sharedFrame.attach();
     // Frame budget (engine/frameBudget.ts, perf end-game lane 2): the detail governor (engine/detailGovernor.ts) replaces
@@ -552,7 +612,7 @@ export class OwnWorldView implements WorldViewOracles {
     const budgetOn = frameBudgetFlag(), governorOn = flag('governor', '__canalRecallGovernor', true);
     const guards = guardFrameHost(this.host, {
       governor: governorOn && !budgetOn,
-      fixedPixelRatio: new URLSearchParams(W().location?.search ?? '').has('dpr'),
+      fixedPixelRatio: coarse() || new URLSearchParams(W().location?.search ?? '').has('dpr'),
       // A paced aerial flight (aerialPower.ts) is not a slow machine: its frames are not judged.
       active: () => !!W().canalRecallGame && W().canalRecallGame.state === 4 && !this.aerialFlying(),
       setShadows: shadows ? on => this._sharedFrame.setShadows(on) : undefined,
@@ -564,7 +624,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (budgetOn) {
       const maxPixelRatio = explicitDpr ? undefined : Math.min(dpr, cap, settings.dprCap);
       this.installFrameBudget(governorOn, {
-        fixedPixelRatio: new URLSearchParams(W().location?.search ?? '').has('dpr'), maxPixelRatio,
+        fixedPixelRatio: coarse() || new URLSearchParams(W().location?.search ?? '').has('dpr'), maxPixelRatio,
         setShadows: shadows ? (on: boolean) => this._sharedFrame.setShadows(on) : undefined,
       });
     }
@@ -706,7 +766,7 @@ export class OwnWorldView implements WorldViewOracles {
   private applyNotchLevers(): void {
     const t = this.notchTarget;
     if (!t) return;
-    this._sharedFrame?.setShadowCasterM?.(t.shadowCasterM);
+    this._sharedFrame?.setShadowCasterM?.(resolveShadowCasterM(t.shadowCasterM, W().location?.search ?? '', coarse()));
     this._threeBuildings?.setDetailRing?.(t.detailRingM);
     this.extras?.trees?.setThin?.(t.treeThin);
     this.extras?.signature?.setFarLodM?.(t.farLandmarkM);
@@ -766,6 +826,12 @@ export class OwnWorldView implements WorldViewOracles {
       } catch (error) { this.fail('vehicles', error); }
     }
     this.extras.start();
+    if (this.fps && (this.bikeHudOn || this.boatHudOn) && flag('bikeHudPrewarm', '__canalRecallBikeHudPrewarm', true) && W().CanalRecallThree?.THREE) {
+      try {
+        (this._bikeHud ??= new BikeHudLayer(W().CanalRecallThree.THREE)).prewarm(this._sharedFrame);
+        this.host.on('webglcontextrestored', () => { if (this.fps) this._bikeHud?.prewarm(this._sharedFrame); });
+      } catch (error) { this.fail('bike hud prewarm', error); }
+    }
     this.ready = true;
     this.applyPendingAim();
     // Each part marks the heartbeat's loading trail (loadSteps.ts) as it completes.
@@ -789,19 +855,12 @@ export class OwnWorldView implements WorldViewOracles {
 
   private async loadOverview(): Promise<void> {
     try {
-      // The geometry is built in the worker pool from a copy of the bytes while this thread decodes its own copy for
-      // the water index and the labels (ownMap/overviewPool.ts, #129: 184 ms of boot -> submit); without a pool, or if
-      // the worker fails, it is built here as before.
-      const bytes = await fetchOverviewBytes(this.absoluteExtractRoot());
-      // The facades layer owns the pool's stamped URL and loads in parallel: wait for its decision instead of racing it.
-      const pooled = awaitWorkerPool().then(pool => overviewFromPool(pool, bytes, overviewTileGrid(), OVERVIEW_TILE_MIN_TRIANGLES));
-      const data = await decodeOverviewBytes(bytes);
-      const prebuilt = await pooled;
+      const { data, prebuilt } = await loadOverviewParts(this.absoluteExtractRoot());
       this.status.overviewBuilt = prebuilt ? 'pool' : 'main';
       this._overview = new OverviewLayer(data, { center: () => this.camera.center(), zoom: () => this.camera.zoom(), rider: () => this.lastSubject, ground: () => (this._ownGround?.ready && this._ownGround.coversRect ? this._ownGround : null), repaint: () => this.host.triggerRepaint(), viewport: () => this.host.viewport() }, prebuilt);
       // First in the main pass, under every 3D participant.
       this._sharedFrame.register('engine-overview', this._overview, { order: -100 });
-      this.status.overview = { water: data.water.length, parks: data.parks.length, streets: data.streets.length };
+      this.status.overview = { water: data.waterStore.length, parks: data.parks.length, streets: data.streets.length };
       this._labels.setOverview(data);
       this._overview.setTheme(this.theme);
       if (this._tileFeatures.length) this._overview.setFootprints(this._tileFeatures as never);
@@ -1014,6 +1073,7 @@ export class OwnWorldView implements WorldViewOracles {
         available: () => available,
         repaint: () => this.host.triggerRepaint(),
       }, { touch: coarse() });
+      tb.onRebuilt = () => this._farShells?.contextLost();
     }
     this._farShells.setEnabled(this._threeBuildings?.visible !== false);
     this.updateBakedCoarse(subject);
@@ -1054,7 +1114,6 @@ export class OwnWorldView implements WorldViewOracles {
         ...(records.size ? { recordMaterial: (key: string, set: FacadeRecordSet, wallUnit: number) => tb.bakedCoarseHost()?.recordMaterial(key, set, wallUnit) ?? null, freeRecords: (key: string) => tb.bakedCoarseHost()?.freeRecords(key) } : {}),
         attach: entry => tb.bakedCoarseHost()?.attach(entry),
         detach: entry => tb.bakedCoarseHost()?.detach(entry),
-        swapSlots: () => !!tb.bakedCoarseHost()?.swapSlots(),
         // Lane R4-K (#255): not where a near detail chunk draws inside the cell (its far part stays hidden there).
         farReady: (key: string) => !!this._farShells?.ready?.(key) && !tb.farShellHost?.()?.nearInCell?.(key),
         fetchShell: (key: string, signal: AbortSignal, exact?: boolean, compact?: boolean) => world.shell(key, signal, base, exact, compact, records.has(key)),
@@ -1101,12 +1160,34 @@ export class OwnWorldView implements WorldViewOracles {
   private readonly baseBudgetHz = baseBudgetHzFlag();
   private baseSliceMs(): number { return baseRefreshBudgetMs(this._detailGovernor?.cadence.periodMs ?? null, this.baseBudgetHz); }
 
+  private readonly fastRiderLevel = flag('fastRiderLevel', '__canalRecallFastRiderLevel', true);
+  private readonly riderLevelCache = new Map<string, boolean>();
+  private riderLevelSurfaceRev: unknown = undefined;
+  private lastRiderOnBridge: boolean | undefined = undefined;
   /** Is a way on the rider's level at a world point (ownGround/riderLevel.ts)? True while the ground is not up. */
   wayOnRiderLevel(x: number, y: number, bridge: boolean, loader: LoaderFrame): boolean {
     const g = this.riderSurface();
-    return !g?.wayOnRiderLevel || !loader || g.wayOnRiderLevel(worldToLngLat(x, y, loader), bridge);
+    if (!g?.wayOnRiderLevel || !loader) return true;
+    if (!this.fastRiderLevel) return g.wayOnRiderLevel(worldToLngLat(x, y, loader), bridge);
+    if (g.surfaceRevision !== this.riderLevelSurfaceRev) {
+      this.riderLevelSurfaceRev = g.surfaceRevision;
+      this.riderLevelCache.clear();
+    }
+    const qx = Math.round(x / 5), qy = Math.round(y / 5);
+    const key = `${qx},${qy},${bridge ? 1 : 0}`;
+    const hit = this.riderLevelCache.get(key);
+    if (hit !== undefined) return hit;
+    const ans = !!g.wayOnRiderLevel(worldToLngLat(x, y, loader), bridge);
+    this.riderLevelCache.set(key, ans);
+    return ans;
   }
-  setRiderOnBridge(on: boolean | undefined): void { if (this._ownGround) this._ownGround.riderOnBridge = on; }
+  setRiderOnBridge(on: boolean | undefined): void {
+    if (on !== this.lastRiderOnBridge) {
+      this.lastRiderOnBridge = on;
+      this.riderLevelCache.clear();
+    }
+    if (this._ownGround) this._ownGround.riderOnBridge = on;
+  }
 
   private riderSurface(): any { return this._ownGround && this._ownGround.ready ? this._ownGround : null; }
   /** Reveal prime (revealSurface.ts, #267): `?revealLight=0` or `window.__canalRecallRevealLight = false` turns it off. */
@@ -1156,6 +1237,22 @@ export class OwnWorldView implements WorldViewOracles {
       return;
     }
     if (this.groundBasesAerialOn && this.syncGroundBasesAerial(ground, tb, aerial, centre, lap)) return;
+    if (!aerial && this.groundBasesStreetOn) {
+      const now = performance.now();
+      const bumped = ground.surfaceRevision !== this.groundRevision && (!this.groundRefreshAt || now - this.groundRefreshAt >= 400);
+      if (!bumped && !this.streetBasesSlicing) { this.liftArrivedRelief(ground, tb, centre); return; }
+      if (bumped) { this.groundRefreshAt = now; this.groundRevision = ground.surfaceRevision; }
+      lap?.('ground update: consumers');
+      const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart: bumped };
+      hitchBegin(); tb?.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'street');
+      lap?.('ground update: building bases (sliced)');
+      if (budget.done === false) { this.streetBasesSlicing = true; return; }
+      this.streetBasesSlicing = false;
+      if (this.stagedGroundHook) { this.extrasRebaseDue = true; return; }
+      hitchBegin(); this.extras.refreshGroundBases(); hitchEnd('bases-extras');
+      lap?.('ground update: extras bases');
+      return;
+    }
     if (ground.surfaceRevision === this.groundRevision) { this.liftArrivedRelief(ground, tb, centre); return; }
     const now = performance.now();
     if (this.groundRefreshAt && now - this.groundRefreshAt < 400) return;
@@ -1176,8 +1273,11 @@ export class OwnWorldView implements WorldViewOracles {
   private liftArrivedRelief(ground: any, tb: any, centre: readonly [number, number]): void {
     const tiles = ground.reliefTiles, now = performance.now();
     const restart = tiles !== undefined && tiles !== this.reliefSeen && now - this.reliefLiftAt >= 400;
+    if (restart) {
+      this.reliefSeen = tiles; this.reliefLiftAt = now;
+      hitchBegin(); this.extras.signature?.standArrived?.(); hitchEnd('bases-extras', 0, 'relief');
+    }
     if (!tb || !(restart || this.reliefSlicing)) return;
-    if (restart) { this.reliefSeen = tiles; this.reliefLiftAt = now; }
     const budget: { ms: number; centre: readonly [number, number]; restart: boolean; done?: boolean } = { ms: this.baseSliceMs(), centre, restart };
     hitchBegin(); tb.refreshGroundBases?.(budget); hitchEnd('bases-buildings', 0, 'relief');
     this.reliefSlicing = budget.done === false;
@@ -1325,7 +1425,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (this.labelOcclusionOn && !aerial && city?.residentFeatures) {
       const eye = this.labelEye();
       this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
-      const occRadiusM = this.fpsDrawn ? 250 : 600;
+      const occRadiusM = this.fastLabelIndex ? this.labelOcclusionRadiusM() : (this.fpsDrawn ? 250 : 600);
       let indexed = false;
       this._labels.setOcclusion(c => {
         if (!indexed) { indexed = true; this.indexLabelOcclusion(city.residentFeatures(), [eye.lng, eye.lat], occRadiusM); }
@@ -1340,6 +1440,7 @@ export class OwnWorldView implements WorldViewOracles {
       });
     } else this._labels.setOcclusion(null);
     this._labels.setMarked(this.freeRideMarked());
+    this._labels.setTaken(hudBoxes(W().canalRecallGame, this.host.viewport()));
     const lp = framePhases();
     if (lp) lp.add('labels: setup (outside draw)', performance.now() - labelsT0);
     const rec = hitchRecorder();
@@ -1350,7 +1451,9 @@ export class OwnWorldView implements WorldViewOracles {
 
   private indexLabelOcclusion(features: Parameters<LabelOcclusion['index']>[0], centre: [number, number], radiusM?: number): void {
     const phases = framePhases(), t0 = phases ? performance.now() : 0;
-    this.labelOcclusion.index(features, centre, radiusM);
+    this.labelOcclusion.onListChanged = this.labelIndexReplace ? this.labelListChanged : undefined;
+    this.labelOcclusion.index(features, centre, radiusM, this.fastLabelIndex ? 1.5 : undefined);
+    if (this.fastLabelIndex && this.labelOcclusion.hasPending) this.prewarmLabelOcclusion();
     if (phases) phases.add('labels: occlusion index (inside occlusion)', performance.now() - t0);
   }
 
@@ -1414,6 +1517,7 @@ export class OwnWorldView implements WorldViewOracles {
    */
   settleTick(): void {
     const cam = this.cameraMap.camera, subject: [number, number] = [cam.lng, cam.lat];
+    this._ownGround?.setHeading?.(cam.bearing);
     this._ownGround?.update(subject, cam.zoom, cam.pitch);
     this.updateFarShells(subject, this._ownGround?.farRadiusM ?? 0);
     this.host.triggerRepaint();
@@ -1528,6 +1632,7 @@ export class OwnWorldView implements WorldViewOracles {
    */
   holdRidePose(camera: GameCamera & { projector?: unknown }, loader: LoaderFrame, canvas: HTMLCanvasElement): void {
     if (!this.poisLoading) { this.poisLoading = true; void this.loadPois(); }
+    this._threeBuildings?.resetDetailAim?.();
     if (!this.startSettleOn || this._startSettle.done) return;
     this._startPose = { camera, loader, canvas };
     this._startHeld = true;
@@ -1606,6 +1711,7 @@ export class OwnWorldView implements WorldViewOracles {
     const base = cockpit ? globalNum('COCKPIT_PITCH_DEGREES', 84)
       : chase ? globalNum('CHASE_PITCH_DEGREES', 60) : globalNum('TOPDOWN_TILT_DEGREES', 14);
     if (!chase && !cockpit) return base;
+    if (chase && this.above) return Math.max(20, Math.min(72, abovePitch(this.aboveOffDeg) + (this._cameraTilt || 0) / 2));
     const prefs = g.CanalRecallPreferences;
     if (chase && prefs && typeof prefs.chasePitch === 'function') {
       if (this.chasePitchBase === undefined) {
@@ -1647,6 +1753,7 @@ export class OwnWorldView implements WorldViewOracles {
     if (!p || !this.ready || !p.loader || p.loader._lastCenterLat == null) return;
     const [lng, lat] = worldToLngLat(p.worldX, p.worldY, p.loader);
     this.cameraMap.jumpTo({ center: [lng, lat], zoom: Number.isFinite(p.options.zoom) ? p.options.zoom : this.camera.zoom() || 17, bearing: p.options.bearing ?? 0, pitch: p.options.pitch ?? globalNum('TOPDOWN_TILT_DEGREES', 14) });
+    this._threeBuildings?.resetDetailAim?.();
     this._threeBuildings?.setDetailCentre?.(lng, lat);
     this._completeCity?.followCamera?.();
     this.handRevealPose(p.worldX, p.worldY, p.loader);
@@ -1674,6 +1781,7 @@ export class OwnWorldView implements WorldViewOracles {
       pitchForViewMode: m => this.pitchForViewMode(m), zoomOffsetForViewMode: m => this.zoomOffsetForViewMode(m),
       landmarkView: this.landmarkView, displayScale: scale, now: performance.now(),
     }, this.solver.pitchSmoothed);
+    if (this.above && game.camera.viewMode === 'chase') this.frameAbove(game.camera, pose);
     const budget = revealSwapBudget(new URLSearchParams(W().location?.search ?? '').get('revealSwapN'), revealLandmarkBudget(isTouchPointer(W())));
     this.revealHandover = { lngLat: pose.lngLat, zoom: pose.zoom, bearing: pose.bearing, pitch: pose.pitch, budget };
     signature.setRevealPose(poseCamera(() => this.host.viewport(), pose, 0, this.cameraMap.camera.maxPitch), budget);
@@ -1692,6 +1800,7 @@ export class OwnWorldView implements WorldViewOracles {
 
   sync(camera: GameCamera & { projector?: unknown }, loader: LoaderFrame, canvas: HTMLCanvasElement): void {
     if (!this.ready || !camera || !loader || !canvas || loader._lastCenterLat == null) return;
+    if (this.riderLevelCache.size) this.riderLevelCache.clear();
     const rec = hitchRecorder();
     if (rec) rec.open(PH.sync);
     this.loader = loader;
@@ -1699,10 +1808,16 @@ export class OwnWorldView implements WorldViewOracles {
     const phases = framePhases();
     let pt = phases ? performance.now() : 0;
     const lap = (name: string) => { if (!phases) return; const t = performance.now(); phases.add(`sync: ${name}`, t - pt); pt = t; };
+    // One reading of the page's layout a frame: the projector below runs for every street name.
+    const canvasRect = canvas.getBoundingClientRect();
     const view = this.solver.request(camera, loader, {
       pitchForViewMode: m => this.pitchForViewMode(m), zoomOffsetForViewMode: m => this.zoomOffsetForViewMode(m),
-      landmarkView: this.landmarkView, displayScale: canvas.getBoundingClientRect().width / CANVAS_W, now: performance.now(),
+      landmarkView: this.landmarkView, displayScale: canvasRect.width / CANVAS_W, now: performance.now(),
     });
+    camera.turnView = this.above ? this.aboveRotation : null;
+    camera.viewZoomScale = 1;
+    if (!this.above || view.introFlat > 0) this.aboveTurn = null;
+    else if (camera.viewMode === 'chase') this.frameAbove(camera, view);
     const surface = this.riderSurface();
     // The first sync after the loading screen lifts draws the camera at the rider's ground height, not at 0 easing
     // down over ~8 frames (revealSurface.ts, #267). `?revealLight=0`: today's reveal.
@@ -1711,7 +1826,7 @@ export class OwnWorldView implements WorldViewOracles {
     }
     const elevation = surface ? (view.detached || view.introFlat > 0 ? 0 : this.riderSurfaceM) : 0;
     // First-person view (`?cam=fps`, V): the eye on the rider at 1.6 m (engine/fpsCamera.ts). It replaces the chase solve.
-    const fps = this.fps && !view.detached && view.introFlat === 0 && this.riderAngle != null && (camera.viewMode === 'chase' || camera.viewMode === 'cockpit') ? this.solveFps(view, elevation) : null;
+    const fps = (this.fps || this.follow) && !view.detached && view.introFlat === 0 && this.riderAngle != null && (camera.viewMode === 'chase' || camera.viewMode === 'cockpit') ? this.solveFps(view, elevation) : null;
     if (!fps && this.fpsDrawn) { this.leaveFps(); W().__canalRecallFpsHidePin = false; }
     this.fpsDrawn = !!fps;
     // The legacy canvas draws the DESTINATION pin and pill over the map; at eye level it reads as an address sign on a
@@ -1722,7 +1837,7 @@ export class OwnWorldView implements WorldViewOracles {
         const probe = new EngineCamera(() => this.host.viewport(), { center: view.lngLat, zoom: view.zoom, bearing: view.bearing, pitch, elevation, maxPitch: this.cameraMap.camera.maxPitch });
         const e = probe.eye();
         return { lngLat: [e.lng, e.lat], altitude: e.altitudeM };
-      }, () => clearanceResidents(this._completeCity as { sampleFeatures(limit: number): any[] }));
+      }, () => this.clearanceFeatures());
       if (result) this.solver.safePitch = result.safePitch;
       (this as any)._lastCameraClearance = result;
     }
@@ -1748,6 +1863,8 @@ export class OwnWorldView implements WorldViewOracles {
     if (this._ownGround) {
       // Panned off the rider (RE-CENTER showing), the ground's ring follows the view, not the rider (#232: the user's
       // S4 corridor 2.8 km from the rider drew from the far ring, no ballast beds); `?groundView=0` follows the rider.
+      this._ownGround.setHeading?.(view.bearing);
+      this._ownGround.setEyeAtRider?.(this.fpsDrawn);
       this._ownGround.update(groundCentre(view, this.groundView), view.introFlat > 0 ? 0 : view.zoom, pitch, view.lngLat);
       lap('ground update: own ground');
       // First person never flies: `view.zoom` is still the chase camera's there, and a phone's far one with the eye's flat
@@ -1792,7 +1909,7 @@ export class OwnWorldView implements WorldViewOracles {
       city.followCamera?.();
     }
     lap('city follow');
-    camera.projector = pitch > 0 || view.introFlat > 0 ? (x: number, y: number) => this.projectWorld(x, y, loader, canvas) : null;
+    camera.projector = pitch > 0 || view.introFlat > 0 ? (x: number, y: number) => this.projectWorld(x, y, loader, canvas, canvasRect) : null;
     if (rec) { this.recordMotion(rec, view.zoom, pitch, view.lngLat[1]); rec.close(PH.sync); }
   }
 
@@ -1854,8 +1971,55 @@ export class OwnWorldView implements WorldViewOracles {
   }
   // ---- first-person camera (engine/fpsCamera.ts, issue #171) ----
   /** The rider camera V cycles (fpsCamera.ts CamView): chase, close chase, first person. */
-  private camView: CamView = (() => { try { return camViewRequested(globalThis.location?.search ?? '', globalThis.localStorage?.getItem('canalRecallCam') ?? null); } catch { return 'chase' as CamView; } })();
+  private camView: CamView = camViewAtStart();
   private get fps(): boolean { return this.camView === 'fps'; }
+  /** On a phone the close chase stands behind the rider in metres (fpsCamera.ts followLens), solved like first person. */
+  private readonly phoneScreen = isPhoneScreen();
+  private get follow(): boolean { return this.phoneScreen && this.camView === 'close' && !this.transitShow; }
+  /** On a phone the chase looks down on the street from aside, like Diablo (aboveView.ts); `?above=0` the old high view. */
+  private readonly aboveOn = this.phoneScreen && aboveFromQuery(globalThis.location?.search ?? '');
+  private get above(): boolean { return this.aboveOn && this.camView === 'chase' && !this.transitShow; }
+  private aboveTurn: AboveTurn | null = null;
+  private aboveAskedAt = 0;
+  /** camera.js asks this for its rotation, so the small map, the names and the arrows turn with the picture. */
+  private readonly aboveRotation = (angle: number, dtS: number): number | null => {
+    const at = this.lastSubject, headingDeg = (angle + Math.PI / 2) * 180 / Math.PI;
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    if (!this.above || !at || !city?.sampleFeatures) return null;
+    const now = performance.now();
+    const needsSight = !this.aboveTurn || now - this.aboveAskedAt > 250;
+    let resident: readonly any[] | null = null;
+    const getResident = () => (resident ??= this.clearanceFeatures());
+    const inSight = (bearingDeg: number) => aboveInSight(at, headingDeg, bearingDeg, (from, to, altitudeM) => !!sightlineBlocker(from, to, altitudeM, getResident(), undefined, f => footprintTopM(f.properties)));
+    if (!this.aboveTurn) { if (!getResident().length) return null; this.aboveTurn = aboveStart(headingDeg, inSight); this.aboveAskedAt = now; }
+    let aside = this.aboveTurn.asideDeg;
+    // Four looks a second are plenty, and keep the walks past the houses out of most frames.
+    if (needsSight && now - this.aboveAskedAt > 250) { aside = chooseAside(this.aboveTurn, headingDeg, inSight); this.aboveAskedAt = now; }
+    this.aboveTurn = stepAboveTurn(this.aboveTurn, headingDeg, aside, dtS);
+    this.aboveOffDeg = offWay(this.aboveTurn.bearingDeg, headingDeg);
+    return this.aboveTurn.bearingDeg * Math.PI / 180;
+  };
+  private aboveOffDeg = 0;
+  /** The map zoom this ride began with: a saved zoom was set for another view, so only pinching during the ride counts. */
+  private aboveRideZoom: number | null = null;
+  /** Framed in metres of street, not in screen widths; pinching still moves in and out from there. */
+  private frameAbove(camera: GameCamera, view: { zoom: number; lngLat: [number, number]; subject: [number, number]; bearing: number }): void {
+    const vp = this.host.viewport(), game = W().canalRecallGame;
+    if (game?.state === LOADING_STATE || game?._intro) this.aboveRideZoom = null;
+    else this.aboveRideZoom ??= camera.zoom;
+    const zoom = aboveZoom(view.subject[1], Math.min(vp.width, vp.height)) + abovePinch(camera.zoom, this.aboveRideZoom);
+    camera.viewZoomScale = 2 ** (zoom - view.zoom); // a drag moves the map with the finger (camera.js pan)
+    view.zoom = zoom;
+    if (!camera.detached) view.lngLat = aboveCentre(view.subject, view.bearing);
+  }
+  /** Riding tram or metro: it runs under the ground too, so it keeps the high chase. */
+  private transitShow = false;
+  /** `?follow=`: another stand to try (fpsCamera.ts followFromQuery). */
+  private readonly followAsked = (() => { try { return followFromQuery(globalThis.location?.search ?? ''); } catch { return null; } })();
+  /** Metres the eye stands behind the rider this frame; null while the follow view is not drawn. */
+  private followBack: number | null = null;
+  /** Metres the eye has stepped aside towards the road (fpsCamera.ts followSide). */
+  private followShift = 0;
   private fpsBob = (() => { try { return new URLSearchParams(globalThis.location?.search ?? '').get('bob') === '1'; } catch { return false; } })();
   private fpsYaw: number | null = null;
   private fpsAt = 0;
@@ -1874,7 +2038,7 @@ export class OwnWorldView implements WorldViewOracles {
   _fpsStuckInfo: unknown = null;
   _lastFps: { pose: FpsPose; backM: number; stuckId: string | null; elevation: number } | null = null;
   fpsCameraOn(): boolean { return this.fps; }
-  /** The first-person view is drawn this frame (on, riding, not panned off or in a start flight). */
+  /** A street-level view, first person or a phone's close chase, is drawn this frame (riding, not panned off or in a start flight). */
   fpsActive(): boolean { return this.fpsDrawn; }
   /**
    * A player zoom inside the first-person view (presentationRuntime.ts hands over the game zoom's new/old factor and
@@ -1882,7 +2046,7 @@ export class OwnWorldView implements WorldViewOracles {
    * Returns the fov now in force.
    */
   fpsZoomBy(zoomRatio: number): number {
-    this.fpsFov = fpsZoomFov(this.fpsFov ?? this.fpsLens.fovDeg, zoomRatio);
+    this.fpsFov = fpsZoomFov(this.fpsFov ?? this._lastFps?.pose.fovDeg ?? this.fpsLens.fovDeg, zoomRatio);
     this.host.triggerRepaint();
     return this.fpsFov;
   }
@@ -1914,6 +2078,9 @@ export class OwnWorldView implements WorldViewOracles {
     this.fpsFov = null;
     this.fpsLook = { yawDeg: 0, downDeg: 0 }; this.fpsLookHeld = false;
     if (remember) try { globalThis.localStorage?.setItem('canalRecallCam', view); } catch { /* storage may be blocked */ }
+    if (view === 'fps' && (this.bikeHudOn || this.boatHudOn) && flag('bikeHudPrewarm', '__canalRecallBikeHudPrewarm', true) && W().CanalRecallThree?.THREE) {
+      try { (this._bikeHud ??= new BikeHudLayer(W().CanalRecallThree.THREE)).prewarm(this._sharedFrame); } catch { /* draw fallback */ }
+    }
     this.host.triggerRepaint();
   }
   private readonly fpsKey = (() => {
@@ -1939,14 +2106,25 @@ export class OwnWorldView implements WorldViewOracles {
   bikeHudFrame: import('./bikeHudLayer').BikeHudFrame | null = null;
   /** Whether a person standing at `lngLat` would be in a wall, or within `reachM` of one (the buildings loaded here). */
   insideBuilding(lngLat: [number, number], reachM = 0): boolean {
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
-    if (!city?.sampleFeatures) return false;
-    return !!eyeInsideBuilding({ lngLat, altitude: 1 }, clearanceResidents(city as { sampleFeatures(limit: number): any[] }), reachM);
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    if (!city?.sampleFeatures && !city?.residentFeatures) return false;
+    return !!eyeInsideBuilding({ lngLat, altitude: 1 }, this.clearanceFeatures(), reachM);
   }
   private bikeCargo: number | null = null;
   /** The delivery shift (game/deliveryRuntime.ts): bags in the bike's crate, null for no crate; its stall and customer. */
   setDeliveryCargo(bags: number | null): void { this.bikeCargo = bags; this.host.triggerRepaint(); }
   setDeliveryScene(scene: import('./deliveryLayer').DeliveryScene | null): void { this.extras?.setDeliveryScene(scene); }
+  actDelivery(stage: import('../deliveryScene/door').DoorStage, from: { lng: number; lat: number } | null = null): { lng: number; lat: number } | null { return this.extras?.actDelivery(stage, from) ?? null; }
+  /** See CityExtras.lookFrom. */
+  lookFrom(at: [number, number], heading: { x: number; y: number }) { return this.extras?.lookFrom(at, heading) ?? null; }
+  /** The outer walls of the buildings loaded within `radiusM` of a point, as pieces of [lng, lat]: a door goes in one. */
+  wallsNear(lngLat: [number, number], radiusM: number): Array<[LngLatPair, LngLatPair]> {
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    return (city?.sampleFeatures || city?.residentFeatures) ? outerWalls(footprintsNear(lngLat, radiusM, this.clearanceFeatures())) : [];
+  }
+  /** First person: turn the rider's head to a compass bearing and hold it there; null lets it ease back. A drag wins. */
+  fpsLookToward(bearingDeg: number | null): void { this.fpsLookAt = bearingDeg; this.host.triggerRepaint(); }
+  private fpsLookAt: number | null = null;
   _bikeHud: BikeHudLayer | null = null;
   private stepBikeHud(dtS: number, speedPxS: number, bobM: number, fovDeg: number, vp: { width: number; height: number }): void {
     const player = W().canalRecallGame?.player;
@@ -1967,7 +2145,7 @@ export class OwnWorldView implements WorldViewOracles {
   }
   private leaveFps(): void {
     this.bikeHudFrame = null; this.bikeHudMotion = BIKE_HUD_REST;
-    this.fpsYaw = null; this.fpsBack = null;
+    this.fpsYaw = null; this.fpsBack = null; this.followBack = null; this.followShift = 0;
     if (this.fpsStuckId) { this.fpsStuckId = null; this._threeBuildings?.setGhosted?.('eye', []); }
   }
   /** This frame's near plane (fpsCamera.ts fpsNearDivisor); `?fpsNear=1` keeps the close one. */
@@ -1977,20 +2155,25 @@ export class OwnWorldView implements WorldViewOracles {
     const now = performance.now(), dt = this.fpsAt ? (now - this.fpsAt) / 1000 : 0;
     this.fpsAt = now;
     const gliding = W().canalRecallGame?.player?.ferryHandover ? Number(W().canalRecallGame?.camera?.targetAngle) : NaN;
-    this.fpsYaw = stepFpsYaw(this.fpsYaw, ((Number.isFinite(gliding) ? gliding : this.riderAngle!) + Math.PI / 2) * 180 / Math.PI, dt);
+    this.fpsYaw = stepFpsYaw(this.fpsYaw, ((Number.isFinite(gliding) ? gliding : this.riderAngle!) + Math.PI / 2) * 180 / Math.PI, dt, this.follow ? FOLLOW_YAW_TAU_S : undefined);
     const speed = Number(W().canalRecallGame?.player?.speed) || 0, pxPerM = 3;
     const bobM = this.fpsBob ? headBobM(Number(W().canalRecallGame?.player?.distancePx) / pxPerM || 0, speed / pxPerM) : 0;
     const vp = this.host.viewport(), maxPitchDeg = MAX_PITCH_DEG;
-    if (!this.fpsLookHeld && (this.fpsLook.yawDeg || this.fpsLook.downDeg)) {
+    if (!this.fpsLookHeld && this.fpsLookAt !== null) {
+      this.fpsLook = turnFpsLook(this.fpsLook, this.fpsLookAt - this.fpsYaw, dt);
+      this.host.triggerRepaint();
+    } else if (!this.fpsLookHeld && (this.fpsLook.yawDeg || this.fpsLook.downDeg)) {
       this.fpsLook = releaseFpsLook(this.fpsLook, dt);
       if (this.fpsLook.yawDeg || this.fpsLook.downDeg) this.host.triggerRepaint();
     }
     const base = { rider: view.subject, bearingDeg: this.fpsYaw + this.fpsLook.yawDeg, lookDownDeg: FPS_LOOK_DOWN_DEG + this.fpsLook.downDeg, viewportHeightPx: vp.height, bobM, maxPitchDeg, eyeHeightM: this.fpsLens.eyeHeightM, fovDeg: this.fpsFov ?? this.fpsLens.fovDeg };
-    let backM = 0, stuckId: string | null = null;
+    const follow = this.follow ? this.followAsked ?? followLens(vp.width / Math.max(1, vp.height), this.bikeHudShow ? 'bike' : this.boatHudShow ? 'boat' : 'ferry') : null;
+    if (follow) Object.assign(base, { eyeHeightM: follow.eyeHeightM, fovDeg: this.fpsFov ?? follow.fovDeg, lookDownDeg: follow.lookDownDeg + this.fpsLook.downDeg, bearingDeg: base.bearingDeg + (this.followAsked?.turnDeg ?? 0) });
+    let backM = follow?.backM ?? 0, stuckId: string | null = null;
     this.fpsNearDivisor = FPS_NEAR_DIVISOR;
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
-    if (city?.sampleFeatures) {
-      const resident = clearanceResidents(city as { sampleFeatures(limit: number): any[] });
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    if (city?.sampleFeatures || city?.residentFeatures) {
+      const resident = this.clearanceFeatures();
       const probe = fpsPose({ ...base });
       const aspect = vp.width / Math.max(1, vp.height);
       const reach = 0.2 + nearPlaneReachM(probe.distanceM / FPS_NEAR_DIVISOR, probe.fovDeg, aspect);
@@ -2012,6 +2195,25 @@ export class OwnWorldView implements WorldViewOracles {
       // In at once, out eased and held where the eased eye would be in a wall.
       if (wanted != null && this.fpsBack != null && wanted < this.fpsBack) { next = Math.max(wanted, this.fpsBack - 0.04); if (blockerAt(next)) next = this.fpsBack; }
       backM = next; this.fpsBack = backM > 0 ? backM : null;
+      // Behind the rider: as far back as no wall allows, in at once and eased back out. A rider under a building keeps
+      // the first-person rule above (the eye backs out of the passage).
+      const stuckAtRider = !!follow && !!blockerAt(0);
+      if (follow && !stuckAtRider) {
+        // Along a house front the eye steps aside towards the road rather than onto the rider.
+        const from = base.rider, road = this.riderRoadCentre();
+        const side = followSide(shift => {
+          base.rider = road ? stepToward(from, road, shift) : from;
+          return shift > 0 && blockerAt(0) ? 0 : followBackM(back => !!blockerAt(back), follow.backM);
+        }, follow.backM, road ? this.followShift - Math.min(dt, 0.25) * FOLLOW_SIDE_M_S : 0);
+        base.rider = road ? stepToward(from, road, side.shiftM) : from;
+        this.followShift = side.shiftM;
+        const room = side.roomM;
+        backM = this.followBack == null ? room : Math.min(room, this.followBack + Math.min(dt, 0.25) * FOLLOW_OUT_M_S);
+        this.fpsBack = null;
+        if (backM < room) this.host.triggerRepaint();
+      }
+      // Pushed onto the rider by a wall, the eye comes down to the rider's own height on the way.
+      if (follow && !stuckAtRider) base.eyeHeightM = followEyeHeightM(follow, backM);
       const at = fpsPose({ ...base, backM });
       this.fpsNearDivisor = fpsNearDivisor(at.distanceM, near => nearPlaneReachM(near, at.fovDeg, aspect), r => !!eyeInsideBuilding({ lngLat: at.eye.lngLat, altitude: elevation + at.eye.heightM }, resident, r), this.fpsNearOpen);
       if (wanted == null) {
@@ -2024,7 +2226,8 @@ export class OwnWorldView implements WorldViewOracles {
     }
     const pose = fpsPose({ ...base, backM });
     this._lastFps = { pose, backM, stuckId, elevation };
-    this.stepBikeHud(dt, speed, bobM, pose.fovDeg, vp);
+    this.followBack = follow ? backM : null;
+    if (follow) this.bikeHudFrame = null; else this.stepBikeHud(dt, speed, bobM, pose.fovDeg, vp);
     return pose;
   }
   /** The closest point of the road the rider rides (lng/lat), from the game's track; null without one. */
@@ -2046,9 +2249,9 @@ export class OwnWorldView implements WorldViewOracles {
   /** Measurement: the last eye clearance (specs read it). */
   _lastEyeClearance: { insideId: string | null; fraction: number; pitch: number; stuck: boolean } | null = null;
   private clearEyeFor(view: { lngLat: [number, number]; zoom: number; bearing: number }, pitch: number, elevation: number): { pitch: number; zoom: number } {
-    const city = this._completeCity as { sampleFeatures?(limit: number): any[] } | null;
-    if (!city?.sampleFeatures) return { pitch, zoom: view.zoom };
-    const resident = clearanceResidents(city as { sampleFeatures(limit: number): any[] });
+    const city = this._completeCity as { sampleFeatures?(limit: number): any[]; residentFeatures?(): any[] } | null;
+    if (!city?.sampleFeatures && !city?.residentFeatures) return { pitch, zoom: view.zoom };
+    const resident = this.clearanceFeatures();
     const vp = this.host.viewport(), fov = this.cameraMap.camera.fovDeg, aspect = vp.width / Math.max(1, vp.height);
     const eyeAt = (p: number, f: number): Eye | null => {
       const e = new EngineCamera(() => vp, { center: view.lngLat, zoom: view.zoom + Math.log2(1 / f), bearing: view.bearing, pitch: p, elevation, maxPitch: this.cameraMap.camera.maxPitch }).eye();
@@ -2086,14 +2289,15 @@ export class OwnWorldView implements WorldViewOracles {
     return coverAheadPoints({ rider, route: this.coverRouteCoords, road: onRoad && loader ? { lngLat: worldToLngLat(onRoad.x, onRoad.y, loader), angle: onRoad.angle } : null, riderAngle: this.riderAngle });
   }
 
-  projectWorld(worldX: number, worldY: number, loader: LoaderFrame, canvas: HTMLCanvasElement): ScreenPoint {
+  projectWorld(worldX: number, worldY: number, loader: LoaderFrame, canvas: HTMLCanvasElement, rect: { width: number; height: number } = canvas.getBoundingClientRect()): ScreenPoint {
     const lngLat = worldToLngLat(worldX, worldY, loader);
     // The engine's own camera (WorldCamera), not the MapLibre-shaped shim: the same projection (P5 B6, ~1,600 calls/s).
     const p = this.cameraMap.camera.project(lngLat);
     // Pins stand on the relief/deck there (own ground), not at z = 0.
-    const lift = this._ownGround?.ready ? this._ownGround.screenLift(lngLat) : null;
-    if (lift) { const vp = this.host.viewport(); p.x += lift[0] / 2 * vp.width; p.y -= lift[1] / 2 * vp.height; }
-    const rect = canvas.getBoundingClientRect();
+    // A point a whole screen outside the view stays outside it, whatever its ground's height: most street names in reach.
+    const vp = this.host.viewport(), far = p.x < -vp.width || p.x > 2 * vp.width || p.y < -vp.height || p.y > 2 * vp.height;
+    const lift = !far && this._ownGround?.ready ? this._ownGround.screenLift(lngLat) : null;
+    if (lift) { p.x += lift[0] / 2 * vp.width; p.y -= lift[1] / 2 * vp.height; }
     const out: ScreenPoint = { x: p.x * CANVAS_W / rect.width, y: p.y * CANVAS_H / rect.height };
     // Behind the camera the point projects mirrored into the sky (the START tag, d18eca): screen labels skip it.
     if (!anchorInView(p.depth, this.cameraMap.camera.depthRange())) out.offView = true;
@@ -2137,14 +2341,14 @@ export class OwnWorldView implements WorldViewOracles {
     const features = city.residentFeatures();
     if (!features?.length) return null;
     const eye = this.labelEye();
-    this.indexLabelOcclusion(features, [eye.lng, eye.lat]);
+    this.indexLabelOcclusion(features, [eye.lng, eye.lat], this.fastLabelIndex ? this.labelOcclusionRadiusM() : undefined);
     return this.labelOcclusion.occluded(`pin:${key}`, worldToLngLat(worldX, worldY, loader) as [number, number], eye, true);
   }
 
   /** Whether a world point stands inside a resident building footprint (Free Ride pins keep off facades, S5 #333);
    *  false before the footprints are up. */
   isFootprint(worldX: number, worldY: number, loader: LoaderFrame): boolean {
-    const resident = this._completeCity?.residentFeatures?.();
+    const resident = this.fastClearance ? this.clearanceFeatures() : this._completeCity?.residentFeatures?.();
     if (!resident?.length || !loader || loader._lastCenterLat == null) return false;
     const at = worldToLngLat(worldX, worldY, loader) as [number, number];
     return footprintsNear(at, 1, resident).some((f: any) => footprintContains(f.geometry, at));
@@ -2210,31 +2414,34 @@ export class OwnWorldView implements WorldViewOracles {
       bikePos[1] - frame.eye[1],
       bikePos[2] - frame.eye[2],
     );
-    bike.zoomScale = bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale);
-    bike.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0, player.distancePx || 0);
+    bike.zoomScale = this.followBack != null ? BIKE_REAL_SCALE : bikeViewDistanceScale(viewDistanceM, frame.focal, zoomScale) * (this.above ? ABOVE_BIKE_SCALE : 1);
+    bike.update(lngLat, player.angle, visible && !this.riderHidden, player.steerInput || 0, player.distancePx || 0);
   }
+  /** The rider's own vehicle is not drawn: the eye is on it (first person, or a wall has pushed the follow view that close). */
+  private get riderHidden(): boolean { return this.fpsDrawn && (this.followBack ?? 0) < FOLLOW_HIDE_RIDER_M; }
   setPlayerBoat(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
     this.boatHudShow = visible;
     const boat = this._playerBoat;
     if (!boat || !player || !loader) return;
-    boat.zoomScale = zoomScale;
+    boat.zoomScale = this.followBack != null ? 1 : this.above ? ABOVE_BOAT_SCALE : zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
     if (surface && visible && boat.setAltitude) boat.setAltitude(this.easeRiderSurface(surface.waterLevelAt ? surface.waterLevelAt(lngLat) : surface.waterLevelM()) + 0.22);
     // First person (feedback 16a38443): the eye sits inside the hull, whose walls filled the view; drawn only from outside.
-    boat.update(lngLat, player.angle, visible && !this.fpsDrawn, player.steerInput || 0);
+    boat.update(lngLat, player.angle, visible && !this.riderHidden, player.steerInput || 0);
   }
   setPlayerFerry(player: any, loader: LoaderFrame, visible: boolean, zoomScale = 1): void {
     const ferry = this._playerFerry;
     if (!ferry || !player || !loader) return;
-    ferry.zoomScale = zoomScale;
+    ferry.zoomScale = this.followBack != null || this.above ? 1 : zoomScale;
     const lngLat = worldToLngLat(player.x, player.y, loader);
     const surface = this.riderSurface();
     // Only while drawn: the water test ran every frame of every ride for a hidden ferry (#129); `update` below shows it.
     if (visible) ferry.setAltitude?.(surface ? surface.waterLevelAt(lngLat) + 0.22 : 0.22);
-    ferry.update(lngLat, player.angle, visible && !this.fpsDrawn);
+    ferry.update(lngLat, player.angle, visible && !this.riderHidden);
   }
   setPlayerTransit(player: any, loader: LoaderFrame, visible: boolean, underground = false, zoomScale = 1): void {
+    this.transitShow = visible;
     const tram = this._playerTransit;
     if (!tram || !player || !loader) return;
     tram.zoomScale = zoomScale;
@@ -2280,6 +2487,17 @@ export class OwnWorldView implements WorldViewOracles {
     this.groundRoute(routePath.map(p => worldToLngLat(p.x, p.y, loader)));
   }
   private groundRoute(coords: [number, number][] | null): void { this.ownGroundState.route = coords; this._ownGround?.setRoute(coords); }
+  /** The painted arrow before the next crossing (roadArrow.ts): a new shape only when its version changes. */
+  setRoadArrow(view: RoadArrowView | null, loader: LoaderFrame): void {
+    if (!loader || loader._lastCenterLat == null || !this._ownGround?.setRoadArrow) return;
+    if (!view) { if (this.roadArrowVersion >= 0) { this.roadArrowVersion = -1; this._ownGround.setRoadArrow(null); } return; }
+    if (view.version !== this.roadArrowVersion) {
+      this.roadArrowVersion = view.version;
+      this._ownGround.setRoadArrow(view.paths.map(path => path.map(p => worldToLngLat(p.x, p.y, loader))));
+    }
+    this._ownGround.fadeRoadArrow(view.opacity, this.camView === 'chase' ? ROAD_ARROW_GHOST : 0);
+  }
+  private roadArrowVersion = -1;
   private buildingsRouteRef: unknown = null;
   private buildingsRoute: [number, number][] | null = null;
 

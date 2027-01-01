@@ -1,7 +1,7 @@
 import type {BuildingTools} from './cultural-builders';
 import {poly, ringSlab, slab} from './nearbar-kit';
 import type {Col} from './modern-front-kit';
-import {drawHoistBeam, longBand, type Win} from './hand-block-kit';
+import {drawHoistBeam, longBand, retailBay, type Win} from './hand-block-kit';
 import {cells, faceWindow, line, pair, windowKinds} from './canal-monument-row-kit';
 import {garland} from './canal-gables';
 import {stoop} from './canal-front-kit';
@@ -33,7 +33,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
   { // ---- 431: black brick with white woodwork: a heavy band over the high ground floor, white archivolts, a stepped and swept gable of the 1880s
     const c = [1.5, 3.75, 6.0], m = 3.75;
     houses.push({k: 11, tag, at: line([-60.62, -40.61], [-55.22, -35.52]), wall: C.black, pui: [3.0, C.hard],
-      wins: [...cells(c, 1.45, [pair(8.0, 10.3), pair(11.05, 13.1)], SASH(2, 2)), ...c.map(s => at(s, 1.45, [13.8, 16.0], SASH(2, 2), {head: {spring: 15.3, segmental: true}})), ...cells(c.slice(1), 1.5, [pair(3.1, 6.6)], SASH(1, 2)),
+      wins: [...cells(c, 1.45, [pair(8.0, 10.3), pair(11.05, 13.1)], SASH(2, 2, {depth: 0.13})), ...c.map(s => at(s, 1.45, [13.8, 16.0], SASH(2, 2), {head: {spring: 15.3, segmental: true}})), ...cells(c.slice(1), 1.5, [pair(3.1, 6.6)], SASH(1, 2)),
         at(1.5, 1.2, [2.3, 4.9], DOOR()), at(1.5, 1.3, [5.05, 6.6], SASH(1, 2)), at(3.75, 1.3, [0.5, 1.85], SHOP(2, DF)), at(6.0, 1.3, [0.12, 2.1], DOOR())],
       shell: {ridge: 21.2, rear: 15},
       gable: {axis: m, neckHalf: 1, shoulderY: 17.1, footY: 16.9, clawTopY: 20, corniceY: 20, corniceH: 0.1, corniceHalf: 1, apexY: 21.9, crown: 'triangle', hoist: 18.9,
@@ -136,7 +136,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
   { // ---- 447: brown brick, the white rounded oriel over the shop, a plain white attic with one light
     const c = [1.0, 2.75, 4.6];
     houses.push({k: 3, tag, at: line([-25.48, -7.31], [-21.45, -3.42]), wall: C.brown, pui: [3.0, C.hard],
-      wins: [...cells(c, 1.2, [pair(8.2, 10.3), pair(11.1, 12.95)], SASH(2, 2)), ...cells([c[0], c[2]], 1.2, [pair(13.7, 15.45)], SASH(2, 2)), at(2.75, 1.1, [13.3, 15.45], SASH(2, 2)), at(1.0, 1.2, [4.05, 6.8], SASH(1, 2)), at(1.0, 1.0, [0.12, 2.75], DOOR()), at(3.65, 2.8, [0.85, 2.7], SHOP(1))],
+      wins: [...cells(c, 1.2, [pair(8.2, 10.3), pair(11.1, 12.95)], SASH(2, 2)), ...cells([c[0], c[2]], 1.2, [pair(13.7, 15.45)], SASH(2, 2)), at(2.75, 1.1, [13.3, 15.45], SASH(2, 2)), at(1.0, 1.2, [4.05, 6.8], SASH(1, 2)), at(1.0, 1.0, [0.12, 2.75], DOOR()), retailBay(3.65, 2.8, [0.85, 2.7], {signs: {main: {y0: 2.85, y1: 3.05, outM: 0.26}}})],
       shell: {ridge: 19.0, eaves: 18.0, rear: 14}, cornice: {y: [15.95, 17.5, 18.05], proj: 0.4},
       extra: (t, f) => {
         oriel(t, f, 3.75, 3.3, [4.1, 6.85], 0.85, {wood: C.stone, frame: C.stone, dark: C.dark}, {breast: 0.8, foot: 0.12, n: 3}); slab(t, f.f, 3.75, 6.95, 3.4, 0.4, 0.9, C.stone, 0); slab(t, f.f, 3.75, 7.35, 3.65, 0.16, 1.02, C.stone, 0);
@@ -147,7 +147,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
   { // ---- 449: brown brick bell gable of 1740 under a carved crest, dark sashes, the grey shop front
     const c = [1.0, 2.8, 4.55], m = 2.8;
     houses.push({k: 2, tag, at: line([-21.45, -3.42], [-17.33, 0.44]), wall: C.brown, pui: [4.95, C.iron],
-      wins: [...cells(c, 1.25, [pair(5.1, 6.95), pair(8.3, 10.6), pair(11.3, 13.3), pair(14.0, 15.5)], SASH(2, 2, DF)), at(2.1, 3.7, [0.5, 3.95], SASH(6, 4, {depth: 0.2})), at(4.72, 1.1, [0.12, 3.95], SASH(2, 4, {depth: 0.2}))],
+      wins: [...cells(c, 1.25, [pair(5.1, 6.95), pair(8.3, 10.6), pair(11.3, 13.3), pair(14.0, 15.5)], SASH(2, 2, DF)), retailBay(2.1, 3.7, [0.5, 3.95], {signs: {main: {y0: 4.2, y1: 4.75, outM: 0.1}}}), at(4.72, 1.1, [0.12, 3.95], SASH(2, 4, {depth: 0.2}))],
       shell: {ridge: 19.0, rear: 14},
       gable: {axis: m, neckHalf: 1.05, shoulderY: 16.1, footY: 16.0, clawTopY: 18.1, corniceY: 18.6, corniceH: 0.18, corniceHalf: 1.45, apexY: 19.35, crown: 'segment', hoist: 17.95,
         bell: {feet: {kind: 'carved', w: 0.95, h: 0.95}, crest: {kind: 'palmette', h: 0.95}, lights: [{s: m, w: 1.1, y: [16.4, 17.55], cols: 2}]}},
@@ -166,7 +166,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
     const c = [1.4, 3.72, 6.05], m = 3.72;
     houses.push({k: 0, tag, at: line([-11.73, 5.73], [-6.35, 10.9]), wall: C.brown, pui: [3.1, C.hard],
       wins: [...c.map(s => at(s, 1.55, [3.3, 6.6], SASH(1, 2, DF), {head: {spring: 6.35, segmental: true}})), ...cells(c, 1.6, [pair(8.0, 10.4), pair(11.2, 13.25)], SASH(1, 2)), ...cells([1.4, 6.0], 0.68, [pair(14.3, 15.3)], SASH(1, 1)), at(m, 1.55, [13.8, 15.6], SASH(2, 2)),
-        ...cells([1.4, 3.75], 1.6, [pair(0.35, 2.3)], SHOP(1)), at(5.85, 1.3, [0.12, 2.3], {...DOOR(), cols: 2})],
+        retailBay(1.4, 1.6, [0.35, 2.3], {signs: {main: {y0: 2.45, y1: 2.85, outM: 0.1}}}), retailBay(3.75, 1.6, [0.35, 2.3], {signs: {}}), at(5.85, 1.3, [0.12, 2.3], {...DOOR(), cols: 2})],
       shell: {ridge: 19.9, rear: 14},
       gable: {axis: m, neckHalf: 1.12, shoulderY: 16.0, footY: 15.95, clawTopY: 19.5, corniceY: 19.95, corniceH: 0.2, corniceHalf: 1.55, apexY: 21.05, crown: 'segment', hoist: 18.95,
         neck: {scroll: 0.42, wingTop: 0.26, shell: true, ledge: true, lights: [{s: m, w: 1.5, y: [16.95, 18.3], cols: 2}]}},

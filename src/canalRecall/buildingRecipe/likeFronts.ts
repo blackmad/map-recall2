@@ -23,6 +23,8 @@ import type {Panel} from '../blockBuilding/panels.ts';
 import type {LargeBuildingIntent, LargeWallIntent} from './intent.ts';
 import {WINDOW_GRID_BAY_M, WINDOW_GRID_STOREY_M} from '../look/windowGridGlsl.ts';
 import {isPartyPanel} from './otherWalls.ts';
+import type {WindowWall} from '../landmarks/wallOpenings.ts';
+import {lngLatToRd, NSGI_ALIGNMENT_M} from '../facade/rdNew.ts';
 
 /** Narrower free walls stay plain: a return or a chimney flank has no room for a window. */
 export const LIKE_MIN_WIDTH_M = 1.8;
@@ -107,6 +109,23 @@ export function wallChains(panels: FrontPanel[], canted = false): FrontPanel[][]
   return [...chains.values()];
 }
 
+/**
+ * Is this wall one of those read off a photo (`facts.photoWindows`)? It faces the same way (20 degrees), stands within 1.5 m of the
+ * photographed wall, is mostly covered by it, and the windows read there span half its face or more. Its own windows follow from the
+ * photo, so it takes no copy of a front. Where a tree or a neighbour hid most of the wall, the copy fills the rest.
+ */
+export function photographed(p: Panel, walls: readonly WindowWall[], anchorRD: readonly number[]): boolean {
+  return walls.some(w => {
+    const b = w.bearing * Math.PI / 180;
+    if (p.n[0] * Math.sin(b) - p.n[2] * Math.cos(b) < 0.94) return false;
+    const rd = lngLatToRd(w.at as [number, number]), dx = rd.x - NSGI_ALIGNMENT_M.east - anchorRD[0] - p.o[0], dz = anchorRD[1] - (rd.y - NSGI_ALIGNMENT_M.north) - p.o[2];
+    if (Math.abs(dx * p.n[0] + dz * p.n[2]) > 1.5) return false;
+    const u = dx * p.r[0] + dz * p.r[2], shared = Math.min(p.uMax, u + w.width / 2) - Math.max(p.uMin, u - w.width / 2);
+    const read = w.rows.reduce((sum, r) => sum + ((r.to ?? 1) - (r.from ?? 0)) * (r.h + ((r.storeys ?? 1) - 1) * (r.storey ?? 3)), 0); // metres of height read, over the wall's width
+    return shared > 0.5 * (p.uMax - p.uMin) && read > 0.5 * (p.vMax - Math.max(0, p.vMin));
+  });
+}
+
 /** How a free wall is drawn: its front's windows, the painted grid, or plain in its front's colour. `width`: of the whole bent wall the facet belongs to. */
 export type LikeKind = 'windows' | 'painted' | 'plain';
 export function likeKind(p: Panel, hidden: boolean, width = p.uMax - p.uMin, minWidth = LIKE_MIN_WIDTH_M): LikeKind {
@@ -126,9 +145,9 @@ export function paintedWindow(w: LargeWallIntent, fit: FrontMeasure): PaintedWin
 
 /**
  * The intent with one extra group per described front whose facade free unlisted walls take, and one more for its
- * courtyard walls. `shell`: the 3DBAG shell of a panel, only for pands whose shells number their surfaces from 1 each.
+ * courtyard walls. `seen`: a wall whose windows were read off a photo stays plain (`photographed`). `shell`: the 3DBAG shell of a panel, only for pands whose shells number their surfaces from 1 each.
  */
-export function likeFrontsIntent(intent: LargeBuildingIntent, panels: FrontPanel[], fits: FrontMeasure[], shell?: (panel: number) => number): LikeFronts {
+export function likeFrontsIntent(intent: LargeBuildingIntent, panels: FrontPanel[], fits: FrontMeasure[], shell?: (panel: number) => number, seen: (p: Panel) => boolean = () => false): LikeFronts {
   const glazed = intent.walls.flatMap((w, i) => (w.system === 'blank' || w.system === 'glazed-hall' || w.hall) && !w.ribbonStoreys ? [] : [i]);
   const usual = glazed.filter(i => Math.min(...fits[i].storeyHeightsM) <= LIKE_MAX_STOREY_M), // a hall described without any window keeps its other walls plain as well
     windowed = new Set(usual.length ? usual : glazed.length ? glazed : intent.walls.keys()), windowless = !glazed.length;
@@ -141,7 +160,7 @@ export function likeFrontsIntent(intent: LargeBuildingIntent, panels: FrontPanel
     if (front === null) continue;
     const width = chain.reduce((sum, f) => sum + f.panel.uMax - f.panel.uMin, 0);
     for (const f of chain) {
-      const kind = windowless || (hiddenWall(f) && mostlyBlank(intent.walls[front])) ? 'plain' : likeKind(f.panel, hiddenWall(f), width, intent.likeFronts?.minWidth), sh = shell?.(f.panel.index), key = `${front}|${kind}|${sh ?? ''}`;
+      const kind = windowless || seen(f.panel) || (hiddenWall(f) && mostlyBlank(intent.walls[front])) ? 'plain' : likeKind(f.panel, hiddenWall(f), width, intent.likeFronts?.minWidth), sh = shell?.(f.panel.index), key = `${front}|${kind}|${sh ?? ''}`;
       if (!groups.has(key)) groups.set(key, {front, kind, ...(sh !== undefined ? {shell: sh} : {}), members: []});
       groups.get(key)!.members.push(f);
       if (kind !== 'plain') added.push({panel: f.panel.index, front});

@@ -5,6 +5,7 @@ import {buildHandBlock, longBand, retailBay, type Front, type P2, type Win} from
 import {houseShells, isParty, mansardPerPand} from './canal-ensemble-kit';
 import source from './herengracht-464-474-footprints.json';
 import {stoop} from './canal-front-kit';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Herengracht 464-474 (monument ensembles, lane mon-nieuwe-spiegelstraat-20261211): the Golden Bend row at the head of the
@@ -69,7 +70,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (frame: Col, cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows, ...more});
+const SASH = (frame: Col, cols = 2, rows = 2, more: Partial<OpenOpts> = {}): OpenOpts => ({depth: 0.18, edge: 0.07, bar: 0.045, frame, cols, rows, ...slimSash(cols, rows), ...more});
 const DOOR = (transom?: number, frame: Col = C.frame): OpenOpts =>
   ({depth: 0.24, edge: 0.08, bar: 0.06, frame, cols: 1, bars: transom === undefined ? [] : [transom], back: C.dark});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

@@ -1,0 +1,39 @@
+{
+ "id": "keizersgracht-521-527",
+ "name": "Keizersgracht 521-527",
+ "heightMetres": 17.6,
+ "galleryView": {
+  "yawDeg": -136,
+  "pitchDeg": 10
+ },
+ "bagYear": 1700,
+ "surveyedSource": "BAG pand 0363100012176166 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 4 panden",
+ "identity": {
+  "addresses": "panden 0363100012176166 Keizersgracht 527; 0363100012171586 Keizersgracht 525; 0363100012171585 Keizersgracht 523; 0363100012171588 Keizersgracht 521",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "concrete": "#8e8b85",
+  "stone": "#e9e4d6",
+  "frame": "#ece8de",
+  "dark": "#25282a",
+  "slate": "#57483f",
+  "gold": "#2b2d2e",
+  "glass": "#4e5f68",
+  "brick": "#6e5a51",
+  "ochre": "#8a5a49",
+  "pink": "#cfc6b2",
+  "bronze": "#474548",
+  "green": "#2f5a48"
+ },
+ "attribution": {
+  "title": "Keizersgracht 521-527",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "partyWallBearings": [
+  45,
+  133,
+  134,
+  313
+ ]
+}

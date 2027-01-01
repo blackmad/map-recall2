@@ -3,12 +3,12 @@
 // crossfaded into the start so they loop without a jump. Writes H.264 MP4, VP9 WebM and a poster JPG per loop to
 // artifacts/teaser/out/loops/ (not committed; they are served from the R2 bucket).
 //
-//   npm run film -- shops boat rijksmuseum question --seconds 6.6 --size 1280x800 --out artifacts/film-loops
-//   npm run teaser:loops
+//   npm run film -- shops boat rijksmuseum question --seconds 6.7
+//   npm run teaser:loops          the teaser's own shots will do: any size is cut to 1280x800 around the middle
 import { mkdirSync, statSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
-const FILM = process.env.TEASER_FILM_LOOPS || 'artifacts/film-loops';
+const FILM = process.env.TEASER_FILM || 'artifacts/film';
 const OUT = process.env.TEASER_LOOPS_OUT || 'artifacts/teaser/out/loops';
 mkdirSync(OUT, { recursive: true });
 
@@ -23,7 +23,7 @@ const X = 0.6; // crossfade length
 
 for (const l of LOOPS) {
   const foot = `${FILM}/${l.shot}.mp4`;
-  const graph = `[0:v]setsar=1,split[a][b];`
+  const graph = `[0:v]scale=1280:800:force_original_aspect_ratio=increase,crop=1280:800,setsar=1,split[a][b];`
     + `[a]trim=${X}:${l.dur + X},setpts=PTS-STARTPTS[main];[b]trim=0:${X},setpts=PTS-STARTPTS[head];`
     + `[main][head]xfade=transition=fade:duration=${X}:offset=${l.dur - X},format=yuv420p[v]`;
   const input = ['-i', foot];

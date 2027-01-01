@@ -83,6 +83,8 @@ artifacts/
 # Finished ground cells: a trial, written by scripts/own-ground/build-finished-ground.ts.
 public/data/extracts/amsterdam/finished-ground/
 public/data/extracts/amsterdam/finished-ground.json
+# Ready-made house chunks: a trial, written by scripts/perf/pop-in.ts --houses 1.
+public/data/extracts/amsterdam/finished-houses/
 
 # OS / local debug noise
 .DS_Store
@@ -91,6 +93,7 @@ firestore-debug.log
 # Per-pand reference feed staging (scripts/pand-reference)
 /staging/
 /dist-pages/
+/dist-pages-*/
 
 # wrangler files
 .wrangler

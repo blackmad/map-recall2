@@ -1,0 +1,499 @@
+{
+ "schemaVersion": 1,
+ "id": "meeuwenlaan-128",
+ "pand": "0363100012095789",
+ "brief": "scripts/landmarks/meeuwenlaan-128-brief.md",
+ "signature": [
+  "edge",
+  "tiles",
+  "glass-floor",
+  "cladding",
+  "occasions"
+ ],
+ "walls": [
+  {
+   "tag": "w01-303",
+   "bearing": 303,
+   "lengthM": 18.8,
+   "centre": [
+    4.92386,
+    52.38701
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00485",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "tiles",
+     "kind": "other",
+     "where": "white tiled box over the showroom windows",
+     "approxSizeM": [
+      8.7,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00485",
+     "how": "middle()"
+    },
+    {
+     "id": "strip",
+     "kind": "other",
+     "where": "dark ribbed strip with a white door beside the hall",
+     "approxSizeM": [
+      0.9,
+      3.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00484",
+     "how": "middle()"
+    },
+    {
+     "id": "street-glass",
+     "kind": "window-shape",
+     "where": "four wide windows between white brick piers",
+     "approxSizeM": [
+      4.1,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00485",
+     "how": "show()"
+    }
+   ]
+  },
+  {
+   "tag": "w02-303",
+   "bearing": 303,
+   "lengthM": 17.21,
+   "centre": [
+    4.9237,
+    52.38687
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00481",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "doors",
+     "kind": "other",
+     "where": "two overhead workshop doors with rows of small panes",
+     "approxSizeM": [
+      3.7,
+      3.96
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00481",
+     "how": "lift()"
+    },
+    {
+     "id": "glass-floor",
+     "kind": "window-shape",
+     "where": "a floor of thin-barred glass between white columns",
+     "approxSizeM": [
+      3.7,
+      2.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00481",
+     "how": "sheet()"
+    },
+    {
+     "id": "occasions",
+     "kind": "lettering",
+     "where": "50 OCCASIONS in white letters over two windows",
+     "approxSizeM": [
+      8,
+      1.42
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00553",
+     "how": "word(), a stock heavy sans"
+    },
+    {
+     "id": "cladding",
+     "kind": "other",
+     "where": "grey corrugated cladding over a white cornice, up to a shallow gable",
+     "approxSizeM": [
+      17.2,
+      4.1
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00481",
+     "how": "ribs()"
+    },
+    {
+     "id": "brick-foot",
+     "kind": "other",
+     "where": "white brick under the two right windows",
+     "approxSizeM": [
+      3.7,
+      1.6
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00481",
+     "how": "hall()"
+    },
+    {
+     "id": "loose-street",
+     "kind": "other",
+     "where": "grass, a bicycle and graffiti on the wall",
+     "approxSizeM": [
+      3,
+      1
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_00481",
+     "skip": {
+      "reason": "temporary",
+      "note": "loose things on the ground, not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w03-348",
+   "bearing": 348,
+   "lengthM": 11.67,
+   "centre": [
+    4.92402,
+    52.3871
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00488",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "edge",
+     "kind": "other",
+     "where": "roof edge: a black strip, white boards, a black cap",
+     "approxSizeM": [
+      11.7,
+      1.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00488",
+     "how": "edge()"
+    },
+    {
+     "id": "glass-n",
+     "kind": "window-shape",
+     "where": "three wide windows, the middle one in two",
+     "approxSizeM": [
+      3.35,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00488",
+     "how": "show()"
+    },
+    {
+     "id": "names",
+     "kind": "lettering",
+     "where": "Van Vloten in small blue-grey letters on the boards",
+     "approxSizeM": [
+      1.15,
+      0.17
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00488",
+     "how": "word(), a stock heavy sans; the real letters are lighter"
+    }
+   ]
+  },
+  {
+   "tag": "w04-33",
+   "bearing": 33,
+   "lengthM": 10.23,
+   "centre": [
+    4.92416,
+    52.38708
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00491",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-ne",
+     "kind": "window-shape",
+     "where": "three wide windows between white brick piers",
+     "approxSizeM": [
+      2.8,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00491",
+     "how": "show()"
+    },
+    {
+     "id": "flags",
+     "kind": "other",
+     "where": "two flagpoles with Van Vloten banners in the garden",
+     "approxSizeM": [
+      1.3,
+      7.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00493",
+     "how": "flags()"
+    }
+   ]
+  },
+  {
+   "tag": "w05-78",
+   "bearing": 78,
+   "lengthM": 11.64,
+   "centre": [
+    4.92425,
+    52.38701
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-22_09-10-27_02585",
+   "capturedAt": "2024-10-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-e",
+     "kind": "window-shape",
+     "where": "three wide windows, the middle one in two",
+     "approxSizeM": [
+      3.2,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_02585",
+     "how": "show()"
+    }
+   ]
+  },
+  {
+   "tag": "w06-122",
+   "bearing": 122,
+   "lengthM": 4.95,
+   "centre": [
+    4.92425,
+    52.38694
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2024-10-22_09-10-27_02581",
+   "capturedAt": "2024-10-22",
+   "checked": true,
+   "items": [
+    {
+     "id": "glass-d",
+     "kind": "window-shape",
+     "where": "one window in two parts beside the way in",
+     "approxSizeM": [
+      3.9,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_02581",
+     "how": "showroom()"
+    }
+   ]
+  },
+  {
+   "tag": "w07-78",
+   "bearing": 78,
+   "lengthM": 2.9,
+   "centre": [
+    4.92423,
+    52.38691
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00495",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "porch",
+     "kind": "other",
+     "where": "tall white glass porch that stands out over the roof edge",
+     "approxSizeM": [
+      2.9,
+      5.2
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00495",
+     "how": "porch()"
+    }
+   ]
+  },
+  {
+   "tag": "w08-123",
+   "bearing": 123,
+   "lengthM": 8.9,
+   "centre": [
+    4.92416,
+    52.38685
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002572_pano_0000_001735",
+   "capturedAt": "2022-05-11",
+   "checked": true,
+   "items": [
+    {
+     "id": "offices",
+     "kind": "window-shape",
+     "where": "two wide windows with pale blinds under the roof edge",
+     "approxSizeM": [
+      4.1,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002572_pano_0000_001735",
+     "how": "showroom()"
+    }
+   ]
+  },
+  {
+   "tag": "w09-33",
+   "bearing": 33,
+   "lengthM": 42.05,
+   "centre": [
+    4.92404,
+    52.38683
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00493",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "frames",
+     "kind": "other",
+     "where": "white frames every 4.5 m with thin-barred glass between",
+     "approxSizeM": [
+      4.47,
+      8.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00493",
+     "how": "hall()"
+    },
+    {
+     "id": "yard-doors",
+     "kind": "other",
+     "where": "two overhead doors with five rows of panes",
+     "approxSizeM": [
+      3.9,
+      3.96
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_02581",
+     "how": "lift()"
+    },
+    {
+     "id": "flues",
+     "kind": "other",
+     "where": "two tall steel flues and a short one",
+     "approxSizeM": [
+      0.28,
+      7.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00493",
+     "how": "hall()"
+    },
+    {
+     "id": "tiles-yard",
+     "kind": "other",
+     "where": "white tiled edge of the box over the showroom roof",
+     "approxSizeM": [
+      24,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00571",
+     "how": "tiles()"
+    },
+    {
+     "id": "fence",
+     "kind": "other",
+     "where": "fence, signs and parked cars in the yard",
+     "approxSizeM": [
+      8,
+      2
+     ],
+     "plan": "skipped",
+     "seenIn": "recording_2025-09-04_07-46-10_00493",
+     "skip": {
+      "reason": "temporary",
+      "note": "loose things on the ground, not part of the building"
+     }
+    }
+   ]
+  },
+  {
+   "tag": "w10-122",
+   "bearing": 122,
+   "lengthM": 17.36,
+   "centre": [
+    4.92423,
+    52.38667
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00582",
+   "capturedAt": "2025-09-04",
+   "items": [
+    {
+     "id": "brick-fields",
+     "kind": "other",
+     "where": "two fields of brown brick between white columns, under the cladding",
+     "approxSizeM": [
+      8.2,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2024-10-22_09-10-27_02590",
+     "how": "hall()"
+    },
+    {
+     "id": "lean-to",
+     "kind": "other",
+     "where": "rusty corrugated lean-to over the yard",
+     "approxSizeM": [
+      15.8,
+      2.3
+     ],
+     "plan": "modelled",
+     "seenIn": "aerial",
+     "how": "hall(); from the PDOK aerial photo, its height guessed"
+    }
+   ],
+   "checked": true,
+   "note": "seen over the petrol station from 40 m; below 5.6 m the shop of the petrol station hides it (inferred)"
+  },
+  {
+   "tag": "w11-212",
+   "bearing": 212,
+   "lengthM": 42.79,
+   "centre": [
+    4.9239,
+    52.3867
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-09-04_07-46-10_00541",
+   "capturedAt": "2025-09-04",
+   "checked": true,
+   "items": [
+    {
+     "id": "side-cladding",
+     "kind": "other",
+     "where": "the same cladding over the roofs of the neighbours",
+     "approxSizeM": [
+      41,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-09-04_07-46-10_00541",
+     "how": "ribs()"
+    }
+   ]
+  }
+ ]
+}

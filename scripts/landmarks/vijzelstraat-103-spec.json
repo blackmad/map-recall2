@@ -1,0 +1,36 @@
+{
+ "id": "vijzelstraat-103",
+ "name": "Vijzelstraat 105-111 with the corner turret",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1890,
+ "surveyedSource": "BAG pand 0363100012165079 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012165079 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#837562",
+  "stone": "#d8cfbb",
+  "bronze": "#322f32",
+  "slate": "#4a4748",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#5d4c44",
+  "red": "#7f4a3c",
+  "pink": "#52292a",
+  "green": "#2f4347",
+  "sandstone": "#8a7a66",
+  "frame": "#e6e2d6",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Vijzelstraat 105-111 with the corner turret",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "measured on straightened municipal panoramas, roofs from the national height scan; the court sides are on no photo"
+}

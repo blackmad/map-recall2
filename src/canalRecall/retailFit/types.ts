@@ -48,10 +48,17 @@ export interface HostOpening {
   glassRecessM?: number;
   /** Whether host geometry already models 3D mullions/glazing bars in front of the glass plane. */
   hasHostMullions?: boolean;
+  /** How far the model's own glazing bars stand in front of this glass (m); the shop's name hangs before them. Absent: none do. */
+  barOutM?: number;
   /** True when the GLB builder explicitly tagged this glass as tenant/shop glass (`materialSlot: 'shop-glass'` or `canalhouseSurface: 'shop'`). */
   isShopGlass?: boolean;
   /** True when the host building already carries the tenant's photographed name board: the live room is drawn, no second name. */
   hostSign?: boolean;
+  /** A tenant named by hand on the reviewed allow list (curatedTenants.ts): drawn as that template's live room when the
+   *  pand has no live shop (a protected building's never does). */
+  tenant?: { name: string; template: string };
+  /** The model's allow entry has no `approved` date: drawn only with `?retailPilot=1` (curatedTenants.ts retailPilotOn). */
+  pilot?: boolean;
 }
 
 /** Universal Storefronts 2.0 custom-window aperture contract (aliases extended HostOpening). */

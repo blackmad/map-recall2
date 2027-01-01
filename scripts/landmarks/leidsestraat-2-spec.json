@@ -1,0 +1,33 @@
+{
+ "id": "leidsestraat-2",
+ "name": "Leidsestraat 2, corner of the Herengracht",
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 225,
+  "pitchDeg": 12
+ },
+ "bagYear": 1917,
+ "surveyedSource": "BAG pand 0363100012171667 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012171667 (BAG)",
+  "monuments": "none"
+ },
+ "materialOverrides": {
+  "brick": "#75594b",
+  "stone": "#8d8374",
+  "bronze": "#2b2d31",
+  "slate": "#494341",
+  "glass": "#647a84",
+  "copper": "#94513b",
+  "greyBrick": "#454c56",
+  "white": "#e3dfd4",
+  "frame": "#e6e2d6",
+  "dark": "#23262a"
+ },
+ "attribution": {
+  "title": "Leidsestraat 2, corner of the Herengracht",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0)"
+ },
+ "siteModel": true,
+ "siteModelEvidence": "measured on straightened municipal panoramas, roofs from the national height scan; the two walls against the neighbours are not seen"
+}

@@ -1,0 +1,40 @@
+{
+ "id": "evangelisch-centrum-oost",
+ "name": "Evangelisch Centrum",
+ "partyWallBearings": [269],
+ "heightMetres": 12,
+ "galleryView": {
+  "yawDeg": 0,
+  "pitchDeg": 10
+ },
+ "bagYear": 1914,
+ "surveyedSource": "BAG pand 0363100012117241 ring vertex average (PDOK BAG WFS, CC0), multi-pand-shell-prepare.ts over 1 panden",
+ "identity": {
+  "addresses": "panden 0363100012117241 UKGR Evangelisch Centrum (BAG)",
+  "monuments": "see monument-facts.json"
+ },
+ "materialOverrides": {
+  "brick": "#64544a",
+  "concrete": "#a89d83",
+  "white": "#c4c1b4",
+  "glass": "#48535c",
+  "slate": "#4b4e52",
+  "red": "#6e4637",
+  "pink": "#6b6964",
+  "copper": "#6a2f2d",
+  "bronze": "#4b2722",
+  "ochre": "#5d6063",
+  "blue": "#2a4486",
+  "gold": "#7d4a26",
+  "dark": "#33302d"
+ },
+ "attribution": {
+  "title": "Evangelisch Centrum",
+  "source": "3DBAG (CC BY 4.0); BAG (CC0); Gemeente Amsterdam panoramas (CC BY 4.0); monuments register (RCE, Gemeente Amsterdam)"
+ },
+ "northOffsetDegrees": -0.41,
+ "zeroAt": [
+  4.93501,
+  52.364984
+ ]
+}

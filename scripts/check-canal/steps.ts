@@ -30,6 +30,8 @@ export interface Step {
   part: Part;
   /** A Playwright spec: run one at a time, on a private PW_PORT/PORT, through the machine's browser queue. */
   browser?: boolean;
+  /** A browser step that binds its own port 0 server and uses no-draw.js (perf:quick): may overlap PW_PORT specs locally. */
+  ownPort?: boolean;
   /** Processes it runs itself (check:rail-joins --jobs): it takes this many of the runner's slots. */
   slots?: number;
   /** Reads only typed sources and the extracts, never a generated bundle: may start while the builds run. */
@@ -67,6 +69,8 @@ export const BUILDS = [
   'build:canal-neighborhoods',
   'build:canal-bridges',
   'build:canal-recall-store',
+  // Holds the text of the room shader, so it goes stale whenever the rooms change.
+  'build:room-shuffler',
 ];
 
 /** Typed checks and named geographic regressions (part core). Independent of each other. */
@@ -76,6 +80,7 @@ export const CORE_CHECKS = [
   'check:bundles-fresh',
   'check:site-files',
   'check:tile-bundles',
+  'check:type-packs',
   'test:orientation-pois',
   'test:cycle-tracks',
   'test:own-pois',
@@ -175,6 +180,7 @@ export const CORE_CHECKS = [
   'test:recall-forget',
   'test:canal-clear-all',
   'test:facts',
+  'test:facts-edit',
   'test:map-recall-facts',
   'check:extract-english',
   'check:encyclopedia-disambiguation',
@@ -195,15 +201,15 @@ export const CORE_CHECKS = [
 export const REST_CHECKS = [
   'check:pano-picker', 'test:lean-faces', 'block-face:shards -- --check', 'test:land-mask', 'test:glb-quality',
   'check:roof-glazing', 'test:building-taxonomy', 'test:glb-openings', 'check:building-projection-scale',
-  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'test:markets', 'test:terraces', 'test:street-life', 'check:city-life-places', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:overhangs', 'check:quay-coping', 'check:kerb-contact', 'check:red-paths', 'check:loading-ground', 'test:map-guard',
+  'check:pilaster-tone', 'check:facade-faults', 'check:bay-fit', 'check:hidden-shops', 'check:shop-openings', 'test:markets', 'test:terraces', 'test:street-life', 'check:city-life-places', 'check:tunnels', 'check:bridge-ramps', 'check:flush-verges', 'check:road-tips', 'check:paths-through', 'check:pavement-gaps', 'check:front-strips', 'check:overhangs', 'check:quay-coping', 'check:kerb-contact', 'check:viaduct-pillars', 'check:red-paths', 'check:loading-ground', 'test:map-guard', 'check:route-centre',
   'test:landmark-residency', 'test:landmark-kits', 'test:landmark-release', 'check:rows', 'check:content-stats',
   'check:buurt-pages', 'check:designs-page', 'check:devlog', 'test:houseboat-kinds', 'check:whats-new-images', 'check:whats-new-ground',
-  'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'test:bag-tiles',
-  'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'check:building-passages',
+  'test:hud', 'test:street-gables', 'check:stale-installs', 'test:look', 'check:bare-fronts', 'check:shop-doors', 'test:bag-tiles',
+  'check:underground-buildings', 'check:osm-min-level', 'check:guessed-heights', 'check:roof-parts', 'test:low-juts', 'check:low-juts', 'check:building-passages',
   'check:mixed-gap-fills', 'check:buildings-over-roads', 'test:tile-buildings', 'check:covers', 'check:building-coverage', 'test:building-types',
   'check:osm-under-models', 'test:osm-under-models', 'check:landmark-abutters', 'check:row-steps', 'check:home-doors', 'test:landmark-abutters',
-  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:shop-signs', 'check:floating-parts', 'check:hovering-models', 'check:model-flicker', 'check:landmark-lods',
-  'check:blank-walls', 'test:blank-walls',
+  'check:noorderkerk-corner-houses', 'check:landmark-inventory', 'check:manual-landmarks', 'check:window-stickers', 'check:shop-signs', 'check:floating-parts', 'check:hovering-models', 'check:model-flicker', 'check:model-slits', 'check:glb-openings', 'check:landmark-lods',
+  'check:blank-walls', 'check:missing-fronts', 'test:blank-walls', 'check:blank-walls-houses', 'check:flat-doors',
   'test:landmark-lod', 'test:explorer', 'test:open-deck-stack', 'build:explorer-looks -- --check', 'test:look-e2e',
   'test:baked-fabric', 'test:landmark-triage', 'test:steer-model', 'test:engine', 'test:stamps', 'check:site-imports',
   'test:perf-gate', 'test:bundle-sizes', 'test:click-poi-placeholders', 'test:canal-i18n', 'test:trees', 'check:tree-pops',
@@ -219,10 +225,12 @@ export const REST_CHECKS = [
   'test:facade-eval-crop', 'test:machine-load',
   'test:map-recall-units', 'test:ordinary-backlog', 'test:panorama-file-cache', 'test:poi-collection',
   'test:poi-notability', 'test:roofs', 'test:route-history', 'test:sculptures',
-  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame',
+  'test:site-links', 'test:tours', 'test:wall-material-library', 'test:feedback', 'test:frame', 'test:sign-reading',
   // Self-policing gates (David, 2026-12-22): each counts one kind of fault he caught by eye; the number may only fall.
-  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
+  'test:self-policing', 'check:brand-looks', 'check:band-steps', 'check:cut-house-windows', 'check:empty-bays', 'check:nameless-bays', 'check:shared-outlines', 'check:torn-down', 'check:saddles', 'check:osm-pieces', 'check:street-passages', 'check:hidden-houses', 'check:fuel-stations', 'check:under-bridges', 'check:house-slits',
   'check:terrace-doors',
+  // The level stays on a long deck where two of its pieces meet (2026-12-25: a wall at each of 172 joints). About a minute.
+  'check:deck-joints',
 ];
 
 /** Part ground: the two long city-wide ground audits (~17–25 min each on CI), apart from the browser specs in rest. */
@@ -231,11 +239,14 @@ export const REST_CHECKS = [
 export const GROUND_CHECKS = ['check:ground-spots', 'check:viaducts -- --registered-only', 'check:deck-cliffs', 'check:bores'];
 
 /** Part smoke: the game boots with drawing on; then, drawing off, the rides, cards and controls of canal-recall.spec.ts
- *  (3 min) and what four pinned views cost against the recorded counts (3 min, scripts/perf/quickBudget.ts). */
-export const SMOKE_CHECKS = ['test:e2e:smoke', 'test:e2e:core', 'perf:quick'];
+ *  (3 min) and what four pinned views cost against the recorded counts (3 min, scripts/perf/quickBudget.ts),
+ *  and how early a phone ride asks for what it shows (40 s, scripts/perf/popInBudget.ts). */
+export const SMOKE_CHECKS = ['test:e2e:smoke', 'test:e2e:core', 'perf:quick', 'perf:popin'];
 
 /** Playwright specs. Run one at a time: two specs on one port share (and then kill) one dev server. */
-export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke', 'test:e2e:core', 'perf:quick']);
+export const BROWSER = new Set(['test:look-e2e', 'test:baked-fabric', 'test:e2e:smoke', 'test:e2e:core', 'perf:quick', 'perf:popin']);
+/** Browser steps that serve themselves on an ephemeral port (port 0) with no-draw.js, so they do not conflict with PW_PORT. */
+export const OWN_PORT_BROWSER = new Set(['perf:quick', 'perf:popin']);
 
 /** Typed sources and extracts only (GroundStore checks), so they may start while lint and the builds run.
  *  test:own-ground is the gate's long pole (its city-wide crossing audit alone ran 591 s of 624 s, 2026-11-29). */
@@ -253,7 +264,7 @@ export const NO_CACHE = new Set<string>(['check:bundles-fresh', 'check:site-file
 /** Memory of a unit of these scripts before it was ever measured here, MB (check-canal.ts keeps the measured peaks). */
 export const MEMORY_MB: Readonly<Record<string, number>> = {
   'check:viaducts': 4500, 'check:rail-joins': 11000, 'check:ground-spots': 4500, 'check:bridge-gaps': 4000, 'check:rail-street': 3000, 'check:tunnels': 3000,
-  'check:terrace-doors': 3400, 'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500, 'test:e2e:core': 2500, 'perf:quick': 7500,
+  'check:terrace-doors': 3400, 'test:own-ground': 2000, 'test:look-e2e': 3000, 'test:baked-fabric': 3000, 'test:e2e:smoke': 2500, 'test:e2e:core': 2500, 'perf:quick': 7500, 'perf:popin': 2500,
 };
 
 export interface StepOptions {
@@ -286,7 +297,7 @@ export function steps(parts: readonly Part[], options: StepOptions): Step[] {
     const key = [script, ...(extra.args ?? args ?? [])].join(' ');
     if (seen.has(key)) return;
     seen.add(key);
-    out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
+    out.push({ name: entry, script, ...(args ? { args } : {}), part, ...(BROWSER.has(script) ? { browser: true } : {}), ...(OWN_PORT_BROWSER.has(script) ? { ownPort: true } : {}), ...(EARLY.has(script) ? { early: true } : {}), ...extra });
   };
   const bridgeShards = options.bridgeShards ?? 6;
   const viaductShards = options.viaductShards ?? 3;

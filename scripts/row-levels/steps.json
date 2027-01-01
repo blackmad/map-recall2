@@ -1,5 +1,5 @@
 {
-  "max": 18,
+  "max": 17,
   "real": [
     {
       "pands": [
@@ -133,6 +133,13 @@
         "0363100012168429"
       ],
       "evidence": "Haarlemmerstraat 95-119: New & Greek over its lights, the next name lower on the wood (panorama TMX7316010203-002037_pano_0001_000371)"
+    },
+    {
+      "pands": [
+        "0363100012176409",
+        "0363100012176407"
+      ],
+      "evidence": "Keizersgracht 447-449: The Avocado Show's board runs over tall glass, the shop next door has its name low under the white oriel (panorama TMX7316010203-001975_pano_0000_000131)"
     }
   ]
 }

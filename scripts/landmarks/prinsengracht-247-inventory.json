@@ -1,0 +1,73 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-247",
+ "pand": "0363100012169065",
+ "brief": "scripts/landmarks/prinsengracht-247-brief.md",
+ "signature": [
+  "arches-247",
+  "gable-247"
+ ],
+ "walls": [
+  {
+   "tag": "w01-31",
+   "bearing": 31,
+   "lengthM": 11.8,
+   "centre": [
+    4.8845105,
+    52.375723
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_04-42-37_03087",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "arches-247",
+     "kind": "other",
+     "where": "the corner: arched windows under a canopy on consoles",
+     "approxSizeM": [
+      6.5,
+      4.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0012_000164",
+     "how": "poly, slab"
+    }
+   ]
+  },
+  {
+   "tag": "w02-299",
+   "bearing": 299,
+   "lengthM": 11.6,
+   "centre": [
+    4.884395,
+    52.3757045
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-001979_pano_0001_000304",
+   "capturedAt": "2021-01-25",
+   "checked": true,
+   "items": [
+    {
+     "id": "gable-247",
+     "kind": "crest",
+     "where": "the warehouse: pointed gable over loading doors",
+     "approxSizeM": [
+      5.7,
+      8.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000304",
+     "how": "canalRow step gable"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

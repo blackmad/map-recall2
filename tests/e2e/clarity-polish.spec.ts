@@ -47,10 +47,10 @@ test('11: the More cue has its own row and covers no field', async ({ page }) =>
 test('12: opening More options brings its controls into view', async ({ page }) => {
   await bootSetup(page);
   await page.locator('#route-setup .advanced-options summary').click();
-  // The first new control is inside the rail's visible box once it settles.
+  // The first new control, a tour, is inside the rail's visible box once it settles.
   await expect.poll(() => page.evaluate(() => {
     const scroll = document.querySelector('#route-setup .enamel-setup-scroll')!.getBoundingClientRect();
-    const tile = document.querySelector('[data-choice="difficulty-extra:expert"]')!.getBoundingClientRect();
+    const tile = document.querySelector('.advanced-options .setup-tour-card')!.getBoundingClientRect();
     return tile.top >= scroll.top - 1 && tile.bottom <= scroll.bottom + 1;
   }), { timeout: 3000 }).toBe(true);
 });

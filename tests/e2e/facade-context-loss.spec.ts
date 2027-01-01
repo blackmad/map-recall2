@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
-import { openRoute } from './helpers';
+import { openRoute, waitForCity } from './helpers';
 
 // A WebGL context loss after a ride under ?engine=own (#129, facades package): every CPU copy a layer frees after
 // upload must be rebuilt (or kept) for the new context. A geometry still in the scene after the restore whose attribute
@@ -12,7 +12,7 @@ import { openRoute } from './helpers';
 const RIDE_S = Number(process.env.RIDE_S ?? 60);
 const QUERY = '?engine=own&world=v1&roads=bin';
 
-const settled = (page: Page) => expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork().length), { timeout: 120_000, intervals: [500] }).toBe(0);
+const settled = waitForCity;
 
 /** The driving harness's lookahead steer along the planned route (scripts/motion-stutter.mjs). */
 const autopilot = (page: Page) => page.evaluate(() => {
@@ -44,7 +44,9 @@ test('a context loss after a ride: no stale attribute, no error, the city draws 
   test.setTimeout(RIDE_S * 1000 + 300_000);
   const errors: string[] = [];
   page.on('pageerror', e => errors.push(`pageerror: ${e.message}`));
-  page.on('console', m => { if (m.type() === 'error') errors.push(`console: ${m.text()}`); });
+  // A picture or tile another site refuses (429, no network) says nothing about the context; our own files still count.
+  const elsewhere = (url: string) => /^https?:/.test(url) && new URL(url).origin !== new URL(page.url()).origin;
+  page.on('console', m => { if (m.type() === 'error' && !(/^Failed to load resource/.test(m.text()) && elsewhere(m.location().url))) errors.push(`console: ${m.text()}`); });
   await page.setViewportSize({ width: 1280, height: 800 });
   await openRoute(page, { query: QUERY, viewMode: 'chase' });
   await settled(page);

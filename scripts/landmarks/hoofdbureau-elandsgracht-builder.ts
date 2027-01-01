@@ -125,10 +125,10 @@ function figure(c: PanelCtx, slot: string, u: number, v: number, d: number, h: n
 }
 
 /** Ring (stone surround) with a dark glass disc, round window on the wall. */
-function roundWindow(c: PanelCtx, u: number, v: number, outer: number, glass: number) {
+function roundWindow(c: PanelCtx, u: number, v: number, outer: number, glass: number, round = 14, rim = 4) {
   const part = c.part(), tube = (outer - glass) / 4;
-  geom(c, WHITE, new T.TorusGeometry(glass / 2 + tube, tube, 4, 14), u, v, 0.03, part);
-  geom(c, DARK, new T.CylinderGeometry(glass / 2 + 0.01, glass / 2 + 0.01, 0.04, 14).rotateX(Math.PI / 2), u, v, 0.03, part);
+  geom(c, WHITE, new T.TorusGeometry(glass / 2 + tube, tube, rim, round), u, v, 0.03, part);
+  geom(c, DARK, new T.CylinderGeometry(glass / 2 + 0.01, glass / 2 + 0.01, 0.04, round).rotateX(Math.PI / 2), u, v, 0.03, part);
 }
 
 /**
@@ -364,7 +364,7 @@ function quayFront(c: PanelCtx, stats: HoofdbureauStats, s: Record<string, strin
 /** w05: portholes on the end pier and the gated vehicle entrance. */
 function elandsgrachtWall(c: PanelCtx, stats: HoofdbureauStats, s: Record<string, string>) {
   const W = F['w05-337'], U = (x: number) => x + W.sToU;
-  for (const y of W.portholes.y) for (const x of W.portholes.s) roundWindow(c, U(x), y, W.portholes.diameter, W.portholes.diameter - 0.16);
+  for (const y of W.portholes.y) for (const x of W.portholes.s) roundWindow(c, U(x), y, W.portholes.diameter, W.portholes.diameter - 0.16, 10, 3);
   const gt = W.gate, r = deepRecess(c, stats, 'w05 vehicle gate', U(gt.s[0]), U(gt.s[1]), gt.y[0], gt.y[1], 0.4, DARK);
   if (r) {
     const part = c.part();

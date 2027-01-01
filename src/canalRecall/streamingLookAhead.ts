@@ -56,6 +56,14 @@ export function offsetLngLat(from: LngLat, direction: readonly [number, number],
   return [from[0] + (direction[0] * metres) / mPerDegLng(from[1]), from[1] + (direction[1] * metres) / M_PER_DEG_LAT];
 }
 
+/**
+ * Metres to look ahead at `speedMps`: `baseM`, or `seconds` of travel when that is further, at most `maxM`. What is asked
+ * for ahead takes seconds to build, so a fixed distance came too late at riding speed (31 Dec 2026).
+ */
+export function speedLeadM(baseM: number, speedMps: number, seconds: number, maxM: number): number {
+  return Math.max(baseM, Math.min(maxM, speedMps * seconds));
+}
+
 /** Square box of half-size `halfM` metres round a point. */
 export function boxAround(at: LngLat, halfM: number): Bounds {
   const dLng = halfM / mPerDegLng(at[1]), dLat = halfM / M_PER_DEG_LAT;

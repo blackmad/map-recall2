@@ -101,3 +101,34 @@ test('anyFrontage: a landmark seen from its side keeps its pin; one behind a nea
   assert.equal(hidden.occluded('hall-any', at(0, 38), street, true), true, 'every facing wall is behind the shop row');
   assert.equal(hidden.front.has('hall-any'), false, 'a pin test writes no label frontage');
 });
+
+test('time-sliced index(budgetMs) keeps the previous grid live mid-build and commits atomically on completion', () => {
+  const perf = globalThis.performance as { now: () => number };
+  const real = perf.now;
+  let t = 1_000;
+  perf.now = () => t;
+  try {
+    const occ = new LabelOcclusion();
+    occ.index([behind], eye_);
+    assert.equal(occ.occluded('behind', at(0, 97), eye), false, 'visible before the tall front block arrives');
+
+    // Build a 300-feature list containing `across` (which hides `behind`) at the tail; advance clock on the 128th item so slice 1 yields.
+    const filler = Array.from({ length: 260 }, (_, i) => box(`f${i}`, -200 - (i % 10) * 5, 10, -197 - (i % 10) * 5, 15, 8));
+    const nextList = [...filler, across, behind];
+    let changes = 0;
+    occ.onListChanged = () => { changes++; };
+    perf.now = () => { t += 2.0; return t; }; // checked every 128 items -> yields after first 128-item chunk
+
+    occ.index(nextList, eye_, undefined, 1.5);
+    assert.equal(occ.hasPending, true, 'still building after first slice');
+    assert.equal(changes, 0, 'not committed yet');
+    assert.equal(occ.occluded('behind', at(0, 97), eye), false, 'previous grid stays live without clearing mid-build');
+
+    // Subsequent slices complete the build and fire onListChanged once.
+    while (occ.hasPending) occ.index(nextList, eye_, undefined, 1.5);
+    assert.equal(changes, 1);
+    assert.equal(occ.occluded('behind', at(0, 97), eye), true, 'committed new grid now hides place behind `across`');
+  } finally {
+    perf.now = real;
+  }
+});

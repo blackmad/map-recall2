@@ -5,6 +5,7 @@ import {buildHandBlock, drawHoistBeam, longBand, retailBay, roofSlope, type Fron
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {bellGable, gableSeat} from './canal-gables';
 import source from './oudezijds-voorburgwal-92-160-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Oudezijds Voorburgwal 92-160 block opposite the Oude Kerk (De Wallen; 6 panden anchored at Rijksmonument 6127 / BAG
@@ -47,7 +48,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2, sill: Col | false = false): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, sill});
+const SASH = (cols = 2, rows = 2, sill: Col | false = false): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows), sill});
 const DOOR = (back: Col = C.dark, transom = 2.1): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, bars: [transom], back});
 const SHOP = (cols = 2, frame: Col = C.frame): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame, cols});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

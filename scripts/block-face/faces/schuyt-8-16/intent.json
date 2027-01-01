@@ -81,7 +81,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -110,10 +110,8 @@
        "consoles": 5,
        "architrave": 0.12
       },
-      "roofFront": "mansard",
       "dormers": 1,
       "dormerStyle": "pediment",
-      "dormerBody": "stone",
       "balconies": {
        "storeys": [
         1,
@@ -122,7 +120,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#e8e8e4",
@@ -139,7 +137,22 @@
        "stallriser": "low",
        "stallriserColour": "#e8e8e4"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.52,
+      "axisWindows": {
+       "1": "casement-toplight"
+      },
+      "dormerBody": "stone",
+      "dormerSize": {
+       "sill": 0.2,
+       "rise": 1.9,
+       "setback": 0.35
+      },
+      "dormerWindow": {
+       "light": 0.9,
+       "apron": 0.3,
+       "tall": 1.1
+      }
      }
     ],
     "roof": {
@@ -200,7 +213,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -241,7 +254,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#5a3c28",
@@ -259,7 +272,11 @@
        "stallriser": "low",
        "stallriserColour": "#5a3c28"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -326,7 +343,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -370,7 +387,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#3a2a22",
@@ -382,7 +399,11 @@
        "stallriser": "low",
        "stallriserColour": "#3a2a22"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.52,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -443,7 +464,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -484,7 +505,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#2a2422",
@@ -497,7 +518,11 @@
        "stallriser": "low",
        "stallriserColour": "#2a2422"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {
@@ -564,7 +589,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "sash",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -614,7 +639,7 @@
        "bays": [
         1
        ],
-       "style": "guard"
+       "style": "iron-bracketed"
       },
       "shopfront": {
        "colour": "#2a2422",
@@ -627,7 +652,11 @@
        "stallriser": "low",
        "stallriserColour": "#2a2422"
       },
-      "partyClip": true
+      "partyClip": true,
+      "windowShare": 0.57,
+      "axisWindows": {
+       "1": "casement-toplight"
+      }
      }
     ],
     "roof": {

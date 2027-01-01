@@ -6,6 +6,8 @@ import {front, windowKinds} from './canal-monument-row-kit';
 import {gableFace, type V2} from './canal-gables';
 import {archBand, at, doorLeaf, quayRow, ribbon, type RowSource} from './quay-row-kit';
 import {hipBoxes, lump, raiseBoxes, sides, type HipBox} from './hip-block-kit';
+import {archRing} from './amsterdam-1900/pieces';
+import {loose, storeys} from './amsterdam-1870-row';
 import source from './kloveniersburgwal-87-89-footprints.json';
 
 /**
@@ -59,7 +61,7 @@ export function buildKloveniersburgwal8789(_w: number, _d: number, b: BuildingTo
     longBand(t, F, 0, LEN, 15.42, 15.58, 0.14, C.stone); for (let k = 0; k < 15; k++) S(0.24 + k * (LEN - 0.48) / 14, 15.3, 0.16, 0.34, 0.34, C.stone); longBand(t, F, 0, LEN, 15.64, 15.8, 0.42, C.hard); longBand(t, F, 0, LEN, 15.8, 16.02, 0.56, C.stone);
     // the gable: a brick field with stone steps and scrolls, corner blocks beside it
     const edge: V2[] = [[3.4, 15.9], [3.4, 17.2], [3.2, 17.9], [2.8, 18.3], [2.45, 18.8], [2.3, 19.4], [2.3, 20.2], [1.0, 20.2], [0.9, 20.8], [0.9, 21.2]];
-    gableFace(t, F.f, [...edge.map(([s, y]): V2 => [a + s, y]), ...edge.slice().reverse().map(([s, y]): V2 => [a - s, y])], 0.42, C.brick, 0.05, [-0.38, 0.38].map(x => ({s: a + x, w: 0.5, y: [16.78, 18.16] as V2, head: 'round' as const, depth: 0.08, cols: 1, rows: 2, frame: C.frame, ring: {w: 0.1, c: C.stone}})), C.frame);
+    gableFace(t, F.f, [...edge.map(([s, y]): V2 => [a + s, y]), ...edge.slice().reverse().map(([s, y]): V2 => [a - s, y])], 0.42, C.brick, 0.05, [-0.38, 0.38].map(x => ({s: a + x, w: 0.5, y: [16.78, 18.16] as V2, head: 'round' as const, depth: 0.084, cols: 1, rows: 2, frame: C.frame, ring: {w: 0.1, c: C.stone}})), C.frame);
     for (const sg of [-1, 1]) { ribbon(t, F, (sg < 0 ? [[-3.4, 17.2], [-3.2, 17.9], [-2.8, 18.3], [-2.45, 18.8], [-2.3, 19.4], [-2.3, 20.2]] : [[2.3, 20.2], [2.3, 19.4], [2.45, 18.8], [2.8, 18.3], [3.2, 17.9], [3.4, 17.2]]).map(([s, y]): V2 => [a + s, y]), 0.1, 0.56, C.stone, -0.38);
       ringSlab(t, F.f, a + sg * 2.85, 17.4, 0.14, 0.34, 0.09, C.stone, 0.05); for (const [x, w] of [[1.1, 0.24], [1.95, 0.24]]) S(a + sg * x, 16.6, w, 2.4, 0.07, C.stone, 0.05); S(a + sg * 3.1, 16.6, 0.3, 0.6, 0.08, C.stone, 0.05); S(a + sg * 2.16, 20.22, 0.22, 0.5, 0.22, C.stone, -0.1); poly(t, F.f, a + sg * 2.16, 20.72, [[-0.12, 0], [0.12, 0], [0, 0.3]], 0.2, C.stone, -0.1);
       S(a + sg * 4.86, 16.02, 1.3, 0.5, 0.5, C.stone, -0.3); S(a + sg * 4.86, 16.52, 1.1, 0.4, 0.44, C.stone, -0.28); S(a + sg * 4.86, 16.92, 0.7, 0.3, 0.38, C.stone, -0.26); S(a + sg * 4.86, 17.22, 0.34, 0.3, 0.3, C.stone, -0.22); disc(t, F.f, a + sg * 4.86, 16.7, 0.17, 0.05, C.brick, 0.17); }
@@ -68,4 +70,12 @@ export function buildKloveniersburgwal8789(_w: number, _d: number, b: BuildingTo
     poly(t, F.f, a, 21.36, [[-1.0, 0], [1.0, 0], [0.86, 0.22], [0.4, 0.36], [0.14, 0.7], [0.06, 1.6], [-0.06, 1.6], [-0.14, 0.7], [-0.4, 0.36], [-0.86, 0.22]], 0.3, C.stone, -0.2);
   });
   raiseBoxes(b, raw, hipBoxes(P, [main, hall]), [f], {wall: C.brick, roof: C.slate, ledge: C.stone, frame: C.frame}, w => w.n[0] * L0.N[0] + w.n[1] * L0.N[1] > -0.9);
+  // its gate on the Groenburgwal, no. 24: a narrow brick tower with stone bands, a deep round arch over two doors, a great arched window
+  loose(b, 'Groenburgwal', [[[32.34, 24.61], [34.34, 21.31]]], [
+    {k: {wall: C.brick, arch: C.stone, frame: C.frame, sash: C.frame, sill: C.stone, iron: C.iron, trim: C.white, roof: C.slate, glass: 'glass'}, S: storeys([5.6], [8.6]), e: 10.2, slope: {eaves: 10.2, roof: 11.6, lean: 1.4}, foot: 4.9, heads: ['round'], gutter: 'coping', deep: 6,
+      bays: [{t: 1.93, w: 1.7}], tops: [{m: 1.93, half: [[1.85, 10.4], [1.4, 10.6], [1.4, 11.5], [0.75, 12.6], [0.3, 13.2]], w: 0.7, y: [10.6, 11.8], hoist: false, coping: C.stone}],
+      more: (p, W) => { for (const y of [1.35, 2.85, 5.0, 7.6, 9.6]) for (const [a, z] of (y < 4 ? [[0, 0.72], [W - 0.72, W]] : y === 7.6 ? [[0, 0.9], [W - 0.9, W]] : [[0, W]])) p.box(a, z, y, y + 0.3, 0, 0.05, C.stone);
+        const arch = Array.from({length: 13}, (_, k): V2 => [1.93 + 1.15 * Math.cos(k * Math.PI / 12), 3.15 + 1.15 * Math.sin(k * Math.PI / 12)]); p.face([[0.78, 3.15], [3.08, 3.15], ...arch], [], 0.02, C.slate); archRing(p, {t: 1.93, w: 2.3, sill: 0.1, spring: 3.15, crown: 4.3}, C.stone, {th: 0.24}); },
+      g: {doors: [{t0: 0.98, t1: 1.78, leaf: C.dark}, {t0: 2.08, t1: 2.88, leaf: C.iron}]}, doorTop: 3.05},
+  ]);
 }

@@ -1,0 +1,109 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-563-567",
+ "pand": "0363100012178859",
+ "brief": "scripts/landmarks/herengracht-563-567-brief.md",
+ "signature": [
+  "h565-neck",
+  "h567-bell"
+ ],
+ "walls": [
+  {
+   "tag": "w01-74",
+   "bearing": 74,
+   "lengthM": 20.9,
+   "centre": [
+    4.8963579,
+    52.3651698
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w02-164",
+   "bearing": 164,
+   "lengthM": 14.7,
+   "centre": [
+    4.8962967,
+    52.3650608
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002966_pano_0004_000060",
+   "capturedAt": "2023-02-13",
+   "checked": true,
+   "items": [
+    {
+     "id": "h563-lijst",
+     "kind": "crest",
+     "where": "563: bracketed lijst under a tiled roof",
+     "approxSizeM": [
+      7.6,
+      1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000611",
+     "how": "cornice, slabs"
+    },
+    {
+     "id": "h563-door",
+     "kind": "other",
+     "where": "563: white door case with a round fanlight",
+     "approxSizeM": [
+      2.5,
+      4.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000611",
+     "how": "slabs, ringSlab"
+    },
+    {
+     "id": "h565-neck",
+     "kind": "crest",
+     "where": "565: neck gable edged in white leaves, vases at the corners, a round head",
+     "approxSizeM": [
+      7.4,
+      4.7
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000611",
+     "how": "scrollNeckGable, lumps, urn"
+    },
+    {
+     "id": "h567-bell",
+     "kind": "crest",
+     "where": "567: white lijst swelling into a bell with a pedestal",
+     "approxSizeM": [
+      7.5,
+      4.4
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-001975_pano_0000_000612",
+     "how": "cornice, poly, volute"
+    },
+    {
+     "id": "h567-door",
+     "kind": "other",
+     "where": "567: white door case, small-paned light over the door",
+     "approxSizeM": [
+      2.8,
+      5.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001975_pano_0000_000612",
+     "how": "slabs"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

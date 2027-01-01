@@ -207,8 +207,12 @@ export function buildBol190Row(_w: number, _d: number, b: BuildingTools) {
     {...hotel, S: HS, e: 12.4, ends: [0, 3.6], bays: [...on([0], at(Q, 1.55)), ...on([1], pair([...Q.slice(0, 3), 11.1, ...Q.slice(3)])), {t: 11.1, w: 1.45, floors: [2]}], more: all(cloth(Q, Q), stairBars([11.1], 3.7, 9.0, 1.45), course([3.4], STONE, 0.2, 0.7, [9.9, 12.3])), foot: 3.4, g: {street: 'Cornelis Troostplein', windows: Q.map(t => win(t, 1.55, 1.7, 3.6)), doors: doors(10.3, 2, 'dark', 0.78)}},
     {...hotel, S: HS.slice(0, 2), e: 12.4, ends: [3.6, 0], bays: [...on([0], at(E, 1.55)), ...on([1], pair(E))], more: cloth(E, E.filter(t => t !== 15.95)), g: {windows: E.filter(t => t !== 15.95).map(t => win(t, 1.55, 1.7, 3.6)), doors: doors(15.4, 1, 'dark', 1.3)}},
     hipped({k, S, e: 11.5, slope, deep: 9.3, foot: 4.0, heads: ['flat', 'flat', 'flat', 'flat'], bays: [...on([0], at([...TALL, ...MID], 0.95)), ...on([1], at(LOW, 0.7)), ...on([2], at(TALL, 0.95)), {t: 20.5, w: 0.95, floors: [2], door: 2, wide: 2.2}, ...on([3], at(Array.from({length: 20}, (_, i) => 4.2 + i * 1.64), 0.85))],
-      more: all(overhang(11.5, 0.8), white([...TALL, ...MID], 4.5, 7.0), stairBars([...TALL, ...MID], 4.5, 7.0, 0.95), course([9.78], 'greyBrick', 0.12, 0.06), doorArch(1.9, 1.7, 2.1, 'brick'), doorArch(37.6, 1.7, 2.1, 'brick'), p => { for (const t of [3.6, 36.2]) { p.box(t - 1.0, t + 1.0, 12.0, 14.5, -3.6, -2.5, 'brick'); p.box(t - 1.15, t + 1.15, 14.5, 14.66, -3.75, -2.35, STONE); } }),
-      g: {windows: [...TALL, 19.0, 22.0].map(t => win(t, 0.95, 1.1, 3.2)).concat(LOW.map(t => win(t, 0.7, 1.7, 3.1)), [17.4, 23.6].map(t => win(t, 0.95, 1.1, 3.2))), doors: [...doors(1.05, 1, 'dark', 1.7), ...doors(20.0, 1, 'dark', 1.0), ...doors(36.75, 1, 'dark', 1.7)]}, doorTop: 2.1}, false, true),
+      more: all(overhang(11.5, 0.8), white([...TALL, ...MID], 4.5, 7.0), stairBars([...TALL, ...MID], 4.5, 7.0, 0.95), course([9.78], 'greyBrick', 0.12, 0.06), doorArch(1.9, 1.7, 2.1, 'brick'), p => { for (const t of [3.6, 36.2]) { p.box(t - 1.0, t + 1.0, 12.0, 14.5, -3.6, -2.5, 'brick'); p.box(t - 1.15, t + 1.15, 14.5, 14.66, -3.75, -2.35, STONE); } }),
+      g: {windows: [...TALL, 19.0, 22.0].map(t => win(t, 0.95, 1.1, 3.2)).concat(LOW.map(t => win(t, 0.7, 1.7, 3.1)), [17.4, 23.6, 37.6].map(t => win(t, 0.95, 1.1, 3.2))), doors: [...doors(1.05, 1, 'dark', 1.7), ...doors(20.0, 1, 'dark', 1.0)]}, doorTop: 2.1}, false, true),
+  ]);
+  // the plain brick tower at the end, its stone door arch at the street
+  loose(b, STREET, [[[13.32, -17.14], [13.60, -20.24]]], [
+    {k, S: storeys([7.1], [8.1]), e: 11.5, slope: {eaves: 11.5, roof: 11.8, lean: 0.5}, deep: 9.3, foot: 4.0, heads: ['flat'], gutter: 'coping', bays: [{t: 1.5, w: 0.7}], more: all(overhang(11.5, 0.8), doorArch(1.5, 1.7, 2.1, STONE)), g: {doors: doors(0.65, 1, 'dark', 1.7)}, doorTop: 2.1},
   ]);
 }
 

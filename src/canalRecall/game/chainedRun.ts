@@ -25,6 +25,7 @@ import {
 } from './routeSelection';
 import { t } from '../../i18n/index.ts';
 import { placeName } from './landmarkNamesNl.ts';
+import { urlParams } from '../urlParams';
 
 export const RUN_STORAGE_KEY = 'canalRecall.openRun.v1';
 export const LAST_RUN_STORAGE_KEY = 'canalRecall.lastRun.v1';
@@ -67,6 +68,8 @@ export interface RunLeg {
   to: { id: string; name: string; lat: number; lng: number };
   /** The rider chose this destination in route setup; a reload keeps it whatever the pool says. */
   userPicked?: boolean;
+  /** Dealt as a review ride: picked for the streets on the way, so its end need not be a famous place. */
+  review?: boolean;
 }
 
 export interface OpenRun {
@@ -233,6 +236,14 @@ export function rideLeg(from: LegEnd, to: LegEnd, userPicked = false): RunLeg | 
   return userPicked ? { from: a, to: b, userPicked: true } : { from: a, to: b };
 }
 
+/** The leg to store for the ride under way, or null when the stored one says it already. A reload forgets that a ride is a review, the stored leg does not. */
+export function legToStore(stored: RunLeg | null, riding: RunLeg | null, review: boolean): RunLeg | null {
+  if (!riding) return null;
+  const same = sameLeg(stored, riding);
+  if (same && (!review || stored?.review)) return null;
+  return review ? { ...riding, review: true } : riding;
+}
+
 export function sameLeg(a: RunLeg | null, b: RunLeg | null): boolean {
   return !!a && !!b && a.from.id === b.from.id && a.to.id === b.to.id && !!a.userPicked === !!b.userPicked;
 }
@@ -251,9 +262,10 @@ export type ResumeVerdict = 'kept' | 'user-picked' | 'not-a-pool-place' | 'left-
  * deal. A run leg is resumed on every reload until the rider arrives, so one
  * dealt before the fame tiers (2026-11-13) kept sending the rider to
  * Meerpadkerk, a small Noord church, for a day of rides (2026-11-14 report).
- * A destination the rider chose stands; review stops, home and other points
- * that are not pool places stand; a pool place below the tier from the leg's
- * start, or one gone from the pool, does not.
+ * A destination the rider chose stands; home and other named points that are
+ * not pool places stand, one without a name (the old hidden review stop) does not; a pool place below the tier from the leg's
+ * start, or one gone from the pool, does not. The tier does not count for a review ride: it was dealt
+ * for its streets, and many of them end at a lesser known place (28 Dec 2026: the reload swapped those).
  */
 export function judgeResumedLeg(
   leg: RunLeg,
@@ -262,7 +274,8 @@ export function judgeResumedLeg(
 ): ResumeVerdict {
   if (leg.userPicked) return 'user-picked';
   const poi = pois.find(candidate => candidate.id === leg.to.id);
-  if (!poi) return leg.to.id.startsWith('lm-') ? 'left-the-pool' : 'not-a-pool-place';
+  if (!poi) return leg.to.id.startsWith('lm-') || !leg.to.name ? 'left-the-pool' : 'not-a-pool-place';
+  if (leg.review) return 'kept';
   const inRange = pois.filter(candidate => candidate.id !== leg.from.id && kmBetween(candidate, leg.from) <= ROUTE_POI_MAX_PAIR_KM);
   const factor = fameTierFactor(poi, tailOpenness(leg.from, samples), tailFloorFor(inRange));
   return factor >= RESUME_MIN_TIER_FACTOR ? 'kept' : 'below-the-tier';
@@ -403,7 +416,7 @@ export function endRun(storage: RunStorage | null, run: OpenRun): void {
 
 /** Whether `?run=0` turned chained stops off. */
 export function runsEnabled(search: string): boolean {
-  try { return new URLSearchParams(search).get('run') !== '0'; } catch { return true; }
+  try { return urlParams(search).get('run') !== '0'; } catch { return true; }
 }
 
 /**

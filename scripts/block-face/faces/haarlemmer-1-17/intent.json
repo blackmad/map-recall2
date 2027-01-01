@@ -23,11 +23,6 @@
   "identical": [],
   "measuredEaves": [
    {
-    "pand": "0363100012179422",
-    "stripRow": 262,
-    "evidence": "strip 2022-12-15: foot of bell gable shoulders at row 262 (~10.7 m)"
-   },
-   {
     "pand": "0363100012171108",
     "stripRow": 155,
     "evidence": "strip 2022-12-15: cornice top over cream frieze at row 155 (~13.35 m)"
@@ -64,89 +59,6 @@
  },
  "houses": [
   {
-   "pandId": "0363100012179422",
-   "slug": "haarlemmer-179422",
-   "address": "Haarlemmerstraat 1",
-   "design": {
-    "fronts": [
-     {
-      "id": "front0",
-      "street": "Haarlemmerstraat",
-      "basement": "none",
-      "hoist": false,
-      "gable": "bell",
-      "crownAt": {
-       "from": 0,
-       "to": 0.74
-      },
-      "crownRise": 1.45,
-      "cornice": "none",
-      "doorBay": null,
-      "windows": "sash-6-over-6",
-      "bays": 3,
-      "storeys": 3,
-      "storeyHeights": [
-       3.6,
-       3.6,
-       3.5
-      ],
-      "windowSurround": "sill",
-      "atticWindows": 1,
-      "dormers": 0,
-      "partyClip": true,
-      "retailSlot": {
-       "paint": "#d8d4ca"
-      }
-     }
-    ],
-    "palette": {
-     "brick": "#4b413c",
-     "frame": "#e8e4da",
-     "door": "#2a2824",
-     "stone": "#dcd8ce",
-     "cornice": "#dcd8ce",
-     "wallTint": "measured",
-     "whitePoint": "#9e9a94"
-    },
-    "roof": {
-     "material": "black-tile"
-    }
-   },
-   "groundFloor": {
-    "use": "shop",
-    "name": "Zilch",
-    "category": "shop=clothes",
-    "osm": {
-     "type": "node",
-     "id": 2721574823,
-     "name": "Zilch",
-     "tags": "shop=clothes"
-    },
-    "bag": [
-     "winkelfunctie"
-    ],
-    "photoDate": "2022-12-15",
-    "agreement": "osm-and-photo",
-    "note": "strip 2022-12-15: light timber shopfront Zilch"
-   },
-   "rhythm": {
-    "bays": "3 window axes (2 under bell gable, 1 right corner bay)",
-    "windowsPerStorey": "ground: storefront | 1: 3 | 2: 3 | gable: 1",
-    "symmetry": "bell gable over left two-thirds",
-    "groundFloor": "pale timber shopfront",
-    "signage": "fascia",
-    "roofline": "bell gable with white stone coping",
-    "citation": "haarlemmer-1-17 strip.jpg (2022-12-15) x 0-244",
-    "photoRows": [
-     1,
-     3,
-     3,
-     1
-    ],
-    "photoGables": 1
-   }
-  },
-  {
    "pandId": "0363100012171108",
    "slug": "haarlemmer-171108",
    "address": "Haarlemmerstraat 3",
@@ -160,7 +72,7 @@
       "gable": "cornice",
       "cornice": "frieze",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -174,7 +86,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -269,7 +188,11 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd8ce"
+       "paint": "#dcd8ce",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#1c211e"
+       }
       }
      }
     ],
@@ -336,7 +259,7 @@
       "gable": "cornice",
       "cornice": "bracketed",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -350,7 +273,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      },
      {
       "id": "b",
@@ -366,7 +296,7 @@
       "crownShoulderRise": 0.55,
       "cornice": "simple",
       "doorBay": null,
-      "windows": "t-window",
+      "windows": "plain",
       "bays": 3,
       "storeys": 3,
       "storeyHeights": [
@@ -387,7 +317,13 @@
       },
       "retailSlot": {
        "paint": "#2e2928"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -472,8 +408,18 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#2e312c"
-      }
+       "paint": "#2e312c",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#4a3022"
+       }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {

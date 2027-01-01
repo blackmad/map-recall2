@@ -10,7 +10,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { existsSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { openRoute } from './helpers';
+import { openRoute, waitForCity } from './helpers';
 
 import { SPOTS } from './street-furniture-spots';
 const OUT = process.env.SF_OUT ?? 'staging/street-furniture/frames';
@@ -57,7 +57,7 @@ for (const spot of SPOTS) {
     // Closer than the chase default (1): furniture is a metre or two; SF_CAMZOOM=1 keeps the riding frame.
     const camZoom = Number(process.env.SF_CAMZOOM ?? 3);
     await page.evaluate(z => { (window as any).canalRecallGame.camera.zoom = z; }, camZoom);
-    await expect.poll(() => page.evaluate(() => (window as any).canalRecallGame.vectorMap.pendingWork().length), { timeout: 150_000, intervals: [1000] }).toBe(0);
+    await waitForCity(page);
     await expect.poll(() => page.evaluate(() => (window as any).__canalStreetFurniture?.debug?.instances ?? 0), { timeout: 60_000, intervals: [500] }).toBeGreaterThan(0);
     await page.waitForTimeout(Number(process.env.SF_WAIT ?? 4000));
     const debug = await page.evaluate(() => { const d = (window as any).__canalStreetFurniture?.debug; return d ? { ...d } : null; });

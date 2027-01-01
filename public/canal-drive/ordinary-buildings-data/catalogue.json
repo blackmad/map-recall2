@@ -24211,10 +24211,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012142138",
       "name": "Politiebureau Zuid (De Pijp), President Kennedylaan 11, Amsterdam (1995)",
-      "hash": "18590f4d3ade85fdae6a73c6a92052dbd0de4935aceffc6e82e107316a781df9",
-      "sha256": "18590f4d3ade85fdae6a73c6a92052dbd0de4935aceffc6e82e107316a781df9",
-      "bytes": 110884,
-      "triangles": 3491,
+      "hash": "ceca4de5935cecc30d64da83a748e5a9d68023d59ea1c4d0540b88f1e4f7b79f",
+      "sha256": "ceca4de5935cecc30d64da83a748e5a9d68023d59ea1c4d0540b88f1e4f7b79f",
+      "bytes": 126620,
+      "triangles": 4052,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -24325,7 +24325,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "The cream colour is the majority of the wall area (two upper storeys); the dark brick ground floor is simplified to the same colour (one palette per wall group; a per-storey colour split is not available), so the dark/cream contrast of the photo is lost. East and south walls: 2017 panorama is 32 % washed out and oblique (24 deg), left to otherWalls (blank)."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -24333,7 +24333,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012142138",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:51:00.118Z",
+      "updatedAt": "2026-12-23T06:41:24.805Z",
       "aliases": [
         "w1267660411",
         "w1267660412",
@@ -24341,7 +24341,8 @@
         "w1267660414",
         "w1267660415"
       ],
-      "meshHash": "d25f689755f2d98c"
+      "meshHash": "75904c5005ac430c",
+      "plainMeshHash": "6f627861c9edbeb6"
     },
     {
       "id": "ordinary-0363100012165618",
@@ -24550,9 +24551,9 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012083091",
       "name": "Politiebureau Houtmankade, Houtmankade 34, Amsterdam (1993; police bureau on the ground floor of a curved housing block, one pand)",
-      "hash": "dee8601d452d73ca1abbcdf3cc8aff589e164d250287af1584e44f9d417550d1",
-      "sha256": "dee8601d452d73ca1abbcdf3cc8aff589e164d250287af1584e44f9d417550d1",
-      "bytes": 169496,
+      "hash": "e49e60f0ca8f7fd29b60da6e125e2efbc26729236e6c4db50199ec32787407b3",
+      "sha256": "e49e60f0ca8f7fd29b60da6e125e2efbc26729236e6c4db50199ec32787407b3",
+      "bytes": 169504,
       "triangles": 6136,
       "materials": 11,
       "textures": 0,
@@ -24784,7 +24785,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "East upper apartment panels (60, 85, 183), the south wall (21 m, 2025-09-29 panorama at 41 deg obliquity), the west side (2019, obliquity 44 deg) are too oblique or unphotographed and stay blank (audit:glb reports the blank walls)."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -24792,9 +24793,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012083091",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:26.677Z",
+      "updatedAt": "2026-12-23T06:43:41.362Z",
       "bagYear": 1993,
-      "meshHash": "46b9ed93781fc37e"
+      "meshHash": "ae1455a6a04075a0"
     },
     {
       "id": "ordinary-0363100012131469",
@@ -25178,10 +25179,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012143903",
       "name": "Politiebureau Flierbosdreef, Flierbosdreef 15, Amsterdam (1985; a large industrial-looking complex with metal cladding)",
-      "hash": "fdfbf9f511a54be317a6f4e2ccbceb5945e090125924876799959b255c56be23",
-      "sha256": "fdfbf9f511a54be317a6f4e2ccbceb5945e090125924876799959b255c56be23",
-      "bytes": 69272,
-      "triangles": 2198,
+      "hash": "f370e5687f0571b55b0ebd4e8c27759365a1597b8e2380b83ec035ac19e7dee5",
+      "sha256": "f370e5687f0571b55b0ebd4e8c27759365a1597b8e2380b83ec035ac19e7dee5",
+      "bytes": 71992,
+      "triangles": 2299,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -25349,7 +25350,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "photographed windows on bare walls, read from the city panoramas",
         "1985 police complex at Flierbosdreef: a low, long horizontally corrugated metal-clad base (SE wall panel 12, 42 m, 7.9 m; 2024-09-13 w02-151, the sky is blown out by the capture) under a darker curved upper glazed band (panel 41, 150 deg, 16.1 m); at the south-west a black clad blank box (panel 37, surface 46, 16 m, 16.1 m high, 2025-09-01 w01-241, behind a cement mixer) over grey corrugated lower walls, and a low glazed wing (surface 19, 4.7 m). 132 wall surfaces: the NW, NE courtyard walls and further volumes are not photographed (candidates 0) and stay blank.",
         "3DBAG seam: the 14 m wall surface 105 (NAP 2.1 to 6.3 m) sits on the plinth surface 104 with a 0.1 m offset and left a 13.9 m open roof edge in the bare shell (gate open-edges, limit 2 m). Assigning 105 to its own blank wall group welds it; nothing is drawn on it (system blank)."
       ],
@@ -25358,9 +25359,10 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012143903",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:50:56.921Z",
+      "updatedAt": "2026-12-25T18:07:59.867Z",
       "bagYear": 1985,
-      "meshHash": "e336cc39a02a0579"
+      "meshHash": "ca5a0994bd283e06",
+      "plainMeshHash": "c01c797fdfacd792"
     },
     {
       "id": "ordinary-0363100012115571",
@@ -26909,10 +26911,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012126319",
       "name": "Nieuwpoortstraat 80-98 / Den Brielstraat 2-6, Amsterdam: housing block over shops (BAG 1991; 150 dwellings, shops and offices on the ground floor)",
-      "hash": "294c3262e647d138a402f8f70e57b4d4739f7eb18d0799b51583ba2b6aabb7b2",
-      "sha256": "294c3262e647d138a402f8f70e57b4d4739f7eb18d0799b51583ba2b6aabb7b2",
-      "bytes": 312000,
-      "triangles": 12762,
+      "hash": "7693ffdcddc840027d16c341584c5b06dc79ef459064071a12f52533efccb813",
+      "sha256": "7693ffdcddc840027d16c341584c5b06dc79ef459064071a12f52533efccb813",
+      "bytes": 313576,
+      "triangles": 12824,
       "materials": 16,
       "textures": 0,
       "scale": 1,
@@ -27170,9 +27172,10 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012126319",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:03:54.330Z",
+      "updatedAt": "2026-12-25T18:06:50.945Z",
       "bagYear": 1991,
-      "meshHash": "510fa708d474714a"
+      "meshHash": "b57784d90556ea2e",
+      "plainMeshHash": "510fa708d474714a"
     },
     {
       "id": "ordinary-0363100012164930",
@@ -28165,7 +28168,7 @@
         "walls[4] not confirmed by the photo (NO PHOTO); inferred: inferred deck-to-roof fronts from the long fronts",
         "walls[7] not confirmed by the photo (FAIL (glazing storey band off by 0.16 mean 0.34 vs photo 0.49; wall family unresolved (#3b352b is dark and neutral, brick courses not resolved): lightness and hue judged only)); inferred: De Poort w12-135 2020-04-22 portal drawn blank",
         "walls[8] not confirmed by the photo (NO PHOTO); inferred: inferred NW range on the deck",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Modelled as ribbon-windows (windows: low, 12 bays per storey, 3.5 cm proud bars) on both long fronts; the ground storey is blank brick. Simplified: the galleries are drawn as the recessed ribbon bands, not as slabs with railings. Not modelled: the green ground-floor doors, the gallery stair cores, the wavy underside of the SE gallery slabs, shop signs on the corner units. Courtyard and gable walls have no usable photograph and stay blank.",
         "Lane large-buildings-20261120 (2026-11-20): the stepped gallery fronts are separate 3DBAG strips (podium 0-3 m, maisonette bands 3.1-8.3 and 8.3-13.8 m, deck-to-roof fronts 2.9-13.8 m) that were blank red walls; they are now ribbon-window groups 2-4 in the long fronts' palette (inferred from the w02-315/w05-135 fronts). Group 5 is the lavender-grey tile mosaic on the NE/SW podium end walls, #6a6b6a sampled from w09-45 (2019-05-21, overcast). Group 6 the podium fronts in the base brick (inferred). Group 7 De Poort (w12-135, 2020-04-22): gallery storeys over the road, its open portal drawn as a blank ground storey (the kit cannot open a drive-through under a slab here). Group 8 the NW range standing on the deck at 6.4 m (inferred)."
       ],
@@ -28174,8 +28177,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012164930",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:01:17.609Z",
-      "meshHash": "44735108f341fb04"
+      "updatedAt": "2026-12-23T06:40:55.653Z",
+      "meshHash": "44735108f341fb04",
+      "plainMeshHash": "e5c07fe8b04b8d17"
     },
     {
       "id": "ordinary-0363100012165687",
@@ -31257,7 +31261,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Ornaments: shopfront plinth MODELLED (plinth-shopfronts); string courses MODELLED; entrance door SIMPLIFIED (one recessed glazed entrance at bay 3 of the south front; the real library entrance is not identifiable from the panoramas); OBA lettering SIMPLIFIED (cream lettering OBA on the wall over that entrance: no OBA sign is legible in the panoramas, so this carries the library identity); cream stone plinth colour MODELLED only as the stone palette; stair/lift towers and balconies SKIPPED (inside the 3DBAG roof volume); the arched gate portal at the right of the east front SKIPPED (surfaces 5/127 are not planar: 6-10 cm off any plane, so they are a blank group); shop signs and parked vans SKIPPED (temporary).",
         "Courtyard walls have no panorama and stay blank; wall groups are split per 3DBAG panel because merged panels with slightly different planes failed the parts-attached gate (gap 8 cm). closedBands closes the string courses (open-edge gate). Eaves differ 16/19 m between wings; each group follows its own eaves.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 3, 4, 5, 6, 7, 8 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #483838 not used (not darker than the wall #5c3d33 by 10 L*, or tinted): kit glass kept; walls[1] glass #363132 not used (not darker than the wall #4a3537 by 10 L*, or tinted): kit glass kept; walls[5] glass #525f5b not used (not darker than the wall #8e5f49 by 10 L*, or tinted): kit glass kept; walls[7] glass #4e5f6d not used (not darker than the wall #8b5946 by 10 L*, or tinted): kit glass kept; walls[8] glass #465f65 not used (not darker than the wall #735b50 by 10 L*, or tinted): kit glass kept."
@@ -31267,8 +31271,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012073586",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:50:26.820Z",
-      "meshHash": "d48674717e3b80c5"
+      "updatedAt": "2026-12-23T06:41:22.426Z",
+      "meshHash": "d48674717e3b80c5",
+      "plainMeshHash": "5ce4001f9d22ae91"
     },
     {
       "id": "ordinary-0363100012122086",
@@ -31879,11 +31884,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012104378",
       "name": "Stadsloket Noord, Buikslotermeerplein 2000, Amsterdam (1999 black-brick office tower with the three St Andrew's crosses)",
-      "hash": "4bc5d9fe1d5ca05558e314cb919bb883b0002372277b6d0d12fb855d952fe042",
-      "sha256": "4bc5d9fe1d5ca05558e314cb919bb883b0002372277b6d0d12fb855d952fe042",
-      "bytes": 136400,
-      "triangles": 4948,
-      "materials": 11,
+      "hash": "9e0d67240e79e2dbde0acbebaf003f4f10e0cabd5b5805796ef8fb69e5180496",
+      "sha256": "9e0d67240e79e2dbde0acbebaf003f4f10e0cabd5b5805796ef8fb69e5180496",
+      "bytes": 225396,
+      "triangles": 8435,
+      "materials": 12,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -32076,7 +32081,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Signature: the three St Andrew's crosses MODELLED with a new kit component (`crosses`, `drawStAndrewsCross`: two diagonal closed prisms per cross, three crosses 3.2 m, pink-red, on the top-left of the main north-west panel); black brick MODELLED as the brick palette; low paired windows MODELLED (windows: low); glazed ground on round white piers MODELLED as ground glazed + piers (square projecting piers, not round columns: SIMPLIFIED); parking signs and the foot-of-wall bike park SKIPPED (temporary); the stadsloket entrance and signage are on the Buikslotermeerplein side which has no panorama in range (SKIPPED: not-visible); the stepped south-west block, the stair tower on the roof and the rear walls (surfaces 73/8/10/36/60/37/6/33/72/71/52/7) are one blank group (no panorama or closed seams).",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 2 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #11151c not used (not darker than the wall #24282e by 10 L*, or tinted): kit glass kept; walls[1] glass #1c1f24 not used (not darker than the wall #2f2e3b by 10 L*, or tinted): kit glass kept."
       ],
@@ -32085,8 +32090,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012104378",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:04:39.338Z",
-      "meshHash": "0b8aed17c3b8cdc2"
+      "updatedAt": "2026-12-23T06:41:26.231Z",
+      "meshHash": "56c68525444782b0",
+      "plainMeshHash": "2ce66d96ae72cbe7"
     },
     {
       "id": "ordinary-0363100012078772",
@@ -32245,10 +32251,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012076903",
       "name": "Stadsdeelkantoor Nieuw-West, Plein '40-'45 1, Amsterdam (1964 ten-storey slab with vertical fins on a glazed podium)",
-      "hash": "65296097bf118b3fd3047751e2faf834b583a17f524bd04d01cafdfcdb41d942",
-      "sha256": "65296097bf118b3fd3047751e2faf834b583a17f524bd04d01cafdfcdb41d942",
-      "bytes": 342220,
-      "triangles": 13741,
+      "hash": "f3f4c0c8759b641444d783a7ce73656660d622665debe6eeff6c69dd21059202",
+      "sha256": "f3f4c0c8759b641444d783a7ce73656660d622665debe6eeff6c69dd21059202",
+      "bytes": 343724,
+      "triangles": 13794,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -32383,7 +32389,7 @@
         "walls[3] not confirmed by the photo (FAIL (glazing storey band off by 0.30 mean 0.61 vs photo 0.77)); inferred: re-fitted from the measured crop and reviewed on the sheet, colour and rhythm read the same, the remaining miss (glazing storey band off by 0.30 mean 0.61 vs photo 0.77) is a measurement limit (frames read as trim, storey bands, mullion counts)",
         "walls[4] not confirmed by the photo (NO PHOTO); inferred: no archived crop matches this panel, kept as fitted, not confirmed by a photo",
         "walls[5] not confirmed by the photo (NO PHOTO); inferred: no archived crop matches this panel, kept as fitted, not confirmed by a photo",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "The south wall (surfaces 90 and 67) and the east end (56) have no panorama (candidates 0); they carry an INFERRED ribbon-window grid so the audit blank-wall gate passes, matching the west end. Colours: pale grey concrete is the wall palette, dark glass frames.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 2, 3 take the photo's wall and glass colour, window shape, bay count and front class; walls[2] glass #39484c not used (not darker than the wall #524c49 by 10 L*, or tinted): kit glass kept; walls[3] glass #696665 not used (not darker than the wall #5e5e5d by 10 L*, or tinted): kit glass kept."
       ],
@@ -32392,26 +32398,27 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012076903",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:51:29.535Z",
-      "meshHash": "81192a9934d2cae7"
+      "updatedAt": "2026-12-23T06:56:55.277Z",
+      "meshHash": "c5ead2fc1267fecb",
+      "plainMeshHash": "3ec5ea18c5657bd4"
     },
     {
       "id": "ordinary-0363100012118358",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012118358",
       "name": "Stadsloket West, Bos en Lommerplein 250, Amsterdam (2003; shops, housing and the stadsdeel office in one pand)",
-      "hash": "95ab642b891ba1a362cb22cb9a106db3c77e4cdcf136683fa44388efd9d23286",
-      "sha256": "95ab642b891ba1a362cb22cb9a106db3c77e4cdcf136683fa44388efd9d23286",
-      "bytes": 326448,
-      "triangles": 13021,
-      "materials": 17,
+      "hash": "59294f98857b8e6a288eac064c557b7e22cd70302b7e4841cef560d4ce7e91dd",
+      "sha256": "59294f98857b8e6a288eac064c557b7e22cd70302b7e4841cef560d4ce7e91dd",
+      "bytes": 333792,
+      "triangles": 12931,
+      "materials": 20,
       "textures": 0,
       "scale": 1,
       "bounds": {
         "min": [
           -33.135,
           -0.001,
-          -85.244
+          -85.33
         ],
         "max": [
           38.45,
@@ -32638,7 +32645,7 @@
           "curtain-wall 6st 20b",
           "brick-bay-grid 5st 14b",
           "curtain-wall 6st 6b",
-          "brick-bay-grid 6st 3b",
+          "brick-bay-grid 6st 2b",
           "brick-bay-grid 5st 4b",
           "brick-bay-grid 5st 4b"
         ]
@@ -32650,7 +32657,7 @@
         "walls[2] not confirmed by the photo (FAIL (glazing storey band off by 0.34 mean 0.68 vs photo 0.55; wall family unresolved (#464444 is dark and neutral, brick courses not resolved): lightness and hue judged only; columns 20 vs photo 82)); inferred: the photo counts each thin red mullion (82 columns) where the curtain grid draws 20 bays, storey 1 is behind the road sign and the mesh plinth top, storeys 2-5 within 0.1",
         "walls[3] not confirmed by the photo (FAIL (wall family paint vs photo brick; glazing storey band off by 0.60 mean 0.61 vs photo 0.14; columns 20 vs photo 10)); inferred: the w04-285L crop is covered below storey 4 by a dark foreground mass (photo 0 % glass on storeys 1-3), the visible top storey reads 67 % vs model 61 %",
         "walls[4] not confirmed by the photo (NO PHOTO); inferred: no archived panorama faces this wall, kept from the measured 3DBAG facets and the matching brick of walls[1]",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "photographed windows on bare walls, read from the city panoramas",
         "Signature: the three crosses MODELLED (kit component crosses, red, at the left end of the south front); balcony galleries with bar rails MODELLED (balconies storeys 1 to 4, bars); shop plinth MODELLED (plinth-shopfronts; shop signs MANZARAM / FEBO SKIPPED: temporary tenants); the red-framed west window wall SIMPLIFIED (kit curtain wall with maroon frames, 36 bays; the perforated sun screens SKIPPED: too-small and temporary-looking panels 0.2 m proud); the left-edge crosses stand on a free pylon in the photograph, here on the wall; the stadsloket entrance is not identifiable in the panoramas (no sign legible): SKIPPED not-visible; the east wall (72/142/143, no panorama) carries an INFERRED plain window grid so it is not a blank slab.",
         "layeredKit (2026-10-14): a layered curtain wall is one glass skin and cannot carry a blank ground, so the two west curtain-wall groups glazed the ground storey for one install; they now carry ground \"mesh-plinth\": the glass skin with a closed dark panel over the ground storey, as the photo's dark mesh plinth (SIMPLIFIED: the mesh is a flat dark panel, no perforation).",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1, 2, 3 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #603c38 not used (not darker than the wall #574d4d by 10 L*, or tinted): kit glass kept."
@@ -32660,8 +32667,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012118358",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:13:53.831Z",
-      "meshHash": "883bfaf907c9190a"
+      "updatedAt": "2026-12-25T18:08:00.422Z",
+      "meshHash": "0e60fa59db47e6dc",
+      "plainMeshHash": "e329907dc0d99838"
     },
     {
       "id": "ordinary-0363100012243116",
@@ -32875,7 +32883,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Simplified: the white sign boards are plain lettering on the brick, the stepped brick corbelling and the shield emblem on the gable are not drawn, the HET IJ board and the timber terrace pergola in front of the wing are not drawn. Not modelled: every wall other than panels 99 and 82 (north, east and west fronts have no panorama within 35 m, so they are blank brick under the real roofs).",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[0] glass #394647 not used (not darker than the wall #3d3432 by 10 L*, or tinted): kit glass kept; walls[1] glass #423b3b not used (not darker than the wall #3d353c by 10 L*, or tinted): kit glass kept.",
         "Lane blank-walls-20261114 (feedback 174d2455 \"no windows, really?\", the west side seen across the Johan van Hasseltkanaal): two 2025-09-04 panoramas from the far quay, 44-49 m off (outside the authoring pass's 35 m), show the west walls. walls[2] and walls[3] = the low Likeminds hall (w04-259): blue-grey ribbed metal cladding (#6c7c84, sampled off the backlit crop), a few wide windows and doors at ground (walls[2], surface 176, the 4 m ground storey: wide windows in bays 0-2, 7 and 9 of 10) and a row of nine small square windows upstairs (walls[3], surface 412, the 3DBAG's upper storey set back 4 m: 9 small windows over a blank ground). walls[4] = the sawtooth hall's west wall (w06-259): the same metal, no windows but two yellow roller doors and one small window; drawn as blank metal (the roller doors are not drawn). The remaining unphotographed walls take the window grid (otherWalls.ts)."
@@ -32885,19 +32893,20 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012243116",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:01:47.620Z",
-      "meshHash": "e507eadd54c6d428"
+      "updatedAt": "2026-12-23T06:40:51.965Z",
+      "meshHash": "e507eadd54c6d428",
+      "plainMeshHash": "c6119f6cfffbde55"
     },
     {
       "id": "ordinary-0363100012114605",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012114605",
       "name": "Distelweg 88, Amsterdam-Noord: 1948 distribution warehouse clad in grey sandwich panels on the Buiksloterkanaal side (BAG: one industrial unit)",
-      "hash": "bb1f5be07a884131979a304b940daa8cf43b22b2fc6a407304fffb4550761e51",
-      "sha256": "bb1f5be07a884131979a304b940daa8cf43b22b2fc6a407304fffb4550761e51",
-      "bytes": 25772,
-      "triangles": 546,
-      "materials": 5,
+      "hash": "f8eb077e33245686f37219c2255fd1b736422f305a1a0384bd855651fc3e20ad",
+      "sha256": "f8eb077e33245686f37219c2255fd1b736422f305a1a0384bd855651fc3e20ad",
+      "bytes": 62976,
+      "triangles": 1821,
+      "materials": 8,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -33040,7 +33049,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "photographed windows on bare walls, read from the city panoramas",
         "Modelled: the north-east front (panels 0 and 71) as a blank wall group in the cladding grey with the K lettered high on the wall; the same grey is the house wall colour for every other wall (they are not photographed, but the cladding wraps the whole hall as far as the aerial shows) and the zinc-grey roof as surveyed by 3DBAG LoD2.2.",
         "Simplified: the vertical rib pattern of the cladding is a plain wall colour; the blue round emblem is not drawn; the pedestrian door and the bank-side fence are not drawn. Not modelled: loading docks and doors on the other fronts (no panorama within 35 m)."
       ],
@@ -33049,19 +33058,20 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012114605",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:48:05.294Z",
-      "meshHash": "8a554c602fb05793"
+      "updatedAt": "2026-12-25T18:07:53.359Z",
+      "meshHash": "8fa4d2322937ecdc",
+      "plainMeshHash": "4b2ecc20aa3edafe"
     },
     {
       "id": "ordinary-0363100012202277",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202277",
       "name": "Centrale Groothandelsmarkt 190, Amsterdam (Food Center, Jan van Galenstraat): 1935 wholesale market hall with loading docks (Miedema AGF, Gebr. de Mooij)",
-      "hash": "2c0d27e0f376f799007b27de67d3f8238c2aedf30960ff1ef57bd7e71b83d502",
-      "sha256": "2c0d27e0f376f799007b27de67d3f8238c2aedf30960ff1ef57bd7e71b83d502",
-      "bytes": 326184,
-      "triangles": 12967,
-      "materials": 20,
+      "hash": "aaff44e67779395909a0d0f9fd6bd15a0a18eeb624afd4fa51a2ec3869534bd6",
+      "sha256": "aaff44e67779395909a0d0f9fd6bd15a0a18eeb624afd4fa51a2ec3869534bd6",
+      "bytes": 330588,
+      "triangles": 13035,
+      "materials": 21,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -33275,7 +33285,7 @@
         "walls[0] likeness WARN (mask IoU 0.211 < 0.45).",
         "walls[1] not confirmed by the photo (FAIL (glazing  mean 0.16 vs photo 0.57)); inferred: the dock block is hidden behind a parked truck in w01-258L (the cab and trailer read as glazing 0.57), six yellow dock doors read off the uncovered ends",
         "walls[2] not confirmed by the photo (FAIL (glazing storey band off by 0.25; columns 10 vs photo 13)); inferred: the upper storey on w03-78 is behind the deep arcade canopy, its yellow struts and the shop name boards, which the gate reads as 25 pct glazing and 13 columns, the glazed shop ground under it matches",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Modelled: west dock front as two groups: the two-storey office block (surfaces 9, 10, 49 of panel 7 and panel 0) with blue-framed two-light windows, and the single-storey dock block (surface 13 of panel 7, 5.5 m) of six yellow sectional dock doors with the name MIEDEMA AGF; east arcade front (panels 65, 63, 18) as a pale concrete face with a glazed ground floor, a closed upper storey and the Gebr. de Mooij lettering on the cornice; east gable (panel 33) as a blank white wall.",
         "Simplified: the yellow roller doors are recessed sectional garage doors (layered kit: leaf, ribs and frame on separate sheet layers), the blue office window blocks and the corner-cut canopy are plain window rows, the shop signs along the arcade are not drawn (only the largest name), the yellow canopy struts are not drawn. Not modelled: the north and south walls and the long west wall behind the dock block (no panorama, or hidden by the dock block), roof plant and the brick tower."
       ],
@@ -33284,8 +33294,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202277",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:02:21.028Z",
-      "meshHash": "715998ff39c47648"
+      "updatedAt": "2026-12-23T06:56:44.036Z",
+      "meshHash": "202deffcdbc8ed10",
+      "plainMeshHash": "974a7d3f30367d2b"
     },
     {
       "id": "ordinary-0363100012236788",
@@ -35443,17 +35454,17 @@
         "walls[5] not confirmed by the photo (FAIL (glazing storey band off by 0.34 mean 0.28 vs photo 0.00)); inferred: re-fitted from the measured crop and reviewed on the sheet, colour and rhythm read the same, the remaining miss (glazing storey band off by 0.34 mean 0.28 vs photo 0.00) is a measurement limit (frames read as trim, storey bands, mullion counts)",
         "walls[6] not confirmed by the photo (NO EVIDENCE (foliage 26 % > 25 %)); inferred: the photo cannot judge (foliage 26 % > 25 %), kept as fitted after review of the sheet",
         "walls[7] not confirmed by the photo (NO EVIDENCE (foliage 26 % > 25 %)); inferred: the photo cannot judge (foliage 26 % > 25 %), kept as fitted after review of the sheet",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Modelled: eight wall groups split by the height steps of the 3DBAG walls (surface lists, not panels, because panel 7, 17 and 86 each hold two or three heights): the south front in three groups (4, 6 and 5 storeys) and the east arc in two (5 storeys as one curve, 6 storeys at the north end) as ribbon windows over a glazed ground floor with green frames; the west brick front in three groups (4, 5 and 6 storeys) as a brick bay grid. Roofs and unlisted walls are the 3DBAG LoD2.2 shell (the courtyard side, the arm ends and the north block are blank). Bays are wide (6-9 m ribbons) to stay under 12k triangles.",
         "Simplified: the green timber shutters and the vertical green fins are the frame colour only, the loggia recesses are plain ribbon windows, the stepped upper storeys keep the 3DBAG roof lines. Not modelled: balconies, the entrance arches to the courtyards and the shop signs (no frontal photograph).",
         "2026-11-20 (lane large-buildings-20261120 round 3, blank-side backlog row 1): four more fronts from straight crops paired by cropToPanel. walls[8] = the low west brick ranges (w09-286 2020-09-07, w14-281 2020-09-07; surfaces 32/91/133, 2, 87/395, 375, 411/423, 25), five storeys with the staggered windows: a double then a single per two bays, swapped storey by storey (bayWindows). walls[9] = the tall west range over the glazed ground and garage ramp (w05-272 right, surfaces 391, 515, 520; the basement-only surface 389 is left out), the same stagger on storeys 2-6. walls[10] = the punched-window block (w05-272 left, surface 196), small single windows. walls[11] = the east railway-side glass screen (w10-94 2022-12-28, w11-92L 2022-12-28, w15-92 2025-01-30; surfaces 60/128, 54/94/183, 46/48, 44/170, 124) as a curtain wall. Brick #5e5250 on every west brick group (walls[5..10]), averaged from brick patches of w03-291, w05-272 left and w09-286 (#5b5756..#655b5b); the old #3e3832 rendered near-black in game. White frames hand-sampled. Still on the shader grid: the unphotographed north face (panel 16, 60 m over the 3.7 m plinth), the courtyard east face (panel 32) and the set-back upper storeys. House palette brick #5e5250 with measured.otherWalls: the unphotographed walls (shader grid) take the same brick instead of the lifted orange. budgetTriangles 22000 (21,729): 1,049 m of street wall. Open after blind 5 (new 5/5 vs today): windows on one block north-west of the w14-281 pose render tilted (not from walls[8..11], and drawing the large unlisted brick faces as geometry did not remove it, so it was taken back out), and the east glass screen hangs over a road the game terrain sinks under it (today too: a terrain/base mismatch at the railway side, not this recipe)."
       ],
-      "reviewState": "large-recipe-likeness-inferred",
+      "reviewState": "large-recipe-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012184743",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:02:27.710Z",
+      "updatedAt": "2026-12-23T06:40:42.961Z",
       "meshHash": "76c101a41ae725c8"
     },
     {
@@ -35735,16 +35746,16 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202381",
       "name": "Centrale Groothandelsmarkt 114, Amsterdam (Food Center, Jan van Galenstraat): 1935 single-storey wholesale market hall of 13 trading units under a deep sign canopy",
-      "hash": "e90ecc3526d2eb35849c503170b557eca7cb643c56e0605424e83d011ff11284",
-      "sha256": "e90ecc3526d2eb35849c503170b557eca7cb643c56e0605424e83d011ff11284",
-      "bytes": 107824,
-      "triangles": 4161,
-      "materials": 7,
+      "hash": "309a658d13aa1acd718a4ae222bf20fce9c7a58f89aa8ad971c430329186cf82",
+      "sha256": "309a658d13aa1acd718a4ae222bf20fce9c7a58f89aa8ad971c430329186cf82",
+      "bytes": 118088,
+      "triangles": 4278,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
         "min": [
-          -43.145,
+          -42.99,
           -0.001,
           -85.027
         ],
@@ -35862,7 +35873,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "photographed windows on bare walls, read from the city panoramas",
         "Centrale Groothandelsmarkt 114 (BAG: built 1935; 13 shop units, 5,998 m2 footprint, 7.4 m roof): a long single-storey market hall of the wholesale fruit-and-vegetable market. Three walls are photographed: the west front (w02-258, panorama 2022-04-29: concrete columns carrying a deep canopy and sign fascia over green roller doors, signs Arie Rustenburg Groenten & Fruit, Food Destination, R. van Mourik), the east wall (w01-78, 2021-01-14: a long curved concrete wall, blank) and the south-west end wall (w04-204, 2022-04-29: buff brick base under brown corrugated cladding with two roller doors).",
         "Modelled: the west front (panels 13 and 31) as a two-storey group with a glazed ground floor under a closed fascia storey and a cornice carrying the name ARIE RUSTENBURG GROENTEN & FRUIT; the 191 m east wall (panel 9) as a blank concrete wall; the south-west end (panel 34) as a blank brown-clad wall. Roof is the 3DBAG LoD2.2 shell.",
         "Simplified: four of the roller doors are recessed garage doors at the right end of the arcade and the rest of the ground storey is one glazed row (door positions not counted from the photograph), the canopy is the cornice band, the sign boards other than the first are not drawn, the buff brick base of the south-west wall is the cladding brown. Not modelled: the north and south ends and the short canopy returns (no useful view)."
@@ -35872,8 +35883,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202381",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:02:19.950Z",
-      "meshHash": "cc3771002bcd5022"
+      "updatedAt": "2026-12-25T18:07:51.840Z",
+      "meshHash": "4f3fed038a0d7751",
+      "plainMeshHash": "0539fdf77d6ec992"
     },
     {
       "id": "ordinary-0363100012100112",
@@ -37025,7 +37037,7 @@
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #3b3e3d not used (not darker than the wall #433935 by 10 L*, or tinted): kit glass kept."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -37033,7 +37045,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012096365",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:37.335Z",
+      "updatedAt": "2026-12-23T06:57:00.753Z",
       "meshHash": "8af5a16bf2871358"
     },
     {
@@ -39909,11 +39921,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012134024",
       "name": "Asterweg 17-19, Amsterdam-Noord (Buiksloterham): 2006 brick office-and-workshop block with a raised brick storey carried over an open steel-truss ground floor",
-      "hash": "fd5a4dbfa100e80d9471297b2345834dac3c2e7ae66c05964df70b080279a6f2",
-      "sha256": "fd5a4dbfa100e80d9471297b2345834dac3c2e7ae66c05964df70b080279a6f2",
-      "bytes": 157844,
-      "triangles": 6239,
-      "materials": 8,
+      "hash": "0e9260347c5a9dc735a5e8f303c09f27ed6217a3c9304f7ce3c46b8d78e98a1f",
+      "sha256": "0e9260347c5a9dc735a5e8f303c09f27ed6217a3c9304f7ce3c46b8d78e98a1f",
+      "bytes": 168808,
+      "triangles": 6513,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -40091,7 +40103,10 @@
         "walls[0] not confirmed by the photo (FAIL (glazing  mean 0.28 vs photo 0.68)); inferred: re-fitted from the measured crop and reviewed on the sheet, colour and rhythm read the same, the remaining miss (glazing  mean 0.28 vs photo 0.68) is a measurement limit (frames read as trim, storey bands, mullion counts)",
         "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
         "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
+        "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
+        "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export).",
+        "photographed windows on bare walls, read from the city panoramas",
         "Asterweg 17-19 (BAG, 2006; Buiksloterham): a brick workshop-and-office block whose raised upper storey is carried over an open ground floor on diagonal steel trusses. 116 3DBAG wall surfaces; the east front (panel 0, w02-74, 2021-06-16, 60 m) is the only street front with a panorama within 35 m, the rest stays blank (otherWalls).",
         "walls[0] = panel 0: a brick storey with a continuous ribbon of low windows under the eaves (the ASTERWEG 17 - 19 sign sits on the wall below it), over a ground floor that is glazed at the left end and an open dark arcade with galvanised diagonal trusses to the right, closing in a brick ramp wall. Drawn as ribbon-windows, 2 storeys, 20 bays, ground storey blank brick with a glazed entrance in bay 1. Simplified: the open arcade and the truss legs (the wall is solid; steel bars under 3 cm and an open void cannot be cut into a 3DBAG wall), the glazed lobby beyond bay 1. Skipped: the ASTERWEG 17-19 wall lettering (the wall-mounted letters leave 32 m of open edge in the export)."
       ],
@@ -40100,8 +40115,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012134024",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:29.612Z",
-      "meshHash": "06c796e7123c73c7"
+      "updatedAt": "2026-12-25T18:07:50.258Z",
+      "meshHash": "6c731cf205499983",
+      "plainMeshHash": "8f74d38285bfa44c"
     },
     {
       "id": "ordinary-0363100012120309",
@@ -44329,7 +44345,7 @@
         "walls[4] not confirmed by the photo (FAIL (glazing storey band off by 0.42 mean 0.33 vs photo 0.72)); inferred: E yellow grid w06-72 2021-03-19",
         "walls[5] not confirmed by the photo (FAIL (glazing storey band off by 1.00 mean 0.00 vs photo 0.81)); inferred: warehouse w07-341L 2021-03-19 brick sampled",
         "walls[6] not confirmed by the photo (NO EVIDENCE (foliage 34 % > 25 %)); inferred: corner house N w09-341 2024-12-10",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "Simplified: the photographed 3-storey frame grid (double-height window frames with a deep brick reveal) is one wide window per storey and bay, the green ceramic roof slopes are the 3DBAG roof in slate, the pedimented dormers of the old house, its cream stone bands and the warehouse box windows (w07-341) are not modelled. Not drawn: the east wing (panel 17), the round north-east corner, the courtyard walls and the low wings, which stay blank yellow brick; the east front would take 5 more storeys of windows and pushed the model past 12k triangles.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1, 2 take the photo's wall and glass colour, window shape, bay count and front class; walls[2] glass #201f1e not used (not darker than the wall #352e2a by 10 L*, or tinted): kit glass kept."
       ],
@@ -44338,7 +44354,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012243487",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:39.944Z",
+      "updatedAt": "2026-12-23T06:56:53.678Z",
       "meshHash": "5de67742f94d3da6"
     },
     {
@@ -44346,10 +44362,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012233657",
       "name": "WG-plein 600 (former Wilhelmina Gasthuis pavilion), Amsterdam-West: 1931 dark-brown brick hospital wing, five storeys of grouped white windows on the WG-plein side and a two-storey canal front with glazed bay windows on the Kostverlorenvaart",
-      "hash": "184b848b7adc724e22f9b6855c2dd0cf10b7353bf307981190f6eb8cc1e51c5c",
-      "sha256": "184b848b7adc724e22f9b6855c2dd0cf10b7353bf307981190f6eb8cc1e51c5c",
-      "bytes": 713232,
-      "triangles": 33730,
+      "hash": "f4dbb5c4883d2962035b89a648c4e814e12d678f4e3ddb220ee6fa93c9ce72f1",
+      "sha256": "f4dbb5c4883d2962035b89a648c4e814e12d678f4e3ddb220ee6fa93c9ce72f1",
+      "bytes": 741744,
+      "triangles": 35710,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -44729,7 +44745,9 @@
         "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
         "walls[0] = panels 10, 189 and 60 (w02-157): the five-storey WG-plein fronts. 5 storeys x 9 bays of white cross windows (the photographed groups of three), with a cornice. The low end surfaces 60 and 447 (18.7 m tops) stay blank so that the eaves gate reads the main roof.",
         "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "walls[0] = panels 10, 189 and 60 (w02-157): the five-storey WG-plein fronts. 5 storeys x 9 bays of white cross windows (the photographed groups of three), with a cornice. The low end surfaces 60 and 447 (18.7 m tops) stay blank so that the eaves gate reads the main roof.",
+        "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "walls[0] = panels 10, 189 and 60 (w02-157): the five-storey WG-plein fronts. 5 storeys x 9 bays of white cross windows (the photographed groups of three), with a cornice. The low end surfaces 60 and 447 (18.7 m tops) stay blank so that the eaves gate reads the main roof.",
         "walls[1] = panel 18 (w01-337): the 89 m canal front. Two storeys of cross windows (18 bays) over a blank basement, with a cornice. Simplified: the projecting glazed bay windows and the rooftop glass boxes are the 3DBAG masses in the wall brick.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 0, 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #554f46 not used (not darker than the wall #5e5144 by 10 L*, or tinted): kit glass kept."
@@ -44739,8 +44757,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012233657",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:05:03.147Z",
-      "meshHash": "6e639d8ac9f79fe0"
+      "updatedAt": "2026-12-23T06:41:28.500Z",
+      "meshHash": "aa12f7a27aba8e7d",
+      "plainMeshHash": "21416999aed78184"
     },
     {
       "id": "ordinary-0363100012236799",
@@ -45144,11 +45163,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012202276",
       "name": "Centrale Groothandelsmarkt 183, Amsterdam-West (Food Center): 1935 wholesale food warehouse (De Kweker) with a 106 m west front of concrete-block piers under grey cladding, a loading canopy, an office ribbon and a raised centre block carrying the DE KWEKER sign",
-      "hash": "6453ab76a68c9a732bf64402efdea3315b287dbbc200c016aeb1326a10e794fa",
-      "sha256": "6453ab76a68c9a732bf64402efdea3315b287dbbc200c016aeb1326a10e794fa",
-      "bytes": 48240,
-      "triangles": 1531,
-      "materials": 7,
+      "hash": "85dd34313f963d3704b451d933680d7ade9e4b703d9d3aa41498604e47f2b9d4",
+      "sha256": "85dd34313f963d3704b451d933680d7ade9e4b703d9d3aa41498604e47f2b9d4",
+      "bytes": 86556,
+      "triangles": 2942,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -45241,7 +45260,10 @@
       "limitations": [
         "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
         "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
+        "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
+        "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only).",
+        "photographed windows on bare walls, read from the city panoramas",
         "walls[0] = panel 0 (W, 105 m, eaves 9.0, top 11.8; surfaces 1, 15, 16): grey cladding over concrete-block piers with the raised centre block carrying the DE KWEKER sign board; drawn as a blank render wall with the letters on a cornice band (the office ribbon covers only the middle 25 m, which one group per panel cannot isolate, so no windows are cut). walls[1] = panels 3 and 22 (N, 29 m and 9 m): the receiving end, drawn as a two-storey wall with a blank upper storey, a receiving door in bay 1 and ONTVANGST GOEDEREN on a fascia. Simplified: the cantilevered loading canopy, the red roller-shutter doors, the office ribbon and the white cold-store annex are not modelled; the sign board is letters, not a printed banner; the curved roof is the 3DBAG roof. Not drawn: the east wall and the south end (blank, banner only)."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -45249,8 +45271,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012202276",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:57.193Z",
-      "meshHash": "f60b9cb01845d21f"
+      "updatedAt": "2026-12-25T18:07:52.921Z",
+      "meshHash": "7a6ba021a8ffc39b",
+      "plainMeshHash": "299381f90f835baa"
     },
     {
       "id": "ordinary-0363100012250186",
@@ -45601,11 +45624,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012099348",
       "name": "Archangelkade 3D, Amsterdam-West (Houthavens / Haparandaweg industrial strip): 1978 barrel-roofed warehouse hall, 75 m by 60 m, clad in pale vertical-ribbed sheet steel with a curved eaves line and downpipes at the bays",
-      "hash": "9665a84e8bf4dd68333a11f74855b9e6229a42b2ae9f9c95669a44b990dac02a",
-      "sha256": "9665a84e8bf4dd68333a11f74855b9e6229a42b2ae9f9c95669a44b990dac02a",
-      "bytes": 41920,
-      "triangles": 1382,
-      "materials": 5,
+      "hash": "b803a5b4d6d602feb5d9a758e196f85895b93ec6886b39950ba4f1bf743ed5db",
+      "sha256": "b803a5b4d6d602feb5d9a758e196f85895b93ec6886b39950ba4f1bf743ed5db",
+      "bytes": 62784,
+      "triangles": 1937,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -45678,7 +45701,10 @@
       "limitations": [
         "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
         "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
+        "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
+        "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render.",
+        "photographed windows on bare walls, read from the city panoramas",
         "walls[0] = panel 0 (NW, 75 m, eaves 8.8; surface 1): drawn as a blank two-storey wall with 24 vertical piers standing in for the sheet-steel ribs, in pale render. Simplified: the true ribs are 20 cm apart, the piers are one per 3 m bay; the curved eaves line is the 3DBAG roof. Not drawn: the downpipes (too small), the doors on the unphotographed sides; the other three walls stay blank pale render."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -45686,19 +45712,20 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012099348",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:29.436Z",
-      "meshHash": "03f3bd3130e41b2c"
+      "updatedAt": "2026-12-25T18:07:44.867Z",
+      "meshHash": "8e1f2d6bef920c21",
+      "plainMeshHash": "9e54f4994a83742f"
     },
     {
       "id": "ordinary-0363100012240270",
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012240270",
       "name": "Asterweg 37, Amsterdam-Noord (Buiksloot business park): 2014 distribution hall, 70 m by 46 m, clad in grey horizontally ribbed sheet steel with a slightly curved roof edge and a stepped north front",
-      "hash": "b1ab107d2beb5163e5fee6640deec7cca344614294dd2b7b6b84a03a70a85b8c",
-      "sha256": "b1ab107d2beb5163e5fee6640deec7cca344614294dd2b7b6b84a03a70a85b8c",
-      "bytes": 9964,
-      "triangles": 123,
-      "materials": 3,
+      "hash": "6d9c1b58c3864ee15b6168e242f1ecc3e6778584e1a6a7cf7df7f8a691a4367a",
+      "sha256": "6d9c1b58c3864ee15b6168e242f1ecc3e6778584e1a6a7cf7df7f8a691a4367a",
+      "bytes": 25932,
+      "triangles": 614,
+      "materials": 5,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -45771,7 +45798,9 @@
       "limitations": [
         "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a plain grey render wall (the 3DBAG shell; the string courses requested on blank storeys draw nothing, so there are no ribs). Simplified: the real ribs are a few centimetres deep and 20 cm apart and are not modelled; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
         "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
+        "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "walls[0] = panels 2, 3, 24 and 13 (N, 70 m, 21 m, 23 m and 6 m, eaves 9.2-9.6; surfaces 3, 4, 28, 15): drawn as a grey render wall with string-course bands (147 triangles; the audit sees the bands 5 cm off the wall, 19.8 m2 of zfight-near warning). Simplified: the real ribs are a few centimetres deep and 20 cm apart, two bands stand in for them; the curved roof edge is the 3DBAG roof. Not drawn: the other three walls (no panorama), which stay blank grey render."
       ],
       "reviewState": "large-recipe-gates-pass",
@@ -45779,8 +45808,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012240270",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:47:30.907Z",
-      "meshHash": "5206508b6395eecb"
+      "updatedAt": "2026-12-23T06:56:42.757Z",
+      "meshHash": "c2e908c368680a87",
+      "plainMeshHash": "56ea06c24f78ab24"
     },
     {
       "id": "ordinary-0363100012165821",
@@ -46493,10 +46523,10 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012078289",
       "name": "Rigakade 8, Amsterdam-West (Houthavens industrial strip): 1988 builders' merchant (Jongeneel) of pale ribbed-steel sheds, a four-gable saw-tooth north-east end with a blue loading gate and a south-west shop front with a blue HOUT PLAAT SHOP BOUWMATERIALEN fascia over a glazed entrance",
-      "hash": "f56dd8122538f0f68c81f83a2ba50f39c9dadc9098ad5401cc8363742ecb085b",
-      "sha256": "f56dd8122538f0f68c81f83a2ba50f39c9dadc9098ad5401cc8363742ecb085b",
-      "bytes": 119904,
-      "triangles": 4317,
+      "hash": "ffe593d8081c00765f3c86691e00220d3d5794ef18f034febe96c7af13a5be09",
+      "sha256": "ffe593d8081c00765f3c86691e00220d3d5794ef18f034febe96c7af13a5be09",
+      "bytes": 121664,
+      "triangles": 4387,
       "materials": 11,
       "textures": 0,
       "scale": 1,
@@ -46603,7 +46633,9 @@
         "walls[1] not confirmed by the photo (FAIL (wall family paint vs photo brick; glazing  mean 0.01 vs photo 0.12)); inferred: ribbed steel cladding is 'paint' to the photo and 'brick' slot to the model, colour by hand from the crop, roof glazing is the 3DBAG roof",
         "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
         "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
+        "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front",
         "walls[0] = panels 26 and 17 (SW, 17 m, eaves 10.4 and 8.8; surfaces 36, 21, 49, 54): a glazed ground with an entrance in the middle bay and the name as a short fascia plate over the entrance (not the full-width blue band), blank upper storey; 2 storeys x 3 bays. walls[1] = panel 3 (NE end, 40 m, eaves 8.1 under 10.4 m gables; surfaces 4, 22, 32, 34, 35, 43, 47, 50): blank render with one blue loading gate (garage door) on the right. Simplified: the saw-tooth gables are the 3DBAG roof and walls, the railing and sign boards are not modelled; the fascia colour is the stone slot (blue). Not drawn: the 94 m flanks and the south-east end, which stay blank pale render.",
         "Measured 2026-10-14 (measure.ts, evidence in measured.json): groups 1 take the photo's wall and glass colour, window shape, bay count and front class; walls[1] glass #1c355c not used (not darker than the wall #a2acb3 by 10 L*, or tinted): kit glass kept."
       ],
@@ -46612,8 +46644,9 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012078289",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:51:11.084Z",
-      "meshHash": "199a01336574ca0c"
+      "updatedAt": "2026-12-23T06:56:53.077Z",
+      "meshHash": "3e6e53fd1888be7c",
+      "plainMeshHash": "38ecdf6896591caf"
     },
     {
       "id": "ordinary-0363100012101771",
@@ -51584,12 +51617,12 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012090791",
       "name": "Nieuwpoortkade 2, Amsterdam-West (1939 works and office complex beside De Bloem windmill, south of the Haarlemmerweg, with a later office tower; BAG pand 0363100012090791)",
-      "hash": "9183b3893a2db1206a309ce27606e5821d67f4ee214abfaa0e4014c46a04ba58",
-      "sha256": "9183b3893a2db1206a309ce27606e5821d67f4ee214abfaa0e4014c46a04ba58",
-      "meshHash": "856261781c8aa80f",
-      "bytes": 498812,
-      "triangles": 20624,
-      "materials": 30,
+      "hash": "075d49505c2162736feeeaf7c1c88f5a4d1b089acd5f23d4511b5cc58cf312d4",
+      "sha256": "075d49505c2162736feeeaf7c1c88f5a4d1b089acd5f23d4511b5cc58cf312d4",
+      "meshHash": "b0e61e0daf22bc26",
+      "bytes": 503228,
+      "triangles": 20745,
+      "materials": 31,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -51726,7 +51759,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012090791",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:50:23.146Z"
+      "updatedAt": "2026-12-25T18:06:49.416Z",
+      "plainMeshHash": "856261781c8aa80f"
     },
     {
       "id": "ordinary-0363100012250971",
@@ -53816,11 +53850,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012167689",
       "name": "Keizersgracht 112",
-      "hash": "bb6d0aabc2a99d3da3db2a64e41967b53851c8f5b36872397ea56ae88eb1c0e5",
-      "sha256": "bb6d0aabc2a99d3da3db2a64e41967b53851c8f5b36872397ea56ae88eb1c0e5",
-      "bytes": 130628,
-      "triangles": 1904,
-      "materials": 7,
+      "hash": "4737e8f9200eb564c04b3b3951f24109dc53aa1fa78c1038071d2464a50f02fe",
+      "sha256": "4737e8f9200eb564c04b3b3951f24109dc53aa1fa78c1038071d2464a50f02fe",
+      "bytes": 134124,
+      "triangles": 1937,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -53913,8 +53947,8 @@
           "scripts-block-face-faces-keizersgracht-92-172-strip-json",
           "block-face-strip-keizersgracht-92-172-2023-02-13-40-px-m-gri"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -53929,17 +53963,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012167689",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:57:57.845Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012167709",
@@ -54310,11 +54344,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012169008",
       "name": "Herengracht 116C",
-      "hash": "09163593ca534a528c0bcf4e3eb84f4617000f499efe1578fa90fccf3e50cdb0",
-      "sha256": "09163593ca534a528c0bcf4e3eb84f4617000f499efe1578fa90fccf3e50cdb0",
-      "bytes": 116776,
-      "triangles": 1682,
-      "materials": 8,
+      "hash": "810772b7530c51747dbe01767e31dc2d8f365762528eb23f13f7407f260b1600",
+      "sha256": "810772b7530c51747dbe01767e31dc2d8f365762528eb23f13f7407f260b1600",
+      "bytes": 146680,
+      "triangles": 2096,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -54379,8 +54413,8 @@
           "scripts-block-face-faces-herengracht-84-148-strip-json",
           "block-face-strip-herengracht-84-148-2021-01-25-40-px-m-gridd"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -54395,17 +54429,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012169008",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:58:09.352Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012169115",
@@ -54926,11 +54960,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012169390",
       "name": "Keizersgracht 256",
-      "hash": "78b5684359841a3168da4462ecf8a74f374ef89627568f613e51455035209f08",
-      "sha256": "78b5684359841a3168da4462ecf8a74f374ef89627568f613e51455035209f08",
-      "bytes": 120756,
-      "triangles": 1750,
-      "materials": 7,
+      "hash": "5540d12cfec1f21504f13a0e59647cd7b2031350fd354814d9262c429c81cfe9",
+      "sha256": "5540d12cfec1f21504f13a0e59647cd7b2031350fd354814d9262c429c81cfe9",
+      "bytes": 128968,
+      "triangles": 1869,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -55019,8 +55053,8 @@
           "scripts-block-face-faces-keizersgracht-240-312-r1-strip-json",
           "block-face-strip-keizersgracht-240-312-2021-01-22-40-px-m-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -55035,28 +55069,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012169390",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:58:20.881Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012169444",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012169444",
       "name": "Keizersgracht 254A",
-      "hash": "88ca14d7dee48d20f88b45c3f473216d048115944c206d8ca67db2377d33d9d3",
-      "sha256": "88ca14d7dee48d20f88b45c3f473216d048115944c206d8ca67db2377d33d9d3",
-      "bytes": 174256,
-      "triangles": 2522,
-      "materials": 8,
+      "hash": "293617f294c24a884494e8cf45e9f12ff929aaf3055c704592d09c9fbb07695e",
+      "sha256": "293617f294c24a884494e8cf45e9f12ff929aaf3055c704592d09c9fbb07695e",
+      "bytes": 174388,
+      "triangles": 2506,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -55145,8 +55179,8 @@
           "scripts-block-face-faces-keizersgracht-240-312-r1-strip-json",
           "block-face-strip-keizersgracht-240-312-2021-01-22-40-px-m-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -55161,17 +55195,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012169444",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:58:23.617Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012170938",
@@ -55959,11 +55993,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171304",
       "name": "Herengracht 251A",
-      "hash": "37f83449d9bffdc9df4ce920c68cb47ebe43d847ff4027e980c3ed1359aff574",
-      "sha256": "37f83449d9bffdc9df4ce920c68cb47ebe43d847ff4027e980c3ed1359aff574",
-      "bytes": 116508,
-      "triangles": 1681,
-      "materials": 7,
+      "hash": "4a03a9027aa0342f848de8cec68bbd07706a815e5b09df3b108462bdaaa7e454",
+      "sha256": "4a03a9027aa0342f848de8cec68bbd07706a815e5b09df3b108462bdaaa7e454",
+      "bytes": 116060,
+      "triangles": 1654,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -56048,8 +56082,8 @@
           "scripts-block-face-faces-herengracht-245-261-strip-json",
           "block-face-strip-herengracht-245-261-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56064,17 +56098,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171304",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:59:11.422Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171305",
@@ -56428,10 +56462,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171643",
       "name": "Zeedijk 61",
-      "hash": "b74030a0af74d29ba6d68ccbd87334fc169d5b4589b854c4b9c2f432e1769c99",
-      "sha256": "b74030a0af74d29ba6d68ccbd87334fc169d5b4589b854c4b9c2f432e1769c99",
-      "bytes": 121088,
-      "triangles": 1692,
+      "hash": "85f069582ce5e72a77740efa6eef65f9af22dc652a85bd6b1972760a500b9a3c",
+      "sha256": "85f069582ce5e72a77740efa6eef65f9af22dc652a85bd6b1972760a500b9a3c",
+      "bytes": 131168,
+      "triangles": 1836,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -56503,8 +56537,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56519,7 +56553,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -56529,7 +56563,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171643",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T06:59:31.647Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171696",
@@ -56771,11 +56805,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171919",
       "name": "Geldersekade 57",
-      "hash": "a587dc7b4206a8c3960f412e6f4f1c37bf88526cf27d87f7acbf82cce6bce3d4",
-      "sha256": "a587dc7b4206a8c3960f412e6f4f1c37bf88526cf27d87f7acbf82cce6bce3d4",
-      "bytes": 66592,
-      "triangles": 866,
-      "materials": 9,
+      "hash": "193b61ff1809a57cad43e3d3b26bdd03f0ff9d190d50d82eb11b86b8320bc062",
+      "sha256": "193b61ff1809a57cad43e3d3b26bdd03f0ff9d190d50d82eb11b86b8320bc062",
+      "bytes": 68680,
+      "triangles": 862,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -56859,8 +56893,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012171919-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56876,7 +56910,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Geldersekade: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -56886,18 +56920,18 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171919",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:05.323Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171921",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171921",
       "name": "Geldersekade 59",
-      "hash": "ff5c03bfdc621570bec003239b888ca629a46b681654b05fb124ab44c12a80cb",
-      "sha256": "ff5c03bfdc621570bec003239b888ca629a46b681654b05fb124ab44c12a80cb",
-      "bytes": 85792,
-      "triangles": 1217,
-      "materials": 9,
+      "hash": "72573faafa7eb114a3bc05c744754995ec63ad16d567ae57469f32b1de580e27",
+      "sha256": "72573faafa7eb114a3bc05c744754995ec63ad16d567ae57469f32b1de580e27",
+      "bytes": 86992,
+      "triangles": 1229,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -56981,8 +57015,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012171921-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -56998,7 +57032,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Geldersekade: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -57008,18 +57042,18 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171921",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:11.174Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012173566",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012173566",
       "name": "Prinsengracht 130",
-      "hash": "747aa54a905d16ed3a859d6fa0eed550883eb8115a1a4f1f4fc67538eaa12bb3",
-      "sha256": "747aa54a905d16ed3a859d6fa0eed550883eb8115a1a4f1f4fc67538eaa12bb3",
-      "bytes": 188664,
-      "triangles": 2691,
-      "materials": 8,
+      "hash": "1ed7df95817bfdbfbf56ed6342892a41b393432853475707939707dd53a30b2d",
+      "sha256": "1ed7df95817bfdbfbf56ed6342892a41b393432853475707939707dd53a30b2d",
+      "bytes": 152048,
+      "triangles": 2163,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57112,8 +57146,8 @@
           "scripts-block-face-faces-prinsengracht-130-150-ggw-strip-jso",
           "block-face-strip-prinsengracht-130-150-ggw-2021-01-25-40-px-"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57128,17 +57162,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Prinsengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012173566",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:45.834Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012174415",
@@ -57386,11 +57420,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012174417",
       "name": "Prinsengracht 146",
-      "hash": "c810ffffd7d42313c619777bafb6298d127eb1d5d653c09446c8b4e2602d8494",
-      "sha256": "c810ffffd7d42313c619777bafb6298d127eb1d5d653c09446c8b4e2602d8494",
-      "bytes": 164148,
-      "triangles": 2356,
-      "materials": 7,
+      "hash": "95054d9a5bf1b1edb2fa89ece33450d32ba39d03bed4447a8d6dff777614ae92",
+      "sha256": "95054d9a5bf1b1edb2fa89ece33450d32ba39d03bed4447a8d6dff777614ae92",
+      "bytes": 196680,
+      "triangles": 2810,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57455,8 +57489,8 @@
           "scripts-block-face-faces-prinsengracht-130-150-ggw-strip-jso",
           "block-face-strip-prinsengracht-130-150-ggw-2021-01-25-40-px-"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57471,28 +57505,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Prinsengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012174417",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:00:58.603Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012174698",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012174698",
       "name": "Prinsengracht 134",
-      "hash": "7d9b12463b576db12a777cfe3395cd74495ccad86b2873c0c5531d780109cd15",
-      "sha256": "7d9b12463b576db12a777cfe3395cd74495ccad86b2873c0c5531d780109cd15",
-      "bytes": 144496,
-      "triangles": 2042,
-      "materials": 8,
+      "hash": "8367e2da825ebd2031743e685813ff36878ffb38cc9d79d35b1d809f3e6a9652",
+      "sha256": "8367e2da825ebd2031743e685813ff36878ffb38cc9d79d35b1d809f3e6a9652",
+      "bytes": 118336,
+      "triangles": 1658,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57581,8 +57615,8 @@
           "scripts-block-face-faces-prinsengracht-130-150-ggw-strip-jso",
           "block-face-strip-prinsengracht-130-150-ggw-2021-01-25-40-px-"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57597,28 +57631,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Prinsengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012174698",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:00.918Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012175699",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012175699",
       "name": "Herengracht 94A",
-      "hash": "30b95d4166356f78027a072fbfcef8bcca1318a794a77d3ff78389e2dc73d540",
-      "sha256": "30b95d4166356f78027a072fbfcef8bcca1318a794a77d3ff78389e2dc73d540",
-      "bytes": 128912,
-      "triangles": 1898,
-      "materials": 7,
+      "hash": "e954bc8f464d66ae80bb75744f2795d9ab8d23b4df8fa1de6ab0455bc480148b",
+      "sha256": "e954bc8f464d66ae80bb75744f2795d9ab8d23b4df8fa1de6ab0455bc480148b",
+      "bytes": 130628,
+      "triangles": 1910,
+      "materials": 8,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -57701,8 +57735,8 @@
           "scripts-block-face-faces-herengracht-84-148-r1-strip-json",
           "block-face-strip-herengracht-84-148-2021-01-25-40-px-m-house"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -57717,17 +57751,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012175699",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:03.394Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012175700",
@@ -58213,11 +58247,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012176490",
       "name": "Keizersgracht 118-120",
-      "hash": "08b591e447ebcf882798328f9c147f86bf9ed4fdc07411d21f31a62e3c967c24",
-      "sha256": "08b591e447ebcf882798328f9c147f86bf9ed4fdc07411d21f31a62e3c967c24",
-      "bytes": 170492,
-      "triangles": 2453,
-      "materials": 8,
+      "hash": "1a7f8a39aad3a14a171f669ac9357b1b51c501af4521c45ab5492c2c8c118a20",
+      "sha256": "1a7f8a39aad3a14a171f669ac9357b1b51c501af4521c45ab5492c2c8c118a20",
+      "bytes": 157380,
+      "triangles": 2253,
+      "materials": 11,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -58322,8 +58356,8 @@
           "scripts-block-face-faces-keizersgracht-92-172-strip-json",
           "block-face-strip-keizersgracht-92-172-2023-02-13-40-px-m-gri"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -58338,17 +58372,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012176490",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:20.065Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012176494",
@@ -58489,11 +58523,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012176545",
       "name": "Keizersgracht 114",
-      "hash": "fbcb605359bb666009794d7a86308c1d76bd76ebe0b7cf8cd91263f3c4de3098",
-      "sha256": "fbcb605359bb666009794d7a86308c1d76bd76ebe0b7cf8cd91263f3c4de3098",
-      "bytes": 138044,
-      "triangles": 1985,
-      "materials": 7,
+      "hash": "15ad60a424f45a3dd78f48414a93dd11925072712fd1ca5b2c90b20cf31a89b2",
+      "sha256": "15ad60a424f45a3dd78f48414a93dd11925072712fd1ca5b2c90b20cf31a89b2",
+      "bytes": 119684,
+      "triangles": 1706,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -58574,8 +58608,8 @@
           "scripts-block-face-faces-keizersgracht-92-172-strip-json",
           "block-face-strip-keizersgracht-92-172-2023-02-13-40-px-m-gri"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -58590,17 +58624,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Keizersgracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012176545",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:24.681Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177169",
@@ -58713,11 +58747,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177179",
       "name": "Herengracht 259",
-      "hash": "3bd9418c2e490b6f94b6ad9376194de6529094dce41c9b95afda4fe67b8c1887",
-      "sha256": "3bd9418c2e490b6f94b6ad9376194de6529094dce41c9b95afda4fe67b8c1887",
-      "bytes": 142208,
-      "triangles": 2075,
-      "materials": 7,
+      "hash": "5f7c8b7e4e3b5d964a8ac43b5e1b25bd694199e5c2500c92680b5d915a42ecce",
+      "sha256": "5f7c8b7e4e3b5d964a8ac43b5e1b25bd694199e5c2500c92680b5d915a42ecce",
+      "bytes": 140752,
+      "triangles": 2041,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -58822,8 +58856,8 @@
           "scripts-block-face-faces-herengracht-245-261-strip-json",
           "block-face-strip-herengracht-245-261-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -58838,17 +58872,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177179",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:31.553Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177189",
@@ -59275,11 +59309,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177430",
       "name": "Herengracht 233",
-      "hash": "2e88df153dfd6ac406becc72234a3d790324c0934caf01335a1622d7496856ca",
-      "sha256": "2e88df153dfd6ac406becc72234a3d790324c0934caf01335a1622d7496856ca",
-      "bytes": 127136,
-      "triangles": 1848,
-      "materials": 7,
+      "hash": "29652939d17e918b8d354d3b349b6fe1a4018c6b8414516483ce11bbe1e63d82",
+      "sha256": "29652939d17e918b8d354d3b349b6fe1a4018c6b8414516483ce11bbe1e63d82",
+      "bytes": 112900,
+      "triangles": 1629,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -59388,8 +59422,8 @@
           "scripts-block-face-faces-herengracht-229-243-strip-json",
           "block-face-strip-herengracht-229-243-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -59404,17 +59438,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177430",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:42.000Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177503",
@@ -59522,11 +59556,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177514",
       "name": "Herengracht 229",
-      "hash": "7140bfd946bc24e4b41cc60773d1ded50869de68152d71d7f09cd8e11f9109e1",
-      "sha256": "7140bfd946bc24e4b41cc60773d1ded50869de68152d71d7f09cd8e11f9109e1",
-      "bytes": 66540,
-      "triangles": 914,
-      "materials": 8,
+      "hash": "40ac4e8184aa3e58d5d238f3f82871b783a1e70061297eea6670bfa16714b91a",
+      "sha256": "40ac4e8184aa3e58d5d238f3f82871b783a1e70061297eea6670bfa16714b91a",
+      "bytes": 76500,
+      "triangles": 1046,
+      "materials": 9,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -59599,8 +59633,8 @@
           "scripts-block-face-faces-herengracht-229-243-strip-json",
           "block-face-strip-herengracht-229-243-2021-01-22-40-px-m-grid"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -59615,17 +59649,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Herengracht: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177514",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:01:45.779Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177515",
@@ -60925,10 +60959,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012178392",
       "name": "Kloveniersburgwal 40",
-      "hash": "c7f123cadf513d70bcd2eddbaa7fbc4a68cac75ee793b85869299e942588fb4c",
-      "sha256": "c7f123cadf513d70bcd2eddbaa7fbc4a68cac75ee793b85869299e942588fb4c",
-      "bytes": 102996,
-      "triangles": 1435,
+      "hash": "ae5b4bcc85ed41276fcc8d2ded34a688cfe8161b071945ec496964c05beb5150",
+      "sha256": "ae5b4bcc85ed41276fcc8d2ded34a688cfe8161b071945ec496964c05beb5150",
+      "bytes": 116440,
+      "triangles": 1627,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -61000,8 +61034,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-pa"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61016,7 +61050,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Kloveniersburgwal: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -61026,15 +61060,15 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012178392",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:02:57.314Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012181808",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012181808",
       "name": "Nieuwmarkt 17-23",
-      "hash": "9e99947c20c3e327bbd2ad370e6000186a2235ce9164c487ddf25fc04480e097",
-      "sha256": "9e99947c20c3e327bbd2ad370e6000186a2235ce9164c487ddf25fc04480e097",
+      "hash": "503ef7a65981506047e8c5a9a8b6926d128e95cae1a0ada4003c0ac80ae901ea",
+      "sha256": "503ef7a65981506047e8c5a9a8b6926d128e95cae1a0ada4003c0ac80ae901ea",
       "bytes": 127476,
       "triangles": 1836,
       "materials": 9,
@@ -61137,8 +61171,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012181808-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61153,28 +61187,28 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012181808",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:08.553Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012181817",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012181817",
       "name": "Nieuwmarkt 7",
-      "hash": "84918ae753d19a3603d1e59d13ccfe5b088c914ee734632abe2a436f46d7e1b4",
-      "sha256": "84918ae753d19a3603d1e59d13ccfe5b088c914ee734632abe2a436f46d7e1b4",
-      "bytes": 86396,
-      "triangles": 1145,
-      "materials": 9,
+      "hash": "9e49c1b1e5f1dea7a2a6a7d03846e892e9d7fcd8f71a926d727b082ce3846ff7",
+      "sha256": "9e49c1b1e5f1dea7a2a6a7d03846e892e9d7fcd8f71a926d727b082ce3846ff7",
+      "bytes": 95152,
+      "triangles": 1265,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -61254,8 +61288,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012181817-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61271,7 +61305,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -61281,18 +61315,18 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012181817",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:10.305Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012181818",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012181818",
       "name": "Nieuwmarkt 11",
-      "hash": "3d71db947fa428ace8a9dc13ffa5f699eadbfa47e3476627c8ef098b80e75e17",
-      "sha256": "3d71db947fa428ace8a9dc13ffa5f699eadbfa47e3476627c8ef098b80e75e17",
-      "bytes": 91576,
-      "triangles": 1269,
-      "materials": 9,
+      "hash": "374fd2c90b0f71fb21d3e68d1fd5956f67e38a6f5a028f20125a5b80d76c457b",
+      "sha256": "374fd2c90b0f71fb21d3e68d1fd5956f67e38a6f5a028f20125a5b80d76c457b",
+      "bytes": 113440,
+      "triangles": 1605,
+      "materials": 10,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -61360,8 +61394,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012181818-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -61377,7 +61411,7 @@
           "openings-within-walls:FAIL"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -61387,7 +61421,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012181818",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:11.866Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182248",
@@ -61936,11 +61970,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182375",
       "name": "Geldersekade 80",
-      "hash": "8529e6caf0c8dd5ab371b6249216167ea50bc09340d59e100045c55fe90bb64b",
-      "sha256": "8529e6caf0c8dd5ab371b6249216167ea50bc09340d59e100045c55fe90bb64b",
-      "bytes": 106488,
-      "triangles": 1466,
-      "materials": 9,
+      "hash": "a5a73541e31e3eb5614ebca0110a1400badff0d0930c89d310e374b4bda16da7",
+      "sha256": "a5a73541e31e3eb5614ebca0110a1400badff0d0930c89d310e374b4bda16da7",
+      "bytes": 115476,
+      "triangles": 1583,
+      "materials": 12,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -62028,8 +62062,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012182375-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -62045,7 +62079,7 @@
           "openings-within-walls:FAIL"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Geldersekade: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -62055,7 +62089,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182375",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:30.250Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182399",
@@ -62381,10 +62415,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182543",
       "name": "Zeedijk 31",
-      "hash": "5cbe8d2a682122472ceb7373e1bd7e3b4240d7256934ba8c598525c598ad272e",
-      "sha256": "5cbe8d2a682122472ceb7373e1bd7e3b4240d7256934ba8c598525c598ad272e",
-      "bytes": 108168,
-      "triangles": 1491,
+      "hash": "182c3cec8d9366f8e93408d12dc542b4d7daf02488b6a179ceb3b2a4b7ecdae6",
+      "sha256": "182c3cec8d9366f8e93408d12dc542b4d7daf02488b6a179ceb3b2a4b7ecdae6",
+      "bytes": 114888,
+      "triangles": 1587,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -62456,8 +62490,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -62472,7 +62506,7 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -62482,7 +62516,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182543",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:03:42.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182551",
@@ -62975,11 +63009,11 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182708",
       "name": "Zeedijk 38",
-      "hash": "de778922d62f8de90fa9bbfc2058813c42e095abadd37ec1d0401e63645f49da",
-      "sha256": "de778922d62f8de90fa9bbfc2058813c42e095abadd37ec1d0401e63645f49da",
-      "bytes": 124044,
-      "triangles": 1759,
-      "materials": 7,
+      "hash": "e96c421074f175fb8f00a394213940718ebcb64c5de919ab625ecdbe0034a6a2",
+      "sha256": "e96c421074f175fb8f00a394213940718ebcb64c5de919ab625ecdbe0034a6a2",
+      "bytes": 125236,
+      "triangles": 1771,
+      "materials": 8,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -63046,8 +63080,8 @@
           "lane-belt-burgwallen-oz-build-20261110-hand-read-wall-and-tr",
           "lane-belt-burgwallen-oz-build-20261110-hand-read-notes-of-ho"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -63063,7 +63097,7 @@
           "openings-within-walls:FAIL"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Zeedijk: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
         "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
@@ -63073,7 +63107,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182708",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:04:03.634Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182776",
@@ -63294,8 +63328,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182851",
       "name": "Nieuwmarkt 36",
-      "hash": "ee467b18fabb205ee6453525ed8017718ed4a7ab48961797d2f67822e0439c09",
-      "sha256": "ee467b18fabb205ee6453525ed8017718ed4a7ab48961797d2f67822e0439c09",
+      "hash": "3cda5ff2624fad473f6194eaf6207a13f6694aac033108b467e897604520728c",
+      "sha256": "3cda5ff2624fad473f6194eaf6207a13f6694aac033108b467e897604520728c",
       "bytes": 112884,
       "triangles": 1583,
       "materials": 8,
@@ -63370,8 +63404,8 @@
         "intentSources": [
           "belt-nieuwmarkt-hand-read-of-pand-crops-0363100012182851-fro"
         ],
-        "footprintIoU": 1,
-        "frontZoneIoU": 1,
+        "shareFootprintIoU": 1,
+        "shareFrontZoneIoU": 1,
         "maxDimDeltaM": 0,
         "gates": [
           "triangle-budget:pass",
@@ -63386,17 +63420,17 @@
           "openings-within-walls:pass"
         ]
       },
-      "scope": "Recipe-pipeline house on Bilderdijkstraat: facade classified from the rectified municipal panorama crop, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
+      "scope": "Recipe-pipeline house on Nieuwmarkt: design from its published house spec, metres fitted from 3DBAG LoD2.2; exact BAG host suppression.",
       "limitations": [
         "Facade proportions are rule-fitted, not rectified from the photograph.",
-        "Roof is the 3DBAG LoD2.2 surface verbatim; dormers are declared, not measured."
+        "Roof generated from the front (roof.source front / roof.form); 3DBAG gives the footprint and an upper bound."
       ],
       "reviewState": "recipe-draft-gates-pass",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182851",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-11-13T07:04:40.423Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182857",
@@ -67296,11 +67330,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012249736",
       "name": "Koivistokade, Houthavens: 2018 office building, a windowless black-panelled base of two tall storeys under two glazed storeys with balconies and a thin projecting roof",
-      "hash": "5b13f5767d596a10e4c6cc9e07541e7cc38747f0af02563ab00943b8cc92fde7",
-      "sha256": "5b13f5767d596a10e4c6cc9e07541e7cc38747f0af02563ab00943b8cc92fde7",
-      "meshHash": "62615329b70569a3",
-      "bytes": 188996,
-      "triangles": 6749,
+      "hash": "d8264216346941eb906262f6100dbdf431fddc776e9a6c276ff440062498c420",
+      "sha256": "d8264216346941eb906262f6100dbdf431fddc776e9a6c276ff440062498c420",
+      "meshHash": "ea6a1c206f59f83f",
+      "bytes": 197184,
+      "triangles": 7066,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -67461,7 +67495,7 @@
         "walls[5] not confirmed by the photo (NO PHOTO); inferred: SE set-back upper wall glazed as the NE glazed storeys (g5)",
         "walls[6] not confirmed by the photo (NO PHOTO); inferred: SW upper wall in the NE scheme of black base and glazed storeys (g6)",
         "walls[7] not confirmed by the photo (NO PHOTO); inferred: SW low base wall as blank black panels inferred from the NE base (g7)",
-        "Reinstalled after the building triage of 2026-12-22: walls nobody described take the nearest described front, roof scraps tidied; colours and rhythm compared by eye with municipal panoramas, not by the likeness gate.",
+        "2026-12-23: walls read off street photos keep their photographed windows; the other walls as described",
         "Rows 2026-11-20 (lane houthavens-memel-wiborg-20261120, round 4): the NE panel (surfaces 1 and 23, 29.5 m) from w03-52s1 (2021-02-24) and w03-52s2 (2025-10-02): a black panelled base of two tall storeys, blank but for a door and one tall window, under two storeys glazed across every bay. The other fronts take the same scheme: the NW full-height surfaces 3 and 20 as the NE, the SE and SW base walls 17 and 15 blank black panels, the set-back upper walls 29, 34 and 46 glazed. Only the NE is photographed square; every group cites its crop."
       ],
       "reviewState": "large-recipe-likeness-inferred",
@@ -67469,7 +67503,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012249736",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:48:47.840Z"
+      "updatedAt": "2026-12-23T06:40:55.118Z",
+      "plainMeshHash": "629dfa8990e0e22a"
     },
     {
       "id": "ordinary-0363100012249741",
@@ -70117,11 +70152,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012104501",
       "name": "Celebesstraat 125-185 (+2 streets), Amsterdam-Oost (Indische Buurt): 1998 housing block in salmon brick, French-window stacks with glass rail balconettes on the south half of the Celebesstraat front, thin staggered strip windows and the yellow Indonesian-archipelago relief on the north half, a grey metal-clad bay at its foot and a grey metal-clad set-back top volume (kit batch kit-batch-8504-20261121: not installed)",
-      "hash": "e0481ebcca580faa200a9f9af54a5127a11b818b8d175082a67611b2c1c969c3",
-      "sha256": "e0481ebcca580faa200a9f9af54a5127a11b818b8d175082a67611b2c1c969c3",
-      "meshHash": "ec0ba9ecc718a9c0",
-      "bytes": 358068,
-      "triangles": 14709,
+      "hash": "6a3da1c775e335bdd7c6057faceeb809dbbbfbbd0f589c43aac014fcc046c395",
+      "sha256": "6a3da1c775e335bdd7c6057faceeb809dbbbfbbd0f589c43aac014fcc046c395",
+      "meshHash": "448e541314b1d9d3",
+      "bytes": 360120,
+      "triangles": 14783,
       "materials": 14,
       "textures": 0,
       "scale": 1,
@@ -70610,7 +70645,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012104501",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:13:01.111Z"
+      "updatedAt": "2026-12-25T18:06:38.081Z",
+      "plainMeshHash": "ec0ba9ecc718a9c0"
     },
     {
       "id": "ordinary-0363100012167466",
@@ -71016,11 +71052,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012170653",
       "name": "Grote Wittenburgerstraat 210-258, Amsterdam-Centrum (Wittenburg): 1992 housing, two offset five-storey slabs in buff-orange brick, two-storey loggias with curved balconies on the long fronts, gallery fronts with glazed stair towers and a set-back penthouse storey on the other sides (kit batch 8504, lane kit-batch-8504-20261121: not installed)",
-      "hash": "078a7559d33f5be8d6032c19905e40fefbcb09f047f87e323514a2e19966211e",
-      "sha256": "078a7559d33f5be8d6032c19905e40fefbcb09f047f87e323514a2e19966211e",
-      "meshHash": "df5b8e8b4a37a5c2",
-      "bytes": 272892,
-      "triangles": 10127,
+      "hash": "7668585680d3131b74d85b5ab812a7dfc902def36d2021841c7b5b523b7d7929",
+      "sha256": "7668585680d3131b74d85b5ab812a7dfc902def36d2021841c7b5b523b7d7929",
+      "meshHash": "d599cde2f406b459",
+      "bytes": 275784,
+      "triangles": 10235,
       "materials": 20,
       "textures": 0,
       "scale": 1,
@@ -71265,7 +71301,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012170653",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T22:02:41.352Z"
+      "updatedAt": "2026-12-25T18:06:43.669Z",
+      "plainMeshHash": "df5b8e8b4a37a5c2"
     },
     {
       "id": "ordinary-0363100012169221",
@@ -73475,7 +73512,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012080943",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-23T06:42:43.714Z"
+      "updatedAt": "2026-12-23T06:42:43.714Z",
+      "plainMeshHash": "f9024ccb3c01bdb0"
     },
     {
       "id": "ordinary-0363100012145730",
@@ -74565,11 +74603,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012242963",
       "name": "Polderweg 502-646 (Hof van Eden), Oost: 2015 housing block in a red brick frame (end piers, piers at the stair joints, a red parapet band) round buff brick infill with two-light windows, stacked angled cantilever balconies in pairs and a glazed central stair in a stepped red frame (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "d7aa26d8f3c49e12e5f9ba8612f2ca8303355627e4a49f74d70510373b96fa49",
-      "sha256": "d7aa26d8f3c49e12e5f9ba8612f2ca8303355627e4a49f74d70510373b96fa49",
-      "meshHash": "c7eaf9bcb9f6320c",
-      "bytes": 345608,
-      "triangles": 14351,
+      "hash": "a5e9fdea9ca7fda7d3642d911ef195307ca10b6e8a055179c0b843df0c7be221",
+      "sha256": "a5e9fdea9ca7fda7d3642d911ef195307ca10b6e8a055179c0b843df0c7be221",
+      "meshHash": "a8b7b8679b3ada37",
+      "bytes": 351896,
+      "triangles": 14567,
       "materials": 12,
       "textures": 0,
       "scale": 1,
@@ -74749,7 +74787,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012242963",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:50:54.035Z"
+      "updatedAt": "2026-12-25T18:06:56.729Z",
+      "plainMeshHash": "c7eaf9bcb9f6320c"
     },
     {
       "id": "ordinary-0363100012253645",
@@ -75462,12 +75501,12 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012247952",
       "name": "Poeldijkstraat 14-1018 / Rijswijkstraat, Slotervaart: 2021 housing block clad in timber-look panels between grey floor-edge bands, windows staggered half a bay from storey to storey, a recessed glazed attic storey, grey fins on the Rijswijkstraat front, pale grey panel ends and a timber ground with commercial glazing (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "e438eeba4b7099609bd03d661ea9464f271150f6c0e33a2e13c14eec7a848aa0",
-      "sha256": "e438eeba4b7099609bd03d661ea9464f271150f6c0e33a2e13c14eec7a848aa0",
-      "meshHash": "0cb7781bfe01ca0a",
-      "bytes": 570372,
-      "triangles": 24821,
-      "materials": 17,
+      "hash": "2d15b57dc94b1e16ed44963f680fa86e7459bf7810b5224c1556113d79270b37",
+      "sha256": "2d15b57dc94b1e16ed44963f680fa86e7459bf7810b5224c1556113d79270b37",
+      "meshHash": "165fcbae7ff28d25",
+      "bytes": 573140,
+      "triangles": 24830,
+      "materials": 18,
       "textures": 0,
       "scale": 1,
       "bounds": {
@@ -75615,12 +75654,12 @@
           "brick-bay-grid+paint 7st 34b",
           "brick-bay-grid+paint 6st 4b",
           "brick-bay-grid+paint 7st 19b",
-          "brick-bay-grid+paint 7st 15b"
+          "brick-bay-grid+paint 7st 4b"
         ]
       },
       "scope": "Large-tier recipe: 3DBAG LoD2.2 walls and roofs verbatim, a facade system and components per wall group read from municipal panoramas (CC BY 4.0); exact BAG host suppression.",
       "limitations": [
-        "windows run round bent corners, compared with street photos 2026-12-22",
+        "photographed windows on bare walls, read from the city panoramas",
         "Kit batch 2005+ (lane kit-batch-2005-20261121), hand-authored. Group 0: panel 20 (E, Poeldijkstraat, 59.2 m) from w01-90 2024-10-28 (straight-on, a scissor lift and a bare tree in front): ground plus five storeys of timber-look panels between doubled grey floor-edge bands, 17 windows per storey staggered half a bay between storeys (34 half-bays, odd storeys on odd half-bays), a dark glazed commercial ground with timber piers. Group 1: panel 89 (N, Rijswijkstraat, 55.7 m) from w02-1 2024-10-28: 16 bays of timber spandrels and two-light windows between full-height pale grey fins, a timber ground with glazed doors and windows. Group 2: the short N end panels 5 and 6, pale grey blank as at the right end of w02-1. Group 3: the W ends (panels 1 and 27) from w07-270 and w08-270 2022-01-06: pale grey panel cladding with one central window column on six storeys over a timber ground with one door. Group 4: the recessed attic storey (panels 126, 38 and the S attic surface 138) as seen over the E front on w01-90: a grey storey with paired windows.",
         "Not modelled: the timber board texture of the cladding (flat paint in the measured timber tint), the glass rail along the attic terrace, the fins' deep returns and the dark slots between the fin heads on the N front."
       ],
@@ -75629,7 +75668,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012247952",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:01:03.872Z"
+      "updatedAt": "2026-12-25T18:07:54.661Z"
     },
     {
       "id": "ordinary-0363100012253816",
@@ -76119,11 +76158,11 @@
       "category": "ordinary",
       "buildingId": "NL.IMBAG.Pand.0363100012241221",
       "name": "Laing's Nekstraat 1-17 / Retiefstraat / Tugelaweg / Hertzogstraat, Transvaalbuurt: 2015 four-storey housing block in red-brown mixed brick under a thin pale canopy eave, recessed loggias and projecting brick-parapet balconies by house, zinc dormers on the roof, residential doors with louvred storage doors on the ground (kit batch 2005+, lane kit-batch-2005-20261121)",
-      "hash": "0248b9389bac6348284d8679e138934d203ef3d5c4950450894a0b70e62a2f62",
-      "sha256": "0248b9389bac6348284d8679e138934d203ef3d5c4950450894a0b70e62a2f62",
-      "meshHash": "ec7a646b4dbfc6f3",
-      "bytes": 284588,
-      "triangles": 10668,
+      "hash": "46c68b9aa69c97fadd7fc93b446a9a5e055b7793dd793c86e172648493fc404e",
+      "sha256": "46c68b9aa69c97fadd7fc93b446a9a5e055b7793dd793c86e172648493fc404e",
+      "meshHash": "bcb25369ae3866a8",
+      "bytes": 290140,
+      "triangles": 10873,
       "materials": 15,
       "textures": 0,
       "scale": 1,
@@ -76297,7 +76336,8 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012241221",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T17:49:41.623Z"
+      "updatedAt": "2026-12-25T18:06:47.536Z",
+      "plainMeshHash": "ec7a646b4dbfc6f3"
     },
     {
       "id": "ordinary-0363100012249646",
@@ -77282,14 +77322,14 @@
         "walls[9] not confirmed by the photo (FAIL (glazing storey band off by 0.60 mean 0.67 vs photo 0.47; window shape none vs photo tall; columns none vs photo 2)); inferred: five-storey upper block set back from the base, loggias from the first window storey, read by hand from the 2025 crop, the auto judge pairs the 2020 building-site crop",
         "walls[10] not confirmed by the photo (FAIL (wall dL +0.19; glazing storey band off by 0.42 mean 0.66 vs photo 0.48)); inferred: five-storey upper block set back from the base, loggias from the first window storey, read by hand from the 2025 crop, the auto judge pairs the 2020 building-site crop",
         "walls[11] not confirmed by the photo (FAIL (wall dL +0.24; glazing storey band off by 0.54 mean 0.66 vs photo 0.39; wall family unresolved (#474442 is dark and neutral, brick courses not resolved): lightness and hue judged only)); inferred: five-storey upper block set back from the base, loggias from the first window storey, read by hand from the 2025 crop, the auto judge pairs the 2020 building-site crop",
-        "windows run round bent corners, compared with street photos 2026-12-22"
+        "2026-12-23: a wall read off a street photo keeps its photographed windows and takes no copy of the front"
       ],
       "reviewState": "large-recipe-likeness-inferred",
       "sourceUrls": [
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012251650",
         "https://api.data.amsterdam.nl/panorama/"
       ],
-      "updatedAt": "2026-12-22T23:00:47.375Z"
+      "updatedAt": "2026-12-23T06:56:50.530Z"
     },
     {
       "id": "ordinary-0363100012240261",
@@ -80535,10 +80575,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012167818",
       "name": "Haarlemmerdijk 20",
-      "hash": "01eedeb1a80aa8ab9d1514318ca5977d5d1a02fec18cec9016569ce7effdc84c",
-      "sha256": "01eedeb1a80aa8ab9d1514318ca5977d5d1a02fec18cec9016569ce7effdc84c",
-      "bytes": 77444,
-      "triangles": 1046,
+      "hash": "b55b7e31a2df1c079670c2fa55c982a1106c4e189be75053ab8adcbf049d3560",
+      "sha256": "b55b7e31a2df1c079670c2fa55c982a1106c4e189be75053ab8adcbf049d3560",
+      "bytes": 85844,
+      "triangles": 1166,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -80647,7 +80687,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012167818",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012169539",
@@ -81401,8 +81441,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171644",
       "name": "Zeedijk 58",
-      "hash": "094b648de294276a36227d7243630a3d0849fc25d0e24ba5976cce07590135cd",
-      "sha256": "094b648de294276a36227d7243630a3d0849fc25d0e24ba5976cce07590135cd",
+      "hash": "c0fe70fb09f08ab0f2dbf0991427a604c2c8e3f40e5341a74e64b80d62d81c90",
+      "sha256": "c0fe70fb09f08ab0f2dbf0991427a604c2c8e3f40e5341a74e64b80d62d81c90",
       "bytes": 168652,
       "triangles": 2404,
       "materials": 8,
@@ -81502,7 +81542,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171644",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171645",
@@ -81613,10 +81653,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171697",
       "name": "Geldersekade 93",
-      "hash": "6c2632c2b069af3a4f96344c14858f448cb06f0c0f91a25ba3b187e1b941aa8f",
-      "sha256": "6c2632c2b069af3a4f96344c14858f448cb06f0c0f91a25ba3b187e1b941aa8f",
-      "bytes": 103088,
-      "triangles": 1433,
+      "hash": "d5293da830f42f397786d7febd8ad962b82bd1a1543e00cf83b10923d624bcdc",
+      "sha256": "d5293da830f42f397786d7febd8ad962b82bd1a1543e00cf83b10923d624bcdc",
+      "bytes": 115692,
+      "triangles": 1613,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -81712,7 +81752,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171697",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171702",
@@ -81950,10 +81990,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012171705",
       "name": "Kloveniersburgwal 20",
-      "hash": "5880ee39a40104828fc8731df7212dcd388301d8e2b843ae3ffb7f45b0173b25",
-      "sha256": "5880ee39a40104828fc8731df7212dcd388301d8e2b843ae3ffb7f45b0173b25",
-      "bytes": 79020,
-      "triangles": 1071,
+      "hash": "0b1c1966e55d71f5944a7c963aeede8c94bc826546cf26aefe1361b595007193",
+      "sha256": "0b1c1966e55d71f5944a7c963aeede8c94bc826546cf26aefe1361b595007193",
+      "bytes": 73980,
+      "triangles": 999,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -82059,7 +82099,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012171705",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012171707",
@@ -82536,10 +82576,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012172000",
       "name": "Zeedijk 119",
-      "hash": "5ec735cdc500c791ddbfafa5eda9b1cbc5be025f0435fbdbcffcba0c16577a57",
-      "sha256": "5ec735cdc500c791ddbfafa5eda9b1cbc5be025f0435fbdbcffcba0c16577a57",
-      "bytes": 93232,
-      "triangles": 1268,
+      "hash": "6a7b3b3d9568105aff6722743bf678ed52920442f770a86216cd97f623137db6",
+      "sha256": "6a7b3b3d9568105aff6722743bf678ed52920442f770a86216cd97f623137db6",
+      "bytes": 78108,
+      "triangles": 1052,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -82633,7 +82673,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012172000",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012172012",
@@ -84244,10 +84284,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012177933",
       "name": "Zeedijk 134",
-      "hash": "5a97e8cc08543cdd788bc9933d23ef7c5a4d75c957ae349d548d19bc550ca3e1",
-      "sha256": "5a97e8cc08543cdd788bc9933d23ef7c5a4d75c957ae349d548d19bc550ca3e1",
-      "bytes": 130492,
-      "triangles": 1820,
+      "hash": "584a25094599a1321b19169c1e1b9194f2368f3253696ad36ad280ba4df5466a",
+      "sha256": "584a25094599a1321b19169c1e1b9194f2368f3253696ad36ad280ba4df5466a",
+      "bytes": 150652,
+      "triangles": 2108,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -84361,7 +84401,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012177933",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012177934",
@@ -84935,10 +84975,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012178198",
       "name": "Kloveniersburgwal 36",
-      "hash": "0184c3ef7e5b58bf6e3dfb653b6cafde4ecbc49afa375e459be9e5d1a15487f1",
-      "sha256": "0184c3ef7e5b58bf6e3dfb653b6cafde4ecbc49afa375e459be9e5d1a15487f1",
-      "bytes": 95584,
-      "triangles": 1312,
+      "hash": "602058e9aaff3c9e7d15c34bfdeae2c626f8e313554c2353e11447c7e9061cea",
+      "sha256": "602058e9aaff3c9e7d15c34bfdeae2c626f8e313554c2353e11447c7e9061cea",
+      "bytes": 88024,
+      "triangles": 1204,
       "materials": 9,
       "textures": 0,
       "scale": 1,
@@ -85033,7 +85073,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012178198",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012178199",
@@ -85633,8 +85673,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012178305",
       "name": "Kloveniersburgwal 46",
-      "hash": "175cab5a169454036482d4a77b5a3151746b4257675b0959b63800f61e9e87fd",
-      "sha256": "175cab5a169454036482d4a77b5a3151746b4257675b0959b63800f61e9e87fd",
+      "hash": "14ee0695f646dab78e0a7077cd536bb9ce23ead9ef80c2d2f5bc0ac9f6be994e",
+      "sha256": "14ee0695f646dab78e0a7077cd536bb9ce23ead9ef80c2d2f5bc0ac9f6be994e",
       "bytes": 72532,
       "triangles": 983,
       "materials": 10,
@@ -85730,7 +85770,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012178305",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012178393",
@@ -86238,8 +86278,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182303",
       "name": "Nieuwmarkt 9",
-      "hash": "177b5629031601d85ea09bd7b5959d0d1665a50d46e9cc1689d96674e3ad26fa",
-      "sha256": "177b5629031601d85ea09bd7b5959d0d1665a50d46e9cc1689d96674e3ad26fa",
+      "hash": "1bc2e5b7d90641e02865a53cd035ef348c8c440a486f8ba60e72626db31fe098",
+      "sha256": "1bc2e5b7d90641e02865a53cd035ef348c8c440a486f8ba60e72626db31fe098",
       "bytes": 78988,
       "triangles": 1067,
       "materials": 10,
@@ -86337,7 +86377,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182303",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182304",
@@ -86454,8 +86494,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182308",
       "name": "Geldersekade 114",
-      "hash": "97961d41629fb68a77a9af8bde37a68e33303a29e0970cfaeb147634079aec3e",
-      "sha256": "97961d41629fb68a77a9af8bde37a68e33303a29e0970cfaeb147634079aec3e",
+      "hash": "3601a15a0eeadb9f416ecb48d0ecf402c25a063543f691fd11747951fd3ca6aa",
+      "sha256": "3601a15a0eeadb9f416ecb48d0ecf402c25a063543f691fd11747951fd3ca6aa",
       "bytes": 99984,
       "triangles": 1413,
       "materials": 8,
@@ -86548,7 +86588,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182308",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182374",
@@ -86659,10 +86699,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182378",
       "name": "Zeedijk 66",
-      "hash": "5d315f6ce7b33784fb776db0e65881bdad69df5506f0220791cd08fe1d65bc6d",
-      "sha256": "5d315f6ce7b33784fb776db0e65881bdad69df5506f0220791cd08fe1d65bc6d",
-      "bytes": 76688,
-      "triangles": 1031,
+      "hash": "621c5b9234458bb2cf92351ba535058d67d2955164cf1c60ae9b79477bd08c92",
+      "sha256": "621c5b9234458bb2cf92351ba535058d67d2955164cf1c60ae9b79477bd08c92",
+      "bytes": 86772,
+      "triangles": 1175,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -86756,7 +86796,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182378",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182379",
@@ -87188,10 +87228,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182549",
       "name": "Zeedijk 51",
-      "hash": "94dd227fd378a09938f91342a62ecd9445927b29c01b10583900891aa4194ef6",
-      "sha256": "94dd227fd378a09938f91342a62ecd9445927b29c01b10583900891aa4194ef6",
-      "bytes": 83336,
-      "triangles": 1102,
+      "hash": "43d23ca1e6c029448bfadf03692bc81fdef4822f1ab934c5137a18b796759464",
+      "sha256": "43d23ca1e6c029448bfadf03692bc81fdef4822f1ab934c5137a18b796759464",
+      "bytes": 93420,
+      "triangles": 1246,
       "materials": 10,
       "textures": 0,
       "scale": 1,
@@ -87290,7 +87330,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182549",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182582",
@@ -88046,8 +88086,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182850",
       "name": "Nieuwmarkt 38",
-      "hash": "dde453de959e8a5e37cf7dd37f69af9c785d9b53ca70ad970826abe36e417593",
-      "sha256": "dde453de959e8a5e37cf7dd37f69af9c785d9b53ca70ad970826abe36e417593",
+      "hash": "d53010099fc46d70f6c160a608b6f3ac7473b7fd987e7f19a1f3c6461d8c8ffb",
+      "sha256": "d53010099fc46d70f6c160a608b6f3ac7473b7fd987e7f19a1f3c6461d8c8ffb",
       "bytes": 88552,
       "triangles": 1229,
       "materials": 8,
@@ -88141,17 +88181,17 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182850",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182852",
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182852",
       "name": "Nieuwmarkt 32-34",
-      "hash": "399149b6f53354d68db4bcad5481db44b509464e43948c65be9c3456a459e606",
-      "sha256": "399149b6f53354d68db4bcad5481db44b509464e43948c65be9c3456a459e606",
-      "bytes": 190520,
-      "triangles": 2789,
+      "hash": "f0f1ff6a94ae4ea4fdbe567838720b1f273b8e7af4ea45bd1b1d90cf74152288",
+      "sha256": "f0f1ff6a94ae4ea4fdbe567838720b1f273b8e7af4ea45bd1b1d90cf74152288",
+      "bytes": 184640,
+      "triangles": 2705,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -88260,7 +88300,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182852",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182854",
@@ -88372,8 +88412,8 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182855",
       "name": "Nieuwmarkt 26",
-      "hash": "a0cf32fb548f3876c099d72d38d1cfca1f007cb117500a3c3bb27f9d9e2c4395",
-      "sha256": "a0cf32fb548f3876c099d72d38d1cfca1f007cb117500a3c3bb27f9d9e2c4395",
+      "hash": "dbffaf60a05d1e8f29548108b4c4a1efbd6f42126f1be93b8aa39d46a4064fe0",
+      "sha256": "dbffaf60a05d1e8f29548108b4c4a1efbd6f42126f1be93b8aa39d46a4064fe0",
       "bytes": 51636,
       "triangles": 672,
       "materials": 10,
@@ -88466,7 +88506,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182855",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012182856",
@@ -88582,10 +88622,10 @@
       "category": "street-survey",
       "buildingId": "NL.IMBAG.Pand.0363100012182858",
       "name": "Nieuwmarkt 18",
-      "hash": "d5e32a8df06fad37b439f3d65a9f37d9aff9bff06e455557e675c359c5c5ccf1",
-      "sha256": "d5e32a8df06fad37b439f3d65a9f37d9aff9bff06e455557e675c359c5c5ccf1",
-      "bytes": 120256,
-      "triangles": 1703,
+      "hash": "43db2b1c8b33119a3e9852dfab67206a05ab5ad74704d344d936f303c876599a",
+      "sha256": "43db2b1c8b33119a3e9852dfab67206a05ab5ad74704d344d936f303c876599a",
+      "bytes": 110172,
+      "triangles": 1559,
       "materials": 8,
       "textures": 0,
       "scale": 1,
@@ -88700,7 +88740,7 @@
         "https://api.3dbag.nl/collections/pand/items/NL.IMBAG.Pand.0363100012182858",
         "https://data.amsterdam.nl/"
       ],
-      "updatedAt": "2026-12-25T18:14:10.560Z"
+      "updatedAt": "2026-12-26T05:04:34.786Z"
     },
     {
       "id": "ordinary-0363100012253819",

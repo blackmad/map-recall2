@@ -9,7 +9,7 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { BuildingTileStreamer } from '../buildingTilesBrowser.js';
 import { encodeCell, sameValue, WORLD_FORMAT_VERSION, type Cell } from './cellFormat.js';
-import { WorldCellClient, WorldCellWorkerHost, readWorldIndex, WORLD_BATCH } from './worldCells.js';
+import { WorldCellClient, cellRestFlag, CELL_REST_MS, WorldCellWorkerHost, readWorldIndex, WORLD_BATCH } from './worldCells.js';
 import { parseCellKey } from './cellGrid.js';
 import { WorkerPool } from '../engine/workerPool.js';
 import { EXTRACT, gameChain, loadTile, type Row } from '../../../scripts/world/pipeline.js';
@@ -258,4 +258,30 @@ test('world-shell (lane R4-A #243): a SHEL cell through the worker equals the in
     await assert.rejects(inThread.shell('99_99', undefined, `${BASE}/world-v1`), /404/);
     await assert.rejects(viaWorker.shell('99_99', undefined, `${BASE}/world-v1`), /404/);
   } finally { globalThis.fetch = realFetch; (globalThis as any).Worker = realWorker; }
+});
+
+test('idle workers on a touch device drop their cells, and a later tile reads the same buildings again', async () => {
+  assert.equal(cellRestFlag('', true), true); assert.equal(cellRestFlag('', false), false);
+  assert.equal(cellRestFlag('?cellRest=0', true), false); assert.equal(cellRestFlag('?cellRest=1', false), true);
+  const files = await worldFiles(false);
+  const g = globalThis as any, realFetch = globalThis.fetch, realWorker = g.Worker, realLocation = Object.getOwnPropertyDescriptor(globalThis, 'location');
+  let cellReads = 0;
+  globalThis.fetch = (async (input: any) => { const url = String(input), rel = url.slice(BASE.length + 1); if (rel.includes('/cells/')) cellReads++; return files.has(rel) ? new Response(files.get(rel) as BodyInit) : new Response(null, { status: 404 }); }) as typeof fetch;
+  g.Worker = FakeWorker;
+  Object.defineProperty(globalThis, 'location', { value: { search: '?cellRest=1', href: 'http://localhost/' }, configurable: true, writable: true });
+  let client: WorldCellClient | null = null;
+  try {
+    const index = readWorldIndex(JSON.parse(new TextDecoder().decode(files.get('world-v1/index.json'))))!;
+    client = new WorldCellClient(index, BASE, globalThis.fetch, new WorkerPool('fake-worker.js', 2));
+    const first = await client.tile(TILES[0]), read = cellReads;
+    await client.tile(TILES[0]);
+    assert.equal(cellReads, read, 'cached while busy');
+    await new Promise(r => setTimeout(r, CELL_REST_MS + 300));
+    assert.equal(client.rests, 1);
+    client.plan([TILES[0]], [4.885, 52.37], [1, 0]);
+    assert.equal(client.queue.queued + client.queue.running, 0, 'the plan does not read them all ahead again');
+    const again = await client.tile(TILES[0]);
+    assert.ok(cellReads > read, 'read again');
+    assert.ok(sameValue(again.features, first.features));
+  } finally { client?.dispose(); globalThis.fetch = realFetch; g.Worker = realWorker; if (realLocation) Object.defineProperty(globalThis, 'location', realLocation); else delete g.location; }
 });

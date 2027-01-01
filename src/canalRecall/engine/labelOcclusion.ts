@@ -89,15 +89,73 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
 
   private centre: LngLat | null = null;
   private radiusM = INDEX_RADIUS_M;
+  private pending: {
+    features: readonly F[];
+    centre: LngLat;
+    radiusM: number;
+    rLng: number;
+    rLat: number;
+    next: number;
+    grid: Map<number, F[]>;
+    cellTop: Map<number, number>;
+    tallest: number;
+  } | null = null;
+
+  /** Whether a time-sliced rebuild is still in flight. */
+  get hasPending(): boolean { return this.pending !== null; }
 
   /**
    * (Re)index the residents within `radiusM` (default INDEX_RADIUS_M) of `centre` (the camera eye). Rebuilt only when
    * the resident list object changes (the tile source caches it), the radius grows, or the eye has moved REINDEX_M.
+   * When `budgetMs` is given and an initial grid already exists, builds into a staging grid for at most `budgetMs` while
+   * keeping the previous grid live so mid-ride tile arrivals never stall `pinSightBlocked` or `PH.labels`.
    */
-  index(features: readonly F[], centre: LngLat, radiusM = INDEX_RADIUS_M): void {
+  index(features: readonly F[], centre: LngLat, radiusM = INDEX_RADIUS_M, budgetMs?: number): void {
     const mLng = 111320 * Math.cos(centre[1] * Math.PI / 180);
-    if (!this.needsIndex(features, centre, radiusM)) return;
+    if (!this.needsIndex(features, centre, radiusM)) {
+      this.pending = null;
+      return;
+    }
     const t0 = performance.now();
+    const rLng = radiusM / mLng, rLat = radiusM / 111320;
+    if (budgetMs != null && budgetMs > 0 && this.indexed !== null) {
+      let job = this.pending;
+      if (!job || job.features !== features || job.radiusM < radiusM) {
+        job = this.pending = { features, centre, radiusM, rLng, rLat, next: 0, grid: new Map(), cellTop: new Map(), tallest: 0 };
+      }
+      const deadline = t0 + budgetMs;
+      while (job.next < features.length) {
+        const f = features[job.next++];
+        const b = featureBox(f);
+        if (b && !(b[2] < job.centre[0] - job.rLng || b[0] > job.centre[0] + job.rLng || b[3] < job.centre[1] - job.rLat || b[1] > job.centre[1] + job.rLat)) {
+          const top = topOf(f);
+          if (top > job.tallest) job.tallest = top;
+          for (let x = Math.floor(b[0] / CELL_LNG); x <= Math.floor(b[2] / CELL_LNG); x++) {
+            for (let y = Math.floor(b[1] / CELL_LAT); y <= Math.floor(b[3] / CELL_LAT); y++) {
+              const k = key(x, y); const l = job.grid.get(k);
+              if (l) l.push(f); else job.grid.set(k, [f]);
+              if (top > (job.cellTop.get(k) ?? 0)) job.cellTop.set(k, top);
+            }
+          }
+        }
+        if ((job.next & 127) === 0 && job.next < features.length && performance.now() >= deadline) {
+          this.stats.indexMs += performance.now() - t0;
+          return;
+        }
+      }
+      const listChanged = this.indexed !== null && this.indexed !== job.features;
+      this.indexed = job.features;
+      this.centre = job.centre;
+      this.radiusM = job.radiusM;
+      this.grid = job.grid;
+      this.cellTop = job.cellTop;
+      this.tallest = job.tallest;
+      this.pending = null;
+      this.stats.indexes++; this.stats.indexMs += performance.now() - t0;
+      if (listChanged) this.onListChanged?.();
+      return;
+    }
+    this.pending = null;
     const listChanged = this.indexed !== null && this.indexed !== features;
     this.indexed = features;
     this.centre = centre;
@@ -105,7 +163,6 @@ export class LabelOcclusion<F extends FootprintFeature = FootprintFeature> {
     this.grid.clear();
     this.cellTop.clear();
     this.tallest = 0;
-    const rLng = radiusM / mLng, rLat = radiusM / 111320;
     for (const f of features) {
       const b = featureBox(f);
       if (!b || b[2] < centre[0] - rLng || b[0] > centre[0] + rLng || b[3] < centre[1] - rLat || b[1] > centre[1] + rLat) continue;

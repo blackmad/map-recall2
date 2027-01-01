@@ -16,7 +16,7 @@ import { STREET_STYLE, PALETTE } from './style';
 const CELL = 250;
 type Bucketed<T> = Map<string, T[]>;
 
-function bucket<T>(items: readonly T[], box: (t: T) => [number, number, number, number]): Bucketed<T> {
+function bucket<T>(items: Iterable<T>, box: (t: T) => [number, number, number, number]): Bucketed<T> {
   const out: Bucketed<T> = new Map();
   for (const it of items) {
     const [x0, y0, x1, y1] = box(it);

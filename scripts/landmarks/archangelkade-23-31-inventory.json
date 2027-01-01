@@ -1,0 +1,75 @@
+{
+ "schemaVersion": 1,
+ "id": "archangelkade-23-31",
+ "pand": "0363100012112391",
+ "brief": "scripts/landmarks/archangelkade-23-31-brief.md",
+ "signature": [
+  "ak31-office"
+ ],
+ "walls": [
+  {
+   "tag": "w01-323",
+   "bearing": 323,
+   "lengthM": 50.5,
+   "centre": [
+    4.8697995,
+    52.398804
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00694",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  },
+  {
+   "tag": "w02-53",
+   "bearing": 53,
+   "lengthM": 30.4,
+   "centre": [
+    4.8702295,
+    52.398835
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00684",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [
+    {
+     "id": "ak31-office",
+     "kind": "other",
+     "where": "brick office with three rows of square windows",
+     "approxSizeM": [
+      50,
+      9.5
+     ],
+     "plan": "modelled",
+     "seenIn": "2024-10-22_06-34-31_00500",
+     "how": "windows()"
+    }
+   ]
+  },
+  {
+   "tag": "w03-232",
+   "bearing": 232,
+   "lengthM": 29.9,
+   "centre": [
+    4.8696455,
+    52.398558
+   ],
+   "evidence": "photo",
+   "panoId": "2025_09_29_07_54_42_00705",
+   "capturedAt": "2025-09-29",
+   "checked": true,
+   "items": [],
+   "note": "read from the straightened street photos listed in the builder; no further signature item"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

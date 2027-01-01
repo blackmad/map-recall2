@@ -16,7 +16,7 @@
 //   BEFORE=1 … serves the pre-fix bundles from tests/e2e/.before (local only).
 import { test, expect, type Page } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
-import { openRoute } from './helpers';
+import { installHouseChunks, openRoute } from './helpers';
 
 const BUDGET_MS: Record<string, number> = { desktop: 150, iphone: 400 };
 const CAM = ['jumpTo', 'easeTo', 'flyTo', 'setCenter', 'setZoom', 'setBearing', 'setPitch'];
@@ -45,8 +45,9 @@ async function boot(page: Page) {
   await openRoute(page, { travelMode: 'car', viewMode: 'chase', abortHeavyTiles: false, query: '?streetChunks=1' });
   await page.waitForFunction(() => {
     const vm = (window as any).canalRecallGame.vectorMap;
-    return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size > 3;
-  }, null, { timeout: 120_000 });
+    return vm._completeCityHasBuildings && vm._threeBuildings?.ready && vm._threeBuildings.chunks.size + vm._threeBuildings.bakedEntries.size > 3;
+  }, null, { timeout: 240_000 });
+  await installHouseChunks(page);
   await page.evaluate((cam) => {
     const w = window as any, g = w.canalRecallGame, map = g.vectorMap.map ?? g.vectorMap.cameraMap;
     // Freeze the game camera so the map stays where the test puts it.
@@ -57,7 +58,8 @@ async function boot(page: Page) {
     g._renderLandmarkNotice = function (...a: unknown[]) {
       const r = render.apply(this, a);
       const c = w.__click;
-      if (c && this._landmarkCardBounds && c.cardMs == null) {
+      // The riding screen's card is the page's own (`_noticeModel`, a shop's `shop`); the canvas card had bounds.
+      if (c && (this._landmarkCardBounds || this._noticeModel || this._landmarkNotice?.shop) && c.cardMs == null) {
         c.cardMs = performance.now() - c.start;
         const vm = this.vectorMap, sig = vm._signatureLandmarks;
         c.highlight = vm._threeBuildings?.highlighted?.size ? 'mesh'
@@ -84,7 +86,7 @@ async function roofPoint(page: Page, id: string) {
   return page.evaluate((id) => {
     const w = window as any, vm = w.canalRecallGame.vectorMap, tb = vm._threeBuildings, T = w.CanalRecallThree.THREE;
     const canvas = vm.frameCanvas(), W = canvas.clientWidth, H = canvas.clientHeight;
-    for (const [key, chunk] of tb.chunks) {
+    for (const [key, chunk] of (window as any).__houseChunks()) {
       if (key.startsWith('extras:') || !chunk.mesh) continue;
       const f = chunk.source.find((x: any) => String(x.properties.id) === id);
       if (!f || !chunk.ranges.has(id)) continue;
@@ -113,8 +115,7 @@ async function click(page: Page, point: { x: number; y: number }) {
 /** Wait until the facade layer holds `id` and the view has settled. */
 async function resident(page: Page, id: string) {
   await expect.poll(() => page.evaluate((id) => {
-    const tb = (window as any).canalRecallGame.vectorMap._threeBuildings;
-    return [...tb.chunks.values()].some((c: any) => c.mesh && c.ranges.has(id));
+    return (window as any).__houseChunks().some(([, c]: [string, any]) => c.mesh && c.ranges.has(id));
   }, id), { timeout: 90_000 }).toBe(true);
   await page.waitForTimeout(1500);
 }
@@ -122,13 +123,13 @@ async function resident(page: Page, id: string) {
 /** A loaded building of this kind near the view centre. */
 async function featureOfKind(page: Page, kind: 'ordinary' | 'generic') {
   return page.evaluate((kind) => {
-    const g = (window as any).canalRecallGame, vm = g.vectorMap, map = vm.map ?? vm.cameraMap, tb = vm._threeBuildings;
+    const g = (window as any).canalRecallGame, vm = g.vectorMap, map = vm.map ?? vm.cameraMap;
     const c = map.getCenter();
     // Not a landmark's own building: those open the landmark card instead.
     const owned = new Set(g.landmarks.flatMap((l: any) => l.buildingIds ?? []).map(String));
     let best: { id: string; lngLat: [number, number]; d: number } | null = null;
-    for (const [key, chunk] of tb.chunks) {
-      if (key.startsWith('extras:') || key.startsWith('coarse:') || !chunk.mesh) continue;
+    for (const [key, chunk] of (window as any).__houseChunks()) {
+      if (/^(extras|coarse|baked):/.test(key) || !chunk.mesh) continue;
       for (const f of chunk.source) {
         const p = f.properties || {};
         const k = p.largeTier ? 'largeTier' : p.kitWall ? 'kit' : typeof p.facade === 'string' ? 'ordinary' : 'generic';
@@ -171,7 +172,7 @@ test('a clicked building opens its card and lights up within budget, every kind'
   await lookAt(page, LARGE_TIER.lngLat);
   kinds.largeTier = await measure('largeTier', LARGE_TIER.id);
   (results.largeTier as any).tier = await page.evaluate((id) => {
-    for (const c of (window as any).canalRecallGame.vectorMap._threeBuildings.chunks.values()) {
+    for (const [, c] of (window as any).__houseChunks()) {
       const f = c.source.find((x: any) => String(x.properties.id) === id);
       if (f) return f.properties.largeTier ?? null;
     }
@@ -240,9 +241,9 @@ test('every kind of drawn building opens a card when clicked', async ({ page }, 
       const samples: { kind: string; id: string; x: number; y: number; z: number; own: (hit: any) => boolean }[] = [];
       const onScreen = (x: number, y: number) => x > 30 && y > 60 && x < W - 30 && y < H * 0.6;
       const perKind: Record<string, number> = {};
-      for (const [key, chunk] of tb.chunks) {
+      for (const [key, chunk] of (window as any).__houseChunks()) {
         if (key.startsWith('extras:') || !chunk.mesh) continue;
-        const attr = chunk.mesh.geometry.getAttribute('hidden');
+        const attr = chunk.hidden;
         for (const f of chunk.source) {
           const p = f.properties || {}, id = String(p.id), range = chunk.ranges.get(id);
           if (!range || !/Polygon/.test(f.geometry?.type)) continue;

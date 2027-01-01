@@ -14,9 +14,12 @@ export function signUv(face: Lettering['face']): [number, number][] {
   return [[u0, v0], [u1, v0], [u1, v1], [u0, v1]];
 }
 
-export function paintMooringSigns(doc: { createElement(tag: string): any }, operator: string): any {
-  const canvas = doc.createElement('canvas'); canvas.width = W; canvas.height = H;
+export function paintMooringSigns(doc: { createElement(tag: string): any }, operator: string, scale = 1): any {
+  const canvas = doc.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(W * scale));
+  canvas.height = Math.max(1, Math.round(H * scale));
   const c = canvas.getContext('2d'); if (!c) return null;
+  if (scale !== 1) c.scale(scale, scale);
   const slate = '#2f3a41', orange = '#f08a3e', white = '#fbf8ef', sans = 'Arial, Helvetica, sans-serif';
   const text = (t: string, x: number, y: number, font: string, colour: string, wide: number) => { c.font = font; c.fillStyle = colour; c.fillText(t, x, y, wide); };
   c.textBaseline = 'middle'; c.textAlign = 'center';

@@ -983,10 +983,11 @@ export function crossesTrack(points: readonly Vec2[], tracks: readonly (readonly
   let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity;
   for (const [x, y] of points) { bx0 = Math.min(bx0, x); by0 = Math.min(by0, y); bx1 = Math.max(bx1, x); by1 = Math.max(by1, y); }
   for (const t of tracks) for (let j = 0; j + 1 < t.length; j++) {
-    const [cx, cy] = t[j], [dx, dy] = t[j + 1];
+    // By index: every road near a railway asks this of every piece of track, a few hundred thousand pairs a cell.
+    const cx = t[j][0], cy = t[j][1], dx = t[j + 1][0], dy = t[j + 1][1];
     if (Math.max(cx, dx) < bx0 || Math.min(cx, dx) > bx1 || Math.max(cy, dy) < by0 || Math.min(cy, dy) > by1) continue;
     for (let i = 0; i + 1 < points.length; i++) {
-      const [ax, ay] = points[i], [ex, ey] = points[i + 1];
+      const ax = points[i][0], ay = points[i][1], ex = points[i + 1][0], ey = points[i + 1][1];
       const ux = ex - ax, uy = ey - ay, vx = dx - cx, vy = dy - cy, den = ux * vy - uy * vx;
       const lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
       if (!lu || !lv || Math.abs(den) < minSin * lu * lv) continue;

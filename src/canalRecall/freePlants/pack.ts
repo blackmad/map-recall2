@@ -1,6 +1,8 @@
 /**
- * The free plant models. The small plants are on since 2026-12-25: `boxes` (window boxes and boats' pots)
- * everywhere, `beds` (bushes, hedges, climbers, flower beds) and the grown `trees` not on a touch device, where nobody has timed them on a real phone.
+ * The free plant models. The small plants are on since 2026-12-25: `boxes` (window boxes, pots) and
+ * `beds` (bushes, hedges, café planters, climbers, flower beds) everywhere, the grown `trees` not on a touch device. Until 2026-12-26 a phone had no
+ * `beds` either: bare green blocks in the café planters and hedges of cut paper (David: "Plants in planters look very weird. Hedges look weird").
+ * It has the pack for its window boxes anyway, so they cost it little memory; it draws them close by only (each layer's touch ranges).
  * `?freePlants=all` draws everything, `=trees`, `=boxes` or `=beds` one part, `=fronts` boxes and beds, `=0` none.
  * Trees grown by EZ-Tree (MIT, grownTrees.ts) and plants from Quaternius' Stylized Nature MegaKit (CC0) take the place of
  * our own models at the same spots and sizes. scripts/free-plants/ writes the extract. Pure but for the two loaders.
@@ -13,7 +15,7 @@ export function freePlantsOn(part: PlantPart, search?: string, g: any = globalTh
   if (v === 'all' || v === part) return true;
   if (v === 'fronts') return part !== 'trees';
   if (v === '0' || v === 'trees' || v === 'boxes' || v === 'beds') return false;
-  return part === 'boxes' || !g.matchMedia?.('(pointer: coarse)')?.matches;
+  return part !== 'trees' || !g.matchMedia?.('(pointer: coarse)')?.matches;
 }
 
 /** Triangles with three corners each; `bark` 1: the vertex colour is the thing's own, else it multiplies the tint. */
@@ -23,7 +25,7 @@ export interface IndexedMesh { positions: number[]; normals: number[]; colours: 
 interface Entry { name: string; vertices: number; indices: number; scale: number }
 
 /** Vertex colours run to this, so a sunlit leaf can be lighter than its tint. */
-const COLOUR_MAX = 2;
+const COLOUR_MAX = 4;
 const STRIDE = 6 + 3 + 4 + 4, clamp = (v: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, Math.round(v)));
 
 /** 17 bytes a corner: place 16 bit, normal 8, colour and bark 8, picture 16; then 16-bit indices. */
@@ -78,9 +80,17 @@ export async function loadPicture(root: string, part: 'trees' | 'fronts'): Promi
   catch (error) { console.warn(`Free plants (${part}) unavailable; drawing our own.`, error); return null; }
 }
 /** The plants at the fronts and in the parks: shapes and picture, or null as above. */
-export const loadPack = (root: string): Promise<PlantPack | null> => { let p = packs.get(root); if (!p) packs.set(root, p = readPack(root)); return p; };
-/** Read once a page: several layers draw from it. */
-const packs = new Map<string, Promise<PlantPack | null>>();
+export const loadPack = (root: string): Promise<PlantPack | null> => {
+  // Layers spell the same folder differently ('../data/…', '/data/…'): by address, or each spelling is a pack and a 4 MB picture of its own.
+  const at = typeof location === 'undefined' ? root : new URL(root, location.href).href;
+  let p = packs.get(at); if (!p) packs.set(at, p = readPack(root)); return p;
+};
+/**
+ * Read once a page: several layers draw from it, and they live in three separately built bundles, each with its own copy of
+ * this module. So what is shared stands on the page itself: else the shapes and the 4 MB picture are there three times.
+ */
+interface Shared { packs: Map<string, Promise<PlantPack | null>>; textures: WeakMap<PlantPack, any> }
+const { packs, textures } = (globalThis as { __canalRecallPlantPacks?: Shared }).__canalRecallPlantPacks ??= { packs: new Map(), textures: new WeakMap() };
 async function readPack(root: string): Promise<PlantPack | null> {
   try {
     const [shapes, picture] = await Promise.all([file(root, 'fronts.bin').then(r => r.arrayBuffer()), loadPicture(root, 'fronts')]);
@@ -88,13 +98,31 @@ async function readPack(root: string): Promise<PlantPack | null> {
   } catch (error) { console.warn('Free plants (fronts) unavailable; drawing our own.', error); return null; }
 }
 
-const textures = new WeakMap<PlantPack, any>();
-/** The pack's one texture, shared by every layer that draws from it: never dispose it. */
+/** The pack's one texture, shared by every layer that draws from it: never dispose it. Plain filtering: a sharper one (anisotropy 4) made far leaves flash (`calmFar`). */
 export function packTexture(THREE: any, pack: PlantPack): any {
   let t = textures.get(pack);
-  if (!t) textures.set(pack, t = Object.assign(new THREE.Texture(pack.picture), { flipY: false, anisotropy: 4, colorSpace: THREE.SRGBColorSpace, needsUpdate: true }));
+  if (!t) textures.set(pack, t = Object.assign(new THREE.Texture(pack.picture), { flipY: false, anisotropy: 1, colorSpace: THREE.SRGBColorSpace, needsUpdate: true }));
   return t;
 }
 
 /** Both sides of a leaf are lit as the crown it hangs in: three.js turns a back face's normal round, which blackens half the leaves. */
 export const KEEP_NORMAL = (chunk: string): string => chunk.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0');
+
+/**
+ * The photographed leaves have fine light and dark in them. On a plant a few pixels big that detail falls between the
+ * pixels, and beds 10 to 40 m away flashed while riding (26 Dec 2026, the OLVG junction). So where a leaf is drawn
+ * small, its colour goes half way to a coarser level of the picture: not at all below 2 texels a pixel, in full from 8
+ * on. Its outline is always read at the normal level: a coarser one closes the gaps, and bushes became cabbages.
+ */
+export const FAR_CALM = { from: 1, full: 3, levels: 2, share: 0.5 } as const;
+const CALM_MAP = /* glsl */ `
+#ifdef USE_MAP
+  vec2 leafTexels = vec2(textureSize(map, 0)), leafX = dFdx(vMapUv) * leafTexels, leafY = dFdy(vMapUv) * leafTexels;
+  float leafLevel = 0.5 * log2(max(max(dot(leafX, leafX), dot(leafY, leafY)), 1e-6));
+  vec4 leafTexel = texture2D(map, vMapUv);
+  vec3 leafCalm = texture2D(map, vMapUv, ${FAR_CALM.levels.toFixed(1)}).rgb;
+  float leafShare = ${FAR_CALM.share} * clamp((leafLevel - ${FAR_CALM.from.toFixed(1)}) / ${(FAR_CALM.full - FAR_CALM.from).toFixed(1)}, 0.0, 1.0);
+  diffuseColor *= vec4(mix(leafTexel.rgb, leafCalm, leafShare), leafTexel.a);
+#endif`;
+/** The fragment shader of a material that draws from the pack's picture, calm at a distance. */
+export const calmFar = (fragmentShader: string): string => fragmentShader.replace('#include <map_fragment>', CALM_MAP);

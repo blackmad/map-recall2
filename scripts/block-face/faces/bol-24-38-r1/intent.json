@@ -30,11 +30,11 @@
     "ground": {
      "retailSlot": {
       "paint": "#1f1f23",
+      "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=restaurant); fascia colour measured on the strip 2023-01-03 span 1492-1740",
       "residentialDoor": {
-       "side": "left",
-       "colour": "#2a2a2a"
-      },
-      "evidence": "auto-place: osm-only (bijeenkomstfunctie, amenity=restaurant); fascia colour measured on the strip 2023-01-03 span 1492-1740"
+       "side": "right",
+       "colour": "#c8562a"
+      }
      }
     },
     "measuredPalette": {
@@ -64,7 +64,7 @@
   },
   {
    "pandId": "0363100012158811",
-   "returns": {"upper": [{"street":"Quellijnstraat","read":"windows","evidence":{"source":"panorama","pano":"recording_2025-09-29_09-14-27_01102","capturedAt":"2025-09-29","readBy":"Claude (lane return-ground round 53)","read":"brick side wall with two to three windows per storey"}}]},
+   "returns": {"upper": [{"street": "Quellijnstraat", "read": "blank", "evidence": {"source": "panorama", "pano": "recording_2025-09-29_09-14-27_01102", "capturedAt": "2025-09-29", "readBy": "Claude (windowless walls 2026-12-22)", "read": "two windows on the first storey of the brick house, two on the white wing behind it, closed brick between"}}], "ground": [{"street": "Quellijnstraat", "finish": "brick", "openings": "p", "evidence": {"source": "panorama", "pano": "recording_2025-09-29_09-14-27_01102", "capturedAt": "2025-09-29", "readBy": "Claude (windowless walls 2026-12-22)", "read": "shop front with awnings, a door, then the wing's own windows (drawn from wall-windows.json)"}}]},
    "slug": "bol-158811",
    "address": "Ferdinand Bolstraat 24",
    "type": {

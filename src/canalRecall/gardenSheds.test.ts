@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { SHED_DEFAULT_HEIGHT_M, SHED_LID_HEX, SHED_WALL_HEXES, eavesOf, isGardenShed, isShedSized, isStreetShed, ringAreaM2, shedHeightM, shedWallHex, streetWithin, shedEavesEnabled } from './gardenSheds.ts';
+import { CABIN_DOORS, CABIN_GLASS, allotmentHouseTriangles, cabinHeights } from './allotmentHouses.ts';
+import { HOLIDAY_PARKS, isHolidayCabin, SHED_DEFAULT_HEIGHT_M, SHED_LID_HEX, SHED_WALL_HEXES, eavesOf, isGardenShed, isShedSized, isStreetShed, ringAreaM2, shedHeightM, shedWallHex, streetWithin, shedEavesEnabled } from './gardenSheds.ts';
 import { SegmentGrid } from './streetFronts.ts';
 import { ORIGIN, buildFeatureChunk, meshBuildingFor, type Feature } from './threeBuildingFeatures.ts';
 
@@ -97,4 +98,20 @@ test('a shed on a street takes the brick of the house it stands free of, one wit
   const own = hexes('house');
   assert.ok([...hexes('shed')].some(h => own.has(h)), 'the house\'s wall');
   assert.ok(![...hexes('lone')].some(h => own.has(h)), 'too far from it');
+});
+
+test('a holiday cabin draws as a small house with its own roof height, a hut and a shed do not (Uitdammerdijk)', () => {
+  const [w, s] = HOLIDAY_PARKS[0].box, at = (lng: number, lat: number, width: number, depth: number) => box((lng - ORIGIN.lng) * KX, (lat - ORIGIN.lat) * KY, width, depth);
+  const cabin = feature('cabin', at(w + 0.001, s + 0.001, 4, 6), { height: 3.68, eaves: 2.9, ridge: 4, roof: 3 }), small = feature('small', at(w + 0.001, s + 0.001, 2, 3));
+  assert.equal(isGardenShed(cabin, street, ORIGIN), false);
+  assert.equal(isStreetShed(cabin, street), false);
+  assert.equal(isHolidayCabin(small), false, 'a 6 m2 box in the park is still a shed');
+  assert.equal(isHolidayCabin(feature('elsewhere', box(0, 20, 4, 6), { height: 3 })), false);
+  const full = allotmentHouseTriangles(cabin, ORIGIN), coarse = allotmentHouseTriangles(cabin, ORIGIN, true);
+  assert.ok(Math.abs(Math.max(...full.flatMap(t => t.p.map(p => p[2]))) - 4) < 0.02, 'the measured ridge');
+  assert.ok(full.some(t => t.hex === CABIN_GLASS) && full.some(t => CABIN_DOORS.includes(t.hex)) && !coarse.some(t => t.hex === CABIN_GLASS));
+  assert.deepEqual(cabinHeights({ height: 3, roof: 1 }), { eaves: 3, ridge: 3 });
+  const chunk = buildFeatureChunk([cabin], 'photo', 'walls', Float32Array.from([-100, 0, 100, 0]));
+  assert.equal(chunk.ranges.filter(r => r.id === 'cabin').length, 1, 'one owner');
+  assert.equal(buildFeatureChunk([cabin], 'photo', 'extras', Float32Array.from([-100, 0, 100, 0])).vertexCount, 0);
 });

@@ -1,0 +1,127 @@
+{
+ "schemaVersion": 1,
+ "id": "herengracht-339-351",
+ "pand": "0363100012172047",
+ "brief": "scripts/landmarks/herengracht-339-351-brief.md",
+ "signature": [
+  "h339-gable",
+  "h341-name",
+  "h345-gable",
+  "h347-dormer",
+  "h351-gable"
+ ],
+ "walls": [
+  {
+   "tag": "w01-273",
+   "bearing": 273,
+   "lengthM": 17.3,
+   "centre": [
+    4.887122,
+    52.3692815
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002988_pano_0022_000139",
+   "capturedAt": "2023-03-06",
+   "checked": true,
+   "items": [
+    {
+     "id": "h339-gable",
+     "kind": "crest",
+     "where": "339: cream swept gable in two curves",
+     "approxSizeM": [
+      4.8,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0026_000127",
+     "how": "stepGable"
+    },
+    {
+     "id": "h341-name",
+     "kind": "sign",
+     "where": "341: AMBASSADE HOTEL over the door",
+     "approxSizeM": [
+      3.2,
+      0.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0026_000127",
+     "how": "letters"
+    },
+    {
+     "id": "h345-gable",
+     "kind": "crest",
+     "where": "345: brick bell gable without stone",
+     "approxSizeM": [
+      4.8,
+      3.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0026_000127",
+     "how": "stepGable"
+    },
+    {
+     "id": "h347-dormer",
+     "kind": "other",
+     "where": "347-349: scrolled dormer in a pyramid of red tiles",
+     "approxSizeM": [
+      2.0,
+      1.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0026_000127",
+     "how": "slab, poly"
+    },
+    {
+     "id": "h351-gable",
+     "kind": "crest",
+     "where": "351: bell gable edged in stone with vases and red loft shutters",
+     "approxSizeM": [
+      6.0,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0026_000127",
+     "how": "bellGable"
+    }
+   ]
+  },
+  {
+   "tag": "w02-187",
+   "bearing": 187,
+   "lengthM": 12.1,
+   "centre": [
+    4.887204,
+    52.369198
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  },
+  {
+   "tag": "w03-6",
+   "bearing": 6,
+   "lengthM": 11.9,
+   "centre": [
+    4.887215,
+    52.3693535
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "party walls, rears and courts, not seen from the street"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

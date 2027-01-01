@@ -1,0 +1,24 @@
+{
+ "schema": "retail-bays-sidecar-v1",
+ "model": "prinsengracht-1049-1053",
+ "bays": [
+  {
+   "pandId": "0363100012171933",
+   "a": [
+    4.89843745,
+    52.36222079
+   ],
+   "b": [
+    4.89848424,
+    52.36222873
+   ],
+   "y0": 2.55,
+   "y1": 4.9,
+   "depthM": 4,
+   "paint": "#7b5f51",
+   "signs": {},
+   "pavementM": 2.4,
+   "door": false
+  }
+ ]
+}

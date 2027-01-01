@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clampToRim, nearestRouteIndex, RADAR_RADIUS_M, radarLocal, radarOffset, radarRadiusForSpeed, tileRange } from './radar.ts';
+import { clampToEdge, nearestRouteIndex, RADAR_RADIUS_M, radarLocal, radarOffset, radarRadiusForSpeed, tileRange } from './radar.ts';
 
 const close = (a: number, b: number, eps = 1e-6) => assert.ok(Math.abs(a - b) < eps, `${a} != ${b}`);
 
@@ -28,13 +28,13 @@ test('heading-up: what lies ahead of the rider is drawn above the centre', () =>
   close(e[0], 100); close(e[1], 0);
 });
 
-test('an off-radar destination clamps to the rim, keeping its bearing', () => {
-  const inside = clampToRim([10, -20], 80);
+test('an off-radar destination is pushed out to the edge of the plate, keeping its bearing', () => {
+  const inside = clampToEdge([10, -20], 80);
   assert.equal(inside.clamped, false);
   assert.deepEqual(inside.at, [10, -20]);
-  const out = clampToRim([300, 400], 80);
+  const out = clampToEdge([300, 400], 80);
   assert.equal(out.clamped, true);
-  close(Math.hypot(out.at[0], out.at[1]), 80);
+  close(out.at[1], 80);
   close(out.at[0] / out.at[1], 300 / 400);
 });
 

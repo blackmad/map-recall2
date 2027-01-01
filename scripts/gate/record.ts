@@ -9,7 +9,7 @@
  * own record does not fail too. Once main's record is green, that allows nothing at all.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
-import { copyFile, readdir, rename, stat, utimes } from 'node:fs/promises';
+import { readdir, readFile, rename, stat, utimes, writeFile } from 'node:fs/promises';
 import { hostname } from 'node:os';
 import { join } from 'node:path';
 import type { Part } from '../check-canal/steps.ts';
@@ -56,11 +56,45 @@ export function failingLines(output: string): string[] {
 export const sharedDir = (env: NodeJS.ProcessEnv = process.env): string | undefined =>
   env.GATE_SHARED === '' ? undefined : env.GATE_SHARED ?? (existsSync('/mnt/project-files/') ? '/mnt/project-files/gate' : undefined);
 
+/** As many passes of one command as `Results` keeps (results.ts; naming it there would change every result's id). */
+const KEEP = 8;
+
+interface StoredPasses { greens: Array<{ at: string; [input: string]: unknown }> }
+
+const passes = (text: string): StoredPasses | undefined => {
+  try {
+    const stored = JSON.parse(text) as Partial<StoredPasses> | null;
+    return Array.isArray(stored?.greens) ? stored as StoredPasses : undefined;
+  } catch { return undefined; }
+};
+
+/** What a pass was judged on, whenever it was reached and however long it took. */
+const judged = (green: StoredPasses['greens'][number]) => JSON.stringify([green.files, green.lists, green.globs, green.outputs, green.day]);
+
+/** Both machines' passes of one command, newest first; the newer file's text itself when the older one adds none. */
+export function mergePasses(newer: string, older: string): string {
+  if (newer === older) return newer;
+  const base = passes(newer), other = passes(older);
+  if (!base || !other) return newer;
+  const all = new Map<string, StoredPasses['greens'][number]>();
+  for (const green of [...base.greens, ...other.greens]) {
+    const key = judged(green), known = all.get(key);
+    if (!known || known.at < green.at) all.set(key, green);
+  }
+  const greens = [...all.values()].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0)).slice(0, KEEP);
+  const kept = new Set(base.greens.map(green => `${green.at}\0${judged(green)}`));
+  return greens.every(green => kept.has(`${green.at}\0${judged(green)}`)) ? newer : `${JSON.stringify({ ...base, greens })}\n`;
+}
+
 /**
- * Copy the results `to` lacks or has older; how many. Each arrives whole: another machine may be reading. A copy takes
- * its source's date. With the date of copying, every run sent all it had fetched back to the shared folder and made
- * every other machine fetch it again (22 Dec 2026: 9,000 files, ten minutes at each end of a run), and an old result
- * could replace a newer one. The project folder keeps its own dates, so a result this machine sent is fetched once more.
+ * Bring over the results `to` lacks or has older; how many. Each arrives whole: another machine may be reading. A copy
+ * takes its source's date. With the date of copying, every run sent all it had fetched back to the shared folder and
+ * made every other machine fetch it again (22 Dec 2026: 9,000 files, ten minutes at each end of a run), and an old
+ * result could replace a newer one. The project folder keeps its own dates, so a result this machine sent is fetched once more.
+ *
+ * A file holds the last passes of one command, from any machine, so a newer file is merged into the one here and never
+ * replaces it: a machine that had not seen a pass used to wipe it, and an hour of ground checks ran again on code that
+ * had not changed (26 Dec 2026). A merge that says more than its source is dated later than it, so that it travels back.
  */
 export async function syncResults(from: string, to: string, atOnce = 24): Promise<number> {
   const names = await readdir(from).catch(() => [] as string[]);
@@ -73,9 +107,13 @@ export async function syncResults(from: string, to: string, atOnce = 24): Promis
       try {
         const [theirs, ours] = await Promise.all([stat(source), stat(target).catch(() => undefined)]);
         if (ours && ours.mtimeMs >= theirs.mtimeMs - 1) continue; // folders round a date differently
+        const [incoming, present] = await Promise.all([readFile(source, 'utf8'), ours ? readFile(target, 'utf8').catch(() => undefined) : undefined]);
+        const text = present === undefined ? incoming : mergePasses(incoming, present);
         const part = `${target}.${process.pid}`;
-        await copyFile(source, part);
-        await utimes(part, theirs.atimeMs / 1000, theirs.mtimeMs / 1000);
+        await writeFile(part, text);
+        // Clearly later than its source, or it never travels back: both may be written in one millisecond, or by a clock that is behind.
+        const date = text === incoming ? theirs.mtimeMs : Math.max(Date.now(), theirs.mtimeMs + 2000);
+        await utimes(part, date / 1000, date / 1000);
         await rename(part, target);
         count += 1;
       } catch { /* gone or being written: the next sync has it */ }

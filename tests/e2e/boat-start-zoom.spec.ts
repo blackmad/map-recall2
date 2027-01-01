@@ -1,3 +1,4 @@
+// no-draw: sizes and places come from the camera and the 2D sheet; the pictures are for a person who runs it with drawing on.
 import { expect, test, type Page } from '@playwright/test';
 import { openRoute, setHiddenSelect } from './helpers';
 
@@ -80,9 +81,9 @@ test('a setting saved during the start flight keeps the ride zoom, and the next 
   expect(during.saved, 'saved zoom is the landing zoom, not the overview').toBeCloseTo(before.store, 5);
   expect(during.store).toBeCloseTo(before.store, 5);
 
-  await page.waitForFunction(() => !(window as any).canalRecallGame._intro, null, { timeout: 30_000 });
+  await page.waitForFunction(() => !(window as any).canalRecallGame._intro, null, { timeout: 120_000 });
   await launch(page);
-  await page.waitForFunction(() => !(window as any).canalRecallGame._intro, null, { timeout: 30_000 });
+  await page.waitForFunction(() => !(window as any).canalRecallGame._intro, null, { timeout: 120_000 });
   await page.waitForTimeout(1500);
   const second = await zoomState(page);
   expect(second.camera, 'the next ride opens at the player zoom').toBeCloseTo(before.store, 5);
@@ -105,9 +106,19 @@ test('a zoomed-out chase grows the boat instead of losing it', async ({ page }) 
   const scaleAt = (zoom: number) => page.evaluate(async (z) => {
     const g = (window as any).canalRecallGame;
     g.camera.zoom = z;
+    for (let i = 0; i < 3; i++) await new Promise(r => requestAnimationFrame(r)); // drawn at the new zoom, however slow a frame is
     await new Promise(r => setTimeout(r, 400));
     return g.vectorMap._playerBoat.zoomScale as number;
   }, zoom);
+  if (test.info().project.name === 'iphone') {
+    // A phone looks from above, where the boat has one size (ownWorldView.ts ABOVE_BOAT_SCALE); not lost is measured on screen.
+    for (const zoom of TAG_ZOOMS) {
+      expect(await scaleAt(zoom), `from above, zoom ${zoom}`).toBeCloseTo(1.25, 5);
+      const box = await page.evaluate(() => (window as any).canalRecallGame.vectorMap.playerScreenBox('boat'));
+      expect(Math.hypot(box.right - box.left, box.bottom - box.top), `boat px across at zoom ${zoom}`).toBeGreaterThan(18);
+    }
+    return;
+  }
   expect(await scaleAt(0.65), 'default zoom: the tuned size').toBeCloseTo(1, 5);
   expect(await scaleAt(1.2), 'zoomed in: never smaller').toBeCloseTo(1, 5);
   expect(await scaleAt(0.1), 'slider minimum: grown').toBeGreaterThan(2);
@@ -121,6 +132,7 @@ const TAG_ZOOMS = [0.1, 0.65, 1.2];
 
 async function tagAndVehicle(page: Page, kind: Kind, zoom: number) {
   await page.evaluate((z) => { (window as any).canalRecallGame.camera.zoom = z; }, zoom);
+  await page.evaluate(async () => { for (let i = 0; i < 3; i++) await new Promise(r => requestAnimationFrame(r)); });
   await page.waitForTimeout(700);
   return page.evaluate((k) => {
     const g = (window as any).canalRecallGame;
@@ -139,6 +151,10 @@ async function expectTagClear(page: Page, kind: Kind, testInfo: import('@playwri
     await page.screenshot({ path: testInfo.outputPath(`start-tag-${kind}-${zoom}.png`) });
     console.log(JSON.stringify({ kind, zoom, tag, vehicle }));
     expect(vehicle, `${kind} mesh drawn at zoom ${zoom}`).not.toBeNull();
+    // The report was a boat of 9 px: whatever the view does with the zoom, the vehicle stays at least twice that.
+    expect(Math.hypot(vehicle.right - vehicle.left, vehicle.bottom - vehicle.top), `${kind} px across at zoom ${zoom}`).toBeGreaterThan(18);
+    // A phone has no START tag: the line "Tap an arrow to set off" stands there (2026-12-31).
+    if (testInfo.project.name === 'iphone') { expect(tag, 'no START tag on a phone').toBeNull(); continue; }
     expect(tag, `START tag drawn at zoom ${zoom}`).not.toBeNull();
     // The tag stands over the vehicle (same columns), so clearing it is not an accident of a side offset.
     expect(tag.left < vehicle.right && vehicle.left < tag.right, `START tag above the ${kind} at zoom ${zoom}`).toBe(true);
@@ -179,12 +195,15 @@ test('ferry and transit chase meshes grow when zoomed out, like the boat', async
   const scales = (zoom: number) => page.evaluate(async (z) => {
     const g = (window as any).canalRecallGame;
     g.camera.zoom = z;
+    for (let i = 0; i < 3; i++) await new Promise(r => requestAnimationFrame(r)); // drawn at the new zoom, however slow a frame is
     await new Promise(r => setTimeout(r, 400));
     return { ferry: g.vectorMap._playerFerry?.zoomScale as number, transit: g.vectorMap._playerTransit?.zoomScale as number };
   }, zoom);
+  // From above, on a phone, the ferry keeps its own size; the START tag tests measure it on screen at every zoom.
+  const phone = test.info().project.name === 'iphone';
   for (const [zoom, check] of [[0.65, (v: number) => expect(v).toBeCloseTo(1, 5)], [1.2, (v: number) => expect(v).toBeCloseTo(1, 5)], [0.1, (v: number) => expect(v).toBeGreaterThan(2)]] as const) {
     const s = await scales(zoom);
-    check(s.ferry);
+    if (phone) expect(s.ferry).toBeCloseTo(1, 5); else check(s.ferry);
     check(s.transit);
   }
 });

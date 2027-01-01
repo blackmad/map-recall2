@@ -24,6 +24,7 @@ import {
   deniedImages, noteLabel, notesInWindow, planNote, repoPath, SHOTS_RAW_BASE, SHOTS_REPO_URL, toBox, validateNotes, validateRemoved,
   WINDOW_DAYS, type GuardHints, type NotesFile, type PlanItem, type Problem, type RemovedImage,
 } from '../../src/canalRecall/whatsNewImageHints.ts';
+import { keptRead, unread } from './read-picture.ts';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const USER_AGENT = `map-recall2-whats-new-check (+https://github.com/blackmad/map-recall2)`;
@@ -215,6 +216,7 @@ async function main(): Promise<void> {
     const why = report.offline ? 'no screenshots clone and no network' : 'the network failed';
     console.warn(`\n!!! WARNING: ${report.unavailable} What's New picture(s) NOT CHECKED (${why}). Set MAP_RECALL_SCREENSHOTS to a clone of ${SHOTS_REPO_URL}. !!!\n`);
   }
+  for (const line of unread(file.notes, keptRead)) console.warn(`  READ IT FIRST  ${line}`);
   if (report.problems.length) {
     console.error(`\nWhat's New picture gate FAILED (${report.problems.length}):`);
     for (const p of report.problems) console.error(`  ${p.note}${p.src ? ` ${p.src}` : ''}: ${p.message}`);

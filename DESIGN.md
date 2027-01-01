@@ -85,6 +85,28 @@ plaque frames. Photographic backdrops are real CC0 (or the live map): see
 The pieces are `.ui-card`, `.ui-title`, `.ui-label`, `.ui-button` (`.primary` for the copper one), `.ui-numbers` and `.street-sign` in
 `css/ui.css`, and Storybook's "UI kit" shows them together. A tag on the map (dock, start) is `game/mapMarker.ts`. Use these before writing a style.
 
+## The riding screen (rules, 2026-12-27)
+
+David on the riding screen: "still looks a little too claude-y and amateur". Cream rounded cards with copper could belong to any app. What stands
+on a ride is now taken from the street itself, and these rules replace rules 2 to 4 above wherever a ride is on screen (signs, cards, question, pause, arrival, help).
+
+1. Everything is a flat plate with 4 px corners: blue for a place name, white for the rest, yellow (`#ffe27a`) for a fact and only a fact.
+2. Where you ride to is red on white with a bicycle, as on the Dutch cycle signs (`overlay/GoalPlate.tsx`), and the map's mark for it is the same red.
+   The red is brick, `#b23a3a`: the signs' own `#c8102e` was "too stark" (David). It is as readable on white, 5.9:1.
+3. One typeface, Cabin, the one of the street signs. No copper, no cream. The next step is a blue plate with white text; other steps are white plates.
+4. Signs that stand under each other are exactly as wide as each other. The map has a thin white edge and nothing else round it.
+5. No text without a plate under it: the street behind it is never the same twice.
+6. A fact stands whole or not at all, never cut off with "…". What does not fit is behind More, and the card opens upwards and scrolls.
+7. The picture on a card is the place itself, drawn from the game's own city (`scripts/place-pictures/`): a building or monument alone, a bridge,
+   canal, street, square or park as a square piece of the city. A place that cannot be drawn gets no picture, never a stand-in.
+8. Which way the bike goes is shown on the road, not on a plate: a white painted arrow before the crossing, as real lane arrows are (`roadArrow.ts`). It never names a street.
+9. A phone shows what the rider needs now, and the rest is one tap away (David, 2026-12-31: "this UI is chaos"). Before setting off: the sign, the map,
+   the pause button, two arrows and one line (and where the ride goes). While riding, the turn-round button and one text at a time join them. One place is named at a time.
+   Settings, help, the report and the version are on the pause card (`game/pauseCard.ts` `more`). Something new for a phone goes there first, not on the ride.
+   A computer keeps its corner buttons, which come with the mouse.
+
+The colours are the `--plate-*` variables in `css/ui.css`. The paper look still holds for the setup screen, the knowledge screens and the site's pages.
+
 ## Surfaces
 
 - **Canal Recall route setup** — map-led asymmetric: left paper rail (phones:
@@ -100,7 +122,7 @@ The pieces are `.ui-card`, `.ui-title`, `.ui-label`, `.ui-button` (`.primary` fo
   (filters live in the overflow menu); phone play uses a shorter header,
   icon-only modes, and capped quiz cards so the map stays the hero.
 - **In-drive HUD** — two pieces, drawn by the overlay (`overlay/RideHud.tsx`, `css/ride-hud.css`): the street sign you are on, top left, and one
-  goal card, top right (under the sign on a portrait phone). The minimap is the third thing on screen, and it carries north. A readout appears when
+  goal plate, top right (under the sign and as wide as it on a portrait phone, with the map beside the two). The minimap is the third thing on screen, and it carries north. A readout appears when
   it has something to say: no score before the first answer, no odometer, no compass beside the radar, no key strip. A help answer replaces the
   card's sentence; it never adds a plate.
 - **Map Quest** — paper header, dialogs and tiles; map reveal labels stay
@@ -111,8 +133,11 @@ The pieces are `.ui-card`, `.ui-title`, `.ui-label`, `.ui-button` (`.primary` fo
   Tailwind `hidden`). Canvas values come from `hudTheme.ts` (`enamelTheme`;
   `paperTheme` / `paperCssVariables` are historical aliases).
 
+- **Tool pages** (listed under Tools on What's New): `css/tool-page.css` after the page's own styles and `js/tool-page.bundle.js` first in the body. Heading
+  in sentence case, one or two plain sentences under it (`tool-lede`), then the thing itself. The choice that is on is copper.
+
 ## Constraints that stay true
 
 - Never reveal the street/canal under question in the HUD before the answer.
-- Trivia and neighborhood cards stay compact and near the bottom.
+- Trivia and neighborhood cards stay compact and along the bottom edge until the rider asks for more.
 - Geographic learning outranks arcade spectacle.

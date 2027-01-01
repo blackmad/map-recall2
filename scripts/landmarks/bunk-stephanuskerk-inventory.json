@@ -1,0 +1,401 @@
+{
+ "schemaVersion": 1,
+ "id": "bunk-stephanuskerk",
+ "pand": "0363100012132809",
+ "brief": "scripts/landmarks/bunk-stephanuskerk-brief.md",
+ "signature": [
+  "bk-front",
+  "bk-roof",
+  "bk-portal"
+ ],
+ "walls": [
+  {
+   "tag": "w01-10",
+   "bearing": 10,
+   "lengthM": 23.4,
+   "centre": [
+    4.914438,
+    52.388207
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-190",
+   "bearing": 190,
+   "lengthM": 18.6,
+   "centre": [
+    4.9143185,
+    52.38791
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-131",
+   "bearing": 131,
+   "lengthM": 14.4,
+   "centre": [
+    4.914475,
+    52.387781
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w04-190",
+   "bearing": 190,
+   "lengthM": 13.4,
+   "centre": [
+    4.914098,
+    52.387974
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w05-10",
+   "bearing": 10,
+   "lengthM": 13.4,
+   "centre": [
+    4.914161,
+    52.388195
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w06-11",
+   "bearing": 11,
+   "lengthM": 12,
+   "centre": [
+    4.9143585,
+    52.3878755
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w07-100",
+   "bearing": 100,
+   "lengthM": 11.4,
+   "centre": [
+    4.9145925,
+    52.3881385
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w08-131",
+   "bearing": 131,
+   "lengthM": 10.8,
+   "centre": [
+    4.914644,
+    52.3879435
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w09-280",
+   "bearing": 280,
+   "lengthM": 9.5,
+   "centre": [
+    4.9142845,
+    52.387788
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002181_pano_0000_002768",
+   "capturedAt": "2021-06-16",
+   "checked": true,
+   "items": [
+    {
+     "id": "bk-portal",
+     "kind": "window-shape",
+     "where": "pointed portal in steps, with a traceried window over the glass doors",
+     "approxSizeM": [
+      12.5,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002184_pano_0000_000244",
+     "how": "Entrance"
+    },
+    {
+     "id": "bk-front",
+     "kind": "tower",
+     "where": "broad front block with corner buttresses, standing out of a wide gable, with a hipped tiled roof and a cross",
+     "approxSizeM": [
+      12.5,
+      15
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002184_pano_0000_000244",
+     "how": "Front"
+    },
+    {
+     "id": "bk-roof",
+     "kind": "other",
+     "where": "rows of long skylights in the orange roof between sloping buttresses",
+     "approxSizeM": [
+      20,
+      12
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002184_pano_0000_000244",
+     "how": "Both sides"
+    }
+   ]
+  },
+  {
+   "tag": "w10-190",
+   "bearing": 190,
+   "lengthM": 9.2,
+   "centre": [
+    4.9143395,
+    52.387739
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w11-280",
+   "bearing": 280,
+   "lengthM": 8,
+   "centre": [
+    4.914054,
+    52.3881695
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w12-10",
+   "bearing": 10,
+   "lengthM": 8,
+   "centre": [
+    4.913986,
+    52.38814
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w13-280",
+   "bearing": 280,
+   "lengthM": 7.3,
+   "centre": [
+    4.913907,
+    52.3881075
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w14-189",
+   "bearing": 189,
+   "lengthM": 6.7,
+   "centre": [
+    4.9139545,
+    52.3880615
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w15-70",
+   "bearing": 70,
+   "lengthM": 6.4,
+   "centre": [
+    4.9146655,
+    52.388054
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w16-281",
+   "bearing": 281,
+   "lengthM": 5.8,
+   "centre": [
+    4.9142645,
+    52.3878595
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w17-280",
+   "bearing": 280,
+   "lengthM": 5.8,
+   "centre": [
+    4.914008,
+    52.3880095
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w18-41",
+   "bearing": 41,
+   "lengthM": 5.4,
+   "centre": [
+    4.914514,
+    52.387846
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w19-10",
+   "bearing": 10,
+   "lengthM": 4.9,
+   "centre": [
+    4.9146135,
+    52.3880845
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w20-280",
+   "bearing": 280,
+   "lengthM": 4.5,
+   "centre": [
+    4.9141895,
+    52.387944
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w21-280",
+   "bearing": 280,
+   "lengthM": 4.5,
+   "centre": [
+    4.9142635,
+    52.388205
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w22-41",
+   "bearing": 41,
+   "lengthM": 4.1,
+   "centre": [
+    4.914673,
+    52.387992
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w23-190",
+   "bearing": 190,
+   "lengthM": 4,
+   "centre": [
+    4.914521,
+    52.387888
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

@@ -5,6 +5,7 @@ import {buildHandBlock, drawHoistBeam, longBand, retailBay, roofSlope, type Fron
 import {houseShells, isParty} from './canal-ensemble-kit';
 import {bellGable, gableSeat} from './canal-gables';
 import source from './herengracht-411-435-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Herengracht 411-435 / Leidsegracht block (4 panden anchored at Rijksmonument 518489 / BAG 0363100012171743).
@@ -45,7 +46,7 @@ const C = {
 type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
-const SASH = (cols = 2, rows = 2, bars: number[] = []): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, bars});
+const SASH = (cols = 2, rows = 2, bars: number[] = []): OpenOpts => ({depth: 0.17, edge: 0.08, bar: 0.05, frame: C.frame, cols, rows, ...slimSash(cols, rows), bars});
 const DOOR = (back: Col = C.dark, transom = 2.3): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame: C.frame, bars: [transom], back});
 const GRILLE = (cols: number): OpenOpts => ({depth: 0.26, edge: 0.08, bar: 0.05, frame: C.dark, cols, rows: 3, back: C.dark});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

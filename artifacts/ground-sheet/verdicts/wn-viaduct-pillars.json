@@ -1,0 +1,18 @@
+{
+ "pair": "wn-viaduct-pillars",
+ "sheet": "three-panel sheet: a 2025 street panorama cut to the view as the reference, then the two published frames shuffled; the reviewer (Opus, not the builder) saw only the picture. A second place, the Diemerzeedijk, was read the same way: also a win",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "drawing 2 has the two big pillars left and right of the road as in the photograph, drawing 1 lacks them; both show an open wedge-shaped gap in the deck with a thin sliver hanging in it",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "2a55e7d8e9599a843ac46c85b8725d4f5a09cd5f",
+   "after": "46b3eb759cb83a3193d823a45b40fc7b6636ee39"
+  }
+ ],
+ "answer": "1 2 broken: both"
+}

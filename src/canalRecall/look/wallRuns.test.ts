@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { familyDraw, measuredPandWall, mixedHash01, resetRunBuffFlag, resetWallRunsFlag, runEvidence, runFamilyDraw, runMeasuredWall, runMedianBrick, wallFamilyFor, RUN_PAINT_MIN_MEMBERS, RUN_PAINT_MIN_SHARE, TRUST_LONE_PAINT_IN_RUN, wallRunsEnabled, wallToneJitter, RUN_DRAW_FAMILIES, PAINTED_FAMILIES, type WallFamily, type WallFamilyTable } from './wallFamilies.ts';
+import { frontWall } from './frontWalls.ts';
 import { decodeWallRunHexes, wallRows, type RowBuilding } from './wallRows.ts';
 
 const T: WallFamilyTable = {
@@ -112,7 +113,8 @@ test('wallFamilyFor: off is the old draw; on, run wall > own brick > run draw; n
     assert.equal(wallFamilyFor('a', null, 1990, 'modern', at, 'abc', null), null, 'post-war: no family draw');
     // measured pands of the published table: a brick reading in a run without a run value keeps itself; a painted one does not
     const pands = Object.entries((await import('./wall-families.json', { with: { type: 'json' } })).default.pands as unknown as Record<string, [string, string]>);
-    const brick = pands.find(([, r]) => r[1] === 'red-brick')![0], paint = pands.find(([, r]) => r[1] === 'dark-paint')![0];
+    const unread = pands.filter(([id]) => !frontWall(id)); // a front read off its own photo comes before all of these
+    const brick = unread.find(([, r]) => r[1] === 'red-brick')![0], paint = unread.find(([, r]) => r[1] === 'dark-paint')![0];
     assert.equal(wallFamilyFor(brick, brick, 1890, 'c19', at, 'abc', null)!.hex, measuredPandWall(brick)!.hex);
     assert.equal(wallFamilyFor(paint, paint, 1890, 'c19', at, 'abc', null)!.source, 'run-family');
     assert.equal(wallFamilyFor(paint, paint, 1890, 'c19', at, null, null)!.hex, measuredPandWall(paint)!.hex, 'no run: the painted reading stays');

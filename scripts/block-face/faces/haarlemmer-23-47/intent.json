@@ -88,7 +88,7 @@
       "gable": "cornice",
       "cornice": "simple",
       "doorBay": null,
-      "windows": "sash-6-over-6",
+      "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -102,7 +102,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#dcd8ce"
-      }
+      },
+      "windowShare": 0.6,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -172,7 +179,7 @@
       "crownShoulderRise": 0.42,
       "cornice": "none",
       "doorBay": null,
-      "windows": "sash-6-over-6",
+      "windows": "casement-transom",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -189,8 +196,19 @@
       "dormers": 0,
       "partyClip": true,
       "retailSlot": {
-       "paint": "#5c342e"
-      }
+       "paint": "#5c342e",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#a01f2b"
+       }
+      },
+      "windowShare": 0.62,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -294,7 +312,14 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#3b3a3c"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68,
+       0.68
+      ]
      }
     ],
     "palette": {
@@ -376,7 +401,12 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#2e2d2e"
-      }
+      },
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -441,7 +471,7 @@
       "crownRise": 1.15,
       "cornice": "none",
       "doorBay": null,
-      "windows": "sash-6-over-6",
+      "windows": "plain",
       "bays": [
        3,
        3,
@@ -459,7 +489,13 @@
       "partyClip": true,
       "retailSlot": {
        "paint": "#d8d6ce"
-      }
+      },
+      "windowShare": 0.75,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7
+      ]
      }
     ],
     "palette": {
@@ -513,6 +549,7 @@
   },
   {
    "pandId": "0363100012179549",
+   "returns": {"upper": [{"street": "Binnen Vissersstraat", "read": "blank", "evidence": {"source": "panorama", "pano": "TMX7316010203-002531_pano_0004_000021", "capturedAt": "2022-04-21", "readBy": "Claude (windowless walls 2026-12-22)", "read": "closed dark brick side"}}]},
    "slug": "haarlemmer-179549",
    "address": "Haarlemmerstraat 47",
    "design": {
@@ -531,7 +568,7 @@
        "architrave": 0.1
       },
       "doorBay": null,
-      "windows": "sash-6-over-6",
+      "windows": "sash-1-over-1",
       "bays": 3,
       "storeys": 4,
       "storeyHeights": [
@@ -546,8 +583,19 @@
       "dormerBody": "stone",
       "partyClip": true,
       "retailSlot": {
-       "paint": "#dcd8ce"
-      }
+       "paint": "#dcd8ce",
+       "residentialDoor": {
+        "side": "right",
+        "colour": "#e6e4de"
+       }
+      },
+      "windowShare": 0.52,
+      "windowHeights": [
+       0.62,
+       0.74,
+       0.7,
+       0.68
+      ]
      }
     ],
     "palette": {

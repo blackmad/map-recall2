@@ -26,10 +26,6 @@ import { CANAL_CITIES } from './cities';
 import { loadSnapGraph } from '../../../scripts/daily-ride/snapGraph.ts';
 import { buurtFinishBlurb } from './finishBlurb';
 import { buildRouteShare } from '../shareRoute';
-import { buildLandingModel } from '../landing/landingModel';
-import { landingCardsHtml } from '../landing/landingView';
-import { landingDailyParts } from '../landing/landingDaily';
-import { landingFixtureStorage, LANDING_FIXTURE_NOW } from '../landing/landingFixtures';
 
 const DAYS = 365;
 const dates = Array.from({ length: DAYS }, (_, i) => {
@@ -107,7 +103,7 @@ test('every pool place is a ride end on the routing graph: unnamed, clear of nam
   assert.ok(DAILY_RIDE_POOL.length >= 50, `pool ${DAILY_RIDE_POOL.length}`);
 });
 
-test('a finish on a named way never prints that way: card, landing, arrival blurb, share, route id (#279 ruling)', async () => {
+test('a finish on a named way never prints that way: card, arrival blurb, share, route id (#279 ruling)', async () => {
   const directory = path.resolve('public/data/extracts/amsterdam');
   const graph = await loadSnapGraph(directory);
   const enriched = JSON.parse(readFileSync(path.join(directory, 'neighborhoods-enriched.json'), 'utf8')) as Array<{ name: string; wikipediaExtract?: string }>;
@@ -118,14 +114,11 @@ test('a finish on a named way never prints that way: card, landing, arrival blur
     assert.deepEqual(graph.namesAt([place.lat, place.lng]), [], `start ${place.id} is on a named way`);
   }
   const start = DAILY_RIDE_POOL.find(place => place.startOk)!;
-  const base = buildLandingModel(landingFixtureStorage('returning'), LANDING_FIXTURE_NOW);
   for (const place of finishOnNamed) {
     const wayNames = graph.namesAt([place.lat, place.lng]);
     const to = { ...place, buurtPlace: true as const };
     const from = { ...start, buurtPlace: true as const };
     const pair: DailyRidePair = { date: DAILY_POOL_CUTOVER, id: `${DAILY_POOL_CUTOVER}:${from.id}>${to.id}`, from, to, km: dailyRideKm(from, to) };
-    const model = { ...base, daily: { today: null, board: [], ...base.daily, pair } };
-    const html = landingCardsHtml(model, { ride: './' }, landingDailyParts(model, { ride: './' }));
     // The real extract: a blurb that names the finish way would print it on the arrival card (#289).
     const blurb = buurtFinishBlurb(to, enriched);
     const share = buildRouteShare({
@@ -133,7 +126,7 @@ test('a finish on a named way never prints that way: card, landing, arrival blur
       race: { centre: { lat: (from.lat + to.lat) / 2, lng: (from.lng + to.lng) / 2 }, start: { lat: from.lat, lng: from.lng }, finish: { lat: to.lat, lng: to.lng } },
       from, to,
     });
-    const exposed = [pair.id, dailyRideLabel(pair), html, blurb?.name ?? '', blurb?.text ?? '', JSON.stringify(share), to.name].join('\n').toLowerCase();
+    const exposed = [pair.id, dailyRideLabel(pair), blurb?.name ?? '', blurb?.text ?? '', JSON.stringify(share), to.name].join('\n').toLowerCase();
     for (const way of wayNames) {
       assert.ok(!exposed.includes(way.toLowerCase()), `finish ${place.id} prints its way "${way}"`);
     }

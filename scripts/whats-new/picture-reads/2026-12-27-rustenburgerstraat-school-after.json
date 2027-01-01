@@ -1,0 +1,14 @@
+{
+ "pic": "2026-12-27-rustenburgerstraat-school-after",
+ "sha": "9ee1025bde0a309f",
+ "at": "52.352271,4.897264,49",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "beige-wall-building (14-20 % from the left)",
+   "what": "no window or door; the photo does not show it, so look at another photo",
+   "answer": "known: a neighbour that this change does not touch, not looked into"
+  }
+ ]
+}

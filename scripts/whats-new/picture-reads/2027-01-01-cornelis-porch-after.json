@@ -1,0 +1,32 @@
+{
+  "pic": "2027-01-01-cornelis-porch-after",
+  "sha": "0227c6f967a7e92d",
+  "at": "52.35371,4.88478,169",
+  "photo": "2025, 3 m away",
+  "faults": [
+    {
+      "kind": "object",
+      "where": "porch houses",
+      "what": "blank stone blocks before both arched doors; the open porch, stairs and railings of the photo are missing",
+      "answer": "fixed: open porches with white walls, stone stairs, a railing and two dark doors; picture taken again"
+    },
+    {
+      "kind": "strip",
+      "where": "corner shop",
+      "what": "a thin red brick sliver inside the white shop front, right of the window",
+      "answer": "fixed: the sides of the shop window are white too; picture taken again"
+    },
+    {
+      "kind": "object",
+      "where": "porch houses",
+      "what": "thin stray lines across both porch openings and down the brick pier (second reading)",
+      "answer": "fixed: the porch walls stand back behind the brick and the two openings meet; picture taken again, not read a third time. A faint line a few pixels long is left on the doors"
+    },
+    {
+      "kind": "sign",
+      "where": "corner shop",
+      "what": "the photo reads Frisco Hair & Beauty; the game shows no name",
+      "answer": "known: building types carry no live shop signs yet"
+    }
+  ]
+}

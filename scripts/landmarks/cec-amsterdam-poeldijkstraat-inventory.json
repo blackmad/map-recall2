@@ -1,0 +1,115 @@
+{
+ "schemaVersion": 1,
+ "id": "cec-amsterdam-poeldijkstraat",
+ "pand": "0363100012069508",
+ "brief": "scripts/landmarks/cec-amsterdam-poeldijkstraat-brief.md",
+ "signature": [
+  "cec-door",
+  "cec-bands"
+ ],
+ "walls": [
+  {
+   "tag": "w01-270",
+   "bearing": 270,
+   "lengthM": 18,
+   "centre": [
+    4.8432905,
+    52.350717
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w02-0",
+   "bearing": 0,
+   "lengthM": 16.9,
+   "centre": [
+    4.843413,
+    52.350799
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  },
+  {
+   "tag": "w03-90",
+   "bearing": 90,
+   "lengthM": 11.2,
+   "centre": [
+    4.8437615,
+    52.3507205
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-08-01_09-43-20_00262",
+   "capturedAt": "2025-08-01",
+   "checked": true,
+   "items": [
+    {
+     "id": "cec-door",
+     "kind": "other",
+     "where": "tall front of brown boards with the double door and the name",
+     "approxSizeM": [
+      2.3,
+      4.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001691_pano_0001_003350",
+     "how": "gate in the builder"
+    },
+    {
+     "id": "cec-bands",
+     "kind": "other",
+     "where": "six bands of dark brick round the foot",
+     "approxSizeM": [
+      11.2,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001691_pano_0001_003350",
+     "how": "bands in the builder"
+    },
+    {
+     "id": "cec-cross",
+     "kind": "other",
+     "where": "iron cross over the door and a large wooden cross on the north side",
+     "approxSizeM": [
+      1.8,
+      4
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001691_pano_0001_003350",
+     "how": "front and north in the builder"
+    }
+   ]
+  },
+  {
+   "tag": "w04-180",
+   "bearing": 180,
+   "lengthM": 11,
+   "centre": [
+    4.8433725,
+    52.3506365
+   ],
+   "evidence": "inferred",
+   "panoId": null,
+   "capturedAt": null,
+   "checked": true,
+   "items": [],
+   "note": "court side or party wall; no street sees it"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

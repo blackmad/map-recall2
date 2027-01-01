@@ -8,14 +8,14 @@
  *              an earlier triangle, else the nearest known corner;
  *   triangles  over those points. A layer with colours or looks keeps the builder's order (a later coplanar triangle
  *              still draws over an earlier one); in a plain layer the order cannot be seen, so the smallest is taken;
- *   corners    one byte each: the normal is the triangle's own, or the last one read at this point, or a new one; colour
+ *   corners    one byte each: the normal is the triangle's own, or the last one read at this point, or a new one (as it differs from the triangle's own); colour
  *              and paving look likewise. Most of the ground is flat-shaded, so most normals cost nothing.
  * The vertices are put together again on reading, equal ones shared. Pure: the meshopt codec is handed in.
  */
 import type { BuiltCell, GroundLayer, GroundMask } from './groundCell.js';
 import type { CompactMesh } from './compactMesh.js';
 
-export const FINISHED_VERSION = 1;
+export const FINISHED_VERSION = 2;
 const MAGIC = 0x4c454346; // 'FCEL'
 /** Heights are whole millimetres. */
 const Z_PER_M = 1000;
@@ -33,11 +33,15 @@ export interface FinishedDecoder {
   decodeIndexBuffer(target: Uint8Array, count: number, size: number, source: Uint8Array): void;
 }
 
+/** How long parts of the build took: left out of the file, so equal ground is an equal file and keeps its name. */
+const untimed = (key: string, value: unknown): unknown => (key === 'ms' || key === 'buildMs' ? 0 : key === 'phases' ? {} : value);
+export const finishedJson = (facts: unknown): string => JSON.stringify(facts, untimed);
+
 interface LayerHead { name: string; points: number; triangles: number; normals: number; colours: number; palette: number; looks: number; lookSize: number; uv: boolean; bytes: number[] }
 interface Head { v: number; sign: string; perM: number; cell: Omit<BuiltCell, 'layers' | 'mask' | 'tiles' | 'sources'>; mask: Omit<GroundMask, 'texels'> & { bytes: number } | null; layers: LayerHead[] }
 
-// A corner's byte: two bits each for the normal, the colour and the look.
-const N_FACE = 0, N_BACK = 1, N_POINT = 2, N_NEW = 3;
+// A corner's byte: two bits each for the normal, the colour and the look; N_LAST is a bit of its own, the last normal read anywhere.
+const N_FACE = 0, N_BACK = 1, N_POINT = 2, N_NEW = 3, N_LAST = 64;
 const A_LAST = 0, A_POINT = 1, A_NEW = 2;
 
 const copyOf = (a: Uint8Array): ArrayBuffer => new Uint8Array(a).buffer;
@@ -72,12 +76,26 @@ class Edges {
 
 /** Bytes of a stored miss per axis: 24 bits hold 32 km on the finest grid in use. */
 const LANES = 3;
+const signed = (v: number): number => (v & 1 ? -(v >>> 1) - 1 : v >>> 1), folded = (d: number): number => (d < 0 ? -d * 2 - 1 : d * 2);
+/** Steps a metre of a stored uv (rails and their ballast: metres along the line). */
+const UV_PER_M = 1000, UV_LANES = 4;
+/** Steeper than this the plane of a triangle says nothing useful about the ground beside it. */
+const PLANE_STEEP = 1;
+/** Fills `plane` with the slopes of the triangle over three points (height per step of x and of y); false: too steep, or no area. */
+function planeOf(xyz: Int32Array, perM: number, a: number, b: number, c: number, plane: Float64Array): boolean {
+  const ux = xyz[b * 3] - xyz[a * 3], uy = xyz[b * 3 + 1] - xyz[a * 3 + 1], uz = xyz[b * 3 + 2] - xyz[a * 3 + 2], vx = xyz[c * 3] - xyz[a * 3], vy = xyz[c * 3 + 1] - xyz[a * 3 + 1], vz = xyz[c * 3 + 2] - xyz[a * 3 + 2], det = ux * vy - uy * vx;
+  if (det === 0) return false;
+  plane[0] = (uz * vy - uy * vz) / det; plane[1] = (ux * vz - uz * vx) / det;
+  return Math.max(Math.abs(plane[0]), Math.abs(plane[1])) * perM < PLANE_STEEP * Z_PER_M;
+}
 /**
  * Walks the triangles and visits every point once, in number order, with where it is guessed to be from the points
  * before it. `visit` writes the miss (packing) or the point itself (reading), so both sides guess from the same values.
+ * x and y are settled first; the height is then guessed on the plane of the triangle over the shared edge: two pieces of
+ * one surface, cut anywhere, lie on one plane.
  */
-function eachPoint(tri: Uint32Array, points: number, xyz: Int32Array, visit: (p: number, x: number, y: number, z: number) => void): void {
-  const edges = new Edges(Math.ceil(tri.length / 2) + points);
+function eachPoint(tri: Uint32Array, points: number, xyz: Int32Array, perM: number, visit: (p: number, axis: number, guess: number) => void): void {
+  const edges = new Edges(Math.ceil(tri.length / 2) + points), plane = new Float64Array(2);
   let known = 0;
   for (let t = 0; t < tri.length; t += 3) {
     const a = tri[t], b = tri[t + 1], c = tri[t + 2];
@@ -86,31 +104,56 @@ function eachPoint(tri: Uint32Array, points: number, xyz: Int32Array, visit: (p:
       if (p < 0) break;
       const q = p === a ? b : p === b ? c : a, r = p === a ? c : p === b ? a : b;
       const far = q < p && r < p ? edges.get(q, r) : -1, near = q < p && r < p ? Math.max(q, r) : q < p ? q : r < p ? r : p - 1;
-      if (far >= 0) visit(p, xyz[q * 3] + xyz[r * 3] - xyz[far * 3], xyz[q * 3 + 1] + xyz[r * 3 + 1] - xyz[far * 3 + 1], xyz[q * 3 + 2] + xyz[r * 3 + 2] - xyz[far * 3 + 2]);
-      else if (near >= 0) visit(p, xyz[near * 3], xyz[near * 3 + 1], xyz[near * 3 + 2]);
-      else visit(p, 0, 0, 0);
+      const X = p * 3, Q = q * 3, R = r * 3, F = far * 3, N = near * 3;
+      for (let k = 0; k < 2; k++) visit(p, k, far >= 0 ? xyz[Q + k] + xyz[R + k] - xyz[F + k] : near >= 0 ? xyz[N + k] : 0);
+      if (far >= 0 && planeOf(xyz, perM, q, r, far, plane)) visit(p, 2, Math.round(xyz[Q + 2] + (xyz[X] - xyz[Q]) * plane[0] + (xyz[X + 1] - xyz[Q + 1]) * plane[1]));
+      else visit(p, 2, far >= 0 ? xyz[Q + 2] + xyz[R + 2] - xyz[F + 2] : near >= 0 ? xyz[N + 2] : 0);
     }
     edges.set(a, b, c); edges.set(b, c, a); edges.set(c, a, b);
   }
 }
 
-function packPoints(tri: Uint32Array, points: number, xyz: Int32Array): Uint8Array {
+function packPoints(tri: Uint32Array, points: number, xyz: Int32Array, perM: number): Uint8Array {
   const out = new Uint8Array(points * 3 * LANES);
-  eachPoint(tri, points, xyz, (p, x, y, z) => {
-    const guess = [x, y, z];
-    for (let k = 0; k < 3; k++) {
-      const d = xyz[p * 3 + k] - guess[k], v = d < 0 ? -d * 2 - 1 : d * 2;
-      if (v >= 1 << 24) throw new Error('finished cell: a point too far from its neighbours');
-      for (let l = 0; l < LANES; l++) out[(k * LANES + l) * points + p] = v >>> 8 * l;
-    }
+  eachPoint(tri, points, xyz, perM, (p, k, guess) => {
+    const v = folded(xyz[p * 3 + k] - guess);
+    if (v >= 1 << 24) throw new Error('finished cell: a point too far from its neighbours');
+    for (let l = 0; l < LANES; l++) out[(k * LANES + l) * points + p] = v >>> 8 * l;
   });
   return out;
 }
 
-function readPoints(tri: Uint32Array, points: number, from: Uint8Array): Int32Array {
-  const xyz = new Int32Array(points * 3), miss = (k: number, p: number): number => { const o = k * LANES * points + p, v = from[o] | from[o + points] << 8 | from[o + 2 * points] << 16; return v & 1 ? -(v + 1 >> 1) : v >> 1; };
-  eachPoint(tri, points, xyz, (p, x, y, z) => { xyz[p * 3] = x + miss(0, p); xyz[p * 3 + 1] = y + miss(1, p); xyz[p * 3 + 2] = z + miss(2, p); });
+function readPoints(tri: Uint32Array, points: number, perM: number, from: Uint8Array): Int32Array {
+  const xyz = new Int32Array(points * 3);
+  eachPoint(tri, points, xyz, perM, (p, k, guess) => { const o = k * LANES * points + p; xyz[p * 3 + k] = guess + signed(from[o] | from[o + points] << 8 | from[o + 2 * points] << 16); });
   return xyz;
+}
+
+/** Texture places in whole steps, each as its miss against the one last seen at that point, else against the corner before it. `visit` answers the place itself. */
+function eachUv(tri: Uint32Array, points: number, visit: (c: number, axis: number, guess: number) => number): void {
+  const at = new Int32Array(points * 2), known = new Uint8Array(points), last = [0, 0];
+  for (let c = 0; c < tri.length; c++) {
+    const p = tri[c];
+    for (let k = 0; k < 2; k++) at[p * 2 + k] = last[k] = visit(c, k, known[p] ? at[p * 2 + k] : last[k]);
+    known[p] = 1;
+  }
+}
+
+function packUvs(tri: Uint32Array, points: number, uv: Int32Array): Uint8Array {
+  const n = tri.length, out = new Uint8Array(n * 2 * UV_LANES);
+  eachUv(tri, points, (c, k, guess) => {
+    const v = folded(uv[c * 2 + k] - guess);
+    if (v >= 2 ** 32) throw new Error('finished cell: a texture place too far from its neighbours');
+    for (let l = 0; l < UV_LANES; l++) out[(k * UV_LANES + l) * n + c] = v >>> 8 * l;
+    return uv[c * 2 + k];
+  });
+  return out;
+}
+
+function readUvs(tri: Uint32Array, points: number, from: Uint8Array): Int32Array {
+  const n = tri.length, uv = new Int32Array(n * 2);
+  eachUv(tri, points, (c, k, guess) => { const o = k * UV_LANES * n + c; return uv[c * 2 + k] = guess + signed(from[o] | from[o + n] << 8 | from[o + 2 * n] << 16 | from[o + 3 * n] << 24); });
+  return uv;
 }
 
 class Bytes {
@@ -162,9 +205,10 @@ function packLayer(name: string, m: CompactMesh, rect: BuiltCell['rect'], perM: 
   dec.decodeIndexBuffer(bytesOf(read), read.length, 4, triBytes);
   const lookSize = m.look ? m.look.length / n : 0, flags = new Uint8Array(tri.length), face = new Int32Array(3);
   const nx = new Bytes(), ny = new Bytes(), nz = new Bytes(), palette: number[] = [], inPalette = new Map<string, number>(), colours: number[] = [], looks = new Bytes();
-  const pointNormal = new Int32Array(points).fill(-1), pointColour = new Int32Array(points).fill(-1), pointLook = new Map<number, string>();
-  const uv = m.uvs ? new Float32Array(tri.length * 2) : null;
+  const pointNormal = new Int32Array(points * 3), hasNormal = new Uint8Array(points), pointColour = new Int32Array(points).fill(-1), pointLook = new Map<number, string>();
+  const uv = m.uvs ? new Int32Array(tri.length * 2) : null;
   let lastColour = -1, lastLook = '';
+  const lastNormal = [0, 0, 0], near = (a: ArrayLike<number>, o: number, x: number, y: number, z: number): boolean => Math.max(Math.abs(x - a[o]), Math.abs(y - a[o + 1]), Math.abs(z - a[o + 2])) <= NORMAL_SLACK;
   for (let t = 0; t < tri.length; t += 3) {
     let turn = 0;
     while (turn < 3 && !(read[t] === tri[t + turn] && read[t + 1] === tri[t + (turn + 1) % 3])) turn++;
@@ -173,12 +217,12 @@ function packLayer(name: string, m: CompactMesh, rect: BuiltCell['rect'], perM: 
     for (let c = 0; c < 3; c++) {
       const v = corners[t + (turn + c) % 3], p = read[t + c], x = m.normals[v * 3], y = m.normals[v * 3 + 1], z = m.normals[v * 3 + 2];
       const off = (s: number) => Math.max(Math.abs(x - s * face[0]), Math.abs(y - s * face[1]), Math.abs(z - s * face[2]));
-      const packed = (x & 255) << 16 | (y & 255) << 8 | z & 255;
       let f: number;
       if (flat && off(1) <= NORMAL_SLACK) f = N_FACE;
       else if (flat && off(-1) <= NORMAL_SLACK) f = N_BACK;
-      else if (pointNormal[p] === packed) f = N_POINT;
-      else { f = N_NEW; pointNormal[p] = packed; nx.push(x & 255); ny.push(y & 255); const third = thirdOf(x, y); nz.push(z < 0 ? (-z - third << 1 | 1) & 255 : (z - third << 1) & 255); }
+      else if (hasNormal[p] && near(pointNormal, p * 3, x, y, z)) f = N_POINT;
+      else if (near(lastNormal, 0, x, y, z)) f = N_LAST;
+      else { f = N_NEW; hasNormal[p] = 1; pointNormal[p * 3] = lastNormal[0] = x; pointNormal[p * 3 + 1] = lastNormal[1] = y; pointNormal[p * 3 + 2] = lastNormal[2] = z; nx.push(x - face[0] & 255); ny.push(y - face[1] & 255); const third = thirdOf(x, y); nz.push(z < 0 ? (-z - third << 1 | 1) & 255 : (z - third << 1) & 255); }
       if (m.colors) {
         const key = `${m.colors[v * 3]},${m.colors[v * 3 + 1]},${m.colors[v * 3 + 2]}`;
         let i = inPalette.get(key);
@@ -191,13 +235,13 @@ function packLayer(name: string, m: CompactMesh, rect: BuiltCell['rect'], perM: 
         if (key === lastLook) f |= A_LAST << 4; else if (key === pointLook.get(p)) f |= A_POINT << 4; else { f |= A_NEW << 4; for (const b of l) looks.push(b); }
         lastLook = key; pointLook.set(p, key);
       }
-      if (uv) { uv[(t + c) * 2] = m.uvs![v * 2]; uv[(t + c) * 2 + 1] = m.uvs![v * 2 + 1]; }
+      if (uv) { for (let k = 0; k < 2; k++) uv[(t + c) * 2 + k] = Math.round(m.uvs![v * 2 + k] * UV_PER_M); }
       flags[t + c] = f;
     }
   }
   const colourBytes = palette.length > 65536 * 3 ? null : Uint16Array.from(colours);
   if (!colourBytes) throw new Error(`finished cell: ${name} has over 65,536 colours`);
-  const parts = [packPoints(read, points, xyz), triBytes, flags, nx.done(), ny.done(), nz.done(), bytesOf(Uint16Array.from(palette)), bytesOf(colourBytes), looks.done(), uv ? bytesOf(uv) : new Uint8Array(0)];
+  const parts = [packPoints(read, points, xyz, perM), triBytes, flags, nx.done(), ny.done(), nz.done(), bytesOf(Uint16Array.from(palette)), bytesOf(colourBytes), looks.done(), uv ? packUvs(read, points, uv) : new Uint8Array(0)];
   return { head: { name, points, triangles: tri.length / 3, normals: nx.length, colours: colours.length, palette: palette.length / 3, looks: looks.length, lookSize, uv: !!uv, bytes: parts.map(p => p.length) }, parts };
 }
 
@@ -210,7 +254,7 @@ export function packFinishedCell(cell: BuiltCell, sign: string, enc: FinishedEnc
   }
   let maskHead: Head['mask'] = null;
   if (mask) { const { texels, ...m } = mask; const b = bytesOf(texels); maskHead = { ...m, bytes: b.length }; parts.push(b); }
-  const head: Head = { v: FINISHED_VERSION, sign, perM, cell: rest, mask: maskHead, layers: heads }, json = new TextEncoder().encode(JSON.stringify(head));
+  const head: Head = { v: FINISHED_VERSION, sign, perM, cell: rest, mask: maskHead, layers: heads }, json = new TextEncoder().encode(finishedJson(head));
   const out = new Uint8Array(8 + json.length + parts.reduce((a, p) => a + p.length, 0)), view = new DataView(out.buffer);
   view.setUint32(0, MAGIC, true); view.setUint32(4, json.length, true); out.set(json, 8);
   let o = 8 + json.length;
@@ -221,22 +265,22 @@ export function packFinishedCell(cell: BuiltCell, sign: string, enc: FinishedEnc
 function readLayer(h: LayerHead, part: (i: number) => Uint8Array, rect: BuiltCell['rect'], perM: number, dec: FinishedDecoder): CompactMesh {
   const count = h.triangles * 3, tri = new Uint32Array(count), face = new Int32Array(3);
   dec.decodeIndexBuffer(bytesOf(tri), count, 4, part(1));
-  const xyz = readPoints(tri, h.points, part(0));
-  const flags = part(2), nx = part(3), ny = part(4), nz = part(5), palette = new Uint16Array(copyOf(part(6))), colours = new Uint16Array(copyOf(part(7))), looks = part(8), uv = h.uv ? new Float32Array(copyOf(part(9))) : null;
+  const xyz = readPoints(tri, h.points, perM, part(0));
+  const flags = part(2), nx = part(3), ny = part(4), nz = part(5), palette = new Uint16Array(copyOf(part(6))), colours = new Uint16Array(copyOf(part(7))), looks = part(8), uv = h.uv ? readUvs(tri, h.points, part(9)) : null;
   // One vertex per different corner at a point: `first` and `next` chain a point's vertices.
   const first = new Int32Array(h.points).fill(-1), next = new Int32Array(count), vPoint = new Uint32Array(count), vNormal = new Int32Array(count), vColour = new Int32Array(count), vLook = new Int32Array(count), vCorner = uv ? new Uint32Array(count) : null;
   const pointNormal = new Int32Array(h.points), pointColour = new Int32Array(h.points), pointLook = new Int32Array(h.points);
-  let vertices = 0, ni = 0, ci = 0, li = -1, lastColour = 0, lastLook = 0;
+  let vertices = 0, ni = 0, ci = 0, li = -1, lastColour = 0, lastLook = 0, lastNormal = 0;
   for (let t = 0; t < count; t += 3) {
     faceNormal(xyz, perM, tri[t], tri[t + 1], tri[t + 2], face);
     const up = (face[0] & 255) << 16 | (face[1] & 255) << 8 | face[2] & 255, down = (-face[0] & 255) << 16 | (-face[1] & 255) << 8 | -face[2] & 255;
     for (let c = t; c < t + 3; c++) {
-      const p = tri[c], f = flags[c], nf = f & 3;
+      const p = tri[c], f = flags[c], nf = f & (3 | N_LAST);
       let normal: number;
-      if (nf === N_FACE) normal = up; else if (nf === N_BACK) normal = down; else if (nf === N_POINT) normal = pointNormal[p];
+      if (nf === N_FACE) normal = up; else if (nf === N_BACK) normal = down; else if (nf === N_POINT) normal = pointNormal[p]; else if (nf === N_LAST) normal = lastNormal;
       else {
-        const x = nx[ni] << 24 >> 24, y = ny[ni] << 24 >> 24, r = nz[ni++] << 24 >> 24, z = thirdOf(x, y) + (r >> 1);
-        normal = pointNormal[p] = (x & 255) << 16 | (y & 255) << 8 | (r & 1 ? -z : z) & 255;
+        const x = nx[ni] + face[0] << 24 >> 24, y = ny[ni] + face[1] << 24 >> 24, r = nz[ni++] << 24 >> 24, z = thirdOf(x, y) + (r >> 1);
+        normal = lastNormal = pointNormal[p] = (x & 255) << 16 | (y & 255) << 8 | (r & 1 ? -z : z) & 255;
       }
       if (h.palette) { const k = f >> 2 & 3; if (k === A_POINT) lastColour = pointColour[p]; else if (k === A_NEW) lastColour = colours[ci++]; pointColour[p] = lastColour; }
       if (h.lookSize) { const k = f >> 4 & 3; if (k === A_POINT) lastLook = pointLook[p]; else if (k === A_NEW) lastLook = ++li; pointLook[p] = lastLook; }
@@ -255,7 +299,7 @@ function readLayer(h: LayerHead, part: (i: number) => Uint8Array, rect: BuiltCel
   }
   if (h.palette) { out.colors = new Uint16Array(vertices * 3); for (let v = 0; v < vertices; v++) for (let k = 0; k < 3; k++) out.colors[v * 3 + k] = palette[vColour[v] * 3 + k]; }
   if (h.lookSize) { out.look = new Uint8Array(vertices * h.lookSize); for (let v = 0; v < vertices; v++) for (let k = 0; k < h.lookSize; k++) out.look[v * h.lookSize + k] = looks[vLook[v] * h.lookSize + k]; }
-  if (uv) { out.uvs = new Float32Array(vertices * 2); for (let v = 0; v < vertices; v++) { out.uvs[v * 2] = uv[vCorner![v] * 2]; out.uvs[v * 2 + 1] = uv[vCorner![v] * 2 + 1]; } }
+  if (uv) { out.uvs = new Float32Array(vertices * 2); for (let v = 0; v < vertices; v++) { out.uvs[v * 2] = uv[vCorner![v] * 2] / UV_PER_M; out.uvs[v * 2 + 1] = uv[vCorner![v] * 2 + 1] / UV_PER_M; } }
   return out;
 }
 

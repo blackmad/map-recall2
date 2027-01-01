@@ -93,6 +93,8 @@ test('off: a staged round-4 row meshes as the plain pand (each template)', () =>
     const id = '0363100012154204';
     const a = off(() => JSON.stringify(meshBuildingFor(shop(id, { shopTemplate: [t, ORIGIN.lng + 3.5 / KX, ORIGIN.lat, 'FIGHT FANS'] }), 'photo')));
     const b = off(() => JSON.stringify(meshBuildingFor(shop(id, {}), 'photo')));
+    // A hotel has no shopfront to switch off: it carries its name for the plate on its wall, and nothing else.
+    if (t === 'hotel') { const { hotelName, ...rest } = JSON.parse(a); assert.equal(hotelName?.word, 'FIGHT FANS'); assert.equal(JSON.stringify(rest), b, t); continue; }
     assert.equal(a, b, t);
   }
   // And the salon off is as round 3 left it (held: the plain pand).

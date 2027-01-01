@@ -8,10 +8,12 @@
 // Methods are copied onto `Game.prototype` by `game.js`, so `this` is the Game
 // instance. The interface merged into the class below is what types it.
 
+import { hasWorldCamera } from '../engine/worldViewApi';
 import { holdProgress } from './loadProgress';
 import { clearCanvas2d } from '../clearCanvas2d';
 import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
 import { hidesOffView } from './offView';
+import { RoadArrow, roadArrowOn, type RoadArrowView } from '../roadArrow';
 import {
   computeRouteRibbon,
   idealRouteLength,
@@ -43,6 +45,7 @@ import { introFrame, introOverview, introPlan, playerZoom } from './introFlight'
 import { loadQuipAlpha, loadQuipKey, loadQuipOffset } from './loadQuips';
 import { introHoldCapMs, revealDissolveAlpha, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
 import { boatZoomScale, ferryZoomScale, transitZoomScale, vehicleZoomScale } from './vehicleZoomScale';
+import { drawVehicleGlyph, glyphLengthPx, glyphTransform } from './vehicleGlyph';
 import { glyphBox, StartTagLatch, startTagCentreY, type ScreenBox } from './vehicleScreenBox';
 import { COLD_OPEN_ENABLED } from './coldOpenReview';
 import { isCar, isBoat, isTransit, isPitchedView } from './modes';
@@ -54,6 +57,10 @@ import { installPlaceJump } from './placeJump';
 import { readSightings, sightingCredit } from './landmarkQuestion';
 import { withheldNames } from '../ownMap/labelPolicy';
 import { cardWithheldNames, textSpoils } from './cardSpoilers';
+import type { LandmarkHost } from './host';
+import { StreetStoryCue, streetStoryLine } from './streetStory';
+import { routeKnowledgeFor } from './routeKnowledge';
+import { LEAVE_SECONDS } from './landmarkNotice';
 import { zoomBadgeShouldFlash, zoomBadgeText } from '../hudCopy';
 import { travelProfile } from './travelProfile';
 import { routePlaqueName } from './recallRules';
@@ -75,7 +82,6 @@ import type { Landmark } from './worldTypes';
 import { canShowMiniMap, canShowPoiLabels, type TeachingGateInput } from './teachingSurface';
 import { bicycleRestrictionNotice } from '../routing/bikeAccess';
 import { mapLabelSpoils, maskSpoiledName } from '../orientationPois';
-import { isReviewStop, REVIEW_STOP_LABEL } from './routeSelection';
 import { bearingAfterTwist, startTwist, twistStep, wheelTwistDegrees, WHEEL_PINCH_GRACE_MS } from './trackpadTwist';
 import { easeSightline, landmarkSightline, relativeTo, NO_SIGHTLINE, type SightlineView } from './landmarkSightline';
 import { nearestRouteIndex, RADAR_RADIUS_M, radarLocal, radarRadiusForSpeed, RadarMap } from './radar';
@@ -94,6 +100,7 @@ import { arrivalActions, domToCanvasBounds, inkMap, numbersLine, signStrip, type
 import { drawMapTag } from './mapMarker';
 import { measureRideCards, needleDegrees, rideHudModel, rideHudOn, type RideCards, type RideHudGoal } from './rideHud';
 import { pauseStatsText, type PauseAction, type PauseCardModel } from './pauseCard';
+import { urlParams } from '../urlParams';
 
 let steepCapCache: { cap: number | null } | null = null;
 /** `?labelSteep` once per page (labels/labelSteep.ts). */
@@ -141,19 +148,19 @@ let chaseCloseOn: boolean | undefined;
 
 /** `?arrivalCard=canvas` keeps the old canvas-drawn arrival card (design rethink 2026-12-17 moved it to the overlay). */
 function arrivalCardOnCanvas(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('arrivalCard') === 'canvas'; } catch { return false; }
+  try { return urlParams(globalThis.location?.search ?? '').get('arrivalCard') === 'canvas'; } catch { return false; }
 }
 
 function fpsZoomOn(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsZoom') !== '0'; } catch { return true; }
+  try { return urlParams(globalThis.location?.search ?? '').get('fpsZoom') !== '0'; } catch { return true; }
 }
 /** `?fpsRiderFx=0`: the rider's canvas puffs, skid marks and glyph are drawn in first person too, as before. */
 function fpsRiderFxHidden(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsRiderFx') !== '0'; } catch { return true; }
+  try { return urlParams(globalThis.location?.search ?? '').get('fpsRiderFx') !== '0'; } catch { return true; }
 }
 /** `?fpsDrag=0`: a drag in first person pans the camera off the rider (leaving first person), as before. */
 function fpsDragOn(): boolean {
-  try { return new URLSearchParams(globalThis.location?.search ?? '').get('fpsDrag') !== '0'; } catch { return true; }
+  try { return urlParams(globalThis.location?.search ?? '').get('fpsDrag') !== '0'; } catch { return true; }
 }
 let hudLabelCaps: FpsLabelCaps | null | undefined;
 /** The first-person label caps for the canvas street names (read once; `?fpsLabels=0`: none). */
@@ -270,7 +277,7 @@ export class GamePresentationRuntime {
    */
   async _startHoldWait(kind: 'ride' | 'intro'): Promise<void> {
     if (!this._waitForMapSettle) return;
-    const search = new URLSearchParams(window.location.search);
+    const search = urlParams(window.location.search);
     const w = window as unknown as { __canalRecallStartHold?: unknown };
     if (!startHoldEnabled(w.__canalRecallStartHold ?? search.get('startHold'))) { await this._waitForMapSettle(kind === 'ride' ? 4000 : 1800); return; }
     if (kind === 'ride' || !this._startHold) this._startHold = { spentMs: 0, capped: false, holds: [] };
@@ -476,7 +483,8 @@ export class GamePresentationRuntime {
     };
     // Twist orbits chase/cockpit (see trackpadTwist.ts). The bearing is
     // persisted once the gesture settles, not on every event.
-    const twistable = () => this.state !== GameState.MENU && isPitchedView(this.viewMode);
+    // Not in a view that turns by itself: the twist would show nothing there, and turn the next view it is saved for.
+    const twistable = () => this.state !== GameState.MENU && isPitchedView(this.viewMode) && !this.camera.turnsItself;
     let persistTwistTimer = 0;
     const twist = (clockwiseDeg: number) => {
       if (!clockwiseDeg) return;
@@ -703,8 +711,6 @@ export class GamePresentationRuntime {
   }
 
   _destinationLabel(): string {
-    // A review stop's name is the answer; it shows only on arrival.
-    if (isReviewStop(this.routeTo) && !this.routeTo.name) return REVIEW_STOP_LABEL;
     const name = placeName(this.routeTo?.name || '');
     // Mask only the answer of the question open right now. Masking every
     // street in the ride cut most destinations to "…kerk" for the whole ride
@@ -900,6 +906,24 @@ export class GamePresentationRuntime {
 
   _sightline?: SightlineView;
   _sightlineAt?: number;
+
+  /** The painted arrow before the next crossing: which way the bike goes unless a turn is pressed (roadArrow.ts). `?roadArrow=0`: none. */
+  _layRoadArrow(player: Vehicle, riding: boolean): void {
+    if (!this.vectorMap.setRoadArrow) return;
+    const now = performance.now(), dt = Math.min(0.1, (now - (this._roadArrowAt ?? now)) / 1000);
+    this._roadArrowAt = now;
+    const { track } = this, follow = riding && this.controlMode === 'street' && this.state === GameState.RACING && roadArrowOn() ? player.streetFollowState : null;
+    const arrow = this._roadArrow ??= new RoadArrow();
+    if (!follow || !track?.getRoadContacts) { arrow.clear(); this._roadArrowView = null; }
+    else {
+      this._roadArrowView = arrow.step({ x: player.x, y: player.y, heading: player.angle, speed: player.speed, maxSpeed: player.maxSpeed ?? 260 },
+        follow, (x, y) => track.getRoadContacts!(x, y), dt);
+    }
+    this.vectorMap.setRoadArrow(this._roadArrowView, this.osmLoader);
+  }
+  _roadArrow?: RoadArrow;
+  _roadArrowView?: RoadArrowView | null;
+  _roadArrowAt?: number;
   // deliveryRuntime.ts (installDelivery)
   _delivery?: DeliveryRound | null;
   declare _deliveryTick: () => void;
@@ -934,10 +958,50 @@ export class GamePresentationRuntime {
     const backingScale = this.viewport?.backingScale || 1;
     const backingW = this.canvas?.width || Math.round(CANVAS_W * backingScale);
     const backingH = this.canvas?.height || Math.round(CANVAS_H * backingScale);
-    clearCanvas2d(ctx, backingW, backingH, backingScale);
+    const trackedCtx = ctx as CanvasRenderingContext2D & {
+      __canalDirtyHooked?: boolean;
+      __canalDirty?: boolean;
+      __canalClearedW?: number;
+      __canalClearedH?: number;
+    };
+    let skipEmptyClear = true;
+    try { skipEmptyClear = urlParams(globalThis.location?.search ?? '').get('skipEmptyHudClear') !== '0'; } catch { /* default true */ }
+    if (skipEmptyClear && trackedCtx && !trackedCtx.__canalDirtyHooked) {
+      trackedCtx.__canalDirtyHooked = true;
+      trackedCtx.__canalDirty = true;
+      for (const method of ['fillRect', 'strokeRect', 'fill', 'stroke', 'fillText', 'strokeText', 'drawImage', 'putImageData'] as const) {
+        const orig = (trackedCtx as any)[method];
+        if (typeof orig === 'function') {
+          (trackedCtx as any)[method] = function (this: any, ...args: unknown[]) {
+            trackedCtx.__canalDirty = true;
+            return orig.apply(this, args);
+          };
+        }
+      }
+    }
+    if (!skipEmptyClear || trackedCtx.__canalDirty !== false || trackedCtx.__canalClearedW !== backingW || trackedCtx.__canalClearedH !== backingH) {
+      clearCanvas2d(ctx, backingW, backingH, backingScale);
+      if (trackedCtx) {
+        trackedCtx.__canalDirty = false;
+        trackedCtx.__canalClearedW = backingW;
+        trackedCtx.__canalClearedH = backingH;
+      }
+    } else {
+      ctx.setTransform(backingScale, 0, 0, backingScale, 0, 0);
+      ctx.globalAlpha = 1;
+      ctx.shadowColor = 'transparent';
+      ctx.shadowBlur = 0;
+      ctx.globalCompositeOperation = 'source-over';
+    }
     this.hud.beginFrame?.();
     // Chained stops (chainedRunRuntime.ts): the run's clock, idle end, E key.
     this._runTick();
+
+    const parked = this.controlMode === 'street' && !!this.player?.streetFollowView?.parked;
+    if (!!this.viewport.parked !== parked) {
+      this.viewport.parked = parked;
+      this.input.layoutPad?.();
+    }
 
     // The arrival card is a full-screen modal; on a phone the settings and help
     // buttons sat on top of its actions in the bottom-right corner.
@@ -948,10 +1012,39 @@ export class GamePresentationRuntime {
       // stay out of the way until asked for: a tap on the
       // map (not the stick), a mouse move or a non-steering key brings them up
       // for a moment. Keys G and ? work regardless (utilityTuck.ts).
-      const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen });
-      utility.style.display = visibility === 'none' ? 'none' : '';
-      const riding = visibility === 'tuckable';
+      const visibility = utilityVisibility({ state: this.state, utilityOpen: !!this._utilityOpen, phone: this.viewport.mode === 'compact' });
+      const display = visibility === 'none' ? 'none' : '';
+      const domCache = (utility as HTMLElement & { __canalUtilityDom?: { display?: string; rideTop?: string; beside?: boolean; pauseOnly?: boolean; tuckedAll?: boolean; tucked?: boolean } });
+      const prevDom = (domCache.__canalUtilityDom ||= {});
+      if (prevDom.display !== display) {
+        utility.style.display = display;
+        prevDom.display = display;
+      }
+      const pauseOnly = visibility === 'pause-button';
+      const riding = visibility === 'tuckable' || pauseOnly;
+      if (prevDom.pauseOnly !== pauseOnly) {
+        utility.classList.toggle('pause-only', pauseOnly);
+        prevDom.pauseOnly = pauseOnly;
+      }
       const now = performance.now();
+      // On an upright phone the lower corners belong to the thumbs, so on a ride the pause button stands under
+      // the minimap, or under the compass where that is drawn there.
+      const beside = riding && this.state === GameState.RACING && this.viewport.mode === 'compact' && this.viewport.orientation === 'portrait'
+        ? this._hudRects() : null;
+      if (beside) {
+        // Under the map it keeps its place when a text opens under the sign beside it.
+        const { compass, minimap } = beside, underMap = this.showMiniMap && !this._compassDrawn() && minimap.x > this.viewport.width / 2;
+        const rideTop = `${Math.round((underMap ? minimap.y + minimap.height + 8 : compass.y + (this._compassDrawn() ? compass.height + 8 : 0)) * this.viewport.scale)}px`;
+        if (prevDom.rideTop !== rideTop) {
+          utility.style.setProperty('--ride-top', rideTop);
+          prevDom.rideTop = rideTop;
+        }
+      }
+      const besideOn = !!beside;
+      if (prevDom.beside !== besideOn) {
+        utility.classList.toggle('beside-map', besideOn);
+        prevDom.beside = besideOn;
+      }
       // A ride's first seconds count as a reveal, so they fade out 3 s in;
       // not over the overview flight, which they used to sit on.
       // Entering the flight also drops a reveal left over from the setup
@@ -959,13 +1052,17 @@ export class GamePresentationRuntime {
       if (riding && !this._wasRiding) this._utilityRevealUntil = revealOnEnter(true, !!this._intro) ? now + UTILITY_REVEAL_MS : 0;
       this._wasRiding = riding;
       // Hover keeps them: while the pointer rests on the corner cluster the
-      // timer is held open.
-      const box = utility.getBoundingClientRect();
+      // timer is held open. Skip getBoundingClientRect() when there is no hover pointer (touch rides),
+      // avoiding a forced synchronous style/layout flush every animation frame.
       const pointer = this._utilityPointer;
-      if (pointer && pointer.x >= box.left - 8 && pointer.x <= box.right + 8 && pointer.y >= box.top - 8 && pointer.y <= box.bottom + 8) {
-        this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
+      if (pointer) {
+        const box = utility.getBoundingClientRect();
+        if (pointer.x >= box.left - 8 && pointer.x <= box.right + 8 && pointer.y >= box.top - 8 && pointer.y <= box.bottom + 8) {
+          this._utilityRevealUntil = Math.max(this._utilityRevealUntil || 0, now + 600);
+        }
       }
-      let revealed = !riding || now < (this._utilityRevealUntil || 0);
+      // The pause button stays up; only the flight over the city goes without it.
+      let revealed = pauseOnly ? !this._intro : !riding || now < (this._utilityRevealUntil || 0);
       // An open question card wins over any reveal when the cluster would
       // sit on it: on a phone it covered the fourth answer and "No idea"
       // (teaser 2026-10-22). Keys G and ? still open settings and help.
@@ -987,8 +1084,15 @@ export class GamePresentationRuntime {
       // The whole cluster tucks (feedback, build stamp too). A phone used to
       // keep Feedback up, and it sat on a quiz answer ("Plantage Kerklaan",
       // 390×844 frame 2026-10-16); a tap on the map brings it back.
-      utility.classList.toggle('tucked-all', true);
-      utility.classList.toggle('tucked', !revealed);
+      if (!prevDom.tuckedAll) {
+        utility.classList.toggle('tucked-all', true);
+        prevDom.tuckedAll = true;
+      }
+      const tucked = !revealed;
+      if (prevDom.tucked !== tucked) {
+        utility.classList.toggle('tucked', tucked);
+        prevDom.tucked = tucked;
+      }
     }
 
     if (this.state === GameState.MENU) { this._renderMenu(); return; }
@@ -1059,6 +1163,7 @@ export class GamePresentationRuntime {
     // Free Ride has no route: its finish point is plumbing (freeRide.ts).
     const free = !!this.freeRide;
     this.vectorMap.setRoute(free ? null : this._liveRoutePath || this.routePath, this.osmLoader, !free && this._routeLineShown());
+    this._layRoadArrow(player, pitched && showBike);
     // While a question is open this is the feature being asked about; for the
     // answer hold it is the feature just answered, so a miss shows where the
     // right one runs.
@@ -1105,14 +1210,16 @@ export class GamePresentationRuntime {
           ? (typeof this.vectorMap.isPlayerTransitReady === 'function' && this.vectorMap.isPlayerTransitReady())
           : this.vectorMap.isPlayerBikeReady()
     );
+    const kind = byFerry ? 'ferry' : byBoat ? 'boat' : byTransit ? 'transit' : 'bike';
+    const glyphPx = glyphLengthPx(kind, this.camera.zoom, pitched, (player as { length?: number }).length);
     if (!meshReady && !fpsHidesRiderFx) {
-      if (byFerry) this.renderer.drawFerry?.(player, this.camera);
-      else if (byBoat) this.renderer.drawCar(player, this.camera);
-      else this.renderer.drawPlayerCar(player, this.camera);
+      const cos = Math.cos(player.angle), sin = Math.sin(player.angle), sample = 24;
+      const on = (dx: number, dy: number) => this.camera.worldToScreen(player.x + dx * sample, player.y + dy * sample);
+      drawVehicleGlyph(this.ctx, kind, glyphTransform(this.camera.worldToScreen(player.x, player.y), on(cos, sin), on(-sin, cos),
+        glyphPx));
     }
     if (!fpsHidesRiderFx) this.renderer.drawParticles(this.particles, this.camera);
     // The START tag keeps off the vehicle at every zoom: the mesh's own screen box, or the canvas glyph's.
-    const kind = byFerry ? 'ferry' : byBoat ? 'boat' : byTransit ? 'transit' : 'bike';
     let vehicleBox: ScreenBox | null = null;
     const meshBox = meshReady ? this.vectorMap.playerScreenBox?.(kind) ?? null : null;
     const rect = meshBox ? this.canvas.getBoundingClientRect() : null;
@@ -1123,13 +1230,12 @@ export class GamePresentationRuntime {
     }
     if (!vehicleBox) {
       const at = this.camera.worldToScreen(player.x, player.y);
-      const p = player as { length?: number; width?: number };
-      vehicleBox = glyphBox(at.x, at.y, (Math.max(p.length || 30, p.width || 12) / 2 * 1.35 + 3) * (this.camera.zoom || 1));
+      vehicleBox = glyphBox(at.x, at.y, glyphPx / 2 + 3);
     }
     this.track.placeStartTag = (centreX, defaultCentreY, pill) => startTagCentreY(centreX, defaultCentreY, pill, vehicleBox);
     // The tag marks where the ride begins; once under way it only floats (d18eca).
     // The start flight says "You" at the same spot.
-    this.track.startTagGone = !!this._intro || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
+    this.track.startTagGone = !!this._intro || this.viewport.mode === 'compact' || !(this._startTagLatch ||= new StartTagLatch()).visible(this.track.startPoint, player, this.quizAttempts > 0 || !!this.quizPromptName, PIXELS_PER_METER);
 
 
     // Streets stay named on the map once you have been told the name, in the
@@ -1159,7 +1265,7 @@ export class GamePresentationRuntime {
     // A name whose street a building hides is not drawn: the canvas paints
     // over every map layer (user 2026-10-25, Oude Doelenstraat). Pitched views only.
     // Any tilted map, not only the pitched views: north- and heading-up tilt 14° (#122).
-    const tilted = occlusionWanted(pitched, (this.vectorMap as { map?: { getPitch?(): number } } | null)?.map?.getPitch?.());
+    const tilted = occlusionWanted(pitched, hasWorldCamera(this.vectorMap) ? this.vectorMap.camera.pitch() : null);
     const hiddenBy = (this._streetLabelOcclusion ||= new StreetLabelOcclusion()).frame(this.vectorMap, this.osmLoader, tilted);
     // Free Ride asks nothing, so every street and canal is named.
     // Names fade and follow their street on screen (labels/labelFade.ts, #122).
@@ -1250,6 +1356,7 @@ export class GamePresentationRuntime {
     }
     // What the plaque prints this frame (specs read it: riding-feedback-20261217.spec.ts).
     (this as unknown as { _lastPlaqueName?: string })._lastPlaqueName = routeAnswerHidden ? '' : visibleRouteName;
+    this._streetStoryLine = isTransit(this.travelMode) ? '' : this._streetStory(routeAnswerHidden ? '' : visibleRouteName, teaching);
     // One plaque: street, neighbourhood + trip, score. Speed and odometer live
     // here on every viewport; there is no separate trip pill any more.
     const { feedback, restrictionNote } = this._plaqueNotes();
@@ -1276,7 +1383,7 @@ export class GamePresentationRuntime {
     // A delivery shift has only the goal card, also with the older canvas readouts asked for.
     if (rideHudOn() || this._delivery) {
       this._syncRideHud({
-        routeName: signName, answerHidden: signHidden, signRevealed, neighborhood, tally: called ? '' : teachTally, lead: called ? tr('ride.call.tally') : '',
+        routeName: signName, answerHidden: signHidden, signRevealed, neighborhood, story: this._streetStoryLine, tally: called ? '' : teachTally, lead: called ? tr('ride.call.tally') : '',
         feedback: free ? '' : feedback, restrictionNote, finishAngle, destinationLabel, distanceToFinish,
       });
     } else this.hud.drawPlaque(ctx, {
@@ -1307,7 +1414,7 @@ export class GamePresentationRuntime {
     }
 
     // The radar carries its own N. The rose is for the rides without it.
-    if (!rideHudOn() || !this.showMiniMap || !this._radarAvailable()) this.hud.drawCompass(ctx, this.camera);
+    if (this._compassDrawn()) this.hud.drawCompass(ctx, this.camera);
     if (showMiniMap) this._renderMinimap();
     this.vectorMap.setQuizQuietMap(!canShowPoiLabels(true, teaching));
     if (free) this._renderFreeRideMarkers();
@@ -1326,7 +1433,8 @@ export class GamePresentationRuntime {
       if (this.controlMode === 'street') {
         const follow = this.player?.streetFollowView ?? null;
         const marker = follow?.turnMarker;
-        if (marker) {
+        // The painted arrow already bends into the street to be taken.
+        if (marker && !this._roadArrowView) {
           // Pointing down the street to be taken, in screen terms (the map may
           // be turned and tilted). No label: the street may be the question.
           const at = this.camera.worldToScreen(marker.x, marker.y);
@@ -1337,40 +1445,104 @@ export class GamePresentationRuntime {
       } else {
         this.hud.drawStick(ctx, this.input.stickView);
       }
-      if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode);
+      if (this._touchHintShowing()) this.hud.drawTouchHint(ctx, this.controlMode, !!this.player?.streetFollowView?.parked);
     }
     if (this.state === GameState.PAUSED) this._renderPaused();
     if (this.state === GameState.FINISHED) this._renderFinish();
   }
 
+  _streetStoryCue?: StreetStoryCue;
+  declare _streetStoryLine?: string;
+  declare _landmarkNotice: LandmarkHost['_landmarkNotice'];
+  declare _landmarkNoticeSource: LandmarkHost['_landmarkNoticeSource'];
+  declare _landmarkNoticeState: LandmarkHost['_landmarkNoticeState'];
+  declare _neighborhoodNoticeTimer: number;
+  declare streetKnowledge: LandmarkHost['streetKnowledge'];
+  _streetStoryKnown?: { from: unknown; name: string; line: string };
+
+  /** Why the street on the sign is called that, for the line under it, or '' (streetStory.ts). */
+  _streetStory(name: string, teaching: TeachingGateInput): string {
+    const compact = this.viewport.mode === 'compact';
+    // A phone shows one text at a time. A card nobody asked for makes way once it has had its time.
+    if (compact && this._landmarkNotice && this._landmarkNoticeSource !== 'click' && this._landmarkNoticeSource !== 'arrival'
+      && this._landmarkNoticeState.elapsed >= LEAVE_SECONDS && this._streetStoryCue?.waiting(name)) this._clearLandmarkNotice();
+    return (this._streetStoryCue ||= new StreetStoryCue()).update({
+      // Before the bike has set off a phone shows where you are and how to go, and no more.
+      name: compact && this.viewport.parked ? '' : name, now: this.raceTime,
+      busy: teaching.quizOpen || teaching.promptVisible || teaching.utilityOpen
+        || compact && (!!this._landmarkNotice || this._neighborhoodNoticeTimer > 0),
+      lineOf: street => {
+        const from = this.streetKnowledge;
+        if (this._streetStoryKnown?.name !== street || this._streetStoryKnown.from !== from) {
+          const find = (type: 'street' | 'water' | 'bridge') => routeKnowledgeFor(from, street, type, value => this._normaliseCanalName(value));
+          this._streetStoryKnown = { from, name: street, line: streetStoryLine(find(isBoat(this.travelMode) ? 'water' : 'street') ?? find('bridge')) };
+        }
+        const line = this._streetStoryKnown.line;
+        // It may name the street that is asked next.
+        return textSpoils(line, cardWithheldNames(this)) ? '' : line;
+      },
+    });
+  }
+
   _rideCards?: RideCards | null;
   _rideHudKey?: string;
+  _rideHudWords?: string;
   _rideMeasureAt?: number;
+  _rideMeasureChecksLeft?: number;
+  _rideMeasureVpKey?: string;
+  _fastHudMeasure?: boolean;
+  _canvasCssCache?: { vpKey: string; width: number; height: number };
+
+  _canvasCssWidth(): number {
+    const vpKey = `${this.viewport?.width ?? 0}x${this.viewport?.height ?? 0}|${typeof window !== 'undefined' ? `${window.innerWidth}x${window.innerHeight}` : ''}`;
+    if (this._canvasCssCache?.vpKey === vpKey && this._canvasCssCache.width > 0) return this._canvasCssCache.width;
+    const rect = this.canvas?.getBoundingClientRect?.();
+    const width = rect?.width || 0, height = rect?.height || 0;
+    if (width > 0) this._canvasCssCache = { vpKey, width, height };
+    return width;
+  }
 
   /** What the riding screen says this frame, to the overlay (overlay/RideHud.tsx), and where its cards are, to the canvas. */
   _syncRideHud(view: {
-    routeName: string; answerHidden: boolean; signRevealed: boolean; neighborhood: string; tally: string | null; lead: string; feedback: string; restrictionNote: string;
+    routeName: string; answerHidden: boolean; signRevealed: boolean; neighborhood: string; story: string; tally: string | null; lead: string; feedback: string; restrictionNote: string;
     finishAngle: number | null; destinationLabel: string; distanceToFinish: number;
   }): void {
     const store = this._overlay?.store;
     if (!store?.setRide) return;
+    if (this._fastHudMeasure === undefined) {
+      try { this._fastHudMeasure = new URLSearchParams(window.location?.search ?? '').get('fastHudMeasure') !== '0'; } catch { this._fastHudMeasure = true; }
+    }
+    const now = performance.now();
+    const vpKey = `${this.viewport?.width ?? 0}x${this.viewport?.height ?? 0}|${typeof window !== 'undefined' ? `${window.innerWidth}x${window.innerHeight}` : ''}`;
+    if (this._fastHudMeasure) {
+      if (vpKey !== this._rideMeasureVpKey) {
+        this._rideMeasureVpKey = vpKey;
+        this._canvasCssCache = undefined;
+        this._rideMeasureChecksLeft = 2;
+        this._rideMeasureAt = now;
+      }
+      // Read clean layout from prior frame BEFORE mutating DOM via store.setRide (eliminates 57 ms forced synchronous reflow).
+      if ((this._rideMeasureChecksLeft ?? 0) > 0 && now >= (this._rideMeasureAt ?? 0)) {
+        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+        this._rideMeasureChecksLeft = (this._rideMeasureChecksLeft ?? 1) - 1;
+        this._rideMeasureAt = now + 300;
+      }
+    }
     const compact = this.viewport.mode === 'compact';
     const free = !!this.freeRide;
-    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
     const goal: RideHudGoal | null = free ? null : this._delivery ? this._deliveryGoal(needleDegrees(view.finishAngle)) : {
       kind: 'ride',
-      label: stop ? tr('hud.rideToDue') : tr('hud.rideTo'),
-      sign: stop ? { name: '', hidden: true } : { name: view.destinationLabel },
+      label: tr('hud.rideTo'),
+      sign: { name: view.destinationLabel },
       distance: this.hud._destinationDistance?.(view.distanceToFinish) ?? '',
       needleDeg: needleDegrees(view.finishAngle),
-      line: stop ? tr('hud.rideToDueLine') : undefined,
     };
     const streak = this.gameyFeatures && this.quizStreak >= 2 ? `  ·  ${tr('hud.streakCompact', { streak: this.quizStreak })}` : '';
     const model = rideHudModel({
       compact, stacked: this._hudRects().destinationInRecall,
-      street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), lead: view.lead, reveal: view.signRevealed,
+      street: view.routeName, hidden: view.answerHidden, neighborhood: this._placeNameNow(view.neighborhood || '', ''), lead: view.lead, reveal: view.signRevealed, story: view.story,
       // On a ride that teaches, the streets met; it has nothing to say before the first one.
-      score: free || this._delivery ? null : view.tally !== null ? view.tally
+      score: free || this._delivery || compact && this.viewport.parked ? null : view.tally !== null ? view.tally
         : window.CanalRecallUi.scoreTally({ correct: this.quizCorrect, attempts: this.quizAttempts, points: this.quizPoints, gamey: this.gameyFeatures }) + streak,
       attempts: view.tally !== null ? 1 : this.quizAttempts, rule: view.restrictionNote,
       // The start's "Ride toward X" repeats the goal card beside it; a delivery says it all on its ticket.
@@ -1382,13 +1554,24 @@ export class GamePresentationRuntime {
     if (key !== this._rideHudKey) {
       this._rideHudKey = key;
       store.setRide(model);
-      this._rideMeasureAt = 0;
+      // The metres and the needle change several times a second and move no card by more than a figure.
+      const words = JSON.stringify(model, (name, value) => (name === 'distance' ? String(value).length : name === 'needleDeg' ? 0 : value));
+      if (words !== this._rideHudWords) {
+        this._rideHudWords = words;
+        if (this._fastHudMeasure) {
+          this._rideMeasureChecksLeft = 2;
+          this._rideMeasureAt = this._rideCards ? now + 16 : now + 16;
+        } else {
+          this._rideMeasureAt = 0;
+        }
+      }
     }
-    // Reading the page's layout costs a reflow: when the words change, and twice a second for a late font or a resize.
-    const now = performance.now();
-    if (now >= (this._rideMeasureAt ?? 0)) {
-      this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
-      this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+    if (!this._fastHudMeasure) {
+      // Reading the page's layout costs a reflow: when the words change, and twice a second for a late font or a resize.
+      if (now >= (this._rideMeasureAt ?? 0)) {
+        this._rideMeasureAt = this._rideMeasureAt === 0 ? now + 60 : now + 500;
+        this._rideCards = measureRideCards(this.canvas, CANVAS_W, CANVAS_H);
+      }
     }
     // Map labels keep out from under the cards, as they do for the canvas's own.
     for (const rect of this._rideCards?.rects ?? []) this.hud.noteCard?.(rect);
@@ -1397,8 +1580,9 @@ export class GamePresentationRuntime {
   _clearRideHud(): void {
     this._syncNotice(null);
     if (!this._rideHudKey) return;
-    this._rideHudKey = '';
+    this._rideHudKey = this._rideHudWords = '';
     this._rideCards = null;
+    this._rideMeasureChecksLeft = 0;
     this._overlay?.store.setRide?.(null);
   }
 
@@ -1534,6 +1718,11 @@ export class GamePresentationRuntime {
 
   // ---- Minimap ----
 
+  /** The minimap shows north too, so the compass is only there without it. */
+  _compassDrawn(): boolean {
+    return !rideHudOn() || !this.showMiniMap || !this._radarAvailable();
+  }
+
   /** The radar needs the own-map extract, which exists for Amsterdam only;
    *  the M key's whole-city sheet is the other choice. */
   _radarAvailable(): boolean {
@@ -1661,12 +1850,12 @@ export class GamePresentationRuntime {
     const copied = this._copiedTimer > 0;
     if (this._shareUrl) actions.push({ id: 'copy', key: 'C', caption: copied ? tr('ride.linkCopied') : tr('ride.shareRoute') });
     const free = !!this.freeRide;
-    const stop = isReviewStop(this.routeTo) && !this.routeTo.name;
-    const name = free || stop ? '' : this._destinationLabel();
+    const name = free ? '' : this._destinationLabel();
+    const build = (window as { CanalRecallBuild?: { short?: string } }).CanalRecallBuild?.short;
     const model: PauseCardModel = {
       title: tr('ride.paused'),
       destination: name ? { label: tr('hud.rideTo'), name } : null,
-      subtitle: free ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ') : stop ? tr('hud.rideToDue') : '',
+      subtitle: free ? [tr('freeRide.badge'), this.currentNeighborhood].filter(Boolean).join('  ·  ') : '',
       stats: pauseStatsText((key, vars) => tr(key, vars), {
         timeS: this._rideSeconds(),
         km: this._playerDistancePx() / PIXELS_PER_METER / 1000,
@@ -1675,6 +1864,14 @@ export class GamePresentationRuntime {
         freeRide: free || !!this._delivery,
       }),
       actions,
+      ...(this.viewport.mode === 'compact' ? {
+        more: [
+          { id: 'settings', key: 'G', caption: tr('utility.settings') },
+          { id: 'help', key: '?', caption: tr('utility.help') },
+          { id: 'report', key: '', caption: tr('ride.reportProblem') },
+        ],
+        build: build ? tr('ride.version', { build }) : '',
+      } satisfies Partial<PauseCardModel> : {}),
       compact: this.viewport.mode === 'compact',
     };
     const key = JSON.stringify(model);
@@ -2390,8 +2587,7 @@ export class GamePresentationRuntime {
   /** The landmark that stands for the destination: the one that shares its
    *  name, or failing that the nearest one to the finish point. */
   _finishLandmark(): Landmark | null {
-    // A review stop is a street; a nearby landmark would claim its arrival.
-    if (!this.routeTo || this.routeTo.id === 'home' || isReviewStop(this.routeTo) || !this.landmarks) return null;
+    if (!this.routeTo || this.routeTo.id === 'home' || !this.landmarks) return null;
     const exactId = this.routeTo.landmarkId || (this.routeTo.id.startsWith('lm-') ? this.routeTo.id.slice(3) : '');
     if (exactId) return this.landmarks.find(landmark => landmark.id === exactId) ?? null;
     // A tour stop without a landmark has its own card (the stop's "why");

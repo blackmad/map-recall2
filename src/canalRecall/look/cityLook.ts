@@ -37,6 +37,7 @@
  *
  * Flag off, nothing here runs: every adapter keeps its previous code path.
  */
+import { drawnSlot } from '../landmarks/materialSlots.ts';
 import { glassCutGlsl } from '../signFlush.js';
 import { modelWallFloorOn, modelWallTint } from './modelWallFloor.ts';
 import { contactShadeDefines, injectContactShade } from './contactShadeGlsl.ts';
@@ -63,16 +64,18 @@ import type { ReadBrick } from './stockBrickRead.ts';
 import { photoMatchedWallTint, type WallExposure } from './chunkWallExposure.ts';
 import { accentGlsl, packMask } from './maskPacking.ts';
 import { BOARDS_FRAGMENT, BOARDS_VERTEX } from './boards.ts';
-import { CELL_DEBUG_GLSL, WINDOW_SDF_GLSL, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
+import { CELL_DEBUG_GLSL, CELL_INSET_GLSL, WINDOW_SDF_GLSL, windowInsetGlsl, windowInsetMix, windowInsetOn, windowSdfBandUniforms, windowSdfEnabled, windowSdfGlsl, type CellDebug } from './windowSdf.ts';
 import { FACADE_RECORD_GLSL, FACADE_RECORD_VERTEX_BODY, FACADE_RECORD_VERTEX_DECLS } from './facadeShader.ts';
 import { WALL_UV_UNIT_M } from '../world/shellMesh.ts';
-import { CLEAR_WINDOWS } from './clearWindows.js';
+import { CLEAR_WINDOWS, PANE_MAX_M, SOFT_GLASS } from './clearWindows.js';
 import { HOME_ROOMS, HOME_ROOM_SET } from './homeRooms.js';
+import { TIME } from './timeOfDay.js';
 import { homeArtUniforms, type HomeArtUniforms } from './homeArt.js';
 import { GLASS_DEBUG_CLASSES, GLASS_FINISH_EXTRA, GLASS_REFLECT_GLSL, GLASS_VIEW_COHERENT_GLSL, GLASS_VIEW_GLSL, GLASS_HOUSE_GRID_M, glassCoherentEnabled, glassDebugEnabled, glassCostEnabled, glassCostTrack, glassReflectEnabled, glassViewEnabled, isGlassFinish, type GlassFinish } from './glassReflect.ts';
 import { SHOP_INTERIOR_FRAGMENT_DECLS, SHOP_INTERIOR_VERTEX_BODY, SHOP_INTERIOR_VERTEX_DECLS } from './shopInteriorGlsl.ts';
 import { paneFillDefines } from '../shopCellRooms.ts';
 import { oneShopOn } from '../retailBays/flag.ts';
+import { urlParams } from '../urlParams.ts';
 
 // ---------------------------------------------------------------------------
 // Flag
@@ -89,7 +92,7 @@ export function cityLookEnabled(search?: string): boolean {
     const g = globalThis as any;
     if (search === undefined && g.__canalRecallCityLook === false) return false;
     if (search === undefined && g.__canalRecallCityLook === true) return true;
-    return new URLSearchParams(search ?? g.location?.search ?? '').get(CITY_LOOK_PARAM) !== '0';
+    return urlParams(search ?? g.location?.search ?? '').get(CITY_LOOK_PARAM) !== '0';
   } catch { return true; }
 }
 
@@ -426,6 +429,8 @@ export type CityVariant = {
   swap?: boolean;
   /** Facade chunks: `?cellDebug=rho` paints the facade tier's texels per pixel as flat classes (look/windowSdf.ts). */
   cellDebug?: CellDebug;
+  /** Facade chunks with the window table but painted windows (phones): painted windows and doors set back into the wall. */
+  inset?: boolean;
   /** Facade chunks: analytic window frames, glass and muntins from the layer's window table (look/windowSdf.ts, `?windowSdf=0`). */
   windows?: boolean;
   /** Facade chunks: windows outlast the depth fade's detail blend (FAR_WINDOWS, look/windowSdf.ts `?farWindows=0`): the analytic ones with `windows`, else the painted cell. */
@@ -469,7 +474,7 @@ export type CityVariant = {
   grid?: WindowGridLook;
 };
 
-export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${variantDefines(v).CITY_SCAN === '' ? '|scan' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
+export const variantKey = (v: CityVariant) => `${v.lit ? 'lit' : 'unlit'}|${v.kind}|${v.kind === 'slot' ? v.uv ?? 'uv' : '-'}|${v.highlight ? 'hl' : v.dim ? 'dim' : '-'}|${v.side ?? 0}${v.noFade ? '|nofade' : ''}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${insetOn(v) ? '|inset' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${variantDefines(v).CITY_SCAN === '' ? '|scan' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}${v.grid ? `|grid:${v.grid.key}` : ''}`;
 /** The reflective-glass variant applies to lit slot meshes only (the unlit path is the legacy layers' baked shade). */
 export const reflectOn = (v: CityVariant): boolean => !!v.reflect && v.lit && v.kind === 'slot';
 /** The record variant applies to lit facade chunks only (the unlit path has no derivative shade yet). */
@@ -485,6 +490,8 @@ const glassViewText = (v: CityVariant): boolean => glassViewOn(v) || (glassDebug
 export const glassCoherentOn = (v: CityVariant): boolean => glassViewText(v) && (v.glassCoherent ?? glassCoherentEnabled());
 const glassViewSuffix = (v: CityVariant): string => `${glassViewText(v) ? '|gview' : ''}${glassViewText(v) && !glassCoherentOn(v) ? '|gcoh0' : ''}${glassDebugOn(v) ? '|gdbg' : ''}`;
 
+/** Openings set back into the wall (look/windowSdf.ts cellInset): facade chunks that were given the window table. */
+const insetOn = (v: CityVariant): boolean => windowInsetOn() && v.kind === 'chunk' && v.lit && !recordsOn(v) && !!(v.windows || v.inset);
 /** Shader defines for a variant (also what the program cache key is built from). */
 export function variantDefines(v: CityVariant): Record<string, string> {
   const d: Record<string, string> = { CITY_SLOT_COUNT: String(SLOT_LAYER_COUNT) };
@@ -493,6 +500,7 @@ export function variantDefines(v: CityVariant): Record<string, string> {
   if (v.swap) d.CITY_SWAP = '';
   if (v.cellDebug && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CELL_DEBUG_RHO = ''; if (v.cellDebug === 'under') d.CELL_DEBUG_UNDER = ''; }
   if (v.windows && v.kind === 'chunk') { d.CELL_TIER_PROBE = ''; d.CITY_WINDOW_SDF = ''; }
+  if (insetOn(v)) d.CITY_CELL_INSET = '';
   if (v.farWindows && v.kind === 'chunk') d.FAR_WINDOWS = '';
   if (v.lodBias && v.kind === 'chunk') d.CELL_LOD_BIAS = '';
   if (v.aniso && v.kind === 'chunk') d.CELL_TIER_ANISO = '';
@@ -511,6 +519,8 @@ export function variantDefines(v: CityVariant): Record<string, string> {
     if (scanOn('brick') && !recordsOn(v) && (v.kind === 'slot' || v.windows)) d.CITY_SCAN = '';
     // The darker foot of brick models (brickFoot.ts, `?edges=0` off): a model without one has no `foot` attribute and reads 0.
     if (v.kind === 'slot' && softEdgesOn()) d.CITY_FOOT = '';
+    // A model's own panes (landmarks/modelPanes.ts, `?softGlass=0` off): glass without the `pane` attribute reads width 0.
+    if (SOFT_GLASS && v.kind === 'slot' && glassCoherentOn(v)) d.CITY_PANES = '';
     if (v.kind === 'slot' && slotRankOn()) d.CITY_SLOT_RANK = '';
     return { ...d, ...highlightDefines() };
   }
@@ -532,11 +542,11 @@ export function cityGridUniforms(grid?: WindowGridLook): CityGridUniforms {
 }
 
 /** The program key of a variant: lit variants differ only in uniforms beyond their kind; side is a material parameter. */
-export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
+export const cityProgramKey = (v: CityVariant) => (v.lit ? `city-look-v4|lit|${v.kind}${v.lining ? '|lining' : ''}${v.swap ? '|swap' : ''}${v.cellDebug ? `|dbg-${v.cellDebug}` : ''}${v.windows ? '|wsdf2' : ''}${insetOn(v) ? '|inset' : ''}${v.farWindows && v.kind === 'chunk' ? '|fwin' : ''}${v.lodBias ? '|lodb' : ''}${v.aniso ? '|aniso' : ''}${v.taps ? '|taps' : ''}${recordsOn(v) ? '|frec' : ''}${reflectOn(v) ? '|grefl' : ''}${glassViewSuffix(v)}` : `city-look-v3|${variantKey({ ...v, side: 0, grid: undefined })}`);
 
 const HIGHLIGHT_SRGB = 'vec3(1.0, 0.824, 0.122)';
 const HIGHLIGHT_LINEAR = 'vec3(1.0, 0.637, 0.0137)';
-const SKY_TINT = 'vec3(0.035, 0.05, 0.07)';
+const SKY_TINT = TIME ? `vec3(${[0.035, 0.05, 0.07].map(v => (v * TIME!.ambient).toFixed(4)).join(', ')})` : 'vec3(0.035, 0.05, 0.07)';
 /**
  * CITY_GLASS_REFLECT (look/glassReflect.ts): in place of the constant sky tint, the analytic sky reflected with a
  * Fresnel term; the albedo the lights then see keeps (1 - F)(1 - metalness). `normal` and `vViewPosition` are view
@@ -570,15 +580,28 @@ cityC /= max(1.0 - cityGlassK, 1e-4);`;
  * PANE_NONE). The derivatives are taken before the glass branch, in uniform control flow (inside a non-uniform branch
  * they are undefined by spec).
  */
+/** A model's own panes: the pixel's place on its pane, with the window's hash for both the window and the house (`?softGlass=0`: no text). */
+const PANES_FRAGMENT = SOFT_GLASS ? /* glsl */ `
+#ifdef CITY_PANES
+  if (vPane.z > 0.004) {
+    cityGlassPaneM = vPane.z * ${PANE_MAX_M}.0;
+    cityGlassId = fract(vPane.w * 0.973 + 0.013); cityGlassHouse = cityGlassId; cityGlassMuntin = 1.0;
+    cityQa = vec4(vPane.xy, vPane.x * 0.5 * cityGlassPaneM, cityPaneStep * 0.5 * cityGlassPaneM);
+    cityGlassPx = 2.0 / cityPaneStep;
+  }
+#endif` : '';
 const glassViewEmissive = (coherent: boolean): string => /* glsl */ `
 #ifndef CITY_SLOT
 vec3 cityLP = vFacPos, cityVP = -vViewPosition;
 vec3 cityLX = (vec4(dFdx(cityVP), 0.0) * viewMatrix).xyz, cityLY = (vec4(dFdy(cityVP), 0.0) * viewMatrix).xyz;
 vec2 cityUX = dFdx(cityUv), cityUY = dFdy(cityUv);
 #endif
-if (cityGlassK > 0.0) {
+${coherent && SOFT_GLASS ? `#ifdef CITY_PANES
+float cityPaneStep = max(max(abs(dFdx(vPane.x)), abs(dFdy(vPane.x))), 1e-5);
+#endif
+` : ''}if (cityGlassK > 0.0) {
   float cityGlassId = 0.5, cityGround = 0.0;${coherent ? ' float cityGlassHouse = 0.5, cityGlassPaneM = 0.0;' : ''}
-  vec4 cityQa = vec4(0.0);
+  vec4 cityQa = vec4(0.0);${coherent ? PANES_FRAGMENT : ''}
 #ifndef CITY_SLOT
   float cityDet = cityUX.x * cityUY.y - cityUX.y * cityUY.x;
   if (abs(cityDet) > 1e-12) {
@@ -650,6 +673,9 @@ float cityGrain(vec3 cell) {
  * materials of the `swap` variant (CITY_SWAP) carry it; every other program is byte-identical.
  */
 export const SWAP_SLOTS = 32;
+/** A model's own panes (landmarks/modelPanes.ts); `?softGlass=0`: no text. */
+const PANES_VERTEX_DECLS = SOFT_GLASS ? '\n#ifdef CITY_PANES\nattribute vec4 pane;\nvarying vec4 vPane;\n#endif' : '';
+const PANES_VERTEX = SOFT_GLASS ? '\n#ifdef CITY_PANES\n  vPane = pane;\n#endif' : '';
 const SWAP_VERTEX_DECLS = /* glsl */ `
 #ifdef CITY_SWAP
 attribute float swapSlot;
@@ -698,7 +724,7 @@ varying float vFoot;
 varying vec3 vFacPos;
 #elif defined(CITY_GLASS_VIEW)
 varying vec4 vSlotPos;
-#endif
+#endif${PANES_VERTEX_DECLS}
 #ifdef CITY_VARIANT_UNIFORMS
 uniform float cityForce;
 uniform float cityBoxUv;
@@ -771,7 +797,7 @@ vFoot = foot;
 #if defined(CITY_SLOT) && defined(CITY_GLASS_VIEW)
   // Metres from the model's own origin along the world's axes: what a pane reflects stays put as the rider moves (w: metres to the eye).
   vSlotPos = vec4((modelMatrix * vec4(position, 0.0)).xyz, length((modelViewMatrix * vec4(position, 1.0)).xyz));
-#endif
+#endif${PANES_VERTEX}
 ${SHOP_INTERIOR_VERTEX_BODY}`;
 
 /** Suppressed vertex (hidden = 1: a landmark replaces this facade) leaves the clip volume. */
@@ -852,7 +878,7 @@ uniform float cityFade;
 uniform float wallGain;
 ${ROOF_TIER_GLSL}
 ${FACADE_TIER_GLSL}
-${CELL_DEBUG_GLSL}
+${CELL_DEBUG_GLSL}${CELL_INSET_GLSL}
 ${windowSdf}
 ${WINDOW_GRID_GLSL}
 ${WINDOW_GRID_BOX_GLSL}
@@ -889,6 +915,7 @@ vec4 cityGlassOff = vec4(0.0, 0.0, 1.0, 1.0);
 float cityGlassPx = 1e3;
 float cityGlassMuntin = 0.0;
 float cityGlassIdx = 0.0;
+${SOFT_GLASS ? '#ifdef CITY_PANES\nvarying vec4 vPane;\n#endif' : ''}
 ${view}
 ${fragmentDecls(windowSdfGlsl(true))}`;
 const GLASS_VIEW_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_GLSL), GLASS_VIEW_COHERENT_FRAGMENT_DECLS = glassViewFragmentDecls(GLASS_VIEW_COHERENT_GLSL);
@@ -930,6 +957,9 @@ cityC = cityCC.rgb; cityM = vec2(cityMM.r, ${accentGlsl('cityMM', 'cityCC')});
 if (vGrid > 0.5) cityWindowGridBox(vFacUv / vSlot.x, cityC, cityM);
 #else
 cellTierSample(cityP, vFacDist, cityC, cityM);
+#ifdef CITY_CELL_INSET
+cellInset(vFacUv, vLayer, cityC, cityM);
+#endif
 #ifdef CITY_WINDOW_SDF
 windowSdf(cityUv, vLayer, 1.0 - cellFar, wsGlassGain(vTint * (wallGain * ${glslFloat(CITY_LIT_LEVEL * PHOTO_WALL_CELL_MEAN / 255)})), cityC, cityM);
 #endif
@@ -1117,6 +1147,7 @@ export function createCityUniforms(THREE: any, init: Partial<CityLookUniforms> =
     citySwapUnder: init.citySwapUnder ?? { value: new Float32Array(SWAP_SLOTS) },
     cityUnder: init.cityUnder ?? { value: 0 },
     windowTable: init.windowTable ?? { value: null },
+    ...(windowInsetOn() ? { windowInsetMix } : {}),
     windowSdfMix: init.windowSdfMix ?? { value: 1 },
     cellLodBias: init.cellLodBias ?? { value: 0 },
     cellAniso: init.cellAniso ?? { value: facadeTierAnisoUniform(HIGH_ANISOTROPY).cellAniso },
@@ -1175,7 +1206,7 @@ export function createCityLookMaterial(THREE: any, variant: CityVariant, uniform
     const own = records ? { ...cityVariantUniforms(variant), ...createFacadeRecordUniforms() } : cityVariantUniforms(variant);
     if (records) recordUniforms = own as unknown as FacadeRecordUniforms;
     const vDecls = records ? RECORD_VERTEX_DECLS : VERTEX_DECLS, vBody = records ? RECORD_VERTEX_BODY : VERTEX_BODY;
-    const fCell = records ? RECORD_FRAGMENT_CELL : FRAGMENT_CELL;
+    const fCell = records ? RECORD_FRAGMENT_CELL : windowInsetGlsl() + FRAGMENT_CELL;
     material.onBeforeCompile = (shader: any) => {
       const v = now(), reflect = reflectOn(v), view = glassViewText(v), debug = glassDebugOn(v), coherent = glassCoherentOn(v);
       const fDecls = (records ? RECORD_FRAGMENT_DECLS : view ? (coherent ? GLASS_VIEW_COHERENT_FRAGMENT_DECLS : GLASS_VIEW_FRAGMENT_DECLS) : FRAGMENT_DECLS) + (reflect ? GLASS_REFLECT_GLSL : '');
@@ -1221,7 +1252,7 @@ if (HL_PAINT(vHighlight)) totalEmissiveRadiance += ${HIGHLIGHT_LINEAR} * ${glslF
 ${reflect ? GLASS_REFLECT_EMISSIVE : `else totalEmissiveRadiance += ${SKY_TINT} * vSlot.w${view ? ' * (1.0 - cityGlassK)' : ''};`}
 #else
 // Storefronts 2.0 parallax room emissive lamps + bay glazing constant sky tint.
-else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * shopRoomEmissive;
+else if (shopRoomEmissive > 0.001) totalEmissiveRadiance += pow(cityC, vec3(2.2)) * ${TIME ? `(shopRoomEmissive + vec3(${TIME.shop.map(glslFloat).join(', ')}))` : 'shopRoomEmissive'};
 else totalEmissiveRadiance += ${SKY_TINT} * (1.0 - smoothstep(0.06, 0.2, cityLuma)) * (1.0 - cityM.r)${view ? ' * (1.0 - cityGlassK)' : ''};
 #endif${view ? (coherent ? GLASS_VIEW_COHERENT_EMISSIVE : GLASS_VIEW_EMISSIVE) : ''}`);
       if ('CITY_CONTACT_SHADE' in contact) injectContactShade(shader);
@@ -1280,6 +1311,7 @@ export function slotForMaterial(material: any, infer: boolean, glassReflect: boo
     // The wall rule (wallRule.ts, `?wallRule=1`) reads a record or measured wall tint as measured.
     // Glass: an authored kit glass colour is drawn like a measured one, never lighter than the stock pane (palette.ts `glassSlotTint`).
     const inferred = ud.materialSlotSource === INFERRED_SLOT_SOURCE;
+    if (drawnSlot(material.name ?? '', ud.materialSlot, ud.tint) !== ud.materialSlot) return { slot: 'paint', tint: ud.tint, inferred };
     const ruled = glassSlotTint(ud.materialSlot, ud.tint, ruledSlotSource(ud.materialSlot, ud.tint, ud.tintSource === 'measured' ? 'measured' : undefined), inferred);
     const measured = ruled.source === 'measured';
     return { slot: ud.materialSlot, tint: ruled.tint, inferred, ...(measured ? { source: 'measured' as const } : {}), ...(measured && typeof ud.tintWhitePoint === 'string' ? { white: ud.tintWhitePoint } : {}), ...(ud.windowGrid === true && (ud.chunkReturn !== true || chunkReturnsOn()) ? { windowGrid: true as const, ...gridOf(ud) } : {}) };
@@ -1300,8 +1332,10 @@ export function setSlotAttributes(THREE: any, geometry: any, slot: MaterialSlot,
     return same;
   }
   geometry.setAttribute('layer', new THREE.BufferAttribute(new Uint8Array(n).fill(layer), 1, false));
-  const tints = new Uint8Array(n * 4);
-  for (let i = 0; i < n; i++) tints.set(tint, i * 4);
+  // One vertex's four bytes as one number: a call a vertex cost a tenth of an arriving model.
+  const tints = new Uint8Array(n * 4), one = new Uint8Array(4);
+  one.set(tint);
+  new Uint32Array(tints.buffer).fill(new Uint32Array(one.buffer)[0]);
   geometry.setAttribute('tint', new THREE.BufferAttribute(tints, 4, true));
   return true;
 }

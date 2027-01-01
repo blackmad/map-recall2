@@ -6,6 +6,7 @@ import {clipSlab, houseShells, isParty} from './canal-ensemble-kit';
 import {bellGable, gableSeat, scrollNeckGable} from './canal-gables';
 import {stoop} from './canal-front-kit';
 import source from './oudezijds-achterburgwal-74-82-footprints.json';
+import {slimSash} from './canal-monument-row-kit';
 
 /**
  * Oudezijds Achterburgwal 74-82 canal row and Oudezijds Voorburgwal 101 (six canal houses on six BAG pands, Rijksmonumenten
@@ -73,7 +74,7 @@ type Surface = {type: string; rings: number[][][]};
 type Src = {surfaces: Surface[]; nativeRing: number[][]; nativeRings: number[][][]; surfacePand: number[]; bagId: string; extraBagIds: string[]};
 
 const SASH = (cols = 2, rows = 3, frame: Col = C.frame, back?: Col): OpenOpts =>
-  ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows, ...(back ? {back} : {})});
+  ({depth: 0.17, edge: 0.08, bar: 0.05, frame, cols, rows, ...slimSash(cols, rows), ...(back ? {back} : {})});
 /** a door; `bars` are transom heights over its foot */
 const DOOR = (bars: number[] = [], back: Col = C.dark, frame: Col = C.frame): OpenOpts => ({depth: 0.24, edge: 0.08, bar: 0.06, frame, bars, back});
 const norm2 = (x: number, z: number): P2 => { const L = Math.hypot(x, z) || 1; return [x / L, z / L]; };

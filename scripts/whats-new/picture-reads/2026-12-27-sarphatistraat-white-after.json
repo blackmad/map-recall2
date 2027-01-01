@@ -1,0 +1,20 @@
+{
+ "pic": "2026-12-27-sarphatistraat-white-after",
+ "sha": "38f43f104ad5f085",
+ "at": "52.36083,4.90668,222",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "brick-behind-school (12-18 % from the left)",
+   "what": "no window or door; the photo does not show it, so look at another photo",
+   "answer": "not a fault: the plain back part of the school across the street, not part of this change"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner-shop-front (45-55 % from the left)",
+   "what": "19 % of the front is wall left of the windows, 4 % right; the photo has them centred",
+   "answer": "not a fault: the three arches stand where the straightened photo has them (1.55, 3.8 and 6.0 m of 7.0); the corner post is the wider one, and the slanted view widens it"
+  }
+ ]
+}
