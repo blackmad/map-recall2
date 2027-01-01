@@ -1,0 +1,44 @@
+{
+ "pic": "2027-01-01-plantage-badlaan-after",
+ "sha": "265915d90bf77306",
+ "at": "52.36400,4.91670,50",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "far-cream-wall (31-35 % from the left)",
+   "what": "no window or door; photo: unreadable",
+   "answer": "not a fault: the end of the street, mostly behind trees"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "far-cream-wall (31-35 % from the left)",
+   "what": "plain cream wall with no windows or doors at the end of the street, where the photo shows an ornate building with arched windows",
+   "answer": "known: the house at the end of the street is not drawn from a photo yet"
+  },
+  {
+   "kind": "detail",
+   "where": "cream-ground-floor-house (45-64 % from the left)",
+   "what": "porch openings under the balconies read as pale flat panels with no visible door",
+   "answer": "not a fault: the doors lie deep in the porch and are hidden at this slant; from the front they are navy"
+  },
+  {
+   "kind": "detail",
+   "where": "cream-ground-floor-house (45-64 % from the left)",
+   "what": "white ground floor and its band stop abruptly at the joint with the brick house to the right (photo does not show it)",
+   "answer": "not a fault: the next house is brick down to the pavement in its photo; the red line at the joint is fixed"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "near-brick-house (64-100 % from the left)",
+   "what": "ground floor is bare brick where the photo's houses have a white plastered ground floor",
+   "answer": "not a fault: this house is brick down to the pavement in its own photo; its balcony was too wide and is fixed"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "small white piece hanging in the air left of the far gable, x 35.8, y 6",
+   "answer": "known: also in the picture from before, far off at a roof"
+  }
+ ]
+}

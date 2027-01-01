@@ -3,6 +3,67 @@
   "notes": [
   {
    "date": "2027-01-01",
+   "title": "The rest of the Plantage",
+   "text": "Thirty-seven more houses in the Plantage now follow their street photos. Look for the long cream row on the Plantage Westermanlaan, the black brick front with white balconies on the Plantage Parklaan, the yellow stripes on the Plantage Kerklaan and the round arches near the Plantage Middenlaan.",
+   "where": [
+    4.91245,
+    52.36501
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-01-plantage-westerman-before.jpg",
+     "alt": "A corner with a plain white block and ordinary brick houses behind it.",
+     "caption": "Plantage Westermanlaan — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-westerman-after.jpg",
+     "alt": "The same corner: a cream plaster row with iron grilles, oak doors and a heavy gutter on all three streets.",
+     "caption": "Plantage Westermanlaan — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-badlaan-before.jpg",
+     "alt": "A row of plain brown brick houses.",
+     "caption": "Plantage Badlaan — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-badlaan-after.jpg",
+     "alt": "The same row: a cream ground storey, white balconies and bay windows.",
+     "caption": "Plantage Badlaan — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-parklaan-before.jpg",
+     "alt": "A row of ordinary brown brick houses.",
+     "caption": "Plantage Parklaan — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-parklaan-after.jpg",
+     "alt": "The same row: black brick over a cream ground storey, with white balconies over the doors.",
+     "caption": "Plantage Parklaan — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-kerklaan-before.jpg",
+     "alt": "Plain brick houses behind climbing plants.",
+     "caption": "Plantage Kerklaan — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-kerklaan-after.jpg",
+     "alt": "The same row: red brick with yellow stripes, white stone brackets and balconies.",
+     "caption": "Plantage Kerklaan — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-arches-before.jpg",
+     "alt": "Two plain brick houses beside a shop.",
+     "caption": "The round arches — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-plantage-arches-after.jpg",
+     "alt": "The same place: a tall grey base with small cellar windows, and round-arched windows above it.",
+     "caption": "The round arches — After"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
    "title": "Cellar bars and glass doors on 67 more buildings",
    "text": "More black openings are gone. The cellar windows of the American Hotel and the Lloyd Hotel have their bars, the long office on the Strawinskypad has glass along the street, and schools, churches and blocks of flats have doors with panels. About a third of the black openings that were left are done; for many of the others we have no clear photo of the door.",
    "where": [

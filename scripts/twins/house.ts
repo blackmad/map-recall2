@@ -222,14 +222,19 @@ export function unitOf(d: Design, ground: string, mirror = false, tint?: string)
   const [up, lean] = d.roof ?? [0.5, 1.8], top = d.e + up, foot = base - 1.3;
   const q = (a: V3, b: V3, c: V3, e: V3, m: Col) => h.p.quad(a, b, c, e, m);
   if (d.outline) { // plain walls on the other edges, and a roof that rises behind every gutter
-    const {ring, draw} = d.outline, N = ring.length, mid = ring.reduce((m, p): Pt => [m[0] + p[0] / N, m[1] + p[1] / N], [0, 0] as Pt), up = ring.map((p): Pt => { const k = Math.min(0.3, lean / Math.hypot(p[0] - mid[0], p[1] - mid[1])); return [p[0] + (mid[0] - p[0]) * k, p[1] + (mid[1] - p[1]) * k]; });
-    ring.forEach((a, i) => { const j = (i + 1) % N, b = ring[j]; if (i && !draw[i]) q([a[0], foot, a[1]], [b[0], foot, b[1]], [b[0], d.e, b[1]], [a[0], d.e, a[1]], WALL); q([a[0], d.e, a[1]], [b[0], d.e, b[1]], [up[j][0], top, up[j][1]], [up[i][0], top, up[i][1]], h.k.roof); h.p.tris([[up[i][0], top, up[i][1]], [up[j][0], top, up[j][1]], [mid[0], top, mid[1]]], FLAT); });
+    const {ring, draw} = d.outline, N = ring.length, mid = ring.reduce((m, p): Pt => [m[0] + p[0] / N, m[1] + p[1] / N], [0, 0] as Pt), street = (i: number) => !i || !!draw[i];
+    // a slope only behind a street wall; a party wall or the back runs up to the flat roof, so it closes against the house next door
+    const line = (i: number): [Pt, Pt] => { const a = ring[i], b = ring[(i + 1) % N], len = Math.hypot(b[0] - a[0], b[1] - a[1]), u: Pt = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], o = street(i) ? lean : 0; return [[a[0] + u[1] * o, a[1] - u[0] * o], u]; };
+    const up = ring.map((_, i): Pt => { const [p, u] = line((i + N - 1) % N), [r, v] = line(i), x = u[0] * v[1] - u[1] * v[0]; if (Math.abs(x) < 0.05) return r; const t = ((r[0] - p[0]) * v[1] - (r[1] - p[1]) * v[0]) / x; return [p[0] + u[0] * t, p[1] + u[1] * t]; });
+    ring.forEach((a, i) => { const j = (i + 1) % N, b = ring[j]; if (i && !draw[i]) q([a[0], foot, a[1]], [b[0], foot, b[1]], [b[0], d.e, b[1]], [a[0], d.e, a[1]], WALL); q([a[0], d.e, a[1]], [b[0], d.e, b[1]], [up[j][0], top, up[j][1]], [up[i][0], top, up[i][1]], street(i) ? h.k.roof : WALL); h.p.tris([[up[i][0], top, up[i][1]], [up[j][0], top, up[j][1]], [mid[0], top, mid[1]]], FLAT); });
   } else {
   mansard(h.p, h.k, {eaves: d.e, roof: top, lean}, [[l, r]]);
   q([r, foot, -D], [l, foot, -D], [l, top, -D], [r, top, -D], WALL);
   for (const x of [l, r]) {
     const w = h.shared.find(v => v.x === x), fan = (o: V3[]) => { for (let i = 1; i + 1 < o.length; i++) h.p.tris(x === l ? [o[0], o[i], o[i + 1]] : [o[0], o[i + 1], o[i]], WALL); };
     fan([[x, w ? w.y1 : foot, -D], [x, w ? w.y1 : foot, 0], [x, d.e, 0], [x, top, -lean], [x, top, -D]]);
+    // a storey in another colour turns the corner: two houses never stand quite level, and the next one's brick side showed as a red line beside white plaster
+    let y0 = foot; for (const [y1, c] of h.zones) { const e = x + (x === l ? -0.004 : 0.004), [n, f] = x === l ? [-0.3, 0] : [0, -0.3]; if (c !== WALL && y1 > y0 && !w) q([e, y0, n], [e, y0, f], [e, y1, f], [e, y1, n], c); y0 = y1; }
     if (w) { fan([[x, foot, -D], [x, foot, 0], [x, w.y0, 0], [x, w.y0, -D]]); fan([[x, w.y0, -D], [x, w.y0, -w.depth], [x, w.y1, -w.depth], [x, w.y1, -D]]); }
   }
   q([l, top, -lean], [r, top, -lean], [r, top, -D], [l, top, -D], FLAT);
