@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-01-plantage-kerklaan-after",
+ "sha": "6f321b78880cf31a",
+ "at": "52.36567,4.91095,5",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "cream-ground-floor-house (0-28 % from the left)",
+   "what": "white plastered ground floor with cornice where the photo shows a brick ground floor",
+   "answer": "not a fault: this house has a plastered pavement storey in its own photo"
+  },
+  {
+   "kind": "detail",
+   "where": "cream-ground-floor-house (0-28 % from the left)",
+   "what": "white ground floor and cornice stop abruptly at the joint with the brick house",
+   "answer": "not a fault: the next house is brick, as in the photo"
+  },
+  {
+   "kind": "detail",
+   "where": "brick-house-black-balcony (28-52 % from the left)",
+   "what": "a white post splits the black double door down the middle (photo does not show it)",
+   "answer": "not a fault: two front doors with a white post between them, as in the photo"
+  }
+ ]
+}

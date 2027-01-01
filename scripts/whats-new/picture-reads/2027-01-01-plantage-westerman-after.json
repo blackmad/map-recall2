@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-01-plantage-westerman-after",
+ "sha": "7dbbc6e1bf5a45b4",
+ "at": "52.36501,4.91245,330",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "left-brick-school (0-13 % from the left)",
+   "what": "large pale ribbed sloping roof volume on top of the brick block",
+   "answer": "known: the school across the street is not part of this round"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "white-corner-side (35-45 % from the left)",
+   "what": "upper bays are mostly blank framed panels without glass (photo does not show it)",
+   "answer": "not a fault: the photo shows blind windows on that side; only the far one has glass"
+  },
+  {
+   "kind": "off centre",
+   "where": "white-corner-chamfer (45-53 % from the left)",
+   "what": "15 % of the front is wall left of the windows, 44 % right; the photo has them centred",
+   "answer": "not a fault: the cut corner is seen at a slant"
+  },
+  {
+   "kind": "detail",
+   "where": "white-long-a (53-81 % from the left)",
+   "what": "small step in the cornice at the joint with the next house (photo does not show it)",
+   "answer": "not a fault: two houses meet there; the photo has a joint in the gutter at the same place"
+  }
+ ]
+}

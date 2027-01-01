@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The rest of the Plantage, 37 houses (2027-01-01)
+
+- The Kerklaan (dark brick with yellow strings, and the white front with a pediment), the Parklaan (dark painted brick over a white pavement storey), the Badlaan (brick between white strips of blocks), the brick street behind it, the whole north-west row of the Westermanlaan (cream plaster with garlands of iron, two in brown brick, a slate roof, and the corner house on all three of its streets), and the rows across the Muidergracht with tiles in their arches. 36 designs in `plantage.ts`.
+- One builder, `brick({...})`, holds the three-window house; each house is a table read off its photo. That made them one round of sheets and one of game pictures.
+- A balcony stands nearer to the camera than the wall, so on a straightened photo it lies too high, most of all on the upper floors: `level()` puts it back to the floor it belongs to. Designs drawn before this have their balconies as the photo showed them.
+- Five of the Westermanlaan were not on the list of houses to draw: found by holding the whole street photo beside the game picture.
+- A roof over an `outline` now slopes only behind its street walls; a party wall runs straight up, so the corner house closes against the row. A storey in another colour turns 30 cm round the corner of its house (`zones` in house.ts): the next house's brick side showed as a red line beside white plaster, on every design with such a storey.
+- Left out: eleven houses without a saved photo, and shops (180475, 180477, 180481, 180476).
+
 ## Side shop windows in generated blocks are real shops (2027-01-01)
 
 - The flat side pictures Xenos had (ride note ee5ffaf3) stood on 49 side bays, all in block-face chunks: a corner shop's side street had no open bay, so `side-bays.json` gave it a roomless one. 45 of the 49 stand where the blank-wall pass had already read shop glass off a photo (`faces/<face>/wall-windows.json`, `kind: 'shop'`), drawn as a pane on the wall.
@@ -16,7 +25,6 @@
 - Left as it was where dressing failed a check: Driekoningenstraat 1-17 and Singel 20-34 (openings), the tram depot in the Lekstraat (flicker), the Raadhuisstraat arcade (window stickers).
 - What is left: about 50 buildings of which no photo shows the door, 34 that wait for other open pull requests, and a dozen where the photo shows something else than the model (Het Schip has a dark band where there is brick and glass; the doors of Haarlemmermeerstation, DeLaMar, Oost-Indisch Huis and the tram depot need their own colour in the builder).
 
-
 ## The Plantage Muidergracht, 26 houses (2027-01-01)
 
 - The plastered row and the tall houses beside it (west), and the row with stoops, balconies and striped brick (east), each from its street photos. 25 designs in `plantage-muidergracht.ts` and `plantage-muidergracht-2.ts`.
@@ -25,6 +33,7 @@
 - The ends of balconies had one rail and no bars, seen from the side as a rod in the air: `sideRail` now closes them on every design that uses `iron` or `white`.
 - The white coach house is drawn in two pieces in the city tiles, and only the pand itself was hidden: the plain `tower:` piece still stood inside the new house. `hides` in rows.ts names such a piece; the game, the covers and `check:osm-under-models` all read it (`alsoSuppress`), which also brings two absorbed panden at the Sloterplas into the covers.
 - Measured over all 1,065 houses: five more have a wall on a side street without a drawing (TODO.md).
+
 ## The canals have their real wall colours (2027-01-01)
 
 - David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.
@@ -161,7 +170,6 @@
   - The cycle network's lines, kept for a lost graphics context, and the outlines of viaduct pillars and of houseboats in the ground store are flat arrays (`packLine`, `packLines`): about 180,000.
   - The route planner had a record per street segment of which only the name is read: one per name now, 73,000 less.
 - What is left, largest first: the street network's points (253,000), building outlines (187,000), the ground store (212,000), buildings' own facts (97,000). All have many readers.
-
 
 ## Michel de Klerk's rows on the Vrijheidslaan (2027-01-01)
 
@@ -566,7 +574,6 @@ Off by default (`?groundWhole=1`), so nothing visible changes yet.
   top. What was laid on a square (beds, terraces) owns its place whatever the usual order says.
 - **Not good enough to switch on:** a square takes 1.2 to 1.6 times as long to build. In the ready-made squares that costs a rider nothing, but there the files grow by half; and one viaduct record
   is over its ceiling (TODO "Gaps and flicker"). Switched off, a square comes out byte for byte as before (-5_-3, both distances, computer and phone, 26 Dec).
-
 
 ## Source archive: only what cannot be made again goes to GitHub (2026-12-26)
 

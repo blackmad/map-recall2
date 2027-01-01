@@ -1,0 +1,62 @@
+{
+ "pic": "2027-01-01-plantage-arches-after",
+ "sha": "fdea992bfd1fcb73",
+ "at": "52.36572,4.91124,151",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "strip",
+   "where": "sagra-front (0-56 % from the left)",
+   "what": "two blank grey panels above the shop door and window",
+   "answer": "known: the shop was there before; shops are not part of this round"
+  },
+  {
+   "kind": "strip",
+   "where": "sagra-front (0-56 % from the left)",
+   "what": "black ribbed strip between the shop window and the first stair opening",
+   "answer": "known: the shop was there before; shops are not part of this round"
+  },
+  {
+   "kind": "strip",
+   "where": "sagra-front (0-56 % from the left)",
+   "what": "dark red panel under the shop window",
+   "answer": "known: the shop was there before; shops are not part of this round"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "sagra-front (0-56 % from the left)",
+   "what": "stairs in the second opening lead to a blank wall with no door",
+   "answer": "known: the shop was there before; shops are not part of this round"
+  },
+  {
+   "kind": "detail",
+   "where": "sagra-front (0-56 % from the left)",
+   "what": "blank grey boards above the door and shop window",
+   "answer": "known: the shop was there before; shops are not part of this round"
+  },
+  {
+   "kind": "detail",
+   "where": "sagra-front (0-56 % from the left)",
+   "what": "back of the stair openings is a pale blank wall instead of doors",
+   "answer": "known: the shop was there before; shops are not part of this round"
+  },
+  {
+   "kind": "off centre",
+   "where": "arched-brick-house (56-90 % from the left)",
+   "what": "30 % of the front is wall left of the windows, 13 % right; the photo has them centred",
+   "answer": "not a fault: the stair porch is on that side, as in the photo"
+  },
+  {
+   "kind": "detail",
+   "where": "arched-brick-house (56-90 % from the left)",
+   "what": "stair porch at the left is a pale blank recess with no door",
+   "answer": "not a fault: the door stands at the top of the stairs, out of sight here"
+  },
+  {
+   "kind": "detail",
+   "where": "arched-brick-house (56-90 % from the left)",
+   "what": "narrow porch at the right is a pale blank recess",
+   "answer": "not a fault: the door lies deep in the porch, out of sight at this slant"
+  }
+ ]
+}
