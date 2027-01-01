@@ -1,8 +1,16 @@
 # Canal Recall — what is built
 
+## The phone test lists every hitch (2027-01-01)
+
+- David rode "Compare pauses" on 1 Jan: "#2 says smooth but I still saw some hitches". Ride 2 had two stops of 0.12 and 0.14 s and some 26 frames one refresh late. The page said `Smooth` with up to three stops of 0.1 s and did not count shorter ones.
+- `Smooth` now means 55 frames a second, no frame of 50 ms or more, and at most one late frame in two seconds. The page shows hitches of 50 ms and late frames.
+- Each hitch is listed with what was in it (`phoneTest/watch.ts`): the engine's own steps, work outside of a frame, graphics calls that held the page for 3 ms or more, a small or a full memory clean-up, and for a wait what the graphics chip was sent just before. A timer every 4 ms tells time in which something unnamed held the page from time in which nothing ran. The list goes to the database in up to three documents more a ride; `scripts/phone-test/results.mjs` puts them together.
+- The old watcher for memory clean-ups always told of none: nothing held its registry, so it was cleaned up itself. Two weak references do it now, one new and one old, which also tells a small clean-up from a full one.
+- New button "Find the hitches": two short rides as phones get the game. `phone-test?start=hitches` starts it by address, for a phone that a computer opens it on.
+
 ## Less thrown away in every frame (2027-01-01)
 
-- On the iPhone simulator with the two changes below, all 5 pauses of 50 ms or more in three cold rides held a full memory clean-up. Fewer live objects hardly shorten one (366,000 fewer: 25.3 to 23.7 ms). Part of them come when the memory handed out since the last one reaches a limit, so the lever is to hand out less.
+- On the iPhone simulator with the two changes below, all 5 pauses of 50 ms or more in three cold rides held a full memory clean-up. Fewer live objects hardly shorten one (366,000 fewer: 25.3 to 23.7 ms). Part of them come when the memory handed out since the last one reaches a limit, so this hands out less. (Measured afterwards on the simulator: full clean-ups come no less often, even with 40 % less handed out; 60 of its 156 MB a second is Safari showing the canvas.)
 - One phone ride of 20 s in Chromium, one run a side, handed out 1,936 MB in 973 frames before and 1,706 MB in 1,031 frames after: 17 % less a frame. What changed:
   - A dissolving house chunk or ground cell draws with a clone of its material, and every clone had its whole shader text written again in the frame it first drew, to find a program that was already there. The text is written once per source now (`writeAsSource` in `rendererShared/cloneShader.ts`).
   - The ground planner's two hottest tests (road across track, road beside a cutting) took points apart into pairs, which makes an iterator each time. They read by index.

@@ -4,6 +4,8 @@
  * rides to make, what a page left behind says about a crash, and the figures. The ride itself is ride.ts, the page
  * page.ts. The state is one localStorage entry.
  */
+import { HITCH_MS } from './watch.ts';
+
 export const STATE_KEY = 'canalRecall.phoneTest.v1';
 /** The ride page writes a beat this often; the last one says where a page that died was. */
 export const BEAT_MS = 1000;
@@ -90,6 +92,8 @@ export const EDGES: readonly Variant[] = [
   { id: 'edges-old', name: 'Edges smoothed by the browser, as before', flags: { cam: 'fps', ownSmoothing: '0' }, rideS: ABOVE_S },
   { id: 'edges-new', name: 'Edges smoothed by the game, as now', flags: { cam: 'fps', ownSmoothing: '1' }, rideS: ABOVE_S },
 ];
+/** Two rides as phones get the game, for the list of hitches (watch.ts). */
+export const HITCHES: readonly Variant[] = [{ id: 'hitches', name: 'As phones get the game now', flags: { cam: 'fps' }, rideS: ABOVE_S }];
 export interface HousesLike { detailTiles?: ReadonlySet<string>; sourceGroups?: ReadonlyMap<string, unknown>; chunks?: ReadonlyMap<string, unknown>; finishedHouses?: { stats: { used: number; otherSign: number; noFile: number; failed: number }; off: string | null } }
 /** Metres from the rider to the nearest square whose windows or doors are asked for and not there; null when all are. */
 export function nearestBare(at: readonly [lat: number, lng: number], h: HousesLike): number | null {
@@ -110,9 +114,12 @@ export function housesText(looks: ReadonlyArray<number | null>, from?: HousesLik
   return `bare houses within 50 m ${near(50)}, 100 m ${near(100)}, 200 m ${near(200)} of ${looks.length} looks${files}`;
 }
 /** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
-export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES, ...EDGES].some(v => v.id === id);
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id) ?? EDGES.find(v => v.id === id);
-export type TestKind = 'quick' | 'compare' | 'search' | 'stutter' | 'views' | 'houses' | 'edges';
+export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES, ...EDGES, ...HITCHES].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id) ?? EDGES.find(v => v.id === id) ?? HITCHES.find(v => v.id === id);
+export const TEST_KINDS = ['quick', 'compare', 'search', 'stutter', 'views', 'houses', 'edges', 'hitches'] as const;
+export type TestKind = typeof TEST_KINDS[number];
+/** `phone-test?start=edges` starts that test by itself, for a phone that a computer opens it on; null for any other address. */
+export const startAsked = (search: string): TestKind | null => TEST_KINDS.find(k => k === new URLSearchParams(search).get('start')) ?? null;
 
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
 export function planRides(kind: TestKind, engineText: string): string[] {
@@ -121,6 +128,7 @@ export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
   if (kind === 'houses') return ['houses-built', 'houses-ready', 'houses-ready', 'houses-built'];
   if (kind === 'edges') return ['edges-old', 'edges-new', 'edges-new', 'edges-old'];
+  if (kind === 'hitches') return ['hitches', 'hitches'];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   return [...there, 'now'];
@@ -156,6 +164,10 @@ export interface Figures {
   medianMs: number;
   p95Ms: number;
   pauses: number;
+  /** Frames of HITCH_MS or more, the pauses included: what a rider sees as a hitch. Missing in results from before 1 Jan 2027. */
+  hitches?: number;
+  /** Frames that came at least one refresh of the screen late, the hitches included. */
+  late?: number;
   longestMs: number;
   /** Pixels drawn per screen point at the start and the end: the game draws coarser when a device can't keep up. */
   dprStart: number | null;
@@ -163,6 +175,8 @@ export interface Figures {
   tier: string | null;
   /** What the slow frames spent their time on (why.ts). */
   why?: string;
+  /** Every hitch and what was in it (watch.ts hitchesText); sent in documents of its own. */
+  each?: string;
 }
 export type Outcome = { variant: string } & (
   | { kind: 'done'; figures: Figures }
@@ -223,25 +237,32 @@ export function searchVerdict(s: TestState): string {
   return s.results.length === 1 ? 'It crashes even with almost everything off.' : `It crashed at: ${name}.`;
 }
 
-/** A frame that took this long is a pause the rider sees. */
+/** A frame that took this long is a pause. */
 export const PAUSE_MS = 100;
+/** A little less than two refreshes of a 60 Hz screen: one was missed. */
+export const LATE_MS = 30;
 
-export function frameFigures(intervals: readonly number[]): Pick<Figures, 'rodeS' | 'fps' | 'medianMs' | 'p95Ms' | 'pauses' | 'longestMs'> {
-  if (!intervals.length) return { rodeS: 0, fps: 0, medianMs: 0, p95Ms: 0, pauses: 0, longestMs: 0 };
+export function frameFigures(intervals: readonly number[]): Pick<Figures, 'rodeS' | 'fps' | 'medianMs' | 'p95Ms' | 'pauses' | 'hitches' | 'late' | 'longestMs'> {
+  if (!intervals.length) return { rodeS: 0, fps: 0, medianMs: 0, p95Ms: 0, pauses: 0, hitches: 0, late: 0, longestMs: 0 };
   const sorted = [...intervals].sort((a, b) => a - b);
   const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
   const total = intervals.reduce((a, b) => a + b, 0), r1 = (v: number) => Math.round(v * 10) / 10;
   return {
     rodeS: r1(total / 1000), fps: r1(intervals.length / total * 1000), medianMs: r1(at(0.5)), p95Ms: r1(at(0.95)),
-    pauses: intervals.filter(ms => ms >= PAUSE_MS).length, longestMs: Math.round(sorted[sorted.length - 1]),
+    pauses: intervals.filter(ms => ms >= PAUSE_MS).length, hitches: intervals.filter(ms => ms >= HITCH_MS).length, late: intervals.filter(ms => ms >= LATE_MS).length, longestMs: Math.round(sorted[sorted.length - 1]),
   };
 }
 
-/** One plain sentence on a finished ride. */
+/**
+ * One plain sentence on a finished ride. `Smooth` until 1 Jan 2027 allowed three pauses of 0.1 s and did not look at shorter ones;
+ * David rode one with two such pauses and 26 late frames: "#2 says smooth but I still saw some hitches".
+ */
 export function verdict(f: Figures): string {
   // iOS holds every page to 30 frames a second in Low Power Mode: an even 33 ms is that, not a slow game.
   if (f.medianMs >= 32 && f.medianMs <= 35 && f.p95Ms <= 40) return 'An even 30 frames a second. Is Low Power Mode on? It holds every page to 30.';
-  if (f.fps >= 50 && f.pauses <= 3) return 'Smooth.';
+  const seen = f.hitches ?? f.pauses, late = f.late ?? 0;
+  if (f.fps >= 55 && seen === 0 && late <= f.rodeS / 2) return 'Smooth.';
+  if (f.fps >= 50 && f.pauses <= 3) return seen ? `Fast, with ${seen} ${seen === 1 ? 'hitch' : 'hitches'} you can see.` : 'Fast, but not quite even.';
   if (f.fps >= 28 && f.pauses <= 10) return 'Playable, not smooth.';
   return f.fps >= 28 ? 'Fast enough between the pauses, but too many pauses.' : 'Too slow.';
 }
