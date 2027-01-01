@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-01-muider-plaster-corner-after",
+ "sha": "f5b971409c943166",
+ "at": "52.36637,4.90858,78",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "white-corner-front (30-64 % from the left)",
+   "what": "black top rail of the balcony sticks out past the balcony into the air",
+   "answer": "fixed: the ends of a balcony now have a lower rail and bars, on every street that uses this balcony"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "white-corner-side (64-85 % from the left)",
+   "what": "framed blank panel on the ground floor where a window or door would be (photo does not show it)",
+   "answer": "not a fault: the blind window of the pavement storey, seen on the panorama of 10 December 2024; a fence hides it in this photo"
+  },
+  {
+   "kind": "detail",
+   "where": "white-corner-side (64-85 % from the left)",
+   "what": "side door is a narrow plain black shape (photo does not show it)",
+   "answer": "not a fault: the dark front door of the next house seen at a slant; it has a light and panels"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "square notch cut into the pavement at the foot of the white corner, x 60 y 61",
+   "answer": "known: the pavement is cut round a front garden there, also in the picture before; not part of this change"
+  }
+ ]
+}

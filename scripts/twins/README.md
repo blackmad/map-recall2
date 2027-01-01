@@ -80,6 +80,7 @@ and adds the parts those kits lacked. A line is 500 to 900 characters; a design 
 - `designs/frederik-hendrik.ts`, in the game: 57 houses on 8 designs (31 of 1887, 26 of 1898). Two builders repeated one house each, so two
   functions (`of1887`, `of1898`) with a few switches make nearly all of them.
 - A corner house has a `side`: a second line for its wall in the side street.
+- A corner house: `outline` in a `Design` holds its own ground plan and a drawing per street wall, each from its own left end. Look at the photo from the side street first: a front photo never shows that wall.
 - `brown` takes the evening sun out of a wall colour read from a photo; `stoop` is the height of the front door.
 - Beyond 140 m a line house keeps its windows, white ground storey and cornice as flat panes (`nominal.far`, about 100 triangles).
 - `designs/trial.ts` holds the first five houses, each with the finished house it starts from, not placed. `trial-sheet.ts` draws

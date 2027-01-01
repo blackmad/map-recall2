@@ -68,8 +68,8 @@ function walls(all: Tri[], p: FlatDark): number {
   return n;
 }
 
-/** `paint: true` also reads dark paint, for a model whose patches were looked at one by one. */
-export function flatDarkPatches(scene: PatchScene, paint = false): FlatDark[] {
+/** `paint: true` also reads dark paint, for a model whose patches were looked at one by one. `exact` measures what stands in front cell by cell: on a curved front the next wall, metres long and slightly turned, else counts as detail on a window it ends beside. */
+export function flatDarkPatches(scene: PatchScene, paint = false, exact = false): FlatDark[] {
   const all = triangles(scene, paint), planes = new Map<string, Tri[]>();
   for (const t of all) {
     if (!t.dark || Math.abs(t.n[1]) > 0.05) continue;
@@ -101,7 +101,9 @@ export function flatDarkPatches(scene: PatchScene, paint = false): FlatDark[] {
       const s = t.p.map(p => p[0] * tx + p[2] * tz);
       if (Math.max(...s) < t0 || Math.min(...s) > t1) continue;
       const facing = t.n[0] * nx + t.n[2] * nz > 0;
-      fill(t, tx, tz, t0, y0, W, H, i => { if (far < depth[i] + 0.008) return; if (facing && (usual && near < 0.6 || !t.black && near < depth[i] + 0.6)) front[i] = 1; else if (usual) hidden[i] = 1; });
+      const nn = t.n[0] * nx + t.n[2] * nz, nt = t.n[0] * tx + t.n[2] * tz, at = t.p[0][0] * t.n[0] + t.p[0][1] * t.n[1] + t.p[0][2] * t.n[2];
+      const here = (i: number) => (at - nt * (t0 + (i % W + 0.5) * CELL) - t.n[1] * (y0 + (Math.floor(i / W) + 0.5) * CELL)) / nn - off;
+      fill(t, tx, tz, t0, y0, W, H, i => { if ((exact ? here(i) : far) < depth[i] + 0.008) return; if (facing && (usual && near < 0.6 || !t.black && near < depth[i] + 0.6)) front[i] = 1; else if (usual) hidden[i] = 1; });
     }
     // connected pieces of the patch, detail included, so a rail does not cut a door in two
     const seen = new Uint8Array(W * H);

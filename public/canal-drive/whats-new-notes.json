@@ -1,6 +1,142 @@
 {
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
+  {
+   "date": "2027-01-01",
+   "title": "Cellar bars and glass doors on 67 more buildings",
+   "text": "More black openings are gone. The cellar windows of the American Hotel and the Lloyd Hotel have their bars, the long office on the Strawinskypad has glass along the street, and schools, churches and blocks of flats have doors with panels. About a third of the black openings that were left are done; for many of the others we have no clear photo of the door.",
+   "where": [
+    4.88078,
+    52.36389
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-01-american-cellars-before.jpg",
+     "alt": "The American Hotel on the Leidsekade with a row of flat black cellar windows",
+     "caption": "American Hotel — Before",
+     "guard": {
+      "target": [
+       0.14,
+       0.425,
+       0.57,
+       0.1
+      ]
+     }
+    },
+    {
+     "src": "whats-new/2027-01-01-american-cellars-after.jpg",
+     "alt": "The same front with bars in every cellar window",
+     "caption": "American Hotel — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-lloyd-cellars-before.jpg",
+     "alt": "The Lloyd Hotel with seven empty black cellar windows in white frames",
+     "caption": "Lloyd Hotel — Before",
+     "guard": {
+      "target": [
+       0.11,
+       0.455,
+       0.64,
+       0.11
+      ]
+     }
+    },
+    {
+     "src": "whats-new/2027-01-01-lloyd-cellars-after.jpg",
+     "alt": "The same wall with pale bars in the seven cellar windows",
+     "caption": "Lloyd Hotel — After"
+    }
+   ]
+  },
+    {
+      "date": "2027-01-01",
+      "title": "Corner shops open up round the corner",
+      "text": "Shops on a street corner in the rebuilt blocks now show their side-street windows as real shops you can see into, one window at a time as on the street photos, where one flat, blurry picture used to stretch along the side wall. Eighty-seven windows on 23 blocks, from the Overtoom and the Jan Pieter Heijestraat to the Kinkerstraat and the Linnaeusstraat.",
+      "where": [
+        4.875443,
+        52.362549
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-overtoom-side-shops-before.jpg",
+          "alt": "A long flat picture of a café's interior stretched along the side wall of a white corner building.",
+          "caption": "Gosling Coffee, Overtoom side — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.3,
+              0.75,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-overtoom-side-shops-after.jpg",
+          "alt": "The same wall with five separate shop windows, each with shelves and jars inside.",
+          "caption": "Gosling Coffee, Overtoom side — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-heije-side-shops-after.jpg",
+          "alt": "A brick corner house on the Jan Pieter Heijestraat with two side shop windows showing clothes and mannequins.",
+          "caption": "Jan Pieter Heijestraat corner — After",
+          "guard": {
+            "kind": "single",
+            "reason": "a second example of the same change, shown after only"
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The Plantage Muidergracht, round the corner too",
+      "text": "Twenty-six houses on the Plantage Muidergracht now follow their street photos. Look for the cream plaster row with its garlands of iron, the brick front of 1885 with its bay window, and the corner house with balconies on its cut corner. Houses on a corner now have their windows and doors on the side street as well.",
+      "where": [
+        4.91674,
+        52.36376
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-muider-east-corner-before.jpg",
+          "alt": "The east corner of the Plantage Muidergracht: a plain dark brick block.",
+          "caption": "East corner — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-east-corner-after.jpg",
+          "alt": "The same corner: a white ground storey, red brick, white strips round the windows and balconies on the cut corner.",
+          "caption": "East corner — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-plaster-corner-before.jpg",
+          "alt": "The west corner of the Plantage Muidergracht with plain brick houses.",
+          "caption": "Plaster row — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-plaster-corner-after.jpg",
+          "alt": "The same corner: a cream plaster house with a balcony over its oak door and windows on both streets.",
+          "caption": "Plaster row — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-1885-before.jpg",
+          "alt": "A plain brick front on the Plantage Muidergracht.",
+          "caption": "The front of 1885 — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-1885-after.jpg",
+          "alt": "The same spot: a wide brick front with cream hoods, a white bay window and two deep doorways.",
+          "caption": "The front of 1885 — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-stoops-before.jpg",
+          "alt": "A row of plain brown brick houses on the Plantage Muidergracht.",
+          "caption": "The row with the stoops — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-muider-stoops-after.jpg",
+          "alt": "The same row: white stone stripes, balconies, stone steps with iron rails, and a workshop house with green doors under wisteria.",
+          "caption": "The row with the stoops — After"
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "title": "The canals have their real colours",

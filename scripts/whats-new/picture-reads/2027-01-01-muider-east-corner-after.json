@@ -1,0 +1,38 @@
+{
+ "pic": "2027-01-01-muider-east-corner-after",
+ "sha": "2375f32c5d6df7e4",
+ "at": "52.36365,4.91628,79",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "red-door-house (22-29 % from the left)",
+   "what": "1 % of the front is wall left of the windows, 12 % right",
+   "answer": "known: the next house is not drawn from a photo yet"
+  },
+  {
+   "kind": "window count",
+   "where": "red-door-house (22-29 % from the left)",
+   "what": "2 windows side by side, the photo has 3",
+   "answer": "known: the next house is not drawn from a photo yet"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner-left-face (29-40 % from the left)",
+   "what": "11 % of the front is wall left of the windows, 28 % right; the photo has them centred",
+   "answer": "not a fault: the front door stands left of the windows, as on the photo"
+  },
+  {
+   "kind": "detail",
+   "where": "corner-right-face (49-61 % from the left)",
+   "what": "basement door at the right end is a plain dark red shape (photo does not show it)",
+   "answer": "not a fault: a plain dark red cellar door, as on the front photo"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "black jagged shape standing out against the far brick block, x 88.5 y 42",
+   "answer": "not a fault: leaves of the tree in front"
+  }
+ ]
+}

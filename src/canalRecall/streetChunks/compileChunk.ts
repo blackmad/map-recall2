@@ -11,7 +11,8 @@ import {gzipSync} from 'node:zlib';
 import * as T from 'three';
 import {canalhouseGroupToGlb} from '../../../scripts/canalhouse-recipes/export-glb.ts';
 import {compileBuilding} from '../buildingRecipe/compile.ts';
-import {retailVoidsInFrame, slotOf} from '../buildingRecipe/retailSlot.ts';
+import {retailVoidsInFrame, slotOf, type FrameRetailVoid} from '../buildingRecipe/retailSlot.ts';
+import type {PhotoShopVoid} from '../blockFace/photoOpenings.ts';
 import {frontFrame, localToFrameMatrix, placementFor, ringToFrame, type FrontFrame} from '../buildingRecipe/instances.ts';
 import {rdToLngLat} from '../facade/rdNew.ts';
 import {planGround} from './ground.ts';
@@ -73,7 +74,8 @@ export async function compileChunk(inputs: ChunkHouseInput[], options: ChunkOpti
   const buckets: BucketMap[] = compiled.map((built, i) => groupToBuckets(built.group, matrixFor(frame, built.anchorRD), recipeSlotFor(houses[i].intent)));
   // Open retail bays (retailSlot.ts): each void's mouth in the chunk frame, for the face's retail-bays sidecar.
   const retailVoids = compiled.flatMap((built, i) => built.fit.fronts.some(f => f.retailVoids?.length) ? retailVoidsInFrame(built.group, built.fit, matrixFor(frame, built.anchorRD), houses[i].intent.pandId,
-    id => { const s = houses[i].intent.fronts.find(f => f.id === id)?.retailSlot; return s ? slotOf(s).paint : undefined; }) : []);
+    id => { const s = houses[i].intent.fronts.find(f => f.id === id)?.retailSlot; return s ? slotOf(s).paint : undefined; }) : [])
+    .concat(compiled.flatMap((built, i) => photoShopVoidsInFrame(built.group, matrixFor(frame, built.anchorRD), houses[i].intent)));
   const merged = buckets.reduce((s, b) => s + triangleCount(b), 0);
   const tCompile = performance.now();
 
@@ -128,3 +130,23 @@ export async function compileChunk(inputs: ChunkHouseInput[], options: ChunkOpti
   };
   return {name: options.name, order: houses.map(h => h.id), glb: glb.bytes, pands, frame: frameMeta, report, ...(retailVoids.length ? {retailVoids} : {})};
 }
+
+/**
+ * Side shop windows cut open by addPhotoOpenings (`shopVoidM`, group-local in `userData.photoShopVoids`), in the chunk frame: the
+ * face's retail-bays sidecar then declares them as open bays and the live shop gives them a room instead of the flat side picture.
+ * They take the paint of the pand's own retail slot where it has one.
+ */
+function photoShopVoidsInFrame(group: T.Object3D, toFrame: T.Matrix4, intent: ChunkHouseInput['intent']): FrameRetailVoid[] {
+  const list = group.userData.photoShopVoids as PhotoShopVoid[] | undefined;
+  if (!list?.length) return [];
+  group.updateMatrixWorld(true);
+  const m = new T.Matrix4().multiplyMatrices(toFrame, group.matrixWorld), r4 = (v: number) => Math.round(v * 1e4) / 1e4;
+  const at = (p: readonly number[]): [number, number, number] => { const v = new T.Vector3(p[0], p[1], p[2]).applyMatrix4(m); return [r4(v.x), r4(v.y), r4(v.z)]; };
+  const slot = intent.fronts.find(f => f.retailSlot)?.retailSlot, paint = slot ? slotOf(slot).paint : undefined;
+  return list.map((v, k) => {
+    const n = new T.Vector3(v.outward[0], 0, v.outward[1]).transformDirection(m), l = Math.hypot(n.x, n.z) || 1;
+    return {pandId: v.pandId, frontId: 'side', id: `side-${k}`, a: at(v.a), b: at(v.b), outward: [r4(n.x / l), r4(n.z / l)], heightM: v.heightM, depthM: v.depthM, storeys: 1,
+      ...(paint ? {paint} : {})};
+  });
+}
+

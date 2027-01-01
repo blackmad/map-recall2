@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { GlbScene } from '../glbRaster/load.ts';
+import { fullPandId } from '../bagTiles.ts';
 import { srgbToLinear } from './light.ts';
 import { surfaceMaterial, type SurfaceEnv, type SurfaceSpec } from './surfaceMaterial.ts';
 import { texture2D, type Texture2D } from './texture.ts';
@@ -179,7 +180,7 @@ export function typeInstanceMatrices(f: GeoFrame, instances: readonly TypeInstan
       const yaw = Math.PI - ((180 + inst.northOffsetDegrees) * Math.PI) / 180, c = Math.cos(yaw), s = Math.sin(yaw), [sx, sy, sz] = inst.scale;
       // Area frame: E = c sx x + s sz z + east, U = sy y + alt, S = -s sx x + c sz z + south; world = anchor + k (E, -S, U).
       const M = [k * c * sx, 0, k * s * sz, ax + k * east, k * s * sx, 0, -k * c * sz, ay - k * south, 0, k * sy, 0, base + k * inst.groundAltitudeMetres];
-      out.push({ inst, M, hides: [inst.pand, ...(inst.alsoSuppress ?? [])].map(p => `NL.IMBAG.Pand.${p}`) });
+      out.push({ inst, M, hides: [inst.pand, ...(inst.alsoSuppress ?? [])].map(fullPandId) });
     }
   }
   return out;

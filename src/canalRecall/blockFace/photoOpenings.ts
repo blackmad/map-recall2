@@ -49,10 +49,15 @@ export function openingTriangles(row: WallRow, frameM = FRAME_M, step = 0): { fr
   return { frame, pane, bars };
 }
 
-export interface PhotoOpeningReport { pandId: string; placed: number; triangles: number; /** Openings that met this pand's wall but could not stand there, by reason. */ refused?: Record<string, number>; /** Openings left standing on the wall although `cut` was asked, by reason. */ onWall?: Record<string, number> }
+/** A shop opening cut open as a retail void (`shopVoidM`): its mouth at the sill in the group's own frame, `a` and `b` its two ends, `outward` the wall's normal [x, z]. */
+export interface PhotoShopVoid { pandId: string; a: [number, number, number]; b: [number, number, number]; outward: [number, number]; heightM: number; depthM: number }
+/** How deep a side shop window is cut open for the live shop's room (`shopVoidM`), metres behind the wall face. */
+export const SIDE_SHOP_VOID_M = 1.5;
+const VOID_LINING = '#1d1b19', MIN_VOID_M = 0.6;
+export interface PhotoOpeningReport { pandId: string; placed: number; triangles: number; /** Shop openings cut open for a live shop (`shopVoidM`). */ voids?: PhotoShopVoid[]; /** Openings that met this pand's wall but could not stand there, by reason. */ refused?: Record<string, number>; /** Openings left standing on the wall although `cut` was asked, by reason. */ onWall?: Record<string, number> }
 
 /** Cuts one opening's hole and reveal into the wall meshes (positions only, as largeMeshToGroup makes them); '' when done, else why not (nothing changed). */
-function cutInto(walls: T.Mesh[], seat: T.Matrix4, flip: boolean, row: WallRow, frameM: number): string {
+function cutInto(walls: T.Mesh[], seat: T.Matrix4, flip: boolean, row: WallRow, frameM: number, setBackM = SET_BACK_M): string {
   const back = seat.clone().invert(), R = Math.max(row.w, row.h) + 1.5, faces: CutFace[] = [], owner: { mesh: number; t: number }[] = [], v = new T.Vector3();
   const flat = walls.map(m => (m.geometry.index ? m.geometry.toNonIndexed() : m.geometry).getAttribute('position').array);
   walls.forEach((m, mesh) => {
@@ -64,7 +69,7 @@ function cutInto(walls: T.Mesh[], seat: T.Matrix4, flip: boolean, row: WallRow, 
       faces.push({ id: owner.length, tri: tri as CutFace['tri'], opening: m.userData.surface !== 'wall' }); owner.push({ mesh, t });
     }
   });
-  const r = cutOpening(faces, outline(row, frameM, STEP_M), -SET_BACK_M);
+  const r = cutOpening(faces, outline(row, frameM, STEP_M), -setBackM);
   if (typeof r === 'string') return r;
   const gone = new Map<number, Set<number>>(), more = new Map<number, number[]>();
   const put = (mesh: number, poly: P3[]) => {
@@ -82,8 +87,14 @@ function cutInto(walls: T.Mesh[], seat: T.Matrix4, flip: boolean, row: WallRow, 
   return '';
 }
 
-/** Adds the stated openings that stand on this pand's own walls (group frame: x east, z south of `anchorRD`, y up). */
-export function addPhotoOpenings(group: T.Group, pandId: string, anchorRD: readonly number[], walls: readonly WindowWall[], colours: { trim: string; glass: string }, opts: { cut?: boolean } = {}): PhotoOpeningReport {
+/**
+ * Adds the stated openings that stand on this pand's own walls (group frame: x east, z south of `anchorRD`, y up).
+ *
+ * `shopVoidM` (block faces, 2027-01-01): a `shop` row is cut open this deep (or 60 %, or MIN_VOID_M, where the house behind is in the way) instead of glazed, with no pane or bars, and
+ * returned in `voids` so the face's retail-bays sidecar declares it as an open bay: the live shop furnishes it with a room. A shop
+ * opening the wall cannot be cut for keeps its glass.
+ */
+export function addPhotoOpenings(group: T.Group, pandId: string, anchorRD: readonly number[], walls: readonly WindowWall[], colours: { trim: string; glass: string }, opts: { cut?: boolean; shopVoidM?: number } = {}): PhotoOpeningReport {
   group.updateMatrixWorld(true);
   const meshes: T.Mesh[] = [];
   const flat: number[] = [], kinds: string[] = [], q = new T.Vector3();
@@ -101,7 +112,7 @@ export function addPhotoOpenings(group: T.Group, pandId: string, anchorRD: reado
     for (let i = 0; i < local.length; i += 9) for (const j of flip ? [0, 6, 3] : [0, 3, 6]) { q.set(local[i + j], local[i + j + 1], local[i + j + 2]).applyMatrix4(m); b.pos.push(q.x, q.y, q.z); }
   };
   let placed = 0;
-  const refused: Record<string, number> = {}, onWall: Record<string, number> = {};
+  const refused: Record<string, number> = {}, onWall: Record<string, number> = {}, voids: PhotoShopVoid[] = [], local = group.matrixWorld.clone().invert();
   for (const wall of walls) {
     const rd = lngLatToRd(wall.at as [number, number]), x = rd.x - NSGI_ALIGNMENT_M.east - anchorRD[0], z = anchorRD[1] - (rd.y - NSGI_ALIGNMENT_M.north);
     const { seats, skipped } = seatOpenings([{ ...wall, at: [0, 0] }], tris, kinds, { toLocal: (e, s) => [e, s], anchor: [0, 0], k: 1, c: [x, 0, z], outM: REACH_M, inM: REACH_M, unevenM: 0.02 });
@@ -109,6 +120,19 @@ export function addPhotoOpenings(group: T.Group, pandId: string, anchorRD: reado
     for (const s of seats) {
       const row = wall.rows[s.row], leaf = row.kind === 'door' || row.kind === 'board', pitch = rowPitch(row, wall.width);
       const frameM = opts.cut ? Math.max(0.03, Math.min(FRAME_M, (pitch - row.w) / 2 - 0.03)) : FRAME_M; // openings close together share out the wall between them
+      // As deep as the house allows: a corner shop's front void or a back wall may stand behind the side wall.
+      let voidWhy = 'not a shop void', voidM = 0;
+      if (row.kind === 'shop' && opts.shopVoidM && !row.proud) for (const dm of [opts.shopVoidM, Math.round(opts.shopVoidM * 60) / 100, MIN_VOID_M]) { voidWhy = cutInto(meshes, s.matrix, s.flip, row, 0, dm); if (voidWhy === '') { voidM = dm; break; } }
+      if (row.kind === 'shop' && opts.shopVoidM && voidWhy !== '') refused[`shop void: ${voidWhy}`] = (refused[`shop void: ${voidWhy}`] ?? 0) + 1;
+      if (voidWhy === '') {
+        // The void's back, matt dark as a kit retail slot's lining; the live shop draws its room in the mouth.
+        const d = -voidM + 0.02, [p0, p1, p2, p3] = outline(row, 0, STEP_M);
+        add([p0[0], p0[1], d, p1[0], p1[1], d, p2[0], p2[1], d, p0[0], p0[1], d, p2[0], p2[1], d, p3[0], p3[1], d], s.matrix, s.flip, VOID_LINING, 'trim', 'shell/cut-void');
+        const m = local.clone().multiply(s.matrix), at = (x: number): [number, number, number] => { q.set(x, Math.max(0, p0[1]), 0).applyMatrix4(m); return [q.x, q.y, q.z]; };
+        const n = new T.Vector3(0, 0, s.flip ? -1 : 1).transformDirection(m), l = Math.hypot(n.x, n.z) || 1;
+        voids.push({ pandId, a: at(-row.w / 2), b: at(row.w / 2), outward: [n.x / l, n.z / l], heightM: row.h - Math.max(0, p0[1]), depthM: voidM });
+        placed++; continue;
+      }
       const why = !opts.cut ? undefined : row.kind === 'board' ? 'board' : row.proud ? 'stated proud' : cutInto(meshes, s.matrix, s.flip, row, frameM);
       if (why) onWall[why] = (onWall[why] ?? 0) + 1;
       const { frame, pane, bars } = openingTriangles(row, frameM, why === '' ? STEP_M : 0);
@@ -129,5 +153,6 @@ export function addPhotoOpenings(group: T.Group, pandId: string, anchorRD: reado
     mesh.name = name; mesh.userData = { component: 'shell', surface, pandId, materialSlot: SLOT[surface] }; mesh.applyMatrix4(inv); group.add(mesh);
     triangles += pos.length / 9;
   }
-  return { pandId, placed, triangles, ...(Object.keys(refused).length ? { refused } : {}), ...(Object.keys(onWall).length ? { onWall } : {}) };
+  if (voids.length) group.userData.photoShopVoids = [...(group.userData.photoShopVoids ?? []), ...voids];
+  return { pandId, placed, triangles, ...(voids.length ? { voids } : {}), ...(Object.keys(refused).length ? { refused } : {}), ...(Object.keys(onWall).length ? { onWall } : {}) };
 }

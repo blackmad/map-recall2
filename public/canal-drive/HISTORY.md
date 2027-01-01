@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## Side shop windows in generated blocks are real shops (2027-01-01)
+
+- The flat side pictures Xenos had (ride note ee5ffaf3) stood on 49 side bays, all in block-face chunks: a corner shop's side street had no open bay, so `side-bays.json` gave it a roomless one. 45 of the 49 stand where the blank-wall pass had already read shop glass off a photo (`faces/<face>/wall-windows.json`, `kind: 'shop'`), drawn as a pane on the wall.
+- `addPhotoOpenings` takes `shopVoidM` (block faces: `SIDE_SHOP_VOID_M` 1.5 m): a shop row is cut open that deep, or 0.9 m, or 0.6 m where the house behind is in the way (a corner shop's front void), closed by a matt dark back, with no pane or bars; it is returned in `voids` and in `group.userData.photoShopVoids`. `compileChunk` carries them into the chunk frame beside the retail-slot voids, so the face's retail-bays sidecar declares them as open bays and `sideAlreadyOpen` drops the flat side bay. A shop row that cannot be cut keeps its glass (the compile says why).
+- Recompiled and installed 23 faces (87 new bays; flat side bays 49 -> 22). Each matched its installed triangle count before the change, so nothing else moved. The install replaces a face's chunks.json row whole, so each face's lod2 was rebuilt; `helmers-2-10` and `ruysdaelkade-3-13` had lost theirs earlier and got them back. Shards were written per face, not by `install-entries --import` (that renumbers all 251).
+- Windows the photo reads as shop glass with no known tenant open as the plain vacant front.
+
+## Doors on 67 more buildings, and what is left without a photo (2027-01-01)
+
+- Fifth batch of the black doorways (David, 1 Jan: "finish?"). Every free model that still had a dark patch was held against a street photo: schools and hotels first, then the 133 with one to three patches. 67 models changed; `check:flat-doors` went from 1,403 patches on 235 models to 927 on 172.
+- The city's panorama API was down all day. Camera positions came from the map server (WFS `amsterdam:panorama_new`), the pictures from the image server, which both stayed up.
+- New look `field`: one raised panel, for a patch that is only part of a door leaf. Large glazed ground floors (Strawinskypad 100, the Conservatorium van Amsterdam) got panes instead of a black band.
+- American Hotel: its builder drew three black bars on black in each cellar window, and a stone course ran across them. The bars come from the dresser now and the course lies above the windows. Two windows were still missed on the curved front: a long, slightly turned wall beside them counted as detail on them. `exact: true` in `DRESSED_DOORS` measures that cell by cell. Only this model uses it: on for all, the check counts 97 more patches on 23 more models, which nobody has looked at yet.
+- Left as it was where dressing failed a check: Driekoningenstraat 1-17 and Singel 20-34 (openings), the tram depot in the Lekstraat (flicker), the Raadhuisstraat arcade (window stickers).
+- What is left: about 50 buildings of which no photo shows the door, 34 that wait for other open pull requests, and a dozen where the photo shows something else than the model (Het Schip has a dark band where there is brick and glass; the doors of Haarlemmermeerstation, DeLaMar, Oost-Indisch Huis and the tram depot need their own colour in the builder).
+
+
+## The Plantage Muidergracht, 26 houses (2027-01-01)
+
+- The plastered row and the tall houses beside it (west), and the row with stoops, balconies and striped brick (east), each from its street photos. 25 designs in `plantage-muidergracht.ts` and `plantage-muidergracht-2.ts`.
+- Two stand on a corner and have a second street. `Design.outline` (scripts/twins/house.ts) takes a house's own outline and draws every street wall in it, so the house on the east corner has its cut corner with two balconies and the side street's windows and front door, and the plastered corner its blind windows. Before, a house from a photo of its front had blank brick round the corner.
+- The brick front of 1885 runs over two houses in the register. The joint lies between two windows (`grow` in rows.ts); the register draws a notch in the back, so the width there is set by hand.
+- The ends of balconies had one rail and no bars, seen from the side as a rod in the air: `sideRail` now closes them on every design that uses `iron` or `white`.
+- The white coach house is drawn in two pieces in the city tiles, and only the pand itself was hidden: the plain `tower:` piece still stood inside the new house. `hides` in rows.ts names such a piece; the game, the covers and `check:osm-under-models` all read it (`alsoSuppress`), which also brings two absorbed panden at the Sloterplas into the covers.
+- Measured over all 1,065 houses: five more have a wall on a side street without a drawing (TODO.md).
 ## The canals have their real wall colours (2027-01-01)
 
 - David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.

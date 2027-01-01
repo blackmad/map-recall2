@@ -29,7 +29,7 @@ import type {CanalHouseIntent} from '../buildingRecipe/intent.ts';
 import {addInferredRear, type RearReport} from './rear.ts';
 import {flankOptions, kitFlanksOn, outsideRings} from './flankNeighbours.ts';
 import {addShopRooms, type ShopRoomReport} from './shopRooms.ts';
-import {addPhotoOpenings, type PhotoOpeningReport} from './photoOpenings.ts';
+import {addPhotoOpenings, SIDE_SHOP_VOID_M, type PhotoOpeningReport} from './photoOpenings.ts';
 import type {WindowWall} from '../landmarks/wallOpenings.ts';
 import {addReturnGrid, returnFrameHex, streetSegmentsRD, type ReturnReport} from './returnGrid.ts';
 import {chunkReturnsOn} from '../look/chunkReturns.ts';
@@ -789,7 +789,7 @@ export async function compileBlockFace(face: BlockFaceIntent, factsByPand: Map<s
     const i = intents.findIndex(x => x.id === input.id);
     d?.(built, input as any);
     if (paintReturns) returnsFor(built, i);
-    if (photoWalls) photoOpenings.set(input.id, addPhotoOpenings(built.group, intents[i].pandId, built.anchorRD, photoWalls, {trim: intents[i].palette.frame ?? built.recipe.palette.value.trim, glass: built.recipe.palette.value.glass}));
+    if (photoWalls) photoOpenings.set(input.id, addPhotoOpenings(built.group, intents[i].pandId, built.anchorRD, photoWalls, {trim: intents[i].palette.frame ?? built.recipe.palette.value.trim, glass: built.recipe.palette.value.glass}, {shopVoidM: SIDE_SHOP_VOID_M}));
   };
   // Baked shop rooms (shopRooms.ts, `continuity.shopRooms`): last, after the rears and returns have spent their budgets.
   const rooms = new Map<string, ShopRoomReport>();

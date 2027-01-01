@@ -30,7 +30,8 @@ export interface RuntimeInstance {
   groundAltitudeMetres: number;
   /** Pilot area the instance belongs to (one landmark-source spec per area). */
   area?: string;
-  /** Other BAG panden this instance's model covers (a split-off end bay or entrance of the same block): suppressed with it. */
+  /** Other BAG panden this instance's model covers (a split-off end bay or entrance of the same block), or a piece the
+   *  tiles cut from its own pand (`tower:`, `part:`, `passage:` ids, in full): suppressed with it. */
   alsoSuppress?: string[];
 }
 
@@ -80,7 +81,8 @@ export function areaRadiusMetres(instances: readonly RuntimeInstance[]): number 
   return Math.max(50, ...instances.map(i => Math.hypot(...offsetMetres(origin, i.anchor)))) + 30;
 }
 
-export const pandOsmId =(pand: string) => `NL.IMBAG.Pand.${pand}`;
+/** A 16-digit pand gets its prefix; the id of a piece the tiles cut (`tower:NL.IMBAG.Pand.…`) is whole already. */
+export const pandOsmId = (pand: string) => (/^\d{16}$/.test(pand) ? `NL.IMBAG.Pand.${pand}` : pand);
 /** BAG pand ids the instances replace: the OSM/BAG extrusion of each is suppressed (as street chunks' `suppress`). */
 export function suppressionIds(instances: readonly RuntimeInstance[]): string[] {
   return [...new Set(instances.flatMap(i => [i.pand, ...(i.alsoSuppress ?? [])].map(pandOsmId)))].sort();
