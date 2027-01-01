@@ -8,6 +8,7 @@ import zlib from 'node:zlib';
 import {ALL_MANUAL_LANDMARKS, MANUAL_LANDMARKS} from '../../src/canalRecall/landmarks/manualModels';
 import {SIGNATURE_MODELS} from '../../src/canalRecall/landmarks/signatureModels';
 import {PLACED_MODELS} from '../../src/canalRecall/landmarks/placedModels';
+import {fullPandId} from '../../src/canalRecall/bagTiles';
 import {dropNestedDuplicates} from '../../src/canalRecall/buildingNesting';
 import {chunkSpecFor} from '../../src/canalRecall/landmarks/ordinaryChunks';
 import {placementFor} from '../../src/canalRecall/landmarks/signaturePlacement';
@@ -157,7 +158,7 @@ export const boundsOnly = (bounds: Footprint['bounds']): Footprint => ({bounds, 
 export function buildingTypesPlaced(): Placed[] {
   const file = `${ROOT}/public/canal-drive/building-types/instances.json`;
   if (!fs.existsSync(file)) return [];
-  const inst = readJson(file) as {pand: string; anchor: [number, number]}[];
-  // Each instance replaces its own pand; the game suppresses `NL.IMBAG.Pand.<pand>` (runtime.ts suppression ids).
-  return inst.map(i => ({id: `building-type:${i.pand}`, kind: 'building-type', suppress: new Set([`NL.IMBAG.Pand.${i.pand}`]), fp: null, source: 'bag-pand', centre: i.anchor}));
+  const inst = readJson(file) as {pand: string; anchor: [number, number]; alsoSuppress?: string[]}[];
+  // Each instance replaces its own pand and what it says it also covers, as the game does (runtime.ts suppressionIds).
+  return inst.map(i => ({id: `building-type:${i.pand}`, kind: 'building-type', suppress: new Set([i.pand, ...(i.alsoSuppress ?? [])].map(fullPandId)), fp: null, source: 'bag-pand', centre: i.anchor}));
 }

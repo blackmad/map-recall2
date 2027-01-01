@@ -45,6 +45,7 @@ test('suppression set: unique BAG pand ids in the OSM id form', () => {
   const list = [inst({pand: '0363100012000002'}), inst({pand: '0363100012000001'}), inst({pand: '0363100012000002'})];
   assert.deepEqual(suppressionIds(list), [pandOsmId('0363100012000001'), pandOsmId('0363100012000002')]);
   assert.equal(pandOsmId('0363100012061842'), 'NL.IMBAG.Pand.0363100012061842');
+  assert.equal(pandOsmId('tower:NL.IMBAG.Pand.0363100012170501'), 'tower:NL.IMBAG.Pand.0363100012170501', 'a piece the tiles cut keeps its own id');
   assert.deepEqual(suppressionIds([]), []);
 });
 

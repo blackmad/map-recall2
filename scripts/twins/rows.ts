@@ -541,7 +541,7 @@ export const rows: Row[] = [
   sisters('twins-muider-1', 'muider-oak-door', 'home', '181038'),
   sisters('twins-muider-1', 'muider-oak-door-right', 'home', '181039'),
   sisters('twins-muider-1', 'muider-blue-sash', 'home', '181040'),
-  sisters('twins-muider-1', 'muider-coach-house', 'home', '170501'),
+  row('twins-muider-1', 'muider-coach-house', {pand: '0363100012170501', ground: 'home', hides: ['tower:NL.IMBAG.Pand.0363100012170501']}),
   sisters('twins-muider-1', 'muider-rose-left-door', 'home', '170440 181361'),
   sisters('twins-muider-1', 'muider-rose-right-door', 'home', '170500'),
   sisters('twins-muider-1', 'muider-three-wide', 'home', '181362'),

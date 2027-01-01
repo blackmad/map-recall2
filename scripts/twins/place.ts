@@ -56,7 +56,7 @@ for (const t of all) {
   // where its pavement is measured: 0.6 m before the wall
   feet.set(t.pand, [0.15, 0.5, 0.85].map(u => { const q = rdToLngLat(f.toRd([a[0] + (b[0] - a[0]) * u + n[0] * 0.6, a[1] + (b[1] - a[1]) * u + n[1] * 0.6])); return [q[0], q[1]]; }));
   const [ra, rb] = [f.toRd(a), f.toRd(b)]; fronts.set(t.pand, {a: [ra.x, ra.y], b: [rb.x, rb.y], e: d.high()});
-  placed.push({pand: t.pand, unit, anchor: [+at[0].toFixed(8), +at[1].toFixed(8)], northOffsetDegrees: +((bearing + 180) % 360).toFixed(3), scale: [+sx.toFixed(4), 1, 1], variant: 'brick', groundAltitudeMetres: 0, area: t.row.area});
+  placed.push({pand: t.pand, unit, anchor: [+at[0].toFixed(8), +at[1].toFixed(8)], northOffsetDegrees: +((bearing + 180) % 360).toFixed(3), scale: [+sx.toFixed(4), 1, 1], variant: 'brick', groundAltitudeMetres: 0, area: t.row.area, ...(t.hides ? {alsoSuppress: t.hides} : {})});
 }
 // short areas: the game draws an area as a whole, once the rider is near enough to its middle
 for (const area of new Set(placed.map(i => i.area))) {

@@ -23,6 +23,7 @@
 - Two stand on a corner and have a second street. `Design.outline` (scripts/twins/house.ts) takes a house's own outline and draws every street wall in it, so the house on the east corner has its cut corner with two balconies and the side street's windows and front door, and the plastered corner its blind windows. Before, a house from a photo of its front had blank brick round the corner.
 - The brick front of 1885 runs over two houses in the register. The joint lies between two windows (`grow` in rows.ts); the register draws a notch in the back, so the width there is set by hand.
 - The ends of balconies had one rail and no bars, seen from the side as a rod in the air: `sideRail` now closes them on every design that uses `iron` or `white`.
+- The white coach house is drawn in two pieces in the city tiles, and only the pand itself was hidden: the plain `tower:` piece still stood inside the new house. `hides` in rows.ts names such a piece; the game, the covers and `check:osm-under-models` all read it (`alsoSuppress`), which also brings two absorbed panden at the Sloterplas into the covers.
 - Measured over all 1,065 houses: five more have a wall on a side street without a drawing (TODO.md).
 ## The canals have their real wall colours (2027-01-01)
 
