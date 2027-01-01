@@ -6,7 +6,9 @@
 - Safari optimises a hot function as a whole, and the list of that work is shared with the workers. `buildChunk` in `threeBuildingMesh.ts` was 158 KB of bytecode, twice the next one. On the iPhone simulator each start took 0.24 to 0.48 s (on a Mac), and it was started again 25 times in a ride of 90 s: 40 % of all compile time.
 - `scripts/lib/split-large-functions.mjs` splits functions of more than about 13 KB of bytecode while esbuild makes the bundle: a run of statements becomes a function called at once, only where that cannot change what the code does. The source stays as it is. In use for the bundles made by `scripts/esbuild-data.mjs` (buildings, their worker, building types, special buildings); not for the ground worker, whose bytes key the finished ground.
 - Checked: 32 of 32 house chunks of a square in the centre are the same files as before; 2,344 building tests pass with every source file split this way.
-- That the longest stops go away with it is an expectation, not yet measured on the phone.
+- iPhone simulator, two rides of 90 s a side: the longest single compile 485 and 477 ms -> 147 and 196 ms; compiles of 0.1 s or more 22 and 15 -> 4 and 5; compiling 279 and 231 -> 193 and 183 ms per second of ride. The worker builds houses as fast as before (68 and 65 -> 62 and 65 ms of processor per answer).
+- The simulator shows no difference in the page's own pauses (24 to 47 of 50 ms or more before, 24 to 29 after). That the phone's longest stops go away with it is an expectation until David's iPhone is recorded again.
+- The pieces are still thrown away and compiled again as often, only each is cheap now. What is left over 0.1 s are full optimisations of small functions: the piece with the contacts and recesses, `planRoof`, `dressWall`.
 
 ## The phone test lists every hitch (2027-01-01)
 
