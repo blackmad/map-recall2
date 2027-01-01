@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The Ruysdaelkade, one row of 21 houses (2027-01-01)
+
+- The unbroken row by the Hobbemakade bridge, from the corner house of 1874 to the wide house in the south, each from its own street photo. 21 designs in `ruysdaelkade.ts`.
+- Two builders made half of the row, so two functions draw it: `framed` (five sisters and the corner: a white frame round the best storey, two white balconies, carved consoles under the gutter) and `banded` (five houses in brown brick with stone bands, a canted bay or two iron balconies, two pointed dormers). The small differences between sisters are in their tables: which side the doors are on, a dark or a white lattice, roller blinds, leaded lights.
+- The corner house has its wall on the side street from a photo of that wall, taken by giving the straight-photo tool that edge of the outline.
+- The white villa (236004) fills only 6.5 m of its 8.9 m of building: the rest is a gate. `grow` in rows.ts takes a negative number for that.
+- `porchDoors` sets a pair of doors 60 cm back in an opening with arched or clipped shoulders: the picture reader named flat doors on six of these houses.
+- A window in a white frame showed the brick of the wall in its reveal; `line_` puts a white lining in it.
+
 ## The rest of the Plantage, 37 houses (2027-01-01)
 
 - The Kerklaan (dark brick with yellow strings, and the white front with a pediment), the Parklaan (dark painted brick over a white pavement storey), the Badlaan (brick between white strips of blocks), the brick street behind it, the whole north-west row of the Westermanlaan (cream plaster with garlands of iron, two in brown brick, a slate roof, and the corner house on all three of its streets), and the rows across the Muidergracht with tiles in their arches. 36 designs in `plantage.ts`.

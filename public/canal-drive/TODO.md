@@ -386,6 +386,7 @@ Free for Antigravity:
 - Not yet: the level model (`?levels=1`). It stays off and needs David's yes; don't build on lane/levels-default-on-20261218.
 
 ### P0 small broken road pieces (plan doc section 16; HISTORY 2026-12-22 has what is done)
+- **The pavement storeys of Ruysdaelkade 3-13 are yellow brick (P2, seen 2027-01-01):** the block face `ruysdaelkade-3-13` draws them so; the street photos show white plaster with scored lines at numbers 11 and 13, sisters of the row in `scripts/twins/designs/ruysdaelkade.ts` (`framed` draws them: 159837 with its doors on the left, 155606 on the right with brown doors and plain iron balconies). Redo the face, or take those two houses out of it and draw them as building types.
 - **Two dark pits in the pavement of the Plantage Parklaan (P2, seen 2027-01-01):** before the doors near 52.3665,4.9090, a hand deep and about 2 m long; they were there before the houses were drawn.
 - **Holes in the pavement with no ground in them (2026-12-26; HISTORY "Pits in the pavement are paved"):** in 203 small holes of the survey's pavement the game draws no ground at all. Not looked at: they may be
   openings on purpose (a stair to a station) or a hole a rider can look through. `find-pavement-gaps.ts --all` lists them (`none`).

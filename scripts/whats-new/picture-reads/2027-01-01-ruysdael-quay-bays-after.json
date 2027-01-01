@@ -1,0 +1,14 @@
+{
+ "pic": "2027-01-01-ruysdael-quay-bays-after",
+ "sha": "a788451622f2fd19",
+ "at": "52.35862,4.88695,130",
+ "photo": "2024, 4 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "house with small window and two-storey bay (58-72 % from the left)",
+   "what": "narrow brown door at the left is a plain flat dark shape (photo does not show it)",
+   "answer": "not a fault: the straight photo shows this plain brown stair door with a light above it, level with its frame"
+  }
+ ]
+}
