@@ -118,8 +118,8 @@ export const FOOTPRINT_CODE = {
   files: ['scripts/lib/placedFootprints.ts', 'scripts/lib/glbSoup.ts', 'scripts/lib/tileIndex.ts'],
   closures: ['src/canalRecall/landmarks/osmUnderModels.ts', 'src/canalRecall/landmarks/signaturePlacement.ts', 'src/canalRecall/landmarks/pandParts.ts'],
 };
-/** This file's imports that are data, not footprint code: model lists, and what shapes the tile buildings (which reach a key as values). */
-export const FOOTPRINT_DATA = ['src/canalRecall/landmarks/manualModels', 'src/canalRecall/landmarks/signatureModels', 'src/canalRecall/landmarks/placedModels', 'src/canalRecall/landmarks/ordinaryChunks', 'src/canalRecall/buildingNesting'];
+/** This file's imports that are data, not footprint code: model lists, and what shapes the tile buildings and spells their ids (which reach a key as values). */
+export const FOOTPRINT_DATA = ['src/canalRecall/landmarks/manualModels', 'src/canalRecall/landmarks/signatureModels', 'src/canalRecall/landmarks/placedModels', 'src/canalRecall/landmarks/ordinaryChunks', 'src/canalRecall/buildingNesting', 'src/canalRecall/bagTiles'];
 
 /** check-osm-under-models' own loop and test, on top of the footprint's code. */
 export const UNDER_CODE = {files: [...FOOTPRINT_CODE.files, 'scripts/check-osm-under-models.ts'], closures: FOOTPRINT_CODE.closures};
