@@ -2,7 +2,7 @@
 
 ## Doors on 157 more buildings (2027-01-01)
 
-- Fourth batch of the black doorways (David, 25 Dec: "something loks wrong with this door", then "finish?" on 1 Jan). 157 models got leaves, glass or bars from `dressFlatDoors.ts`, each after a look at the street photo where one shows the door. `check:flat-doors` went from 2,689 patches on 382 models to 1,397 on 234.
+- Fourth batch of the black doorways (David, 25 Dec: "something loks wrong with this door", then "finish?" on 1 Jan). 157 models got leaves, glass or bars from `dressFlatDoors.ts`, each after a look at the street photo where one shows the door. `check:flat-doors` went from 2,689 patches on 382 models to 1,403 on 235.
 - A panel now takes its colour from the part the patch is a face of (`partUnder`). Before, it took the first dark part of the model, and doors came out brown where that was a brick.
 - Nine quay rows and three others drew near-black leaves of their own, or panels as black as the door. They draw a plain leaf now and the dresser adds the panels.
 - Wide glazed entrances in which thin rails left the glass black have panes instead (`window`).
