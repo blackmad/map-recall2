@@ -29,7 +29,7 @@ test('the Kruidvat / Unlimited corner has no walls inside one business (measured
   const dec = (v: unknown): unknown => v && typeof v === 'object' ? ('__ta' in (v as object) ? new (globalThis as unknown as Record<string, new (d: number[]) => unknown>)[(v as { __ta: string }).__ta]((v as { d: number[] }).d) : Array.isArray(v) ? v.map(dec) : Object.fromEntries(Object.entries(v as object).map(([k, x]) => [k, dec(x)]))) : v;
   // The walls job the game's worker got at the corner (2026-12-22), trimmed to 60 m round it.
   const j = dec(JSON.parse(readFileSync(new URL('./fixtures/business-rooms-kruidvat-unlimited.json', import.meta.url), 'utf8'))) as Record<string, never>;
-  const g = globalThis as { __canalRecallBusinessRooms?: boolean };
+  const g = globalThis as { __canalRecallBusinessRooms?: boolean; __canalRecallWholeFront?: boolean };
   const count = (on: boolean) => {
     g.__canalRecallBusinessRooms = on;
     const per = new Map<string, number>();
@@ -37,7 +37,15 @@ test('the Kruidvat / Unlimited corner has no walls inside one business (measured
     try { buildFeatureChunk(j.features, j.look, 'walls', j.streets, j.profiles, j.contextFeatures, j.hostOpenings, new Map()); } finally { delete businessRoomProbe.sink; delete g.__canalRecallBusinessRooms; }
     return { kruidvat: per.get('NL.IMBAG.Pand.0363100012236159') ?? 0, all: [...per.values()].reduce((a, b) => a + b, 0) };
   };
-  const off = count(false), on = count(true);
-  assert.ok(off.kruidvat >= 8, `before the fix the corner had partitions inside Kruidvat (${off.kruidvat})`);
-  assert.deepEqual(on, { kruidvat: 0, all: 0 });
+  // Shops that stop at their trade's width leave the most cells of one business side by side; a front over the whole wall
+  // (wholeFront.ts, the game's default) takes most of those cells away, and the two left still need the rule.
+  g.__canalRecallWholeFront = false;
+  try {
+    const off = count(false);
+    assert.ok(off.kruidvat >= 8, `before the fix the corner had partitions inside Kruidvat (${off.kruidvat})`);
+    assert.deepEqual(count(true), { kruidvat: 0, all: 0 });
+  } finally { delete g.__canalRecallWholeFront; }
+  const off = count(false);
+  assert.ok(off.kruidvat >= 1 && off.kruidvat < 8, `with whole fronts (${off.kruidvat})`);
+  assert.deepEqual(count(true), { kruidvat: 0, all: 0 });
 });

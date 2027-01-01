@@ -12,7 +12,7 @@
  * layer it samples: a window cell (bayLook.ts BAY_ENTRIES kind upper/ground/groundDoor/shop) or anything else (a `plain`
  * cell, the flat roof/flat layer, kit layers). Per edge:
  *  - drawnM2     wall area the mesh draws on it;
- *  - winM2 / winUpperM2   area in window cells (all, and above 4 m over the base);
+ *  - winM2 / winUpperM2   area in window cells (all, and above 4 m over the base), a shop front's own panes included;
  *  - party       0.4 m in front of the wall is inside another footprint at least as tall as this wall less 1 m, at >= 3 of
  *                5 points (a party wall: never seen, left out);
  *  - street      a ray from the wall (3 points x normal and +-30 deg) reaches a street or path centreline of
@@ -135,6 +135,8 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
   const ch = buildFeatureChunk([f] as never, 'photo', 'walls', streets, profiles, context as never) as unknown as Chunk;
   const myProbe = probe.filter(q => q.id === id);
   const range = ch.ranges.find(r => short(r.id) === id) ?? { start: 0, count: ch.vertexCount };
+  // A shop front's glass stands in ranges of its own (nearRooms.ts PANE_SUFFIX): a front over the whole wall leaves no window cell on it.
+  const glass = ch.ranges.filter(r => short(r.id).startsWith(`${id}:`) && r.id.includes('pane'));
   const base = Number(p.minHeight) || 0, height = Number(p.height) || b.heightM;
   const year = p.constructionYear == null || !Number.isFinite(Number(p.constructionYear)) ? null : Number(p.constructionYear);
   const bc = buildingCause(p, b), route = routeOf(p, b);
@@ -156,7 +158,8 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
   const P = ch.positions, L = ch.layers, I = ch.indices;
   for (let t = 0; t < I.length; t += 3) {
     const a = I[t], bb = I[t + 1], c = I[t + 2];
-    if (a < range.start || a >= range.start + range.count) continue;
+    const pane = glass.some(r => a >= r.start && a < r.start + r.count);
+    if (!pane && (a < range.start || a >= range.start + range.count)) continue;
     const ax = P[a * 3], ay = P[a * 3 + 1], az = P[a * 3 + 2], bx = P[bb * 3], by = P[bb * 3 + 1], bz = P[bb * 3 + 2], cx = P[c * 3], cy = P[c * 3 + 1], cz = P[c * 3 + 2];
     const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
     const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, n2 = Math.hypot(nx, ny, nz); if (n2 < 1e-9) continue;
@@ -170,6 +173,7 @@ async function measure(tile: string, f: Feature, styled: readonly Feature[], ctx
     }
     if (best < 0) continue;
     const A = acc[best], l = L[a];
+    if (pane) { A.win += area; continue; }
     A.drawn += area; A.top = Math.max(A.top, az, bz, cz);
     if (windowLayer(l)) { A.win += area; if (mz > base + 4) A.winUp += area; }
     const cn = cellName(l); A.cells.set(cn, (A.cells.get(cn) ?? 0) + area);
