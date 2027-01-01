@@ -91,8 +91,8 @@ const W01: Front = {
     pedimentDormer(b, F, 13.3, 13.85, C.white, C.roof);
     pedimentDormer(b, F, 18.75, 13.85, C.white, C.roof);
     pedimentDormer(b, F, 24.2, 13.85, C.white, C.roof);
-    // 7-17 Ashoka white stone fascia band & crisp flat cornice
-    slab(b, F.f, 43.75, 3.85, 33.3, 0.24, 0.14, C.white, 0);
+    // 7-17 Ashoka white stone ledge, over the shop fronts, & crisp flat cornice
+    slab(b, F.f, 43.75, 4.2, 33.3, 0.14, 0.14, C.white, 0);
     slab(b, F.f, 43.75, 15.22, 33.3, 0.22, 0.28, C.white, 0);
     // 19-23 white speklagen, blocked heads, cornices, and tall ornate gable dormers
     for (const y of [4.18, 7.12, 10.02]) slab(b, F.f, 69.0, y, 16.8, 0.12, 0.09, C.white, 0);

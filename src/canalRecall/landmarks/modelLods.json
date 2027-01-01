@@ -12440,12 +12440,12 @@
   }
  },
  "kinkerstraat-1-29": {
-  "sourceHash": "294919de5285f80f",
+  "sourceHash": "5a68eabe14013f3b",
   "buildVersion": 2,
-  "bytes": 76444,
+  "bytes": 76436,
   "triangles": 4800,
   "lod2": {
-   "sourceHash": "294919de5285f80f",
+   "sourceHash": "5a68eabe14013f3b",
    "buildVersion": 6,
    "bytes": 11724,
    "triangles": 400,
