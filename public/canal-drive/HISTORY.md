@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Side shop windows in generated blocks are real shops (2027-01-01)
+
+- The flat side pictures Xenos had (ride note ee5ffaf3) stood on 49 side bays, all in block-face chunks: a corner shop's side street had no open bay, so `side-bays.json` gave it a roomless one. 45 of the 49 stand where the blank-wall pass had already read shop glass off a photo (`faces/<face>/wall-windows.json`, `kind: 'shop'`), drawn as a pane on the wall.
+- `addPhotoOpenings` takes `shopVoidM` (block faces: `SIDE_SHOP_VOID_M` 1.5 m): a shop row is cut open that deep, or 0.9 m, or 0.6 m where the house behind is in the way (a corner shop's front void), closed by a matt dark back, with no pane or bars; it is returned in `voids` and in `group.userData.photoShopVoids`. `compileChunk` carries them into the chunk frame beside the retail-slot voids, so the face's retail-bays sidecar declares them as open bays and `sideAlreadyOpen` drops the flat side bay. A shop row that cannot be cut keeps its glass (the compile says why).
+- Recompiled and installed 23 faces (87 new bays; flat side bays 49 -> 22). Each matched its installed triangle count before the change, so nothing else moved. The install replaces a face's chunks.json row whole, so each face's lod2 was rebuilt; `helmers-2-10` and `ruysdaelkade-3-13` had lost theirs earlier and got them back. Shards were written per face, not by `install-entries --import` (that renumbers all 251).
+- Windows the photo reads as shop glass with no known tenant open as the plain vacant front.
+
 ## The canals have their real wall colours (2027-01-01)
 
 - David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.

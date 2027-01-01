@@ -3,6 +3,40 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Corner shops open up round the corner",
+      "text": "Shops on a street corner in the rebuilt blocks now show their side-street windows as real shops you can see into, one window at a time as on the street photos, where one flat, blurry picture used to stretch along the side wall. Eighty-seven windows on 23 blocks, from the Overtoom and the Jan Pieter Heijestraat to the Kinkerstraat and the Linnaeusstraat.",
+      "where": [
+        4.875443,
+        52.362549
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-overtoom-side-shops-before.jpg",
+          "alt": "A long flat picture of a café's interior stretched along the side wall of a white corner building.",
+          "caption": "Gosling Coffee, Overtoom side — Before",
+          "guard": {
+            "target": [
+              0.2,
+              0.3,
+              0.75,
+              0.3
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-overtoom-side-shops-after.jpg",
+          "alt": "The same wall with five separate shop windows, each with shelves and jars inside.",
+          "caption": "Gosling Coffee, Overtoom side — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-heije-side-shops-after.jpg",
+          "alt": "A brick corner house on the Jan Pieter Heijestraat with two side shop windows showing clothes and mannequins.",
+          "caption": "Jan Pieter Heijestraat corner — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "The canals have their real colours",
       "text": "Some 950 more old houses along the canals have the wall colour of their street photo, from the Egelantiersgracht to the Herengracht and the Wallen. One in five of them is black or very dark, and the game had drawn most of those brown.",
       "where": [
