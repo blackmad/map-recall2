@@ -926,9 +926,8 @@ function draw(p: Painter, v: BayVariant, w: number, h: number, brick: CanvasImag
     if (v.archetype === 'c19') {
       // White stucco string course at the floor line and a sill band: the 19th-century street's horizontal lines.
       p.fill('ink', p.stone); ctx.fillRect(0, h - (v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12), w, v.entranceAssembly === 'raised-pilaster' ? 12 : v.trimDensity === 'restrained' && !v.head ? 4 : 12); if (v.trimDensity !== 'restrained' || v.head) ctx.fillRect(0, y + wh + 4, w, 7);
-    } else if (v.archetype === 'canal' && v.kind !== 'attic' && !v.openingGroup) {
-      // A pale cornice line under each canal-house floor, the white trim the streets show.
-      p.fill('ink', p.stone); ctx.fillRect(0, h - 7, w, 7);
+    // No pale line under a canal house's floors: it ran across every one and tied a row into one wall. Of 82 canal fronts read off
+    // street photos about four have courses (2027-01-01), and the floor-cornices extra draws those.
     }
     if (v.kind === 'upperTall' && v.archetype === 'canal') {
       // French-window balustrade across the bay.

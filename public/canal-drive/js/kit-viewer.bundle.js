@@ -468,7 +468,16 @@
   };
 
   // src/canalRecall/look/frontWalls.ts
-  var FRONT_WALLS = { ...POSTWAR_WALLS, C: { hex: "#d6d1c5", painted: true, what: "cream plaster, pale stone or concrete" }, S: { hex: "#9b9b97", painted: true, what: "grey render, stone or metal panel" } };
+  var FRONT_WALLS = {
+    ...POSTWAR_WALLS,
+    C: { hex: "#d6d1c5", painted: true, what: "cream plaster, pale stone or concrete" },
+    // Black and very dark fronts, darker than the post-war estates' anthracite: that grey and the dark brick swatches are as light as the brown
+    // brick next door (L* 37 and 39 against 41), so a row with every colour right still read as one wall (Egelantiersgracht, 2027-01-01). Beside
+    // their brown neighbours on the same photo the black fronts give back 0.2 to 0.55 of the light (14 houses, median 0.5 with window frames in it).
+    K: { hex: "#3b3c3f", painted: false, what: "black paint or near-black brick" },
+    D: { hex: "#51443f", painted: false, what: "very dark brown brick" },
+    S: { hex: "#9b9b97", painted: true, what: "grey render, stone or metal panel" }
+  };
 
   // src/canalRecall/houseLine/statedHouses.ts
   var held = globalThis;
@@ -17217,7 +17226,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
       }
     } },
     // --- Bands and courses ---------------------------------------------------------------------
-    { id: "floor-cornices", styles: CANAL, p: { canal: 0.3, c19: 0.2 }, wide: true, build: (c2, s2, r) => {
+    { id: "floor-cornices", styles: CANAL, p: { canal: 0.05, c19: 0.2 }, wide: true, build: (c2, s2, r) => {
       const hex = r < 0.7 ? WHITE : STONE;
       if (rowBands(c2, s2, "floor-cornices", ROW_BANDS.floorHex)) return;
       if (c2.bandRun && !c2.bandM) {
@@ -17247,7 +17256,7 @@ ${glassView ? `    // Glass with a view: the glass is black here; its share goes
         }
       }
     } },
-    { id: "string-courses", styles: CANAL, p: { c19: 0.45, canal: 0.1 }, wide: true, build: (c2, s2) => {
+    { id: "string-courses", styles: CANAL, p: { c19: 0.45, canal: 0.02 }, wide: true, build: (c2, s2) => {
       if (rowBands(c2, s2, "string-courses", CREAM)) return;
       const o = openingsOf(c2);
       if (c2.bandRun && !c2.bandM) {
