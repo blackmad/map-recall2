@@ -78,7 +78,11 @@
         {
           "src": "whats-new/2027-01-01-heije-side-shops-after.jpg",
           "alt": "A brick corner house on the Jan Pieter Heijestraat with two side shop windows showing clothes and mannequins.",
-          "caption": "Jan Pieter Heijestraat corner — After"
+          "caption": "Jan Pieter Heijestraat corner — After",
+          "guard": {
+            "kind": "single",
+            "reason": "a second example of the same change, shown after only"
+          }
         }
       ]
     },
