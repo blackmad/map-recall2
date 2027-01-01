@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Smaller slices of work in a frame (2027-01-01)
+
+- Asking whether the view is finished (`worldSettled`) asked the building tiles for their whole status, which styles and counts every resident building: one 20 ms step on a slow processor. The counts are now made only when they are read.
+- Lifting a tile's houses to the ground and styling buildings looked at the clock after every 32 and 16 houses, so a 4 ms slice ran to 25 ms. Both look after every 4: the longest went from 25 to 14 ms.
+- Still the longest steps on a ride (cloud machine at half speed): planning road decks on bridges, 30 to 35 ms (`planWayDecksTimed`), and setting out a market again when its ground arrives, 29 ms (`marketLayer.ts` build).
+
 ## Fewer small objects kept on the page (2027-01-01)
 
 - A full memory clean-up visits every object the page keeps, and the ride stands still for 20 to 35 ms of it. On a phone ride the page kept 2.94 million arrays and objects, spread over many owners; these went:

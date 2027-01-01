@@ -2684,7 +2684,7 @@ export class ThreeBuildings {
     const ids = lift.todo ?? [...lift.pending];
     let k = 0;
     for (; k < ids.length; k++) {
-      if ((k & 31) === 31 && performance.now() > deadline) break;
+      if ((k & 3) === 3 && performance.now() > deadline) break;
       const id = ids[k];
       const feature = lift.features.get(id);
       const base = !this.groundBase ? undefined : feature ? this.groundBase(feature) : null;
