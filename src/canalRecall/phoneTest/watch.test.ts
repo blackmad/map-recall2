@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CallWatch, CleanUpWatch, type Drawn, hitchesText, marksIn, stepsOf } from './watch.ts';
+import { CallWatch, CleanUpWatch, HeldWatch, type Drawn, hitchesText, marksIn, stepsOf } from './watch.ts';
 import { rideFields, sendResults } from './send.ts';
 import { HITCH_KINDS } from '../engine/hitchRecorder.ts';
 import { newTest, withOutcome, type Figures } from './model.ts';
@@ -17,6 +17,14 @@ test('a hitch tells when, how long, what cleaned up, what ran, and for a wait wh
   const frames = [frame(1000, 17), frame(1139, 139, { busy: 135, steps: [['building detail centre', 120]] }), frame(1156, 17, { sent: { ...nothing, pictures: 3, pictureKB: 4096 } }), frame(1206, 50, { busy: 5, sent: { ...nothing, shapes: 2, shapeKB: 80, programs: 1 } })];
   assert.equal(hitchesText(frames, 0, [{ t: 1050, name: 'texSubImage2D', ms: 95 }, { t: 1160, name: 'flush', ms: 9 }], [{ t: 1139, full: true }]),
     '1.1s 139F building detail centre 120, texSubImage2D 95; 1.2s 50 flush 9, waited 45, pictures 3/4096, shapes 2/80, new programs 1');
+});
+
+test('a page held by something that no step names did not wait', () => {
+  const held = new HeldWatch();
+  for (const t of [1000, 1004, 1008, 1100, 1104]) held.tick(t);
+  assert.deepEqual(held.held, [{ from: 1012, to: 1100 }]);
+  assert.equal(hitchesText([frame(1110, 105, { busy: 8 })], 0, [], [], held.held), '1.1s 105 unnamed 80');
+  assert.match(hitchesText([frame(1110, 105, { busy: 8 })], 0, [], []), /waited 97/);
 });
 
 test('clean-ups: any takes the new object, only a full one the old', () => {
