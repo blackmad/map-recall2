@@ -1,0 +1,32 @@
+{
+  "pic": "2027-01-01-cornelis-south-v2-after",
+  "sha": "c1aede16392163c3",
+  "at": "52.35374,4.88499,144",
+  "photo": "2024, 1 m away",
+  "faults": [
+    {
+      "kind": "broken or missing",
+      "where": "arched-porch-house (0-29 % from the left)",
+      "what": "brown plinth blocks stand out as separate boxes beside the arched porches (photo does not show it)",
+      "answer": "known, small: the stone foot stands 9 cm out beside the porch"
+    },
+    {
+      "kind": "detail",
+      "where": "arched-porch-house (0-29 % from the left)",
+      "what": "thin dark bar runs across each porch door at transom height and sticks out past the frame (photo does not show it)",
+      "answer": "known: the transom bar over the doors, 5 cm proud"
+    },
+    {
+      "kind": "detail",
+      "where": "arched-door-house (53-82 % from the left)",
+      "what": "arched double door is nearly level with the wall, no porch depth (photo does not show it)",
+      "answer": "not a fault: the doors stand 45 cm back in a real opening; the picture sees them from straight ahead"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "garage-house (82-100 % from the left)",
+      "what": "large flat black gridded rectangle fills the ground floor, no door or handle, reads as a blank dark board (photo does not show it)",
+      "answer": "fixed: it was builders' hoarding on the photos of 2024 and 2025; now the cream shop window of the photos of 2016 to 2023; picture taken again"
+    }
+  ]
+}

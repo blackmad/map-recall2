@@ -260,7 +260,7 @@ export function uncoveredShare(ring: readonly Vec2[], rects: ReadonlyArray<{ cx:
     const y = y0 + ((j + 0.5) / grid) * (y1 - y0);
     let m = 0;
     for (let a = 0, b = n - 1; a < n; b = a++) {
-      const [xa, ya] = pts[a], [xb, yb] = pts[b];
+      const xa = pts[a][0], ya = pts[a][1], xb = pts[b][0], yb = pts[b][1];
       if ((ya > y) !== (yb > y)) xs[m++] = ((xb - xa) * (y - ya)) / (yb - ya) + xa;
     }
     if (!m) continue;
@@ -270,7 +270,9 @@ export function uncoveredShare(ring: readonly Vec2[], rects: ReadonlyArray<{ cx:
       for (let k = 0; k < m; k++) if (x < xs[k]) c = !c;
       if (!c) continue;
       total++;
-      if (!rects.some(r => Math.abs((x - r.cx) * r.ux + (y - r.cy) * r.uy) <= r.len / 2 && Math.abs(-(x - r.cx) * r.uy + (y - r.cy) * r.ux) <= r.wid / 2)) bare++;
+      let covered = false;
+      for (let q = 0; q < rects.length && !covered; q++) { const r = rects[q]; covered = Math.abs((x - r.cx) * r.ux + (y - r.cy) * r.uy) <= r.len / 2 && Math.abs(-(x - r.cx) * r.uy + (y - r.cy) * r.ux) <= r.wid / 2; }
+      if (!covered) bare++;
     }
   }
   return total ? bare / total : 0;

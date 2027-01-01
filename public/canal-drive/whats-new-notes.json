@@ -50,6 +50,143 @@
   },
     {
       "date": "2027-01-01",
+      "title": "The canals have their real colours",
+      "text": "Some 950 more old houses along the canals have the wall colour of their street photo, from the Egelantiersgracht to the Herengracht and the Wallen. One in five of them is black or very dark, and the game had drawn most of those brown.",
+      "where": [
+        4.896103,
+        52.36425
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-canal-colours-before.jpg",
+          "alt": "The Herengracht from across the water: a row of brown houses.",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-canal-colours-after.jpg",
+          "alt": "The same row with two black houses and a cream one between the brown ones.",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Sharper shops behind the glass",
+      "text": "On a computer, the shelves and goods behind shop windows are drawn twice as sharp: look along the window of the Xenos on the Kinkerstraat. Phones keep the old pictures for now.",
+      "where": [
+        4.87222,
+        52.36749
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-sharp-rooms-before.jpg",
+          "alt": "Along the Xenos window: blurred coloured shelves behind the glass.",
+          "caption": "Shop rooms — Before",
+          "guard": {
+            "target": [
+              0.0,
+              0.35,
+              0.45,
+              0.6
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-sharp-rooms-after.jpg",
+          "alt": "The same window: the shelves and the packs of goods on them are sharper.",
+          "caption": "Shop rooms — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Round the corner at the Vlaamsch Broodhuys",
+      "text": "On the Vijzelstraat corner by the Keizersgracht, the Vlaamsch Broodhuys window in the side street is now a real shop you can see into, with its bread on the shelves and its name above the glass, where a flat picture with an awning stood over the green frame.",
+      "where": [
+        4.89224,
+        52.36297
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-vijzel-broodhuys-side-before.jpg",
+          "alt": "A flat picture of a café with an awning, standing over the green shop frame of a corner house.",
+          "caption": "Vlaamsch Broodhuys, side street — Before",
+          "guard": {
+            "target": [
+              0.26,
+              0.21,
+              0.2,
+              0.4
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-vijzel-broodhuys-side-after.jpg",
+          "alt": "The same window: a bakery room with shelves of bread behind the glass and the name on a dark board above it.",
+          "caption": "Vlaamsch Broodhuys, side street — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Into Xenos from the Bilderdijkstraat",
+      "text": "The Xenos on the corner of the Kinkerstraat now has real shop windows on the Bilderdijkstraat side too: shelves, lamps and goods you can see into, where a blurry picture of a shop stood on the whole wall. The door between the two windows is back where the building has it.",
+      "where": [
+        4.87222,
+        52.36749
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-xenos-side-rooms-before.jpg",
+          "alt": "The Bilderdijkstraat side of Xenos: one long strip of blurry windows under the name.",
+          "caption": "Xenos, Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.35,
+              0.9,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-xenos-side-rooms-after.jpg",
+          "alt": "The same side: two shop windows full of shelves and coloured goods, a door between them.",
+          "caption": "Xenos, Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The Vondelpark's Picasso, drawn right",
+      "text": "Picasso's concrete bird in the Vondelpark now carries its real lines: wings, tail, two eyes, a beak and two clawed feet, traced from a photo. It also stands at its measured height of six metres, where it was under four and a half, and the dark stone shows through the concrete.",
+      "where": [
+        4.868025,
+        52.357456
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-vondelpark-picasso-before.jpg",
+          "alt": "The lawn in the Vondelpark: a small cream cut-out figure with a few crooked lines.",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.1,
+              0.22,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-vondelpark-picasso-after.jpg",
+          "alt": "The same spot: a much taller speckled concrete bird with curved wings, a fish tail, two ringed eyes and clawed feet drawn in dark lines.",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Doors and cellar windows on 157 more buildings",
       "text": "More hand-made buildings lose their black doorways. Along the canals, in the 1920s streets and on a row of churches, 157 buildings now have doors with panels, glass entrances, and bars or panes in their cellar windows. About half of the black openings that were left in the city are gone; the rest are still to do.",
       "where": [
@@ -92,6 +229,99 @@
           "src": "whats-new/2027-01-01-hoofdweg-doors-after.jpg",
           "alt": "The same porch: the two doors have panels",
           "caption": "Hoofdweg — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Canal rows are made of separate houses again",
+      "text": "Every old house in the city had a pale line painted under each floor, which tied a whole row into one long wall. Most of those lines are gone. Houses that are black in real life are now properly black, and 82 fronts around the Bloemgracht have the colours of their street photos.",
+      "where": [
+        4.88002,
+        52.37443
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-canal-rows-before.jpg",
+          "alt": "The Bloemgracht from the saddle: a row of mostly brown houses with a pale line across every floor.",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-canal-rows-after.jpg",
+          "alt": "The same row: black, brown and red houses side by side, without the lines.",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Doors with depth, straight gutters and smooth edges",
+      "text": "We went over every house drawn from a street photo for faults you can spot from the saddle. Front doors now stand back in the wall on 58 houses, no stripe runs across a door any more, gutters run on straight from house to house, and the white edges on the Nassaukade are smooth strips, as they are in the street.",
+      "where": [
+        4.87618,
+        52.37588
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-edges-nassaukade-before.jpg",
+          "alt": "The Nassaukade from the saddle: stepped white corner blocks that stop where the next house turns white.",
+          "caption": "Nassaukade — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-nassaukade-after.jpg",
+          "alt": "The same spot: smooth white strips from the gutter down to the ground storey, one house with a pale stone foot and a deep arched porch.",
+          "caption": "Nassaukade — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-parnassusweg-before.jpg",
+          "alt": "The Parnassusweg: brick stripes that run straight across the porches.",
+          "caption": "Parnassusweg — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-parnassusweg-after.jpg",
+          "alt": "The same spot: the stripes stop beside the porches, and you look in at stone steps and dark doors.",
+          "caption": "Parnassusweg — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-dike-before.jpg",
+          "alt": "The Nieuwendammerdijk: a white gutter that steps up or down at every house.",
+          "caption": "Nieuwendammerdijk — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-edges-dike-after.jpg",
+          "alt": "The same spot: one straight white gutter along the row.",
+          "caption": "Nieuwendammerdijk — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "The Valeriusstraat, no two houses the same",
+      "text": "Thirty-one houses in the Valeriusstraat in Oud-Zuid now follow their street photos. Look for the red house with the dark window frames, the blue-black one a few doors on, and the white wooden bays on stone brackets.",
+      "where": [
+        4.86563,
+        52.35331
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-valerius-red-before.jpg",
+          "alt": "The Valeriusstraat from the saddle: one long brown front that repeats the same white bays.",
+          "caption": "Red and blue-black — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-valerius-red-after.jpg",
+          "alt": "The same spot: a brown house with two small wooden doors, a red house with dark windows and a bay on stone brackets, and a blue-black house further on.",
+          "caption": "Red and blue-black — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-valerius-doors-before.jpg",
+          "alt": "Further west: a red brick front with the same black balconies on every house.",
+          "caption": "Bays and balconies — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-valerius-doors-after.jpg",
+          "alt": "The same spot: darker brick houses, pairs of wooden doors under cream stones, a white wooden bay and iron balconies on stone brackets.",
+          "caption": "Bays and balconies — After"
         }
       ]
     },
@@ -229,23 +459,23 @@
       ],
       "images": [
         {
-          "src": "whats-new/2027-01-01-cornelis-corner-before.jpg",
+          "src": "whats-new/2027-01-01-cornelis-corner-v2-before.jpg",
           "alt": "A crossing in the Cornelis Anthoniszstraat from the saddle: a plain brick corner building with parked bikes before it.",
           "caption": "A corner halfway the street — Before"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-corner-after.jpg",
-          "alt": "The same spot: the corner building has a white ground storey with green boards round the corner, a blind brick corner above and French balconies.",
+          "src": "whats-new/2027-01-01-cornelis-corner-v2-after.jpg",
+          "alt": "The same spot: the corner building has a white ground storey under dark green iron beams with pale bolts, a blind brick corner above and French balconies.",
           "caption": "A corner halfway the street — After"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-porch-before.jpg",
+          "src": "whats-new/2027-01-01-cornelis-porch-v2-before.jpg",
           "alt": "Further on in the same street: plain brick houses.",
           "caption": "Beside the crossing — Before"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-porch-after.jpg",
-          "alt": "The same spot: two open stair porches with stone steps and dark doors, balconies above them, white bands and arches, and a white corner shop.",
+          "src": "whats-new/2027-01-01-cornelis-porch-v2-after.jpg",
+          "alt": "The same spot: two open stair porches with stone steps and dark doors, a dark landing behind the arch above, balconies over them, white bands and arches, and a white corner shop.",
           "caption": "Beside the crossing — After"
         }
       ]
@@ -260,12 +490,12 @@
       ],
       "images": [
         {
-          "src": "whats-new/2027-01-01-cornelis-south-before.jpg",
+          "src": "whats-new/2027-01-01-cornelis-south-v2-before.jpg",
           "alt": "The south side of the Cornelis Anthoniszstraat from the saddle: plain brick houses in a row.",
           "caption": "South side — Before"
         },
         {
-          "src": "whats-new/2027-01-01-cornelis-south-after.jpg",
+          "src": "whats-new/2027-01-01-cornelis-south-v2-after.jpg",
           "alt": "The same spot: number 48 with its black shop front, between brown houses with round porches, iron balconies and white blocks over the windows.",
           "caption": "South side — After"
         },
@@ -363,12 +593,12 @@
           "caption": "Marnixstraat — After"
         },
         {
-          "src": "whats-new/2027-01-01-ruijter-steps-before.jpg",
+          "src": "whats-new/2027-01-01-ruijter-steps-v2-before.jpg",
           "alt": "The Admiraal de Ruijterweg from the saddle: one long plain front of red brick with green doors.",
           "caption": "Admiraal de Ruijterweg — Before"
         },
         {
-          "src": "whats-new/2027-01-01-ruijter-steps-after.jpg",
+          "src": "whats-new/2027-01-01-ruijter-steps-v2-after.jpg",
           "alt": "The same spot: yellow-brown brick below and red brick above, the line between them stepping down like a stair on every house, pairs of black doors below.",
           "caption": "Admiraal de Ruijterweg — After"
         }
@@ -384,22 +614,22 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-31-dijk-houses-before.jpg",
+          "src": "whats-new/2026-12-31-dijk-houses-v2-before.jpg",
           "alt": "The Nieuwendammerdijk from the saddle: tall plain brick houses of three storeys with loose climbing plants.",
           "caption": "Nieuwendammerdijk — Before"
         },
         {
-          "src": "whats-new/2026-12-31-dijk-houses-after.jpg",
+          "src": "whats-new/2026-12-31-dijk-houses-v2-after.jpg",
           "alt": "The same spot: a low row of dark brick houses, broad white windows in three parts under a white gutter, chimneys on the tiled roofs.",
           "caption": "Nieuwendammerdijk — After"
         },
         {
-          "src": "whats-new/2026-12-31-parnassusweg-before.jpg",
+          "src": "whats-new/2026-12-31-parnassusweg-v2-before.jpg",
           "alt": "The Parnassusweg from the saddle: a long flat front of red brick with rows of the same white windows.",
           "caption": "Parnassusweg — Before"
         },
         {
-          "src": "whats-new/2026-12-31-parnassusweg-after.jpg",
+          "src": "whats-new/2026-12-31-parnassusweg-v2-after.jpg",
           "alt": "The same spot: brick bays above one long brick balcony, a pale foot with brick stripes, and porches with steps under a stone lid.",
           "caption": "Parnassusweg — After"
         }
@@ -615,13 +845,13 @@
       ],
       "images": [
         {
-          "src": "whats-new/2026-12-28-nassaukade-row-before.jpg",
+          "src": "whats-new/2026-12-28-nassaukade-row-v2-before.jpg",
           "alt": "A row of similar brown brick houses with white bands",
           "caption": "Nassaukade — Before"
         },
         {
-          "src": "whats-new/2026-12-28-nassaukade-row-after.jpg",
-          "alt": "The same row, each house with its own bands, corner stones, balconies and doors",
+          "src": "whats-new/2026-12-28-nassaukade-row-v2-after.jpg",
+          "alt": "The same row, each house with its own bands, smooth white or brick strips along its edges, balconies and doors",
           "caption": "Nassaukade — After"
         },
         {

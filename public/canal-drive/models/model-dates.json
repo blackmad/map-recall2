@@ -1222,8 +1222,8 @@
       "dateSource": "asset-update"
     },
     "athenaeum": {
-      "updatedAt": "2026-12-26T04:52:08.271Z",
-      "version": "d5538ef261abc052",
+      "updatedAt": "2026-12-31T11:58:44.686Z",
+      "version": "622d0c8d1f505f85",
       "dateSource": "asset-update"
     },
     "athenaeum.lod1": {
@@ -1802,18 +1802,18 @@
       "dateSource": "asset-update"
     },
     "beethovenstraat-1961-toren": {
-      "updatedAt": "2026-12-22T23:59:42.627Z",
-      "version": "ccd2259c9bd000c5",
+      "updatedAt": "2026-12-31T11:58:44.738Z",
+      "version": "ac37f4a32016b0a2",
       "dateSource": "asset-update"
     },
     "beethovenstraat-1961-toren.lod1": {
-      "updatedAt": "2026-12-23T00:06:54.707Z",
-      "version": "bd6355f19efbd9e4",
+      "updatedAt": "2026-12-31T11:58:44.738Z",
+      "version": "0373b3feec7cb904",
       "dateSource": "asset-update"
     },
     "beethovenstraat-1961-toren.lod2": {
-      "updatedAt": "2026-12-23T00:07:02.399Z",
-      "version": "05c5b7e51aa7ff4b",
+      "updatedAt": "2026-12-31T11:58:44.738Z",
+      "version": "7734b61fb137707c",
       "dateSource": "asset-update"
     },
     "beethovenstraat-hotel": {
@@ -6852,13 +6852,13 @@
       "dateSource": "asset-update"
     },
     "figure-decoupee": {
-      "updatedAt": "2026-10-14T02:01:17.407Z",
-      "version": "5a6de85a03cf46a9",
+      "updatedAt": "2027-01-01T11:09:10.847Z",
+      "version": "ce8c3678f1a53291",
       "dateSource": "asset-update"
     },
     "figure-decoupee.lod2": {
-      "updatedAt": "2026-11-07T14:08:58.148Z",
-      "version": "8a9101c3026c5ac3",
+      "updatedAt": "2027-01-01T10:58:55.606Z",
+      "version": "90070b6337a153ca",
       "dateSource": "asset-update"
     },
     "fire-station-anton": {
@@ -12797,8 +12797,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84": {
-      "updatedAt": "2026-12-26T23:31:09.145Z",
-      "version": "5981f17a48f9f936",
+      "updatedAt": "2027-01-01T12:31:04.865Z",
+      "version": "56472a6cbe418f51",
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84.lod1": {
@@ -26517,8 +26517,8 @@
       "dateSource": "asset-update"
     },
     "vijzelstraat-103": {
-      "updatedAt": "2026-12-27T08:46:11.262Z",
-      "version": "dbb98bdc52e0211d",
+      "updatedAt": "2027-01-01T12:58:11.345Z",
+      "version": "21bc2da11f497a32",
       "dateSource": "asset-update"
     },
     "vijzelstraat-103.lod1": {

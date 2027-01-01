@@ -11,7 +11,7 @@ import { retailGroundOn } from '../retailTemplates.js';
 import { glyphCellBox, LOGO_ATLAS_PATH, LOGO_ATLAS_2_PATH, LOGOS, LOGOS_2, retailLogoLayer } from '../retailLogos.js';
 import { LOOK_VARIANTS, PHOTO_WALL_CELL_MEAN } from './palette.js';
 import { CHAIN_LOGO_BASE, GOODS_BASE, TYPE_BASE, VARIETY_BASE, goods2Base, retailPageCount, retailRealOn, shopRoomBase } from '../retailPages.js';
-import { shopRoomLayers, paintShopRoomLayer } from './shopRoomAtlas.js';
+import { shopRoomLayers, paintShopRoomLayer, paintShopRoomSharpLayer, shopRoomSharpLayers } from './shopRoomAtlas.js';
 import { retailIndie2On } from '../retailIndie2.js';
 import { FILLER_LAYERS, paintFillerLayer } from '../retailPaneFillers.js';
 import { shopVarietyOn } from '../shopVariety.js';
@@ -175,6 +175,8 @@ export async function paintLookArrays(look: Look, size = CELL_PX, options: { slo
     // Storefronts 2.0: 3 architectural ShopRoomAtlas layers (12 room families) for parallax interior mapping.
     const roomBase = shopRoomBase();
     for (let k = 0, n = shopRoomLayers(); k < n; k++) { paintShopRoomPage(colour, mask, logoLayer + roomBase + k, size, k); await yieldBudget(); }
+    // Sharp rooms (computers): every family once more on a layer of its own after the pages (shopRoomAtlas.ts shopRoomsSharpOn).
+    for (let k = 0, n = shopRoomSharpLayers(), base = logoLayer + roomBase + shopRoomLayers(); k < n; k++) { paintShopRoomPage(colour, mask, base + k, size, k, paintShopRoomSharpLayer); await yieldBudget(); }
   }
   let brick: CanvasImageSource = document.createElement('canvas');
   if (look === 'photo') {
@@ -232,13 +234,13 @@ function paintGoodsPage(colour: Uint8Array, mask: Uint8Array, layer: number, siz
 }
 
 /** Storefronts 2.0: paint one ShopRoomAtlas layer (colour RGBA + emissive warmth in mask.g). */
-function paintShopRoomPage(colour: Uint8Array, mask: Uint8Array, layer: number, size: number, page: number): void {
+function paintShopRoomPage(colour: Uint8Array, mask: Uint8Array, layer: number, size: number, page: number, paint: (col: Ctx2D, em: Ctx2D | null, page: number, size: number) => void = paintShopRoomLayer): void {
   const px = size * size;
   const colCanvas = document.createElement('canvas'); colCanvas.width = colCanvas.height = size;
   const emCanvas = document.createElement('canvas'); emCanvas.width = emCanvas.height = size;
   const colCtx = colCanvas.getContext('2d', { willReadFrequently: true })!;
   const emCtx = emCanvas.getContext('2d', { willReadFrequently: true })!;
-  paintShopRoomLayer(colCtx as unknown as Ctx2D, emCtx as unknown as Ctx2D, page, size);
+  paint(colCtx as unknown as Ctx2D, emCtx as unknown as Ctx2D, page, size);
   const colPx = colCtx.getImageData(0, 0, size, size).data;
   const emPx = emCtx.getImageData(0, 0, size, size).data;
   colCanvas.width = emCanvas.width = 0; // read: free them now

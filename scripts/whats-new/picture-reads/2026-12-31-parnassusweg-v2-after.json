@@ -1,0 +1,14 @@
+{
+  "pic": "2026-12-31-parnassusweg-v2-after",
+  "sha": "77b39d47af36a172",
+  "at": "52.34553,4.86752,215",
+  "photo": "of one of these houses, not the same spot",
+  "faults": [
+    {
+      "kind": "broken or missing",
+      "where": "brick-bay-block (21-100 % from the left)",
+      "what": "broad blank cream band above the roofline over the bays (photo does not show it)",
+      "answer": "not a fault: the deep white gutter of the block"
+    }
+  ]
+}

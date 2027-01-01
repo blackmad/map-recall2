@@ -57,3 +57,19 @@ export function sideBayOf(side: SideBay, front: RetailBay, mPerLng: number, mPer
   const { signs: _signs, glass: _glass, door: _door, clearM: _clear, a: _a, b: _b, ...rest } = front;
   return { ...rest, a: out(side.a, ma), b: out(side.b, mb), door: false, clearM: 0, side: true };
 }
+
+/** A model whose own builder opened the side wall (kinkerstraat-56-84, Xenos: ride note ee5ffaf3 "why blurry?") carries real
+ *  bays with rooms there; the roomless side bay in front of them would stand over them as a flat picture. True when an open
+ *  bay of the pand runs along the side: parallel to it, within `nearM` of its line and over it. */
+export function sideAlreadyOpen(side: Pick<SideBay, 'a' | 'b' | 'n'>, bays: readonly Pick<RetailBay, 'a' | 'b'>[], mPerLng: number, mPerLat: number, nearM = 0.6): boolean {
+  const xy = ([lng, lat]: LngLat): [number, number] => [(lng - side.a[0]) * mPerLng, (lat - side.a[1]) * mPerLat];
+  const B = xy(side.b), len = Math.hypot(B[0], B[1]);
+  if (len < 1e-6) return false;
+  const u: [number, number] = [B[0] / len, B[1] / len];
+  return bays.some(bay => {
+    const p = xy(bay.a), q = xy(bay.b), d = [q[0] - p[0], q[1] - p[1]], l = Math.hypot(d[0], d[1]);
+    if (l < 1e-6 || Math.abs((d[0] * side.n[0] + d[1] * side.n[1]) / l) > 0.2) return false;
+    const m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], off = Math.abs(m[0] * side.n[0] + m[1] * side.n[1]), along = m[0] * u[0] + m[1] * u[1];
+    return off <= nearM && along > 0 && along < len;
+  });
+}

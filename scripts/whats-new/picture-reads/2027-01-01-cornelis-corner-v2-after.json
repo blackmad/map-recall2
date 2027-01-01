@@ -1,0 +1,26 @@
+{
+  "pic": "2027-01-01-cornelis-corner-v2-after",
+  "sha": "76cac87d6922b1ea",
+  "at": "52.35366,4.88453,298",
+  "photo": "2025, 1 m away",
+  "faults": [
+    {
+      "kind": "off centre",
+      "where": "corner-left-face (20-40 % from the left)",
+      "what": "3 % of the front is wall left of the windows, 15 % right",
+      "answer": "not a fault: measured at a slant from the crossing"
+    },
+    {
+      "kind": "detail",
+      "where": "corner-left-face (20-40 % from the left)",
+      "what": "dark green boards with white dots, no writing, above the ground floor doors and windows (photo does not show it)",
+      "answer": "not a fault: iron beams with bolts, seen on the photo of July 2025"
+    },
+    {
+      "kind": "broken or missing",
+      "where": "corner-right-face (40-65 % from the left)",
+      "what": "thin white post at the corner edge sticks up above the white ground floor into the brick",
+      "answer": "fixed: the corner's paint ends with the white wall; picture taken again"
+    }
+  ]
+}

@@ -25,11 +25,16 @@ if (arg('list')) {
 if (arg('readings')) {
   for (const line of fs.readFileSync(arg('readings')!, 'utf8').split('\n').filter(l => l.trim() && !l.startsWith('#'))) {
     const [sheet, ...codes] = line.trim().split(/\s+/), [shard, n] = sheet.split('/');
-    const pands = fs.readFileSync(`artifacts/industrial-fronts/seen-${shard}/sheets/${n}.txt`, 'utf8').trim().split('\n');
+    // `rows/<name>/<n>`: a photo of scripts/look/row-photos.ts, several numbered houses on one picture.
+    const row = sheet.startsWith('rows/') ? sheet.split('/') : null;
+    const pands = row ? fs.readFileSync(`artifacts/row-photos/${row[1]}/${row[2]}.txt`, 'utf8').trim().split('\n').map(l => l.split(' ')[1]) : fs.readFileSync(`artifacts/industrial-fronts/seen-${shard}/sheets/${n}.txt`, 'utf8').trim().split('\n');
     if (codes.length !== pands.length) throw new Error(`${sheet}: ${codes.length} codes for ${pands.length} buildings`);
     codes.forEach((code, i) => {
+      // A building drawn from OpenStreetMap has no city number, and the table can't hold it.
+      if (!pands[i].startsWith('0363')) return;
       if (!isFrontCode(code) && !['L', 'X', '-'].includes(code)) throw new Error(`${sheet} photo ${i + 1}: ${code} is not a code`);
-      readings[pands[i]] = code;
+      // A row photo outranks a photo of the house alone, which on a narrow house shows little but its white shopfront, or its back.
+      if (!row || code !== '-' || !readings[pands[i]]) readings[pands[i]] = code;
     });
   }
   fs.writeFileSync(READINGS, `${JSON.stringify(Object.fromEntries(Object.entries(readings).sort(([a], [b]) => a.localeCompare(b))))}\n`);
@@ -38,7 +43,8 @@ if (process.argv.includes('--publish')) {
   const walls: Record<string, string[]> = {};
   // Red or brown is a matter of light: a house whose row was already read as brick off its own photo keeps that brick.
   const rowRead = JSON.parse(fs.readFileSync('scripts/look/prewar-front-readings.json', 'utf8')) as Record<string, string>;
-  const settled = (id: string, code: string) => /^[BRYD]$/.test(code) && /^[BRYD]/.test(rowRead[id] ?? '');
+  // Very dark brick is no matter of light: it stands.
+  const settled = (id: string, code: string) => /^[BRY]$/.test(code) && /^[BRYD]/.test(rowRead[id] ?? '');
   for (const [id, code] of Object.entries(readings)) if (isFrontCode(code) && !settled(id, code)) (walls[code] ??= []).push(id);
   fs.writeFileSync(TABLE, `${JSON.stringify({ walls: Object.fromEntries(Object.keys(walls).sort().map(k => [k, packIds(walls[k])])) })}\n`);
   console.log(Object.fromEntries(Object.entries(walls).map(([k, v]) => [k, v.length])), `of ${Object.keys(readings).length} read`);

@@ -19,6 +19,7 @@ import {GroundStore, toLocal} from '../../src/canalRecall/ownGround/groundStore.
 import {SIDEWALK_TOP} from '../../src/canalRecall/ownGround/roadSurfaces.ts';
 import {MODEL_HEIGHTS_FILE} from '../../src/canalRecall/buildingTypes/modelHeights.ts';
 import {made} from './designs/index.ts';
+import {levels, type Standing} from './gutters.ts';
 import {rows} from './rows.ts';
 
 const OUT = 'public/canal-drive/building-types', publish = process.argv.includes('--publish'), STRETCH = 0.12, OURS = 'twins-';
@@ -26,7 +27,7 @@ const list = JSON.parse(fs.readFileSync(path.join(OUT, 'instances.json'), 'utf8'
 // a building type has no live shop: a house with one keeps its own front
 const shops = new Set((JSON.stringify(JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-anchors.json', 'utf8'))).match(/0363100\d{9}/g)) ?? []);
 const all = rows.flatMap(r => r.twins.map(t => ({...t, row: r}))), found = await findPands(all.map(t => normId(t.pand)));
-const units = new Map<string, () => ReturnType<(typeof made)[number]['unit']>>(), placed: RuntimeInstance[] = [], feet = new Map<string, [number, number][]>(), wrong: string[] = [];
+const units = new Map<string, () => ReturnType<(typeof made)[number]['unit']>>(), placed: RuntimeInstance[] = [], feet = new Map<string, [number, number][]>(), fronts = new Map<string, {a: [number, number]; b: [number, number]; e: number}>(), wrong: string[] = [];
 for (const t of all) {
   const d = made.find(x => x.id === t.row.design), fp = found.get(normId(t.pand)), name = `${t.row.design} ${t.no ?? t.pand}`;
   if (!d) throw new Error(`no design ${t.row.design}`);
@@ -54,6 +55,7 @@ for (const t of all) {
   units.set(unit, () => d.unit(ground, t.mirror, t.tint));
   // where its pavement is measured: 0.6 m before the wall
   feet.set(t.pand, [0.15, 0.5, 0.85].map(u => { const q = rdToLngLat(f.toRd([a[0] + (b[0] - a[0]) * u + n[0] * 0.6, a[1] + (b[1] - a[1]) * u + n[1] * 0.6])); return [q[0], q[1]]; }));
+  const [ra, rb] = [f.toRd(a), f.toRd(b)]; fronts.set(t.pand, {a: [ra.x, ra.y], b: [rb.x, rb.y], e: d.high()});
   placed.push({pand: t.pand, unit, anchor: [+at[0].toFixed(8), +at[1].toFixed(8)], northOffsetDegrees: +((bearing + 180) % 360).toFixed(3), scale: [+sx.toFixed(4), 1, 1], variant: 'brick', groundAltitudeMetres: 0, area: t.row.area});
 }
 // short areas: the game draws an area as a whole, once the rider is near enough to its middle
@@ -63,15 +65,19 @@ for (const area of new Set(placed.map(i => i.area))) {
   for (const i of list) i.area = `${area}-${Math.floor(far(i, end) / AREA_M) + 1}`;
 }
 // the game stands an area on the lowest ground within 3 m of its middle (gameGround.ts pointBase), often a yard a metre under the
-// street: every house is lifted from there to its own pavement
+// street: every house is lifted from there to its own pavement, and joined houses to one gutter (gutters.ts)
 const store = new GroundStore(async p => { const b = fs.readFileSync(`public/data/extracts/amsterdam/${p}`); return new Uint8Array(b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b); }, {parks: true, roads: true, rails: true}), lifts: number[] = [];
 await store.init();
+const bases = new Map<string, number>(), standing: Standing[] = [];
 for (const area of new Set(placed.map(i => i.area))) {
   const list = placed.filter(i => i.area === area), [x, y] = toLocal(...areaAnchor(list)), at = list.map(i => feet.get(i.pand)!.map(q => toLocal(...q))), all = [[x, y], ...at.flat()];
   await store.ensureRelief([Math.min(...all.map(q => q[0])) - 20, Math.min(...all.map(q => q[1])) - 20, Math.max(...all.map(q => q[0])) + 20, Math.max(...all.map(q => q[1])) + 20]);
   let base = Infinity; for (const dx of [-3, 0, 3]) for (const dy of [-3, 0, 3]) base = Math.min(base, store.surface.ground(x + dx, y + dy));
-  list.forEach((i, k) => { const g = at[k].map(q => store.surface.ground(q[0], q[1])).sort((p, q) => p - q)[1], lift = +(g + SIDEWALK_TOP - base).toFixed(2); if (Number.isFinite(lift)) i.groundAltitudeMetres = lift; lifts.push(lift); });
+  bases.set(area!, base);
+  list.forEach((i, k) => { const g = at[k].map(q => store.surface.ground(q[0], q[1])).sort((p, q) => p - q)[1]; if (Number.isFinite(g)) standing.push({id: i.pand, ground: g + SIDEWALK_TOP, ...fronts.get(i.pand)!}); });
 }
+const level = levels(standing);
+for (const i of placed) { const lift = +((level.get(i.pand) ?? NaN) - bases.get(i.area!)!).toFixed(2); if (Number.isFinite(lift)) i.groundAltitudeMetres = lift; lifts.push(lift); }
 lifts.sort((p, q) => p - q);
 console.log(`lift from the area's ground to the pavement: ${lifts[0]} to ${lifts[lifts.length - 1]} m, middle ${lifts[lifts.length >> 1]} m`);
 let bytes = 0;

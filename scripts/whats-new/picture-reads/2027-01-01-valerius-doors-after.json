@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-01-valerius-doors-after",
+ "sha": "b1c871c621f1eb9d",
+ "at": "52.35313,4.86498,298",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "bay-window-house (31-48 % from the left)",
+   "what": "entrance has two narrow door leaves split by a white post (two fanlights); photo shows one wider brown door",
+   "answer": "not a fault: two doors side by side on the straight photo; now browner"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "double-balcony-house (48-82 % from the left)",
+   "what": "entrance has two narrow door leaves split by a white post (two fanlights); photo shows one dark panelled door with a single fanlight",
+   "answer": "fixed: this house has black doors now; they are two doors on the straight photo"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "thin black bar sticking into the sky at top left, attached to nothing visible (x 1, y 7)",
+   "answer": "not a fault: the hoist beam of a gable above the picture"
+  }
+ ]
+}

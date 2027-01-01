@@ -308,6 +308,9 @@ facades, C recipe GLBs) and for any per-house model.
 2. Read in this order, one written line each: (a) plan and position; (b) gaps and flanks;
    (c) outline against the sky; (d) rows and bays; (e) colour and dressings. A fail at (a), (b)
    or (c) ends the review.
+   At (d), go door by door and along the roof edge: a stripe across a door, a door without depth, a pale
+   back in an open landing, a dark board without a name, a gutter that steps at the joint. David stopped
+   at each of these on 1 January 2027; `scripts/twins/README.md` has the list and what to do.
 3. Every tool flag blocks the pand until it is fixed or waived in writing with a reason. Game edge
    error over 3 % is a flag.
 4. The model must beat the fallback: the sheet is photo | route A with the same spec | the model.
