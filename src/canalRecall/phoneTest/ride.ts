@@ -48,10 +48,10 @@ function restoreSaves(): void {
 function run(state: TestState, variant: string): void {
   keepSaves();
   const t0 = performance.now(), clock = () => performance.now();
-  let phase: Beat['phase'] = 'loading', over = false, setOff = 0, startedAt = 0, hidden = document.hidden;
+  let phase: Beat['phase'] = 'loading', over = false, gone = false, setOff = 0, startedAt = 0, hidden = document.hidden;
   const held: Held[] = [];
   const beat = () => {
-    if (over) return;
+    if (over || gone) return;
     const steps = w.__canalRecallLoadSteps ?? [], step = steps.at(-1)?.[0], map = w.canalRecallGame?.vectorMap, gl = w.__canalPerf?.rendererInfo?.();
     held.push({ s: Math.round(clock() / 1000), blocks: map?._threeBuildings?.chunks?.size, shapes: gl?.geometries, pictures: gl?.textures });
     const trail = trailText(map?._ownGround?.startup?.finishedGround, steps, held);
@@ -65,7 +65,8 @@ function run(state: TestState, variant: string): void {
     if (phase === 'loading' && w.canalRecallGame) tryStart(w.canalRecallGame);
   }, BEAT_MS);
   beat();
-  addEventListener('pagehide', () => { if (!over) { restoreSaves(); write({ ...state, left: true }); } });
+  addEventListener('pagehide', () => { if (!over) { restoreSaves(); gone = true; write({ ...state, left: true }); } });
+  addEventListener('pageshow', () => { gone = false; });
   // Another app or a locked screen stops the frames: the figures would be wrong, not slow, and a page the phone drops then did not crash.
   document.addEventListener('visibilitychange', () => { if (document.hidden) hidden = true; beat(); });
   document.addEventListener('webglcontextlost', () => finish({ variant, kind: 'crashed', phase, s: state.beat?.s ?? 0, step: 'the graphics were taken away' }), true);

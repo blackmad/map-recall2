@@ -30,10 +30,12 @@ export interface FrontForm {
   /** Strips or panels that look like filler, and broken or missing big parts; `inPhoto`: does the photo have the same? */
   strips: { what: string; inPhoto: Seen }[];
   odd: { what: string; inPhoto: Seen }[];
+  /** What the game shows at four places looked at one by one: bars over a door, dark boards, flat doors, the roof edge at the joint. Reads before 1 January 2027 lack it. */
+  details?: { what: string; inPhoto: Seen }[];
 }
 export interface PictureForm { pic: string; fronts: FrontForm[]; objects: string[] }
 
-export type FaultKind = 'blank wall' | 'off centre' | 'window count' | 'wrong use' | 'wrong name' | 'strip' | 'broken or missing' | 'object';
+export type FaultKind = 'blank wall' | 'off centre' | 'window count' | 'wrong use' | 'wrong name' | 'strip' | 'broken or missing' | 'detail' | 'object';
 export interface PictureFault { kind: FaultKind; where: string; what: string }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
@@ -57,7 +59,7 @@ export function formProblems(json: unknown): string[] {
       for (const c of ['columnsGame', 'columnsPhoto']) if (f[c] !== null && typeof f[c] !== 'number') bad(c, 'a number or null');
       for (const s of ['sameUse', 'photoCentred']) if (!SEEN.includes(f[s] as string)) bad(s, SEEN.join(', '));
       if (!MATCH.includes(f.photoMatch as string)) bad('photoMatch', MATCH.join(', '));
-      for (const l of ['strips', 'odd']) if (!Array.isArray(f[l]) || !(f[l] as unknown[]).every(x => isObject(x) && typeof x.what === 'string' && SEEN.includes(x.inPhoto as string))) bad(l, 'a list of {what, inPhoto}');
+      for (const l of ['strips', 'odd', ...(f.details === undefined ? [] : ['details'])]) if (!Array.isArray(f[l]) || !(f[l] as unknown[]).every(x => isObject(x) && typeof x.what === 'string' && SEEN.includes(x.inPhoto as string))) bad(l, 'a list of {what, inPhoto}');
     });
   });
   return out;
@@ -103,6 +105,7 @@ export function findFaults(form: PictureForm): PictureFault[] {
     else if (f.photoMatch === 'sure' && readable(f.signGame) && readable(f.signPhoto) && !sameName(f.signGame, f.signPhoto)) add('wrong name', `game "${f.signGame}", photo "${f.signPhoto}"`);
     for (const s of f.strips) if (s.inPhoto !== 'yes') add('strip', `${s.what}${s.inPhoto === 'unseen' ? ' (photo does not show it)' : ''}`);
     for (const s of f.odd) if (s.inPhoto !== 'yes') add('broken or missing', `${s.what}${s.inPhoto === 'unseen' ? ' (photo does not show it)' : ''}`);
+    for (const s of f.details ?? []) if (s.inPhoto !== 'yes') add('detail', `${s.what}${s.inPhoto === 'unseen' ? ' (photo does not show it)' : ''}`);
   }
   for (const what of form.objects) out.push({ kind: 'object', where: 'picture', what });
   return out;

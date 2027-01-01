@@ -96,5 +96,5 @@ export function buildOudeWaal1721(_w: number, _d: number, b: BuildingTools) {
 
   raiseRow(b, raw, q, rings, {
     0: {depth: 13.1, eaves: 11.1, ridge: 13.4, across: true, acrossOnFront: true}, 1: {depth: 9, eaves: 13.1, ridge: 15.0, run: 3, rear: 9}, 2: {depth: 9, eaves: 15.7, ridge: 16.3, run: 3, rear: 11}, 3: {depth: 10, eaves: 12.8, ridge: 14.9, across: true, acrossOnFront: true, rear: 10, steps: [gableSeat(P(X[3], 0), P(X[4], 0), 12.6)]}, 4: {depth: 11, eaves: 16.7, ridge: 19.0, run: 3.6, rear: 13},
-  }, {walls: [C.b21, C.b21, C.glazed, C.b18, C.b17], roof: C.slate, ledge: C.white, frame: C.frame, doors: [null, null, null, C.leaf, C.leaf, null]}, [f21, f20, f19, f18, f17, f21s], [L0, S]);
+  }, {walls: [C.b21, C.b21, C.glazed, C.b18, C.b17], roof: C.slate, ledge: C.white, frame: C.frame, doors: [null, null, null, C.leaf, C.leaf, null], plainLeaves: true}, [f21, f20, f19, f18, f17, f21s], [L0, S]);
 }

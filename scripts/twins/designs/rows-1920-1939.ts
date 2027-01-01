@@ -95,7 +95,7 @@ const parnassus = (id: string, from: string, north: boolean): Design => { const 
     // the long balcony, its slab and the striped cage over the porch
     p.box(h.l, 9.15, 4.2, 5.25, 0, 0.9, WALL); p.box(h.l, 9.2, 4.05, 4.2, 0, 0.96, SILL); p.box(h.l, 9.2, 5.25, 5.34, 0, 0.96, SILL); p.box(9.15, h.r, 4.3, 5.0, 0, 0.75, WALL); p.box(9.15, h.r, 5.0, 6.95, 0, 0.8, SILL); for (let i = 0; i < 4; i++) p.box(9.22 + i * 0.24, 9.32 + i * 0.24, 5.15, 6.7, 0.7, 0.815, IRON); for (const y of [5.4, 6.1]) p.box(9.15, h.r, y, y + 0.22, 0.7, 0.83, WALL);
     for (const t of [4.3, 8.05]) p.box(t - 0.2, t + 0.2, 6.75, 7.35, 0, 0.22, SILL); p.run([[0, e - 1.65], [0.95, e - 0.24], [0.95, e], [0, e]], h.l, h.r, FRAME); if (north) chimney(h, 8.7, 17.6, 19.2, 1.6); },
-  grounds: {home: h => { h.zones = [[4.0, PLINTH]]; for (const a of [1.1, 4.9]) h.casement(a, a + 2.65, 1.85, 3.58, {posts: [a + 0.5, a + 2.12], bar: 2.92, small: 3}); h.stripes([2.42, 6.22], 2.85, [2.1, 2.62, 3.14], 0.24, WALL); h.porch(8.75, 10.0, 0.8, 3.1, 1.9, {col: DARK}); h.box(8.15, h.r, 3.12, 3.34, 0.5, SILL); }},
+  grounds: {home: h => { h.zones = [[4.0, PLINTH]]; for (const a of [1.1, 4.9]) h.casement(a, a + 2.65, 1.85, 3.58, {posts: [a + 0.5, a + 2.12], bar: 2.92, small: 3}); h.porch(8.75, 10.0, 0.8, 3.1, 1.9, {col: DARK}); h.stripes([2.42, 6.22], 2.85, [2.1, 2.62, 3.14], 0.24, WALL); h.box(8.15, h.r, 3.12, 3.34, 0.5, SILL); }},
 }; };
 /** Vrijheidslaan 1922: yellow-brown brick under a scalloped tile edge, broad white windows, a grey foot. */
 const scalloped: Design = {

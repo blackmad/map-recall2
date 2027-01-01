@@ -268,10 +268,11 @@ export function clipTrisAlong<T extends { p: Array<[number, number, number]>; uv
     return res;
   };
   for (const t of tris) {
-    const vs: V[] = t.p.map((p, i) => ({ p, ...(t.uv ? { uv: t.uv[i] } : {}), a: along(e, p[0], p[1]) }));
-    const amin = Math.min(...vs.map(v => v.a)), amax = Math.max(...vs.map(v => v.a));
+    let amin = Infinity, amax = -Infinity;
+    for (const p of t.p) { const a = along(e, p[0], p[1]); amin = Math.min(amin, a); amax = Math.max(amax, a); }
     if (amin >= lo - 1e-6 && amax <= hi + 1e-6) { out.push(t); continue; }
     if (amax <= lo || amin >= hi) continue;
+    const vs: V[] = t.p.map((p, i) => ({ p, ...(t.uv ? { uv: t.uv[i] } : {}), a: along(e, p[0], p[1]) }));
     const poly = clip(clip(vs, v => v.a - lo), v => hi - v.a);
     for (let i = 1; i + 1 < poly.length; i++) {
       const q = [poly[0], poly[i], poly[i + 1]];

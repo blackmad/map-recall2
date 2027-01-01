@@ -77,6 +77,34 @@ export const SHOP_ROOM_LAYERS = Math.ceil(SHOP_ROOM_FAMILIES.length / SHOP_ROOM_
 /** Layers the room families take under the current flags: 3, or 6 with shopRooms2On() (default). */
 export function shopRoomLayers(on = shopRooms2On()): number { return Math.ceil(shopRoomFamilies(on).length / SHOP_ROOM_PER_LAYER); }
 
+/**
+ * Sharp rooms (1 Jan 2027, ride note 92129549 "blurry" at the Haarlemmerplein): on a computer every room family is
+ * painted once more on a layer of its own, after the 2x2 pages, so a room is drawn from twice the pixels (the back wall
+ * 128 px across instead of 64). Meshes keep their page and sub-cell; the shader finds the room's own layer
+ * (`shopRoomSharp`, shopInteriorGlsl.ts). Off on touch screens (phones and tablets keep their graphics memory, about
+ * 12 MB here); `?sharpRooms=0` turns it off, `?sharpRooms=1` turns it on anywhere. The page sets
+ * `__canalRecallShopRoomsSharp` so that the atlas worker, which has no screen to ask, paints the same layers.
+ */
+export function shopRoomsSharpEnabled(search: string, coarse: boolean): boolean {
+  const asked = /[?&]sharpRooms=([01])\b/.exec(search)?.[1];
+  return asked ? asked === '1' : !coarse;
+}
+let sharpCached: boolean | undefined;
+export function shopRoomsSharpOn(): boolean {
+  const g = globalThis as { __canalRecallShopRoomsSharp?: boolean; location?: { search?: string }; matchMedia?: (q: string) => { matches: boolean }; process?: { env?: Record<string, string | undefined> } };
+  if (typeof g.__canalRecallShopRoomsSharp === 'boolean') return g.__canalRecallShopRoomsSharp;
+  if (g.process?.env?.SHOP_ROOMS_SHARP) return g.process.env.SHOP_ROOMS_SHARP === '1';
+  if (!g.matchMedia) return false; // no screen to ask (a worker the page did not tell, Node): the 2x2 pages alone
+  return (sharpCached ??= shopRoomsSharpEnabled(g.location?.search ?? '', !!g.matchMedia('(pointer: coarse)').matches));
+}
+/** Layers the sharp rooms take after the 2x2 pages: one per family, or none. */
+export function shopRoomSharpLayers(sharp = shopRoomsSharpOn(), on = shopRooms2On()): number { return sharp ? shopRoomFamilies(on).length : 0; }
+/** Paint family number `index` (shopRoomFamilies order, = page * 4 + sub) over a whole `size x size` layer. */
+export function paintShopRoomSharpLayer(col: Ctx2D, em: Ctx2D | null, index: number, size: number): void {
+  const fam = shopRoomFamilies()[index];
+  if (fam) paintShopRoomCell(col, em, fam, 0, 0, size);
+}
+
 /** Where a room family sits in the shop-room layers: page and sub-cell index (0..3). */
 export function shopRoomCell(family: ShopRoomFamily): { page: number; sub: number } {
   const i = shopRoomFamilies().indexOf(family);

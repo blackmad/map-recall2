@@ -127,5 +127,5 @@ export function buildKalkmarkt713(_w: number, _d: number, b: BuildingTools) {
   raiseRow(b, raw, q, rings, {
     0: {depth: 8.9, eaves: 13.4, ridge: 15.0, ...seat(0, 13.4)}, 1: {depth: 8.9, eaves: 15.2, ridge: 15.6, run: 2.6}, 2: {depth: 8.9, eaves: 13.3, ridge: 15.0, run: 2.6}, 3: {depth: 13, eaves: 17.7, ridge: 19.4, run: 3, rear: 12},
     4: {depth: 13, eaves: 14.1, ridge: 17.2, rear: 9, ...seat(4, 14.1)}, 5: {depth: 13, eaves: 14.0, ridge: 16.3, rear: 9.5, ...seat(5, 13.9)}, 6: {depth: 13, eaves: 14.6, ridge: 17.1, rear: 10, ...seat(6, 14.5)},
-  }, {walls: [C.dark13, C.brown, C.red, C.h10, C.h9, C.brown, C.dark13], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf]}, [f13, f12, f11, f10, f9, f8, f7, f13s], [L0, S]);
+  }, {walls: [C.dark13, C.brown, C.red, C.h10, C.h9, C.brown, C.dark13], roof: C.slate, ledge: C.white, frame: C.frame, doors: [C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf], plainLeaves: true}, [f13, f12, f11, f10, f9, f8, f7, f13s], [L0, S]);
 }

@@ -106,7 +106,7 @@
  {
   "slug": "de-pijp",
   "buildings": 144,
-  "kits": 0,
+  "kits": 29,
   "facts": 45,
   "origins": 94,
   "bridges": 2,
@@ -422,7 +422,7 @@
  {
   "slug": "museumkwartier",
   "buildings": 127,
-  "kits": 80,
+  "kits": 115,
   "facts": 83,
   "origins": 84,
   "bridges": 6,
@@ -447,7 +447,7 @@
  {
   "slug": "nieuwe-pijp",
   "buildings": 51,
-  "kits": 0,
+  "kits": 25,
   "facts": 20,
   "origins": 36,
   "bridges": 0,
@@ -528,7 +528,7 @@
  {
   "slug": "oud-zuid",
   "buildings": 195,
-  "kits": 121,
+  "kits": 187,
   "facts": 197,
   "origins": 286,
   "bridges": 17,
@@ -539,7 +539,7 @@
  {
   "slug": "oude-pijp",
   "buildings": 69,
-  "kits": 0,
+  "kits": 4,
   "facts": 32,
   "origins": 33,
   "bridges": 1,
@@ -916,7 +916,7 @@
  {
   "slug": "willemspark",
   "buildings": 11,
-  "kits": 0,
+  "kits": 31,
   "facts": 9,
   "origins": 30,
   "bridges": 1,

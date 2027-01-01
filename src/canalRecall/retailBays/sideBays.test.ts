@@ -46,3 +46,14 @@ test('a wall askew of the line is met at both ends, a straight one with one numb
   const [a, b] = wallLine(reads(s => 0.3 - 0.2 * s)) as [number, number];
   assert.ok(Math.abs(a - 0.3) < 0.01 && Math.abs(b - 0.1) < 0.01);
 });
+
+test('a side wall the model opened itself takes no roomless side bay (Xenos, Bilderdijkstraat)', async () => {
+  const { sideAlreadyOpen } = await import('./sideBays.ts');
+  const kx = mPerDegLng(52.3675), ky = M_PER_DEG_LAT, at = (x: number, y: number): [number, number] => [4.872 + x / kx, 52.3675 + y / ky];
+  // A wall running north, 20 m long, facing west.
+  const side = { a: at(0, 0), b: at(0, 20), n: [-1, 0] as [number, number] };
+  assert.equal(sideAlreadyOpen(side, [{ a: at(-0.2, 9), b: at(-0.2, 19) }], kx, ky), true, 'an open bay along the wall');
+  assert.equal(sideAlreadyOpen(side, [{ a: at(0, 0), b: at(-8, 0) }], kx, ky), false, 'the front round the corner');
+  assert.equal(sideAlreadyOpen(side, [{ a: at(-3, 5), b: at(-3, 15) }], kx, ky), false, 'a bay 3 m out is not on this wall');
+  assert.equal(sideAlreadyOpen(side, [{ a: at(0, 25), b: at(0, 30) }], kx, ky), false, 'past the end of the side');
+});

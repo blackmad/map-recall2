@@ -85,6 +85,9 @@ David (27 Dec): buildings look flatter on the iPhone than on a computer. In orde
 - **Sharpness:** one pixel a point; left alone, it was the fix for stutter.
 - **Window and door depth** is built (HISTORY "Windows and doors sit back in the wall"); left: time it on the iPhone (`?windowInset=0` against the default), and measure the real depths per period.
 - **Van Ostadestraat, the red block at 52.3528,4.8963:** the photo has a zinc top storey with dormers and wide windows beside narrow ones; we draw a flat top and equal windows.
+- **Canal rows as one wall** (HISTORY "Canal rows read as separate houses"): some 19,600 old houses in the old town and around it are still unread and copy a neighbour's
+  brown, most of them in narrow streets where no photo shows a row; the canals are read as far as the photos listed on 1 Jan reach (not the Plantage, the eastern islands or the Haarlemmerbuurt: run `scripts/look/row-photos.ts` there once the city's panorama search answers). Then: white wooden ground floors under dark fronts (common in the photos, the game runs the brick down to the street), how many 19th-century
+  houses outside the centre have courses (the game: about half), and thin grey drainpipes where two houses meet, which need David's yes (the random dark ones went on 2026-11-13).
 - **Thin gable ornaments and hoist beams** break into loose dots at one pixel a point (Van Ostadestraat, `look/thinFade.ts`).
 
 ## Golden hour and night: what is left (P3, 2026-12-26) — HISTORY "Golden hour and night"
@@ -101,6 +104,10 @@ The neighbourhood pages (`buurt/`, `buurtPages/template.ts`), credits and privac
 - 102 shop fronts in hand-made blocks still have no name (`npm run check:nameless-bays` lists them). Read them off street photos, and check the newest listing first.
 - 1,295 shop openings in landmark models, 634 matched to a tenant. Their rooms are flat pictures; the 3D rooms need the model's own glass cut out first. HEMA and Albert Heijn there have a plain dark board, not the chain's.
 - About 65 shop sides that hand-made models leave closed, mostly arcades (Kinkerstraat 109 and 173, the Schuytstraat side of French Connection).
+- Roomless side bays draw a flat, blurry picture (ride note ee5ffaf3, fixed for Xenos 1 Jan): 33 block faces, 45 pands, 49 bays (`chunk-face-*`; hand-made models are done). They need side retail-slot voids in the block-face compile (`blockFace/compile.ts`, `retailBays.ts`), and reinstalling a face needs the full pipeline (baked-shop-rooms notes); P.C. Hooft faces excluded.
+- Aperture pictures (Haarlemmerplein, note 92129549): 675 panes with a tenant in 81 aperture-mode models draw a parallax picture from `look/shopRoomAtlas.ts`, not a room. Sharpen the atlas first; real rooms need the model's glass cut out.
+
+- Shop rooms behind glass are sharp on computers only (HISTORY "Sharper shop rooms on computers"): phones and tablets wait for the iPhone memory work. Sharper than 2x needs a room texture of its own.
 - Lombardo's: a name lettered on the glass is not drawn. Trattoria Graziella (Nieuwe Doelenstraat 12): its raised windows are 1.2 m wide, under the 1.5 m an opening needs.
 - HEMA on the Haarlemmerplein (52.38456, 4.8841) has small white letters on a black board; the street photo of December 2024 shows large red letters. Cause: boards in hand-made models (landmarks) do not take a chain's colours or logo size. Albert Heijn next to it has the same fault, so fix it for every chain there.
 - Haarlemmerplein, between Albert Heijn and HEMA: a wide shop window with a blank black board and an empty pale room. Likely cause, not confirmed: the opening falls in the gap between the two shops as laid out in `shopNoteFixes.ts` (`1fcd668d`, 4.884149 to 4.884251), so no shop claims it. Read off the street photo what is there (a shop, or the homes' entrance) before changing it.
@@ -864,7 +871,8 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
   every pand of the extract with the BAG's current list and drop the ones that are gone.
 - **Plain-looking buildings riders pass most (P2, David 31 December: go on "filling out" the city):** rank with `npm run check:building-coverage -- --rides`. Left on the Weteringschans and the Vondelstraat: the houses with a shop (a building
   type cannot hold a live shop yet) and the corner houses 168123 and 172130. Climbing plants stand where the photo has them and can cover a new door (Weteringschans 168041).
-  Next, by street and most ridden first (about 450 groups of 2 to 5 houses left in the project's `twins/next-groups.json`): Kwadijkerstraat, Nicolaas Maesstraat. Older building types (not from `scripts/twins`) are not in `model-heights.json` yet: a plain house beside a lower one may lack its side wall. The Churchill-laan and the Vrijheidslaan still have their corner buildings to do, and the Vrijheidslaan five houses of 1928.
+  Stepped corner stones (`quoins`) still to hold beside a photo: `wet-quoined-middle`, `wet-terrace-plaster`, `von-villa`, and `nas-red-white-balconies`, which stood in scaffolding in 2025.
+  Next, by street and most ridden first (about 450 groups of 2 to 5 houses left in the project's `twins/next-groups.json`): Plantage Muidergracht, Ruysdaelkade, Bilderdijkkade (Kwadijkerstraat: end walls of garden village rows, do it with the whole rows; Nicolaas Maesstraat and Sarphatipark: what is left is in HISTORY.md). Older building types (not from `scripts/twins`) are not in `model-heights.json` yet: a plain house beside a lower one may lack its side wall. The Churchill-laan and the Vrijheidslaan still have their corner buildings to do, and the Vrijheidslaan five houses of 1928.
 - **Eerste Helmersbuurt to 100 % (P2, David 27 December: "put it on the backlog"; the official Helmersbuurt-Oost, scripts/twins/README.md):** 297 of 393 buildings have no model of their own. 288 fronts were seen and
   sorted by eye: 133 have a true twin, 89 a near twin, 66 stand alone. The sorted sets, with each house's place among the most seen (`mostSeen`), are in the project's `twins/helmersbuurt-families.json`. No usable photo: 8; one is an
   electricity hut.

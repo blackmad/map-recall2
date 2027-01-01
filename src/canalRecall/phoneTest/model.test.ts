@@ -197,6 +197,12 @@ test('the edges test rides both ways twice, the old way first and last', () => {
   assert.ok(atRiderSpeed('edges-new'));
 });
 
+test('the memory room test rides both ways twice, as now first and last', () => {
+  assert.deepEqual(planRides('room', ''), ['room-without', 'room-with', 'room-with', 'room-without']);
+  assert.deepEqual(['room-without', 'room-with'].map(id => new URLSearchParams(rideQuery(id)).get('gcRoom')), ['0', '1']);
+  assert.ok(atRiderSpeed('room-with')); assert.equal(startAsked('?start=room'), 'room');
+});
+
 test('the houses test rides both ways twice, plain first and last, and says how near a bare house was', () => {
   assert.deepEqual(planRides('houses', ''), ['houses-built', 'houses-ready', 'houses-ready', 'houses-built']);
   assert.deepEqual(['houses-built', 'houses-ready'].map(id => new URLSearchParams(rideQuery(id)).get('finishedHouses')), ['0', '1']);

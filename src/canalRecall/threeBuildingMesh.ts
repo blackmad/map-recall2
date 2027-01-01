@@ -32,7 +32,7 @@ import { applyHostWallOpenings, type ChunkHostOpeningConfig } from './hostWallOp
 import { type CellRect, cutColumnsOn, cutSides, cutWindowProbe, placedCutSides, wholeCellPieces, wholeColumnPieces, wholePlaced, wholeWindowsOn } from './partyWallStoreys.js';
 import { deckLayout, isPassageDeck, underDeck } from './passageFloors.js';
 import { BUSINESS_JOIN_M, businessRoomProbe, businessRoomsOn, businessShell, cornerKey, internalWalls, type BusinessRoom } from './businessRooms.js';
-import { sharedWallCuts, subtractWallCuts, subtractConvex, polygonArea, type Point2, type WallCut, NEAR_COPLANAR_M } from './coplanarSurfaces.js';
+import { FlatTops, sharedWallCuts, subtractWallCuts, subtractConvex, polygonArea, type Point2, type WallCut, NEAR_COPLANAR_M } from './coplanarSurfaces.js';
 import { presetOpenings, recipeBayOpenings, type DoorOpening, type Openings, type OpeningRow } from './facadeOpenings.js';
 import { streetWallBuilding, frontageLayoutScale, axisUnitPlan, AXIS_UNIT_U, PROCEDURAL_RECIPE_LAYER_OFFSET, SPEC_SOUTERRAIN_GROUND_MIN, type FrontageBays, type StreetFacadeContext } from './streetFacadeRendering.js';
 import { storeyDraw, storeyGuardOn, storeyPlan, storeyPlanDraws, storeyPlanProbe, storeyRejectPrior } from './houseSpec/storeyPlan.js';
@@ -1612,7 +1612,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     let hits = 0;
     for (const t of [0.2, 0.5, 0.8]) {
       const x = e.x0 + (e.x1 - e.x0) * t, y = e.y0 + (e.y1 - e.y0) * t, reach = 0.8, ox = x - e.nx * 0.3, oy = y - e.ny * 0.3;
-      const near = [...touchGrid.near(x - reach, y - reach, x + reach, y + reach)].some(s => {
+      const near = touchGrid.near(x - reach, y - reach, x + reach, y + reach).some(s => {
         const owner = touchGrid!.owners![s];
         return owner !== bi && tops(owner) >= minTopM && segmentHit(ox, oy, e.nx, e.ny, reach, touchGrid!.segs, s);
       });
@@ -2931,20 +2931,13 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     ...quadsByBuilding.filter(x => x.lid).map(x => ({...x, contextOnly:false, target:x})),
     ...contextPrepared.map(p=>p.b).filter(b=>!b.surveyedEnvelope && b.lid && (!b.roof || b.roof.plan.keepLid)).map(b => ({b,lid:lidMesh(b,origin),contextOnly:true,target:null})),
   ].filter(x=>x.lid).sort((a,b)=>a.b.id.localeCompare(b.b.id));
-  type PriorLid = { z: number; tri: Point2[]; box: number[] };
-  const prior = new Map<string, PriorLid[]>();
-  const lidCells = (box: number[]) => {
-    const keys: string[] = [];
-    for(let x=Math.floor(box[0]/25);x<=Math.floor(box[2]/25);x++) for(let y=Math.floor(box[1]/25);y<=Math.floor(box[3]/25);y++) keys.push(`${x},${y}`);
-    return keys;
-  };
+  const prior = new FlatTops();
   // Coping tops (e.g. roofEdge h = 0.15 m) can sit flush with an adjacent roof lid at heightM + h; cut those lids cleanly.
   for (const x of quadsByBuilding) for (const t of x.roof) {
     if (t.n[2] <= 0.5) continue;
     const z = t.p[0][2], tri = t.p.map(p => [p[0], p[1]] as Point2);
     const box = [Math.min(tri[0][0], tri[1][0], tri[2][0]), Math.min(tri[0][1], tri[1][1], tri[2][1]), Math.max(tri[0][0], tri[1][0], tri[2][0]), Math.max(tri[0][1], tri[1][1], tri[2][1])];
-    const record = { z, tri, box };
-    for (const cell of lidCells(box)) { const key = `${Math.floor(z / .002)}:${cell}`; const bucket = prior.get(key) ?? []; bucket.push(record); prior.set(key, bucket); }
+    prior.add(z, tri, box);
   }
   lidVerts = 0; lidIndices = 0;
   for (const item of lids) {
@@ -2954,13 +2947,11 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
       const tri = original.index.slice(k, k + 3).map(i => [original.xy[i * 2], original.xy[i * 2 + 1]] as Point2);
       const box = [Math.min(...tri.map(p=>p[0])), Math.min(...tri.map(p=>p[1])), Math.max(...tri.map(p=>p[0])), Math.max(...tri.map(p=>p[1]))];
       if(item.contextOnly) {
-        const record={z:item.b.heightM,tri,box};
-        for(const cell of lidCells(box)){const key=`${Math.floor(item.b.heightM/.002)}:${cell}`;const bucket=prior.get(key)??[];bucket.push(record);prior.set(key,bucket);}
+        prior.add(item.b.heightM,tri,box);
         continue;
       }
       let pieces = [tri];
-      for (const other of new Set(lidCells(box).flatMap(key=>[-1,0,1].flatMap(dz=>prior.get(`${Math.floor(item.b.heightM/.002)+dz}:${key}`) ?? [])))) {
-        if (Math.abs(other.z-item.b.heightM)>.002 || box[0]>=other.box[2] || box[2]<=other.box[0] || box[1]>=other.box[3] || box[3]<=other.box[1]) continue;
+      for (const other of prior.over(item.b.heightM,box)) {
         pieces = pieces.flatMap(p => subtractConvex(p, other.tri));
       }
       if(pieces.length!==1 || pieces[0]!==tri) changed=true;
@@ -2970,8 +2961,7 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         for(let j=1;j<p.length-1;j++) index.push(start,start+j,start+j+1);
       }
       // Also catch overlapping polygons/triangles within one mapped feature.
-      const record={z:item.b.heightM,tri,box};
-      for(const cell of lidCells(box)) { const key=`${Math.floor(item.b.heightM/.002)}:${cell}`; const bucket=prior.get(key) ?? [];bucket.push(record);prior.set(key,bucket); }
+      prior.add(item.b.heightM,tri,box);
     }
     if(item.target){item.target.lid=changed?{xy,index}:original;lidVerts+=item.target.lid.xy.length/2;lidIndices+=item.target.lid.index.length;}
   }

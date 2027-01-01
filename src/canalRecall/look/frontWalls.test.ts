@@ -23,11 +23,16 @@ test('a white front of any age draws white, before the row or the area says bric
   assert.equal(frontWall(`passage:NL.IMBAG.Pand.${id}:1`)?.hex, FRONT_WALLS.P.hex);
 });
 test('a brick front draws a brick of its own family, so it stands with its row', () => {
-  for (const [code, family] of [['B', 'brown-brick'], ['R', 'red-brick'], ['Y', 'buff-brick'], ['D', 'dark-brick']]) {
+  for (const [code, family] of [['B', 'brown-brick'], ['R', 'red-brick'], ['Y', 'buff-brick']]) {
     const id = first(code), drawn = wallFamilyFor(id, id, 1885, 'c19', AT);
     assert.equal(drawn?.family, family);
     assert.equal(drawn?.source, 'run-family');
   }
+});
+const luminance = (hex: string) => { const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+test('a black front and a very dark one stand out from the brown brick next door', () => {
+  const draw = (code: string) => { const id = first(code); return luminance(wallFamilyFor(id, id, 1750, 'canal', AT)!.hex); };
+  assert.ok(draw('K') < 0.55 * draw('B') && draw('D') < 0.75 * draw('B') && draw('K') < draw('D'));
 });
 test('a modern building takes the colour itself, and the switch restores the old walls', () => {
   const id = first('S'), g = globalThis as { __canalRecallFrontWalls?: boolean };
