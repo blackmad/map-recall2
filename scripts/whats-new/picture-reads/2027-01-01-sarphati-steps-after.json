@@ -1,0 +1,14 @@
+{
+ "pic": "2027-01-01-sarphati-steps-after",
+ "sha": "b892d32f8e26e537",
+ "at": "52.35389,4.89817,125",
+ "photo": "2025, 6 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "balcony-crosses-house (15-26 % from the left)",
+   "what": "29 % of the front is wall left of the windows, 10 % right; the photo has them centred",
+   "answer": "not a fault: the windows are centred on this front; balconies and the slanting view make it look otherwise"
+  }
+ ]
+}

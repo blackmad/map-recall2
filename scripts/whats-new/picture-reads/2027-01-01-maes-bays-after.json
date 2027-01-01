@@ -1,0 +1,14 @@
+{
+ "pic": "2027-01-01-maes-bays-after",
+ "sha": "055c3795c62739dd",
+ "at": "52.35539,4.88350,205",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "pale-front-distant (85-90 % from the left)",
+   "what": "front reads as a washed-out white patchwork of window frames with hardly any wall, unlike the brick row",
+   "answer": "known: a generated row much further down the street, not one of these houses; it is on the list of plain houses still to do"
+  }
+ ]
+}
