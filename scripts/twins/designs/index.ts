@@ -3,6 +3,7 @@ import {huidekoperstraat} from './huidekoperstraat.ts';
 import {west1920s} from './west-1920s.ts';
 import {rows1885} from './rows-1885-1928.ts';
 import {nassaukade} from './nassaukade.ts';
+import {nassaukade2} from './nassaukade-2.ts';
 import {frederikHendrik} from './frederik-hendrik.ts';
 import {weteringschans} from './weteringschans.ts';
 import {vondelstraat} from './vondelstraat.ts';
@@ -15,7 +16,7 @@ import {unitOfLine, type LineHouse} from '../line.ts';
 /** Every design, by the street of its first house. */
 export const designs: Design[] = [...blasiusstraat, ...huidekoperstraat, ...west1920s, ...rows1885, ...rows1920to1939, ...rows1875to1934, ...admiraalMarnix];
 /** Houses written as one line of the row kits. */
-export const lines: LineHouse[] = [...nassaukade, ...frederikHendrik, ...weteringschans, ...vondelstraat];
+export const lines: LineHouse[] = [...nassaukade, ...nassaukade2, ...frederikHendrik, ...weteringschans, ...vondelstraat];
 
 /** What place.ts and the tests need of a design, however it is written. */
 export interface Made {id: string; W: number; deep: number; grounds: string[]; /** how many street walls it has */ fronts: number; unit: (ground: string, mirror?: boolean, tint?: string) => ReturnType<typeof unitOf>}

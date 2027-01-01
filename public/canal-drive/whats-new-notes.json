@@ -3,6 +3,37 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "36 houses on the Nassaukade look like themselves",
+      "text": "Along the Nassaukade you now ride past stone stairs that climb behind brick arches, white pilasters with iron balconies, garlands under deep cornices, striped gables, and three little painted houses in black and white. Each was drawn from its own street photo; before, they were plain brick.",
+      "where": [
+        4.88061,
+        52.38338
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-nassau-quay-before.jpg",
+          "alt": "The Nassaukade from the saddle: a long row of brown brick houses that all have the same plain windows, white strips and doors.",
+          "caption": "Nassaukade, north — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-nassau-quay-after.jpg",
+          "alt": "The same spot: every house its own, with round-headed windows, white pilasters, iron balconies on white brackets, stone feet and steps up to the doors.",
+          "caption": "Nassaukade, north — After"
+        },
+        {
+          "src": "whats-new/2027-01-01-nassau-arches-before.jpg",
+          "alt": "The Nassaukade near the Overtoom from the saddle: brown brick houses with green doors and white-framed windows at street level.",
+          "caption": "Nassaukade, south — Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-nassau-arches-after.jpg",
+          "alt": "The same spot: a grey stone ground floor under brick, with two arches where stone stairs climb up to dark doors behind the front.",
+          "caption": "Nassaukade, south — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "72 more houses on the Admiraal de Ruijterweg and the Marnixstraat",
       "text": "The workers' blocks of 1877 on the Marnixstraat have their cream gables, red arches and tiled roofs. On the Admiraal de Ruijterweg you now ride past round chimneys on long ribs, brick in two colours that meet in steps, open stair landings and iron balconies. All were drawn from the street photos; before, they were plain brick.",
       "where": [

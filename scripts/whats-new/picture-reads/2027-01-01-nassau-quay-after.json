@@ -1,0 +1,14 @@
+{
+  "pic": "2027-01-01-nassau-quay-after",
+  "sha": "712711330cb26fcc",
+  "at": "52.38338,4.88061,343",
+  "photo": "2025, 5 m away",
+  "faults": [
+    {
+      "kind": "broken or missing",
+      "where": "brown-house-left (0-42 % from the left)",
+      "what": "pale thin slab sticking up behind the white lintel above the door",
+      "answer": "known: this is a plain house next to the new ones, not touched here"
+    }
+  ]
+}

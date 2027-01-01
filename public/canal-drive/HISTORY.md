@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## 36 more houses on the Nassaukade (2027-01-01)
+
+- Fourth round of "filling out" the city: 36 houses on 33 designs in `scripts/twins/designs/nassaukade-2.ts`. These are the least repeated groups so far, so nearly every house has its own design; they share parts (garlands, bowed lights, iron beam ends, white pilasters, stairs behind an arch).
+- The panoramas of 22 March 2021 (TMX7316010203-002055) stand in the wrong place along the quay: photos cut from them are about 1.25 times too large or show the house next door. All 36 were measured again on photos of 2022 to 2025. Check the date before measuring a house there.
+- A ground storey in paint showed brick inside its doors and windows; `cheeks` paints those sides too.
+- Left in the project's `twins/` list: 459 groups, 1,116 houses, plus the 16 of the Nieuwendammerdijk that are drawn and follow.
+
 ## 72 houses on the Admiraal de Ruijterweg and the Marnixstraat (2027-01-01)
 
 - Third round of "filling out" the city: 44 houses on 17 designs and 28 on 12, in `scripts/twins/designs/admiraal-marnix.ts`. The groups are smaller here (2.5 houses to a design); what is left in `next-groups.json` is about 430 groups of 2 to 5, so rounds go by street now, most ridden first.
