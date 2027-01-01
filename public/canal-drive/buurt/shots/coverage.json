@@ -84,7 +84,7 @@
  {
   "slug": "da-costabuurt",
   "buildings": 45,
-  "kits": 22,
+  "kits": 30,
   "facts": 23,
   "origins": 22,
   "bridges": 2,
@@ -128,7 +128,7 @@
  {
   "slug": "duivelseiland",
   "buildings": 5,
-  "kits": 11,
+  "kits": 80,
   "facts": 3,
   "origins": 4,
   "bridges": 0,
@@ -155,7 +155,7 @@
  {
   "slug": "frederik-hendrikbuurt",
   "buildings": 13,
-  "kits": 115,
+  "kits": 116,
   "facts": 35,
   "origins": 40,
   "bridges": 4,
@@ -203,7 +203,7 @@
  {
   "slug": "helmersbuurt",
   "buildings": 52,
-  "kits": 0,
+  "kits": 5,
   "facts": 13,
   "origins": 26,
   "bridges": 1,
@@ -262,7 +262,7 @@
  {
   "slug": "ijselbuurt",
   "buildings": 6,
-  "kits": 0,
+  "kits": 66,
   "facts": 3,
   "origins": 19,
   "bridges": 0,
@@ -287,7 +287,7 @@
  {
   "slug": "jordaan",
   "buildings": 90,
-  "kits": 23,
+  "kits": 51,
   "facts": 148,
   "origins": 140,
   "bridges": 30,
@@ -358,7 +358,7 @@
  {
   "slug": "landlust",
   "buildings": 57,
-  "kits": 116,
+  "kits": 160,
   "facts": 19,
   "origins": 56,
   "bridges": 0,
@@ -422,7 +422,7 @@
  {
   "slug": "museumkwartier",
   "buildings": 127,
-  "kits": 11,
+  "kits": 80,
   "facts": 83,
   "origins": 84,
   "bridges": 6,
@@ -528,7 +528,7 @@
  {
   "slug": "oud-zuid",
   "buildings": 195,
-  "kits": 52,
+  "kits": 121,
   "facts": 197,
   "origins": 286,
   "bridges": 17,
@@ -621,7 +621,7 @@
  {
   "slug": "rijnbuurt",
   "buildings": 9,
-  "kits": 21,
+  "kits": 26,
   "facts": 15,
   "origins": 28,
   "bridges": 0,
@@ -634,7 +634,7 @@
  {
   "slug": "rivierenbuurt",
   "buildings": 32,
-  "kits": 57,
+  "kits": 172,
   "facts": 27,
   "origins": 93,
   "bridges": 0,
@@ -647,7 +647,7 @@
  {
   "slug": "scheldebuurt",
   "buildings": 17,
-  "kits": 36,
+  "kits": 80,
   "facts": 15,
   "origins": 60,
   "bridges": 0,
@@ -734,7 +734,7 @@
  {
   "slug": "staatsliedenbuurt",
   "buildings": 28,
-  "kits": 4,
+  "kits": 19,
   "facts": 27,
   "origins": 43,
   "bridges": 2,
@@ -822,7 +822,7 @@
  {
   "slug": "van-lennepbuurt",
   "buildings": 23,
-  "kits": 1,
+  "kits": 8,
   "facts": 30,
   "origins": 32,
   "bridges": 2,

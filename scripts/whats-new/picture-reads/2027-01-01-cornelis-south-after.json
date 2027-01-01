@@ -1,0 +1,14 @@
+{
+  "pic": "2027-01-01-cornelis-south-after",
+  "sha": "99833cca7a1133c6",
+  "at": "52.35374,4.88499,144",
+  "photo": "2025, 2 m away",
+  "faults": [
+    {
+      "kind": "window count",
+      "where": "left-banded-brick (0-29 % from the left)",
+      "what": "6 windows side by side, the photo has 5",
+      "answer": "not a fault: two houses of three windows each, the photo's tree hides one"
+    }
+  ]
+}

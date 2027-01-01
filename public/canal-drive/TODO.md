@@ -863,7 +863,7 @@ David: "continue to try to march towards 100% coverage of the city buildings". `
   every pand of the extract with the BAG's current list and drop the ones that are gone.
 - **Plain-looking buildings riders pass most (P2, David 31 December: go on "filling out" the city):** rank with `npm run check:building-coverage -- --rides`. Left on the Weteringschans and the Vondelstraat: the houses with a shop (a building
   type cannot hold a live shop yet) and the corner houses 168123 and 172130. Climbing plants stand where the photo has them and can cover a new door (Weteringschans 168041).
-  Next: the Vrijheidslaan with its round towers (5 houses, group 62 in the project's `twins/next-groups.json`), Churchill-laan (3, group 42), and the two gable ends of the yellow doors on the Adelaarsweg.
+  Next, by street and most ridden first (about 450 groups of 2 to 5 houses left in the project's `twins/next-groups.json`): Kwadijkerstraat, Nicolaas Maesstraat. Older building types (not from `scripts/twins`) are not in `model-heights.json` yet: a plain house beside a lower one may lack its side wall. The Churchill-laan and the Vrijheidslaan still have their corner buildings to do, and the Vrijheidslaan five houses of 1928.
 - **Eerste Helmersbuurt to 100 % (P2, David 27 December: "put it on the backlog"; the official Helmersbuurt-Oost, scripts/twins/README.md):** 297 of 393 buildings have no model of their own. 288 fronts were seen and
   sorted by eye: 133 have a true twin, 89 a near twin, 66 stand alone. The sorted sets, with each house's place among the most seen (`mostSeen`), are in the project's `twins/helmersbuurt-families.json`. No usable photo: 8; one is an
   electricity hut.

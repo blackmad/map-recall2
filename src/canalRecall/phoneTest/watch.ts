@@ -94,6 +94,10 @@ export class CallWatch {
   take(t: number): Sent { const out = { ...this.now, t }; this.now = { t: 0, pictures: 0, pictureKB: 0, shapes: 0, shapeKB: 0, programs: 0 }; return out; }
 }
 
+/** How long after its time the frame in progress began, ms. Read here and not by a getter in hitchRecorder.ts: the ground code imports
+ *  that file, and a change there repeats hours of ground checks. */
+const lagOf = (rec: NonNullable<ReturnType<typeof hitchRecorder>>): number => rec.lag[rec['row']] / 50;
+
 /** The work that named itself (engine/hitchRecorder.ts marks) between two moments, longest first; what ran outside of a frame first says so. */
 export function marksIn(rec: { events: number; et: ArrayLike<number>; ems: ArrayLike<number>; ekind: ArrayLike<number>; ewhere: ArrayLike<number>; eid: ArrayLike<number>; labels: ReadonlyArray<string | null> } | null, from: number, to: number): { name: string; ms: number; outside: boolean }[] {
   const out: { name: string; ms: number; outside: boolean }[] = [], n = rec?.et.length ?? 0;
@@ -183,7 +187,7 @@ export class RideWatch {
     const sent = this.calls.take(t);
     if (ms < HITCH_MS) { this.frames.push({ t, ms, busy: 0, steps: [], sent }); return; }
     // `lag`: how long after its time the frame began, because the page was still held by something outside of it.
-    const rec = hitchRecorder(), late = rec?.lagMs ?? 0, marks = marksIn(rec, t - ms, t), steps = stepsOf(this.phases);
+    const rec = hitchRecorder(), late = rec ? lagOf(rec) : 0, marks = marksIn(rec, t - ms, t), steps = stepsOf(this.phases);
     const named = [...steps, ...(late ? [['before the frame', late] as [string, number]] : [])].sort((a, b) => b[1] - a[1]).slice(0, 2);
     this.frames.push({ t, ms, busy: late + steps.reduce((a, [, m]) => a + m, 0), steps: [...named, ...marks.slice(0, 1).map(m => [`${m.outside ? 'outside: ' : ''}${m.name}`, m.ms] as [string, number])], sent });
   }

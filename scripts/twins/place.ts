@@ -17,6 +17,7 @@ import {writeTypeGlb} from '../../src/canalRecall/buildingTypes/glb.ts';
 import {areaAnchor, type RuntimeInstance} from '../../src/canalRecall/buildingTypes/runtime.ts';
 import {GroundStore, toLocal} from '../../src/canalRecall/ownGround/groundStore.ts';
 import {SIDEWALK_TOP} from '../../src/canalRecall/ownGround/roadSurfaces.ts';
+import {MODEL_HEIGHTS_FILE} from '../../src/canalRecall/buildingTypes/modelHeights.ts';
 import {made} from './designs/index.ts';
 import {rows} from './rows.ts';
 
@@ -43,6 +44,7 @@ for (const t of all) {
     const u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], o = a, along = fp.ring.map(p => f.fromRd(p)).map(([x, z]) => (x - o[0]) * u[0] + (z - o[1]) * u[1]), lo = Math.min(...along), hi = Math.max(...along);
     [a, b, len] = [[o[0] + u[0] * lo, o[1] + u[1] * lo], [o[0] + u[0] * hi, o[1] + u[1] * hi], hi - lo];
   }
+  if (t.grow) { const [l, r] = t.grow, u = [(b[0] - a[0]) / len, (b[1] - a[1]) / len]; [a, b, len] = [[a[0] - u[0] * l, a[1] - u[1] * l], [b[0] + u[0] * r, b[1] + u[1] * r], len + l + r]; }
   const sx = len / d.W;
   if (Math.abs(sx - 1) > STRETCH) { wrong.push(`${name}: front of ${len.toFixed(2)} m for a design of ${d.W} m`); continue; }
   // out of the wall towards the street, in east and south
@@ -73,15 +75,18 @@ for (const area of new Set(placed.map(i => i.area))) {
 lifts.sort((p, q) => p - q);
 console.log(`lift from the area's ground to the pavement: ${lifts[0]} to ${lifts[lifts.length - 1]} m, middle ${lifts[lifts.length >> 1]} m`);
 let bytes = 0;
+const walls = new Map<string, number>();
 const old = fs.readdirSync(OUT).filter(x => x.startsWith('twin__'));
 for (const [unit, make] of units) {
   const {mesh, nominal} = make(), glb = await writeTypeGlb(unit, mesh, {nominal});
-  bytes += glb.bytes.length;
+  bytes += glb.bytes.length; walls.set(unit, nominal.E0);
   if (publish) fs.writeFileSync(path.join(OUT, `${unit}.glb`), glb.bytes);
 }
 if (publish) {
   for (const x of old) if (!units.has(x.slice(0, -4))) fs.unlinkSync(path.join(OUT, x));
   fs.writeFileSync(path.join(OUT, 'instances.json'), JSON.stringify([...others, ...placed]) + '\n');
+  // the plain body under each model, as high as the model's own wall (src/canalRecall/buildingTypes/modelHeights.ts)
+  fs.writeFileSync(`public/data/extracts/amsterdam/${MODEL_HEIGHTS_FILE}`, JSON.stringify({version: 1, walls: Object.fromEntries(placed.map(i => [i.pand, +walls.get(i.unit)!.toFixed(2)]).sort())}) + '\n');
 }
 for (const w of wrong) console.log(w);
 console.log(`${placed.length} houses with ${units.size} models of ${new Set(placed.map(p => p.unit.split('__')[1])).size} designs, ${Math.round(bytes / 1024)} kB${publish ? ', published' : ''}`);

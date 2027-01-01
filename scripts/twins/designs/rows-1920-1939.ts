@@ -105,14 +105,6 @@ const scalloped: Design = {
     for (let t = h.l + 0.18; t < h.r; t += 0.36) h.p.box(t - 0.1, t + 0.1, 17.12, 17.4, -0.25, 0.06, IRON); h.course(14.42, 0.08, 0.05, DARK); h.course(17.05, 0.12, 0.05, DARK); },
   grounds: {home: h => { h.zones = [[3.35, PLINTH]]; h.casement(1.0, 2.46, 1.72, 3.22, {posts: [1.73], bar: 2.7, f: 0.1}); h.box(1.05, 2.4, 2.18, 2.26, -0.06, FRAME, -0.15); h.casement(6.82, 9.22, 1.6, 3.55, {posts: [7.3], low: [8.25], bar: 2.6, f: 0.11}); doors(h, [[3.55, 4.42], [4.46, 5.33]], 0.98, 3.3, 0.35); h.box(3.4, 5.85, 3.36, 3.54, 0.3, DARK); }},
 };
-/** Vrijheidslaan 1922: a grey strip of stair glass with a mast on top, shared with the mirrored house next door; red doors. */
-const mast: Design = {
-  id: 'vrijheid-mast', from: '0363100012137696', W: 8.5, left: 0.55, base: 0.95, e: 15.4, deep: 10.5, roof: [0.03, 0.3], tints: {brick: '#71594d', greyBrick: '#59453d', concrete: '#7b828c', bronze: '#6b2027'},
-  draw: h => { const p = h.p, S: Pt[] = [[5.0, 6.9], [8.4, 10.3], [11.78, 13.7]]; stack(h, 1.15, 3.7, S, () => ({posts: [1.68, 2.42, 3.15]})); stack(h, 4.75, 6.1, S, () => ({posts: [5.42]}));
-    p.slab(rect(7.28, h.r, 4.45, 10.6), 0, 0.16, PLINTH, [rect(7.62, 8.5, 4.55, 10.28)]); p.face(rect(7.6, 8.52, 4.5, 10.3), [], 0.02, 'glass'); p.box(8.03, 8.09, 4.55, 10.28, 0.02, 0.08, FRAME); for (let i = 0; i <= 19; i++) p.box(7.62, 8.5, 4.55 + i * 0.3, 4.6 + i * 0.3, 0.02, 0.08, FRAME);
-    h.box(4.6, h.r, 3.45, 4.5, 0.12, PLINTH); for (const y of [3.55, 3.85, 4.15]) h.box(4.4, 4.68, y, y + 0.2, 0.24, PLINTH); p.box(8.78, h.r, 10.0, 12.85, 0, 0.42, PLINTH); p.slab([[7.72, 12.15], [8.8, 11.55], [8.8, 12.78]], 0.1, 0.26, PLINTH, [[[8.12, 12.15], [8.68, 11.84], [8.68, 12.48]]]); h.course(15.28, 0.14, 0.14, IRON); },
-  grounds: {home: h => { h.zones = [[3.45, PLINTH]]; h.casement(1.18, 3.7, 1.28, 3.12, {posts: [1.68, 3.15]}); h.casement(4.75, 6.08, 1.28, 3.12, {posts: [5.42]}); doors(h, [[6.86, 7.62], [7.86, 8.62]], 1.2, 3.05, 0.2); }},
-};
 const oval = (t: number, y: number, a: number, b: number): Pt[] => Array.from({length: 16}, (_, i): Pt => [t + a * Math.cos(i * Math.PI / 8), y + b * Math.sin(i * Math.PI / 8)]);
 /** Churchill-laan 1928: red-brown brick, six windows under a heavy brick edge, a stair up to a round porch and an oval light in stone. */
 const ovalLight: Design = {
@@ -139,5 +131,5 @@ const hall: Design = {
 export const rows1920to1939: Design[] = [
   dike('dike-dark', '0363100012063420', false), dike('dike-dark-dormer', '0363100012062170', true), arched('dike-arched-door', '0363100012111388', false), arched('dike-arched-door-dormer', '0363100012134959', true), spiked, bent,
   stairGlass, atticLights, canted('zwijger-canted-bay', '0363100012099392', true), canted('zwijger-three-windows', '0363100012067779', false), green,
-  parnassus('parnassus-red', '0363100012067957', true), parnassus('parnassus-brown', '0363100012135800', false), scalloped, mast, ovalLight, hall,
+  parnassus('parnassus-red', '0363100012067957', true), parnassus('parnassus-brown', '0363100012135800', false), scalloped, ovalLight, hall,
 ];

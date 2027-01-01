@@ -19,11 +19,25 @@ test('every house of a row is placed once, with a model that exists', () => {
   for (const i of placed) assert.ok(Math.abs(i.scale[0] - 1) <= 0.12, `${i.pand} is stretched ${i.scale[0]}`);
 });
 
+test('half a porch always stands beside the house with its other half', () => {
+  const unit = new Map(made.flatMap(d => d.grounds.flatMap(g => [false, true].map(m => [`twin__${d.id}__${g}${m ? '__mirror' : ''}`, {W: d.W, half: d.unit(g, m).half}] as const))));
+  const halves = placed.map(i => ({i, u: unit.get(i.unit)})).filter(q => q.u?.half);
+  assert.ok(halves.length);
+  const alone: string[] = [];
+  for (const {i, u} of halves) {
+    const f = -(i.northOffsetDegrees ?? 0) * Math.PI / 180, mate = halves.find(q => { const e = (q.i.anchor[0] - i.anchor[0]) * 67960, n = (q.i.anchor[1] - i.anchor[1]) * 111200, along = e * Math.cos(f) + n * Math.sin(f); return q.u!.half === -u!.half! && Math.abs(along * u!.half! - (u!.W + q.u!.W) / 2) < 1 && Math.abs(n * Math.cos(f) - e * Math.sin(f)) < 2; });
+    if (!mate) alone.push(`${i.pand} ${i.unit}`);
+  }
+  assert.deepEqual(alone, [], 'nobody has the other half of these porches');
+});
+
 test('no front can be looked through, from either side', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'twins-'));
   for (const d of made) for (const ground of d.grounds) {
-    const {mesh, nominal} = d.unit(ground), file = path.join(dir, `${d.id}-${ground}.glb`), z = nominal.W0 / 2;
-    assert.ok(mesh.triangles < 1000 + 3500 * d.fronts, `${d.id} ${ground}: ${mesh.triangles} triangles`);
+    const {mesh, nominal, half} = d.unit(ground), file = path.join(dir, `${d.id}-${ground}.glb`), z = nominal.W0 / 2;
+    // half a porch is open to the house next door, so that house stands beside it
+    if (half) for (const [id, b] of d.unit(ground, true).mesh.mapped(([x, y, v]) => [x + half * d.W, y, v], n => n).buckets) { const to = mesh.buckets.get(id); assert.ok(to, `${d.id} ${ground}: ${id}`); for (const k of ['positions', 'normals', 'uvs'] as const) for (const v of b[k]) to[k].push(v); }
+    assert.ok(mesh.triangles < (half ? 2 : 1) * (1000 + 3500 * d.fronts), `${d.id} ${ground}: ${mesh.triangles} triangles`);
     fs.writeFileSync(file, (await writeTypeGlb(d.id, mesh, {nominal}, {compress: 'none'})).bytes);
     // from far off to one side, so that lines of sight are parallel: the wall's own rectangle must be filled
     for (const side of [-1, 1]) {

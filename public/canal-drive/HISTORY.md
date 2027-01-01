@@ -43,6 +43,51 @@
   - The route planner had a record per street segment of which only the name is read: one per name now, 73,000 less.
 - What is left, largest first: the street network's points (253,000), building outlines (187,000), the ground store (212,000), buildings' own facts (97,000). All have many readers.
 
+
+## Michel de Klerk's rows on the Vrijheidslaan (2027-01-01)
+
+- 36 houses from 23 designs in `scripts/twins/designs/vrijheidslaan.ts`, drawn from straight photos of 2021 to 2025.
+- The long row (086655 to 076778, 18 houses) is one composition: a balcony runs over several houses and ends in a curve round a glass bay, one storey up with every pair. `long()` takes each house as its own photo shows it, half a metre of both neighbours included, and cuts windows, shutters and balconies off at the party walls, so that the houses meet.
+- `vrijheid-mast`, the blue stair front, is drawn again and now stands on twelve houses; the seven that had it first changed with it.
+- Left out: 064477 (a live shop), the corners 153536 066287 148822 115900 116788, the houses of 1928 (103013 123172 155090 155210 155267: no sharp photo of every one) and the arcades with shops 147854 130458 107506 079932 092973.
+
+## The long rows of the Churchill-laan (2027-01-01)
+
+- 79 houses from 32 designs in `scripts/twins/designs/churchill-laan.ts`, drawn from straight photos of 2024 and 2025. One of them, 133369, is a sister of the older `churchill-oval`.
+- Two houses often share one porch or stair. Each design draws its half, and the party wall is open there (`half` on `porch` and `recess`, `share` in `house.ts`), so you look into one porch and not at a wall down its middle. A house at the end of its row takes the ground storey `end`, which closes it. `designs.test.ts` checks that the other half always stands next door.
+- An opening that runs through two strips of wall no longer draws a thin line where the strips meet; this also takes the line off the doors of older designs.
+- Left out: 065487 and 063493 (behind trees), 112857 and 142503 (1929), 106811 and 075023 (a stair-hall pair) and the corner buildings 129439 126522 099847 129683 092109 093958 083947.
+
+## The rest of the Cornelis Anthoniszstraat, with its corners (2027-01-01)
+
+- 41 houses in `scripts/twins/designs/cornelis-anthonisz-2.ts` and four corner buildings in `cornelis-corners.ts`, each from its straight photos. Left out: 158592, which holds a live shop.
+- A corner building is one design with two walls (`side`). The register starts some of their walls past the corner itself; `grow` in `rows.ts` lets the wall go on by so many metres. 090664 is one building with two house fronts: `pairOfLines`.
+- `openStair` is a real open porch: white walls, a stone stair to two doors on a landing, a cellar door under it. Its openings cross the top of the ground storey's wall, so each wall gets its own part and `reveal` leaves out the cheek between them.
+- Railings of a French balcony are open at their ends: a closed end post of 15 cm deep reads as a black slab when you ride along the wall.
+- The triangle limit in `designs.test.ts` counts the two walls of a long corner building as one front for every nine metres.
+
+## The Cornelis Anthoniszstraat (2027-01-01)
+
+- 24 houses on 22 designs in `scripts/twins/designs/cornelis-anthonisz.ts`, each from its straight photo of December 2024. New pieces there: the glass bay (`bay`), the hoist dormer with its flat cap and beam (`hoist`), brick arches (`arches`, `lowArch`) and white courses from window to window (`courses`).
+- Seen only in the game, not on the flat sheets: the colour `blue` is a brick, so a blue door wants `bronze` with a tint; sunny photos want a browner brick (0.34 instead of 0.2).
+- Left in the project's `twins/` list: 447 groups, 1,087 houses.
+
+## The low houses of the Nieuwendammerdijk, and the side walls beside them (2027-01-01)
+
+- 17 houses on 14 designs in `scripts/twins/designs/dike.ts`, between the finished rows of 31 December. Left out: 166857, 158100, 156100 (not seen from the street) and 156545, 155529 (no sharp photo).
+- A plain house beside a building model had no side wall above it when the model was lower than the plain body it replaces: that hidden body still counted as the neighbour in front of the wall, and the sky showed under the roof. `place.ts --publish` now writes the height of each model's wall to `model-heights.json`, the tiles carry it as `modelWallM`, and `wallTopHeightM` ends the hidden body there (`src/canalRecall/buildingTypes/modelHeights.ts`). The pre-built city has to be compiled again for it. Only the houses of `scripts/twins` are in the table, not the 13,500 older building types.
+
+## 36 more houses on the Nassaukade (2027-01-01)
+
+- Fourth round of "filling out" the city: 36 houses on 33 designs in `scripts/twins/designs/nassaukade-2.ts`. These are the least repeated groups so far, so nearly every house has its own design; they share parts (garlands, bowed lights, iron beam ends, white pilasters, stairs behind an arch).
+- The panoramas of 22 March 2021 (TMX7316010203-002055) stand in the wrong place along the quay: photos cut from them are about 1.25 times too large or show the house next door. All 36 were measured again on photos of 2022 to 2025. Check the date before measuring a house there.
+- A ground storey in paint showed brick inside its doors and windows; `cheeks` paints those sides too.
+- Left in the project's `twins/` list: 459 groups, 1,116 houses.
+
+## 72 houses on the Admiraal de Ruijterweg and the Marnixstraat (2027-01-01)
+
+- Third round of "filling out" the city: 44 houses on 17 designs and 28 on 12, in `scripts/twins/designs/admiraal-marnix.ts`. The groups are smaller here (2.5 houses to a design); what is left in `next-groups.json` is about 430 groups of 2 to 5, so rounds go by street now, most ridden first.
+- Every house of a group was looked at before placing. Left out: 170728 (a storey taller than its group) and 174451 (a tram hides its ground floor). Three got a ground floor of their own under the same upper floors (168356, 172601, 172788).
 ## Less memory thrown away on a ride (2026-12-31)
 
 - Where it stood, in three fresh iPhone simulator rides of 25 s with the changes below this one: no pause of 0.1 s, the longest 68 to 85 ms, 12 of 50 ms or more, and 11 of those 12 held a full memory clean-up (20 to 35 ms).

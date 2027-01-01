@@ -62,6 +62,15 @@ export function unitOfLine(d: LineHouse, mirror = false, brick?: string) {
   return {mesh, nominal: {L0: d.W, W0: D, E0: d.line.e, far: far.map(q => q.map(v => +v.toFixed(2)) as typeof q)}};
 }
 
+/** Two houses that share one entry in the register, side by side as one model: the viewer's left one first. */
+export function pairOfLines(left: LineHouse, right: LineHouse, mirror = false, brick?: string): ReturnType<typeof unitOfLine> {
+  const W = left.W + right.W, s = mirror ? -1 : 1, mesh = new MeshBuilder(), far: NonNullable<Nominal['far']> = [], made = [left, right].map(d => unitOfLine(d, mirror, brick));
+  made.forEach(({mesh: one, nominal}, i) => { const d = s * (i ? left.W / 2 : -right.W / 2);
+    for (const [id, b] of one.mapped(([x, y, z]) => [x + d, y, z], n => n).buckets) { const to = mesh.buckets.get(id); if (!to) mesh.buckets.set(id, b); else for (const k of ['positions', 'normals', 'uvs'] as const) for (const v of b[k]) to[k].push(v); }
+    for (const [wall, kind, at, ...rest] of nominal.far ?? []) far.push([wall, kind, +(at + d).toFixed(2), ...rest]); });
+  return {mesh, nominal: {L0: W, W0: made[0].nominal.W0, E0: Math.max(...made.map(q => q.nominal.E0)), far}};
+}
+
 /** A black iron balcony along one or more windows. */
 export const ironBalcony = (t: number, w: number, y: number): Piece => p => balcony(p, BRICK, {t, w, top: y, corbel: 'bracket', gap: 0.24});
 /** A round window in a white ring. */

@@ -1,0 +1,20 @@
+{
+  "pic": "2027-01-01-churchill-towers-after",
+  "sha": "8defa0ec99dbf5e0",
+  "at": "52.34690,4.89330,162",
+  "photo": "2025",
+  "faults": [
+    {
+      "kind": "object",
+      "where": "recess between the corner towers, right",
+      "what": "black vertical bars with a ragged top edge, where the photo has three pale stone blocks",
+      "answer": "fixed: three stone blocks; picture taken again"
+    },
+    {
+      "kind": "object",
+      "where": "recess, left",
+      "what": "a black box hangs at the top",
+      "answer": "fixed: the same stone blocks; picture taken again"
+    }
+  ]
+}
