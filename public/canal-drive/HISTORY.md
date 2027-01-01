@@ -17,6 +17,15 @@
 - One block of far houses threw away about 0.9 GB to make 4 MB. Gone: six text keys for every small triangle (`panelThinCm`), a Set for every ray to a street (`SegmentGrid`), a pair of points per wall for every piece of a building with parts (`roofPartsMesh`), a list for every stretch of wall tried as a jogged front (`joggedFronts`), a Set of text keys for every triangle of a flat roof (now `FlatTops`), an object and a text key for every wall in `sharedWallCuts`.
 - Counted with V8, seven far blocks and nine near ones, MB a block: far 923 -> 707, near walls 320 -> 254, near details 477 -> 399; building 32 blocks takes 16 % less time. They are byte for byte the same.
 
+## Doors on 157 more buildings (2027-01-01)
+
+- Fourth batch of the black doorways (David, 25 Dec: "something loks wrong with this door", then "finish?" on 1 Jan). 157 models got leaves, glass or bars from `dressFlatDoors.ts`, each after a look at the street photo where one shows the door. `check:flat-doors` went from 2,689 patches on 382 models to 1,403 on 235.
+- A panel now takes its colour from the part the patch is a face of (`partUnder`). Before, it took the first dark part of the model, and doors came out brown where that was a brick.
+- Nine quay rows and three others drew near-black leaves of their own, or panels as black as the door. They draw a plain leaf now and the dresser adds the panels.
+- Wide glazed entrances in which thin rails left the glass black have panes instead (`window`).
+- Left out, because the door needs its real colour in the builder first: Haarlemmermeerstation (red), Oost-Indisch Huis (light wood). Peters' open stairs on the Amstelveenseweg and Haparandaweg 8-338 fail the openings check when dressed.
+- What is left: 79 models dressed before with patches nobody has judged (Amsterdams Lyceum 96, Spinoza Lyceum 55), models without a usable photo, and about 58 that other open pull requests are rebuilding.
+
 ## Very large functions are split while the site is built (2027-01-01)
 
 - David's iPhone was recorded with Instruments on a ride of the live site (1 Jan, 09:18 UTC): 34 of 37 stops of 0.1 s or more hold the end of a memory clean-up on the page, none a busy graphics chip or a shader. In the longest, 0.17 to 0.27 s, the collector was done and for 50 to 125 ms only one of Safari's compiler threads ran before the clean-up ended.

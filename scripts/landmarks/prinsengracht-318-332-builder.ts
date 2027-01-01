@@ -116,7 +116,8 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
   /** A panelled door leaf at the back of an opening, its top light above `ym`. */
   const door = (f: Front, h: Hole, ym: number, leaf: Col = 'dark') => {
     const a = h.t - h.w / 2, c = h.t + h.w / 2; f.patch(a, c, h.y0, ym, -D, leaf); f.patch(a, c, ym, h.y1, -D, 'glass'); f.box(a, c, ym - 0.05, ym + 0.06, -D, -D + 0.1, 'white');
-    for (const [y0, y1] of [[0.1, 0.38], [0.46, 0.9]]) f.box(a + 0.14, c - 0.14, h.y0 + (ym - h.y0) * y0, h.y0 + (ym - h.y0) * y1, -D, -D + 0.05, 'dark');
+    // a near-black leaf gets its lighter panels from dressFlatDoors.ts
+    if (leaf !== 'dark') for (const [y0, y1] of [[0.1, 0.38], [0.46, 0.9]]) f.box(a + 0.14, c - 0.14, h.y0 + (ym - h.y0) * y0, h.y0 + (ym - h.y0) * y1, -D, -D + 0.05, 'dark');
     for (const s of [a, c - 0.05]) f.box(s, s + 0.05, h.y0, h.y1, -D, -D + 0.06, 'white');
     f.box(c - 0.16, c - 0.11, h.y0 + 1.0, h.y0 + 1.1, -D, -D + 0.1, 'gold');
   };
@@ -352,6 +353,6 @@ export function buildPrinsengracht318332(_w: number, _d: number, b: BuildingTool
     f.wall(rect(0, L, 11.0, 12.2), at, 'stone', 0, D); f.box(0, L, 10.98, 11.1, 0, 0.08, 'stone'); at.forEach(h => f.glaze(h, {frame: 'dark', lights: 2, bar: 0.05, depth: D}));
     for (const t of [0.22, 1.93, 3.79, L - 0.22]) f.box(t - 0.14, t + 0.14, 11.12, 11.78, 0, 0.12, 'stone'); f.run(corniceProfile(11.78, 12.24, 0.48), 0, L, 'white');
     const gar: Hole = {t: 2.85, w: 2.7, y0: 0.05, y1: 2.85}, d = [0.8, 4.92].map(t => ({t, w: 0.82, y0: 0.05, y1: 2.85})); f.wall(rect(0, L, 0, 3.95), [gar, ...d], 'stone', 0, D); f.box(0, L, 2.98, 3.1, 0, 0.09, 'stone'); f.box(0, L, 3.85, 4.0, 0, 0.09, 'stone');
-    f.glaze({...gar, y0: 2.2}, {frame: 'dark', lights: 4, bar: 0.06, depth: D}); f.patch(1.5, 4.2, 0.05, 2.2, -D, 'dark'); for (let i = 0; i < 4; i++) for (const y of [0.25, 0.9, 1.55]) f.box(1.6 + i * 0.66, 2.13 + i * 0.66, y, y + 0.5, -D, -D + 0.05, 'dark'); d.forEach(h => door(f, h, 2.2));
+    f.glaze({...gar, y0: 2.2}, {frame: 'dark', lights: 4, bar: 0.06, depth: D}); f.patch(1.5, 4.2, 0.05, 2.2, -D, 'dark'); d.forEach(h => door(f, h, 2.2));
   }
 }

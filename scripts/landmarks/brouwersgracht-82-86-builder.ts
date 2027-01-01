@@ -93,5 +93,5 @@ export function buildBrouwersgracht8286(_w: number, _d: number, b: BuildingTools
   const seat = {across: true, acrossOnFront: true, steps: [gableSeat(corner, quay86, 10.9)]};
   raiseRow(b, raw, q, rings, {
     0: {street: {a: L86.A, n: L86.N}, depth: 14, eaves: 11.2, ridge: 13.4, ...seat}, 1: {street: {a: L84.A, n: L84.N}, depth: 10.6, eaves: 16.4, ridge: 16.8, run: 3, rear: 9}, 2: {street: {a: L82.A, n: L82.N}, depth: 9.4, eaves: 12.9, ridge: 13.3, run: 3, rear: 8}, 3: {street: {a: SS.A, n: SS.N}, depth: 2, eaves: 3.1, ridge: 3.5, backEaves: 3.45},
-  }, {walls: [C.black, C.black, C.plaster, C.cream], roof: C.slate, ledge: C.white, frame: C.frame, doors: [null, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf]}, [f86, f86s, f84, f82, shedS, shedQ], [L86, S86, L84, L82, SS, SQ]);
+  }, {walls: [C.black, C.black, C.plaster, C.cream], roof: C.slate, ledge: C.white, frame: C.frame, doors: [null, C.leaf, C.leaf, C.leaf, C.leaf, C.leaf], plainLeaves: true}, [f86, f86s, f84, f82, shedS, shedQ], [L86, S86, L84, L82, SS, SQ]);
 }
