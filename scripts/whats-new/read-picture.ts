@@ -43,6 +43,11 @@ Do NOT judge the picture as a whole. Fill in one form for each front: each house
 - photoCentred: "yes", "no" or "unseen": do the windows stand in the middle of this front in the photo?
 - strips: strips or panels of another material or colour beside, between or above a shop front that look like filler. A list of {"what": "...", "inPhoto": "yes"|"no"|"unseen"}; [] if none.
 - odd: anything broken, floating, cut through, blank where a door or window belongs, or a big part the photo shows and the game lacks (tower, gable, bay window, corner door, whole floor). Same list form; [] if none.
+- details: look in the enlarged parts at these places of each front, one by one, and list what the game shows there. Same list form; [] if none of them.
+  1. each door and porch: does a stripe, band or bar run across it? Is the door level with the wall, a plain dark shape without depth?
+  2. above the doors and shop windows: a dark or coloured box or board with nothing written on it?
+  3. each arch or opening without a window in it: is its back a pale blank wall?
+  4. the joint with the next front: does the gutter or roof edge jump up or down a little there, or do corner blocks, bands or courses stop halfway? inPhoto says whether the photo has the same jump or stop.
 And per picture, objects: a list of texts for things that are no building and are clearly far too large or small, broken or hanging in the air, with x,y in percent; [] if none.
 
 The game is drawn simply on purpose. Less detail, other colours, weather, trees, cars, people, bicycles, scaffolding and graffiti never count. If you can't see it, say "unseen": don't guess.

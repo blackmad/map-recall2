@@ -1546,8 +1546,9 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
     }
   } },
   // --- Bands and courses ---------------------------------------------------------------------
-  { id: 'floor-cornices', styles: CANAL, p: { canal: 0.3, c19: 0.2 }, wide: true, build: (c, s, r) => {
-    // A white band course at every floor line, aligned strictly inside the spandrel clear of windows.
+  { id: 'floor-cornices', styles: CANAL, p: { canal: 0.05, c19: 0.2 }, wide: true, build: (c, s, r) => {
+    // A white band course at every floor line, aligned strictly inside the spandrel clear of windows. Canal houses: about 4 of 82
+    // fronts on the Bloemgracht and Egelantiersgracht have courses of either kind (street photos, 2027-01-01; was 0.3).
     const hex = r < 0.7 ? WHITE : STONE;
     if (rowBands(c, s, 'floor-cornices', ROW_BANDS.floorHex)) return;
     if (c.bandRun && !c.bandM) { for (let k = 0; k < 6; k++) { const z = runFloorZ(c, k); runBand(c, s, z - 0.03, z + 0.04, 0.08, hex); } return; }
@@ -1573,7 +1574,7 @@ export const ORNAMENT_COMPONENTS: readonly WallComponent[] = [
       for (let i = 0; i < count; i++) { const a = z0 + gap * (i + 1) + SPEKLAAG.h * i; s.strip(c.f, 0, c.f.len, SPEKLAAG.out, a, a + SPEKLAAG.h, CREAM); }
     }
   } },
-  { id: 'string-courses', styles: CANAL, p: { c19: 0.45, canal: 0.1 }, wide: true, build: (c, s) => {
+  { id: 'string-courses', styles: CANAL, p: { c19: 0.45, canal: 0.02 }, wide: true, build: (c, s) => {
     // 19th century: a thin proud stone ledge running through the sills of each storey, strictly inside the spandrel.
     if (rowBands(c, s, 'string-courses', CREAM)) return;
     const o = openingsOf(c);

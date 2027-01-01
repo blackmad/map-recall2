@@ -13,6 +13,7 @@
  */
 import { readFileSync } from 'node:fs';
 import ts from 'typescript';
+import { plusForNumber } from './plus-for-number.mjs';
 
 /** Nodes of the syntax tree in one piece; buildChunk has some 31,000. One node is about five bytes of bytecode. */
 export const PIECE_NODES = 2000;
@@ -144,13 +145,13 @@ export function splitLargeFunctions(text, fileName = 'source.ts', { piece = PIEC
   return out + text.slice(at);
 }
 
-/** The esbuild plugin: this repository's own modules only. */
+/** The esbuild plugin, with plus-for-number.mjs: this repository's own modules only. */
 export const splitLarge = ({ piece, report } = {}) => ({
   name: 'split-large-functions',
   setup(build) {
     build.onLoad({ filter: /[\\/]src[\\/].*\.ts$/ }, ({ path }) => {
       if (path.includes('node_modules')) return undefined;
-      const text = readFileSync(path, 'utf8'), contents = splitLargeFunctions(text, path, { piece, report });
+      const text = readFileSync(path, 'utf8'), contents = splitLargeFunctions(plusForNumber(text, path), path, { piece, report });
       return contents === text ? undefined : { contents, loader: 'ts' };
     });
   },

@@ -176,7 +176,7 @@ export const GENERIC_WINDOWS_PER_BAY: Partial<Record<FacadeStyle, number>> = { c
  */
 export const GENERIC_WINDOW_CELL: Partial<Record<FacadeStyle, { share: number; height: number; heads: readonly [string, string]; surround: readonly [string, string]; sills: boolean; band?: { hex: string; cm: number } }>> = {
   canal: { share: 0.44, height: 0.66, heads: ['flat', 'flat'], surround: ['stone-lintel', 'stone-lintel'], sills: true },
-  c19: { share: 0.31, height: 0.62, heads: ['flat', 'segmental'], surround: ['stone-lintel', 'none'], sills: true, band: { hex: '#e2d9c2', cm: 16 } },
+  c19: { share: 0.31, height: 0.62, heads: ['flat', 'segmental'], surround: ['stone-lintel', 'none'], sills: true },
   school: { share: 0.73, height: 0.45, heads: ['flat', 'flat'], surround: ['none', 'none'], sills: false },
 };
 

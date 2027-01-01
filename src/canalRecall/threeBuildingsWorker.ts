@@ -19,6 +19,9 @@ import { MeshoptDecoder } from 'meshoptimizer';
 import { readChunk } from './finishedHouses/finishedChunk.js';
 import { maybeGunzip } from './ownGround/groundStore.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
+import { gcRoomAsked, keepGcRoom } from './engine/gcRoom.js';
+
+keepGcRoom(gcRoomAsked(self.location?.search ?? '')?.worker ?? 0);
 
 type Job = { /** A ready-made chunk (finishedHouses/), gzipped: read, not built. */ finished?: Uint8Array; surveyedEnvelopeData?: SurveyedBuildingEnvelope[]; surveyedEnvelopeRevision?: string; special?: 'kits' | 'boats'; boats?: Houseboat[]; /** A boat chunk's tier and the G3-G8 parts switch (the worker cannot read the page's query). */ boatOptions?: HouseboatGeometryOptions; layers: KitLayers; key: string; gen: number; look: BuildingLook; features: Feature[]; contextFeatures?: Feature[]; mode?: 'walls' | 'extras' | 'coarse' | 'shell' | 'rooms' | 'cellRooms'; streets?: Float32Array; profiles?: StreetAppearanceProfile[]; appearanceRevision?: string; hostOpenings?: ChunkHostOpeningConfig[]; hostOpeningRevision?: string; shellRoofs?: boolean; /** Facade tiles per side and the smallest chunk worth cutting: the tiles' x/y partition is cut here (cellTiles.ts planTiles). */ tiles?: number; tileMin?: number; /** F1 (#380, `?shaderFacades=1`): a record-mode chunk; `specBase` the house-specs extract (absolute URL). */ facadeRecord?: { specBase: string }; /** `?cellRoomCells` (shopCellRooms.ts): a cellRooms chunk's z20 tile. */ cellTile?: string };
 

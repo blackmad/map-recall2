@@ -1,6 +1,6 @@
 // Geometric ownership, shared by the mesh builder and the offline conflict audit.
 // Remove only the intersecting area; offsets cannot reliably separate shared walls.
-import { SegmentGrid } from './streetFronts.js';
+import { SegmentGrid, cellKey } from './streetFronts.js';
 export type WallFace = {x0:number;y0:number;x1:number;y1:number;len:number;nx:number;ny:number};
 export type WallOwner = {id:string;minHeightM:number;heightM:number};
 export type WallCut = {a0:number;a1:number;z0:number;z1:number;other:string};
@@ -16,13 +16,18 @@ const EPS = .002; // 2 mm: floating point noise, not a facade inset.
 export const NEAR_COPLANAR_M = .5;
 const NEAR_COS = Math.cos(2 * Math.PI / 180);
 export function sharedWallCuts(groups: readonly {b:WallOwner;edges:readonly WallFace[]}[]): Map<WallFace,WallCut[]> {
-  const faces=groups.flatMap(({b,edges})=>edges.map(e=>({b,e})));
-  const grid=new SegmentGrid(faces.flatMap(({e})=>[e.x0,e.y0,e.x1,e.y1]));
+  // Plain lists: a pair and four numbers per wall as objects were a tenth of all a far chunk throws away.
+  const faces:WallFace[]=[],owners:WallOwner[]=[],ends:number[]=[];
+  for(const {b,edges} of groups)for(const e of edges){faces.push(e);owners.push(b);ends.push(e.x0,e.y0,e.x1,e.y1);}
+  const grid=new SegmentGrid(ends);
   const out=new Map<WallFace,WallCut[]>();
   // Faces by endpoint (1 mm), for the stepped-front test below.
   const pointKey=(x:number,y:number)=>`${Math.round(x*1000)},${Math.round(y*1000)}`;
-  const byPoint=new Map<string,WallFace[]>();
-  for(const {e} of faces)for(const k of [pointKey(e.x0,e.y0),pointKey(e.x1,e.y1)]){const l=byPoint.get(k);if(l)l.push(e);else byPoint.set(k,[e]);}
+  let points:Map<string,WallFace[]>|undefined;
+  const facesAt=(k:string):readonly WallFace[]=>{
+    if(!points){points=new Map();for(const e of faces)for(const p of [pointKey(e.x0,e.y0),pointKey(e.x1,e.y1)]){const l=points.get(p);if(l)l.push(e);else points.set(p,[e]);}}
+    return points.get(k)??[];
+  };
   /**
    * A near-coplanar f overlapping e only because a short face j steps from e's end out to f's end (a slanted jog in one
    * front, or a party-wall return between two): the stretch of e behind f is not inside f's volume but open to the
@@ -33,12 +38,14 @@ export function sharedWallCuts(groups: readonly {b:WallOwner;edges:readonly Wall
     const ends:Array<[number,number,number,number]>=[];
     if(t0>0&&t0<1)ends.push([f.x0,f.y0,t1>=1?e.x1:e.x0,t1>=1?e.y1:e.y0]);
     if(t1>0&&t1<1)ends.push([f.x1,f.y1,t0>=1?e.x1:e.x0,t0>=1?e.y1:e.y0]);
-    return ends.some(([qx,qy,px,py])=>{const kq=pointKey(qx,qy),kp=pointKey(px,py);return (byPoint.get(kq)??[]).some(j=>j!==e&&j!==f&&[pointKey(j.x0,j.y0),pointKey(j.x1,j.y1)].includes(kp));});
+    return ends.some(([qx,qy,px,py])=>{const kq=pointKey(qx,qy),kp=pointKey(px,py);return facesAt(kq).some(j=>j!==e&&j!==f&&[pointKey(j.x0,j.y0),pointKey(j.x1,j.y1)].includes(kp));});
   };
-  for(const [ownIndex,{b,e}] of faces.entries()){
+  for(let ownIndex=0;ownIndex<faces.length;ownIndex++){
+    const e=faces[ownIndex],b=owners[ownIndex];
     const ux=(e.x1-e.x0)/e.len,uy=(e.y1-e.y0)/e.len;
     for(const index of grid.near(Math.min(e.x0,e.x1)-EPS,Math.min(e.y0,e.y1)-EPS,Math.max(e.x0,e.x1)+EPS,Math.max(e.y0,e.y1)+EPS)){
-      const {b:o,e:f}=faces[index];if(index===ownIndex)continue;
+      if(index===ownIndex)continue;
+      const o=owners[index],f=faces[index];
       const z0=Math.max(b.minHeightM,o.minHeightM),z1=Math.min(b.heightM,o.heightM);if(z1-z0<=EPS)continue;
       const dot=e.nx*f.nx+e.ny*f.ny;
       const exact=Math.abs(dot)>=.999999&&Math.max(Math.abs((f.x0-e.x0)*e.nx+(f.y0-e.y0)*e.ny),Math.abs((f.x1-e.x0)*e.nx+(f.y1-e.y0)*e.ny))<=EPS;
@@ -115,4 +122,33 @@ export function subtractConvex(subject:Point2[],clip:readonly Point2[]):Point2[]
     const outside=split(false),next=split(true);if(outside.length>=3&&polygonArea(outside)>1e-6)kept.push(outside);inside=next;
   }
   return kept;
+}
+
+type FlatTop={z:number;tri:Point2[];box:readonly number[];asked:number};
+/** Flat triangles by height (2 mm) and 25 m cell, to find those a new one can overlap. Box: min x, min y, max x, max y. */
+export class FlatTops{
+  private readonly levels=new Map<number,Map<number|string,FlatTop[]>>();
+  private asked=0;
+  add(z:number,tri:Point2[],box:readonly number[]):void{
+    const level=Math.floor(z/.002),top:FlatTop={z,tri,box,asked:0};
+    let cells=this.levels.get(level);if(!cells)this.levels.set(level,cells=new Map());
+    for(let x=Math.floor(box[0]/25);x<=Math.floor(box[2]/25);x++)for(let y=Math.floor(box[1]/25);y<=Math.floor(box[3]/25);y++){
+      const key=cellKey(x,y),l=cells.get(key);if(l)l.push(top);else cells.set(key,[top]);
+    }
+  }
+  /** Those within 2 mm of `z` whose boxes overlap `box`, each once, by cell, then height, then the order they came in. */
+  over(z:number,box:readonly number[]):FlatTop[]{
+    const out:FlatTop[]=[],level=Math.floor(z/.002),now=++this.asked;
+    for(let x=Math.floor(box[0]/25);x<=Math.floor(box[2]/25);x++)for(let y=Math.floor(box[1]/25);y<=Math.floor(box[3]/25);y++){
+      const key=cellKey(x,y);
+      for(let d=-1;d<=1;d++){
+        const list=this.levels.get(level+d)?.get(key);
+        if(list)for(const o of list){
+          if(o.asked===now)continue;o.asked=now;
+          if(!(Math.abs(o.z-z)>.002||box[0]>=o.box[2]||box[2]<=o.box[0]||box[1]>=o.box[3]||box[3]<=o.box[1]))out.push(o);
+        }
+      }
+    }
+    return out;
+  }
 }
