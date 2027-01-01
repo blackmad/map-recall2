@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Into Xenos from the Bilderdijkstraat",
+      "text": "The Xenos on the corner of the Kinkerstraat now has real shop windows on the Bilderdijkstraat side too: shelves, lamps and goods you can see into, where a blurry picture of a shop stood on the whole wall. The door between the two windows is back where the building has it.",
+      "where": [
+        4.87222,
+        52.36749
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-xenos-side-rooms-before.jpg",
+          "alt": "The Bilderdijkstraat side of Xenos: one long strip of blurry windows under the name.",
+          "caption": "Xenos, Bilderdijkstraat — Before",
+          "guard": {
+            "target": [
+              0.1,
+              0.35,
+              0.9,
+              0.55
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-xenos-side-rooms-after.jpg",
+          "alt": "The same side: two shop windows full of shelves and coloured goods, a door between them.",
+          "caption": "Xenos, Bilderdijkstraat — After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "All round the Sarphatipark",
       "text": "Twenty-nine houses round the Sarphatipark in De Pijp now follow their street photos. Look for the black house with pale stone balconies, the tall gable with a wooden glass bay beside it, and the fronts with a row of tile pictures under the top windows.",
       "where": [

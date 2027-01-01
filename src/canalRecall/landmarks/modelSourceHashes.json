@@ -1,5 +1,5 @@
 {
-  "toolchain": "92b99888d48d391c479e42fbb14a8ed0f8aed4c9f70d1c56f501af5b3e77e6dc",
+  "toolchain": "7d3b5aa6882fcb64e3b553df2be6e6f7490f3b892bf78c1c8ac188c256b99b32",
   "models": {
     "abn-amro-hoofdkantoor": "ba7bbcfd4dd6380c49fab563506448a943592e3ab412d892df676edede4a3c6b",
     "academie-theater-dans": "1456b395522ef8f6f59e02883b0dcb5a9763fe09055f7ff193c9a8fedd8e658e",
@@ -876,7 +876,7 @@
     "kinkerstraat-382": "7579122a3f0339b66c37aaf2199d752b2bb9c4c803a127599052f2a24d2420ac",
     "kinkerstraat-386-392": "0fb8b2b3ca42a5ebdfdcb34fb0e4259e5c0f9f2e606025e2c5e6d9f66bea7169",
     "kinkerstraat-49-63": "8aeb260b2f2235c031553d14e5ca491f14f40968237b6943b54e413d588df91c",
-    "kinkerstraat-56-84": "ed1ef0edcb2f685dadb51f002b80ad87d0894b6850d38aff761e66a6d3c9e32d",
+    "kinkerstraat-56-84": "991354196c13f90eb14112674796c2d0e6e97cb9effdca4afd57a04e990286f7",
     "kinkerstraat-65-87": "8acce9d35f77274dc973e91b1c2e8fe78925f070f0f6a826fdfb7e149a50cdba",
     "kinkerstraat-86-110": "f6518feeb354189bf17480f1e26d5c29a2f27f593ee6ba4c0507e7611dd351de",
     "kinkerstraat-89": "7bf93f6830d7fd3a72aab85fa168c2a7cc5cac3c2f089eb7efaa7c3ef87360c1",

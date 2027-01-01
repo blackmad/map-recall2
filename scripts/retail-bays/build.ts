@@ -16,7 +16,7 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { bayProblems, modelVerdict, type CatalogueEntry } from '../../src/canalRecall/retailBays/safeguard.ts';
 import { tileDatumAnchor } from '../../src/canalRecall/streetChunks/chunkDatum.ts';
-import { sideBayOf, type SideBay } from '../../src/canalRecall/retailBays/sideBays.ts';
+import { sideAlreadyOpen, sideBayOf, type SideBay } from '../../src/canalRecall/retailBays/sideBays.ts';
 import { M_PER_DEG_LAT, mPerDegLng, placedPoint } from '../../src/canalRecall/retailBays/frame.ts';
 import { rowFloorM } from '../../src/canalRecall/ownGround/rowLevels.ts';
 import { GroundStore, toLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
@@ -100,7 +100,7 @@ export function buildRetailBays(sidecars: RetailBaySidecar[], allow: RetailBaysA
   // A side was measured on its model where the game draws it (side-bays.ts `wallM`), so it is not moved again.
   for (const s of sideBays) {
     const fronts = (out.bays[s.pandId] ?? []).filter(b => b.mode === 'open' && !b.side), kx = mPerDegLng(s.a[1]);
-    if (!fronts.length) continue;
+    if (!fronts.length || sideAlreadyOpen(s, fronts, kx, M_PER_DEG_LAT)) continue;
     const gap = (b: RetailBay) => Math.min(...[b.a, b.b].flatMap(p => [s.a, s.b].map(q => Math.hypot((p[0] - q[0]) * kx, (p[1] - q[1]) * M_PER_DEG_LAT))));
     const front = fronts.reduce((x, b) => (gap(b) < gap(x) ? b : x));
     const bay = sideBayOf(s, front, kx, M_PER_DEG_LAT), p = bayProblems(bay);

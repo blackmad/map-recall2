@@ -1222,8 +1222,8 @@
       "dateSource": "asset-update"
     },
     "athenaeum": {
-      "updatedAt": "2026-12-26T04:52:08.271Z",
-      "version": "d5538ef261abc052",
+      "updatedAt": "2027-01-01T12:29:18.577Z",
+      "version": "622d0c8d1f505f85",
       "dateSource": "asset-update"
     },
     "athenaeum.lod1": {
@@ -1802,18 +1802,18 @@
       "dateSource": "asset-update"
     },
     "beethovenstraat-1961-toren": {
-      "updatedAt": "2026-12-22T23:59:42.627Z",
-      "version": "ccd2259c9bd000c5",
+      "updatedAt": "2027-01-01T12:29:18.637Z",
+      "version": "ac37f4a32016b0a2",
       "dateSource": "asset-update"
     },
     "beethovenstraat-1961-toren.lod1": {
-      "updatedAt": "2026-12-23T00:06:54.707Z",
-      "version": "bd6355f19efbd9e4",
+      "updatedAt": "2027-01-01T12:29:18.641Z",
+      "version": "0373b3feec7cb904",
       "dateSource": "asset-update"
     },
     "beethovenstraat-1961-toren.lod2": {
-      "updatedAt": "2026-12-23T00:07:02.399Z",
-      "version": "05c5b7e51aa7ff4b",
+      "updatedAt": "2027-01-01T12:29:18.641Z",
+      "version": "7734b61fb137707c",
       "dateSource": "asset-update"
     },
     "beethovenstraat-hotel": {
@@ -12797,8 +12797,8 @@
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84": {
-      "updatedAt": "2026-12-26T23:31:09.145Z",
-      "version": "5981f17a48f9f936",
+      "updatedAt": "2027-01-01T12:31:04.865Z",
+      "version": "56472a6cbe418f51",
       "dateSource": "asset-update"
     },
     "kinkerstraat-56-84.lod1": {
