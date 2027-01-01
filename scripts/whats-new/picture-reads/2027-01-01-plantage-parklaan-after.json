@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-01-plantage-parklaan-after",
+ "sha": "45dcda5137e7bf4b",
+ "at": "52.36679,4.90901,178",
+ "photo": "cut by hand",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "brown-brick-house (0-38 % from the left)",
+   "what": "dark brown vertical board on the wall at the joint with the grey house",
+   "answer": "known: the brown brick house beside the row is not drawn from a photo yet"
+  },
+  {
+   "kind": "detail",
+   "where": "grey-house-white-ground (38-67 % from the left)",
+   "what": "a white post splits each double door down the middle",
+   "answer": "not a fault: two front doors with a white post between them, as in the photo"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "sunken rectangular pit cut into the pavement before the grey house, x 47, y 61",
+   "answer": "known: also in the picture from before; the ground there, listed in TODO.md"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "second sunken pit before the doors, x 61, y 54",
+   "answer": "known: also in the picture from before; the ground there, listed in TODO.md"
+  }
+ ]
+}
