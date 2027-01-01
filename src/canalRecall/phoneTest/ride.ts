@@ -149,7 +149,7 @@ function run(state: TestState, variant: string): void {
       const s = snap(), seconds = Math.max(1, (clock() - setOff) / 1000);
       const done = (why?: string) => finish(hidden ? { variant, kind: 'interrupted' } : { variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null, ...(why && { why }), ...(!variantOf(variant)?.parts && { each: watch.text(setOff) || 'no hitch' }) } });
       const world = g.vectorMap;
-      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { const why = whyStalled(seconds, watch.cleanUpText(setOff)); done(houses ? [housesText(houses, world?._threeBuildings?.finishedHouses, flags.get('finishedHouses') === '1'), why].filter(Boolean).join(' | ').slice(0, WHY_MAX) : why); return; }
+      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { const why = whyStalled(seconds, watch.cleanUpText(setOff)); done(houses ? [housesText(houses, world?._threeBuildings?.finishedHouses, flags.get('finishedHouses') === 'all'), why].filter(Boolean).join(' | ').slice(0, WHY_MAX) : why); return; }
       if (measuring) return;
       measuring = true;
       say('Speed test: standing still to measure');

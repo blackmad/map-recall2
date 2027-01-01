@@ -25,6 +25,37 @@
 - The ends of balconies had one rail and no bars, seen from the side as a rod in the air: `sideRail` now closes them on every design that uses `iron` or `white`.
 - The white coach house is drawn in two pieces in the city tiles, and only the pand itself was hidden: the plain `tower:` piece still stood inside the new house. `hides` in rows.ts names such a piece; the game, the covers and `check:osm-under-models` all read it (`alsoSuppress`), which also brings two absorbed panden at the Sloterplas into the covers.
 - Measured over all 1,065 houses: five more have a wall on a side street without a drawing (TODO.md).
+
+## The building worker rests when everything comes from files: a trial, off (2027-01-01)
+
+- With near and far houses from files, a phone's building worker still made rooms and boats all ride. Those are in the files too now: shop and living rooms, all houseboats, the landmark parts made by rule (`kit:`). On the phone test's line (25 s, 20 Mbit/s, in the cloud) the workers have 0.4 to 0.6 s of house work left in six rides, against 15.1 s without files in one ride beside them (24 s in an earlier one that recorded as well).
+- `?restBuilder=1` (with `finishedHouses=all`): the page's shared worker is a small one that only reads (`finishedHouses/houseReaderWorker.ts`, 0.2 MB of code against 4.7), and the building worker starts at the first house without a file and ends 4 s after its last (`engine/restingBuilder.ts`). In the two rides where its starts were logged with the final files it ran only behind the loading screen.
+- In Safari's engine (Bun, in the cloud) the building worker takes 75 to 82 MB and 0.16 s before it has built anything, the reader 14 MB and 0.014 s. Safari counts a worker's memory towards the limit above which it cleans the page's memory more often. In Chromium the whole page differs by 400 MB between two rides of the same kind, so nothing can be said there.
+- Detail was ready 162 to 243 m ahead in four rides with it, 211 and 232 m with the files alone, 223 m with neither.
+- Files: what is asked for together comes together, or the host's 20,000 files would not do (`fileOf`): a square's windows with its door detail, the rooms and boats of such a square, the other boats and landmark parts of 1.5 km. The signs stand in the files, so the index is half as long. A chunk with nothing to draw is in its file as well, or the builder would start for it. By 24 squares taken at random the whole city is some 13,500 files, fewer than the 15,800 of the detail alone; joining the shares stops above 19,500.
+- Landmark parts are asked for while some of their buildings are still loading. Their file names the buildings it was made of and fits when the page has no others. Their sign leaves out neighbours, streets and doorways, which they are made without; so does that of the boats.
+- One street view on the phone with and without all this: 785 of 1.3 million pixels differ by more than 12 of 255, one by 30.
+- "Compare ready-made houses" on the phone test rides with it. Index version 2: older files are not read, so the houses are built on the ride until the files are made again.
+
+## The far city as light ready-made pieces for phones: a trial, off (2027-01-01)
+
+- The far shells (the plain houses beyond the detail, `coarse:` per map square and kilometre cell) are about 40 % of the phone's one building worker: 0.6 to 2.4 s each, some built two or three times because border houses arrive late. They were left out of the ready-made houses on 31 Dec for their size: 0.7 MB and more, which held everything else up.
+- `finishedHouses/farChunk.ts` writes them in under half of that: 407 KB for 1,252 houses against 872 in the detail's format and 480 in the computers' (`world/shellMesh.ts`, which also loses the order of the corners). Each number is "the same as so many corners back" or a small step, in streams of their own. Read in 7 to 22 ms in Node. Corners come back within 0.06 mm, all else as it was; the builder compares every file with what the worker made.
+- A shell is asked for before its last border houses are on the page, so it can't be compared as a whole like a detail chunk. The file names what it was made of; each house the page has must be one it knows, houses not there yet are left out, and a neighbour that arrives later changes nothing. A house that changed since refuses the file and the worker builds the shell.
+- Two files at a time, and the houses are marked 3 ms at a time.
+- `?finishedHouses=far` reads these, `1` the detail as before, `all` both. Nothing reads them otherwise. "Compare ready-made houses" on the phone test now rides with `all`.
+- The phone test's line, 25 s at 20 Mbit/s in the cloud, three rides a side in turn: worker 18.2 -> 13.0 s (20.5, 16.0, 18.1 against 12.3, 13.0, 13.6), of it far shells 4 to 8 -> 0.6 s. Near detail is ready as far ahead as before. With `all`, one ride: 7.8 s. Building shapes 4 to 17 MB more at their largest: more of the city is there.
+- One view from above on the phone with and without: no pixel differs by more than 4 of 255. Not ridden on a phone yet.
+- About 1,550 more files for the houses' own project (15,800 now, its limit is 20,000).
+
+## Bridge decks and water come planned with the ready-made ground (2027-01-01)
+
+- The page plans the ground round the rider itself, to know how high everything stands. Ramps, tunnels and the edges of measured decks came from the finished ground files already; the decks of bridges only the map knows, and the water opened under bridges, did not. Measured with Safari's engine (Bun, in the cloud): those two were 85 % of what preparing a square kilometre throws away, and the only reason the page still read its streets, road survey and raw water.
+- Both are in the cell's plan file now (`cellPlan.ts`, `<cell>.plan.all`). Its tables are read as views of one block of numbers. A cell without a file, or an older file, is planned on the page as before.
+- Preparing five cells of the centre, two runs a side: 840 and 985 -> 130 MB thrown away, 1,460 and 1,470 -> 215 ms of the main thread on a cloud machine, 8.1 -> 3.4 MB read. On the phone test's ride (Chromium, 20 s, one ride a side) the whole page throws away 1,554 -> 1,214 MB. Not ridden on a phone yet.
+- The ground is the same: ten cells prepared both ways gave the same 338 decks, the same water and 1.9 million equal heights, also with one file missing; a test does this for two cells. The surfaces of the squares come out byte for byte the same.
+- The files are rebuilt once after this lands (the ground's code changed); until then pages build their own ground.
+
 ## The canals have their real wall colours (2027-01-01)
 
 - David said yes to reading the other canals. 953 more old fronts read off 289 winter photos from across the water: the Egelantiersgracht where he stopped, the four main canals, the Singel, the Brouwersgracht, the Amstel side and the Wallen. 206 of them, one in five, are black or very dark; the game drew most of these brown, copied from a neighbour.

@@ -7,6 +7,7 @@ import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
+import { packPlan, readPlan } from './cellPlan.js';
 import { GroundStore } from './groundStore';
 import { buildCell, type BuiltCell } from './groundCell';
 
@@ -53,4 +54,28 @@ test('ground determinism: standing decks a neighbour loaded do not change the ce
     };
     assert.equal(await build(GroundStore.neighbours(key).filter(k => k !== key).reverse()), await build([]), key);
   }
+});
+
+// 2027-01-01: the page reads its way decks and its water from the published plans (cellPlan.ts) instead of planning them.
+test('ground determinism: a page that reads the plans stands on the same decks and water as one that makes them', { skip: !haveCells, timeout: 600_000 }, async () => {
+  const fresh = async (plans?: Map<string, Uint8Array>) => {
+    const store = new GroundStore(read, { parks: true, roads: true, rails: true, prepareOnly: true });
+    await store.init();
+    if (plans) store.plansFrom = async n => { const file = plans.get(n); return file ? readPlan(file) : null; };
+    return store;
+  };
+  const cells = ['-1_-1', '0_-1'], maker = new GroundStore(read, { parks: true, roads: true, rails: true }), plans = new Map<string, Uint8Array>();
+  await maker.init();
+  // One is left out: its neighbours' plans and its own planning must still fit together.
+  for (const n of new Set(cells.flatMap(k => GroundStore.neighbours(k)))) if (n !== '0_0') plans.set(n, packPlan(await maker.cellPlan(n)));
+  const [made, got] = [await fresh(), await fresh(plans)];
+  for (const store of [made, got]) for (const k of cells) await store.prepareCell(k);
+  let decks = 0, heights = 0;
+  for (const k of GroundStore.neighbours(cells[0])) {
+    const sorted = (s: GroundStore) => s.decks(k).map(d => d.profile).sort((a, b) => (a.id < b.id ? -1 : 1));
+    assert.deepEqual(sorted(got), sorted(made)); decks += sorted(made).length;
+    assert.deepEqual(await got.waterCell(k), await made.waterCell(k));
+  }
+  for (const k of cells) { const [x0, y0, x1, y1] = made.cellRect(k); for (let x = x0 + 3; x < x1; x += 7) for (let y = y0 + 3; y < y1; y += 7) { const a = made.surface.height(x, y), b = got.surface.height(x, y); if (!Object.is(a, b)) assert.fail(`${x}, ${y}: ${a} made, ${b} read`); heights++; } }
+  assert.ok(decks > 20 && heights > 10_000, `${decks} decks, ${heights} heights`);
 });

@@ -13,6 +13,7 @@ import { poolSize } from './worldStreamer.js';
 import { markLoadStep } from '../loadSteps';
 import { roomKitOn } from '../roomKit/roomKitOn';
 import { gcRoomAsked, keepGcRoom } from './gcRoom';
+import { readerUrl, restBuilderOn } from './restingBuilder';
 
 export type PoolMessage = (data: unknown, worker: number) => boolean;
 export type PoolFailure = (worker: number, error: unknown) => void;
@@ -160,7 +161,7 @@ export function sharedWorkerPool(url: string, size = pagePoolSize()): WorkerPool
   try { off = typeof location !== 'undefined' && new URLSearchParams(location.search).get('workerPool') === '0'; } catch { /* no location */ }
   if (off || typeof Worker === 'undefined' || !url) { g[KEY] = null; return null; }
   keepGcRoom(gcRoomAsked(typeof location !== 'undefined' ? location.search : '')?.page ?? 0);
-  const pool = new WorkerPool(withWorkerFlags(url), size);
+  const pool = new WorkerPool(withWorkerFlags(restBuilderOn() ? readerUrl(url) : url), size); // with a building worker that rests, the pool only reads (restingBuilder.ts)
   g[KEY] = pool.size ? pool : null;
   markLoadStep(`pool:${pool.size}`);
   return g[KEY] ?? null;

@@ -38,7 +38,7 @@ import { openUnderFootbridges, shoreLevelsFromWater, waterZAt, type OpeningDeck,
 import { openUnderHouseboats, type Boat } from './moorings.js';
 import type { CellDetail, CellInput } from './groundCell.js';
 import { farBlockCells, type FarBlockInput } from './farRing.js';
-import type { CellPlan, DeckSurvey } from './cellPlan.js';
+import type { CellPlan, DeckSurvey, WayDeckPlan } from './cellPlan.js';
 import { bridgeRoads, cutWays, isTunnelTags, planCutsSteps, type Cut, type CutWay } from './tunnels.js';
 import { CROSSINGS, crossingIndex, insideRing, slopeOf, type CrossingCutStats, type CrossingIndex, type CrossingRuntime } from './crossings.js';
 import { MODEL_ENVELOPES_PATH, RAIL_DECK_DEPTH_M, type EnvelopeRecord, type ModelEnvelopesFile } from './levels/envelopes.js';
@@ -537,7 +537,7 @@ export class GroundStore {
   private get stackDecksOn(): boolean { return this.options.stackDecks !== false && !this.registeredOn && (this.options.dryWayDecks ?? false) === false; }
   private stackDeckList: PlacedStackDeck[] | undefined;
   private stackDecksLow: Set<string> | undefined;
-  private readonly stackDecksDone = new Set<string>();
+  private stackDecksDone = new Set<string>();
   private registeredList: RegisteredDeck[] | undefined;
   /** The reviewed records' road decks in the local frame (registeredDecks.ts); empty unless `dryWayDecks: 'registered'`. */
   private railRingList?: RegisteredDeck[];
@@ -985,7 +985,23 @@ export class GroundStore {
     await this.ensureRelief([x0 - pad, y0 - pad, x1 + pad, y1 + pad]);
     this.placeDecks(n);
     if (this.bridgeGapsOn) for (const d of this.surveyedDecks(n)) decks[d.profile.id] = await this.deckSurvey(n, d);
-    return { cuts, decks };
+    const wayDecks = await this.wayDeckPlan(n), geo = await this.waterCell(n);
+    return { cuts, decks, wayDecks, water: geo && { geo, sides: this.openingSidesOf.get(n) ?? [] } };
+  }
+  /** The way decks a store plans that holds nothing but cell `n`: what was planned here before is set aside meanwhile. */
+  private async wayDeckPlan(n: string): Promise<WayDeckPlan> {
+    if (this.options.wayDecks === false) return { profiles: [], done: [], ways: [], stack: [] };
+    const around = GroundStore.neighbours(n);
+    const [osms, waters] = await Promise.all([Promise.all(around.map(k => this.osmCell(k))), Promise.all(around.map(k => this.waterCell(k)))]);
+    return this.planning(async () => {
+      const held = { done: this.wayDeckDone, ids: this.wayDeckIds, stack: this.stackDecksDone, sides: this.wayOpeningSides };
+      this.wayDeckDone = new Set(); this.wayDeckIds = new Set(); this.stackDecksDone = new Set();
+      this.wayOpeningSides = new Map(around.flatMap(k => this.openingSidesOf.get(k) ?? []));
+      try {
+        const profiles = await this.planWayDecks(n, around, osms, waters), ids = (s: ReadonlySet<number>) => [...s].sort((a, b) => a - b);
+        return { profiles, done: ids(this.wayDeckDone), ways: ids(this.wayDeckIds), stack: [...this.stackDecksDone] };
+      } finally { this.wayDeckDone = held.done; this.wayDeckIds = held.ids; this.stackDecksDone = held.stack; this.wayOpeningSides = held.sides; }
+    });
   }
   /** The measured decks of cell `n` that take their edges from the road survey. */
   private surveyedDecks(n: string): DeckSurface[] { return this.decks(n).filter(d => !isWayDeckFamily(d.profile.family) && !isDryOverpass(d.profile.id)); }
@@ -1170,7 +1186,9 @@ export class GroundStore {
   }
 
   /** Water found beside each edge of an OSM bridge way's opening, by deck id (wayDecks.ts capDeckSides). */
-  private readonly wayOpeningSides = new Map<string, [number, number]>();
+  private wayOpeningSides = new Map<string, [number, number]>();
+  /** The same by the cell whose water was opened, for its published plan. */
+  private readonly openingSidesOf = new Map<string, [string, [number, number]][]>();
   /** OSM bridge ways given a deck (wayDecks.ts), by way id. */
   private wayDeckIds = new Set<number>();
   /**
@@ -1179,7 +1197,9 @@ export class GroundStore {
    * owned by the cell of its first point, when its box lies within this cell's relief pad.
    */
   /** Deterministic way decks: bridge way ids whose component has been planned. */
-  private readonly wayDeckDone = new Set<number>();
+  private wayDeckDone = new Set<number>();
+  /** Ids of the way decks on the surface: two cells' published plans both hold a deck between them. */
+  private readonly wayDecksPlaced = new Set<string>();
   /**
    * Deterministic way decks: the bridge ways of this plan's box (`box`) and those owned by its cell (`cell`), widened to everything they may join or group
    * with (a chain end or a group within WAY_DECK_LINK_M, transitively, over the 3×3's bridge ways), less components an
@@ -1202,16 +1222,35 @@ export class GroundStore {
   }
 
   private async placeWayDecks(key: string): Promise<void> {
-    const around = GroundStore.neighbours(key);
+    const around = GroundStore.neighbours(key), ready = (await this.readyPlan(key))?.wayDecks;
+    if (ready) {
+      await Promise.all(around.map(k => this.waterCell(k))); // the page asks where water lies (wetAt, waterZ)
+      await this.planning(async () => {
+        this.addWayDecks(key, ready.profiles.filter(p => !this.wayDecksPlaced.has(p.id)));
+        for (const id of ready.done) this.wayDeckDone.add(id);
+        for (const id of ready.ways) this.wayDeckIds.add(id);
+        for (const id of ready.stack) this.stackDecksDone.add(id);
+      });
+      return;
+    }
     const [osms, waters] = await Promise.all([Promise.all(around.map(k => this.osmCell(k))), Promise.all(around.map(k => this.waterCell(k)))]);
-    await this.planning(() => this.planWayDecks(key, around, osms, waters));
+    await this.planning(async () => { this.addWayDecks(key, await this.planWayDecks(key, around, osms, waters)); pageFrameBudget()?.close('waydecks-add'); });
+  }
+  /** Places way decks on the surface, with the cell each starts in. */
+  private addWayDecks(key: string, profiles: readonly DeckProfile[]): void {
+    for (const profile of profiles) {
+      this.wayDecksPlaced.add(profile.id);
+      const first = measuredStart(profile), owner = this.cellAt(profile.x[first], profile.y[first]);
+      (this.decksByCell.get(owner) ?? this.decksByCell.set(owner, []).get(owner)!).push(this.surface.addDeck(profile, this.deckGround));
+      this.planTrace?.('deck', profile.id, key);
+    }
   }
 
-  private async planWayDecks(key: string, around: string[], osms: (OsmGroundExtract | null)[], waters: (WaterGeometry | null)[]): Promise<void> {
+  private async planWayDecks(key: string, around: string[], osms: (OsmGroundExtract | null)[], waters: (WaterGeometry | null)[]): Promise<DeckProfile[]> {
     const t0 = performance.now(), wait = { ms: 0 };
-    try { await this.planWayDecksTimed(key, around, osms, waters, wait); } finally { this.told('waydecks', key, t0, wait.ms); }
+    try { return await this.planWayDecksTimed(key, around, osms, waters, wait); } finally { this.told('waydecks', key, t0, wait.ms); }
   }
-  private async planWayDecksTimed(key: string, around: string[], osms: (OsmGroundExtract | null)[], waters: (WaterGeometry | null)[], wait: { ms: number }): Promise<void> {
+  private async planWayDecksTimed(key: string, around: string[], osms: (OsmGroundExtract | null)[], waters: (WaterGeometry | null)[], wait: { ms: number }): Promise<DeckProfile[]> {
     const [x0, y0, x1, y1] = this.cellRect(key), pad = CELL_RELIEF_PAD_M - 50;
     await yieldToFrame('waydecks-in'); // the cells' JSON decode above and the deck grouping below are separate tasks
     // Each step below is short; a task ends every PACE_BUDGET_MS (the grouping, the road index and the edge search
@@ -1557,12 +1596,7 @@ export class GroundStore {
         await pace('waydecks-survey');
       }
     }
-    for (const profile of profiles) {
-      const first = measuredStart(profile), owner = this.cellAt(profile.x[first], profile.y[first]);
-      (this.decksByCell.get(owner) ?? this.decksByCell.set(owner, []).get(owner)!).push(this.surface.addDeck(profile, this.deckGround));
-      this.planTrace?.('deck', profile.id, key);
-    }
-    pageFrameBudget()?.close('waydecks-add');
+    return profiles;
   }
 
   /** bridgeGaps (issue #178): on by default with the road survey; `bridgeGaps: false` keeps the pre-fix decks (the A/B's before). */
@@ -1675,7 +1709,7 @@ export class GroundStore {
     if (!p) {
       const [ex, ey] = key.split('_').map(Number);
       if (!this.elevation.cells.some(([cx, cy]) => cx === ex && cy === ey)) p = Promise.resolve(null);
-      else p = this.fetchBytes(`${EXTRACTS.water}/cells/${key}.json`).then(async bytes => {
+      else p = this.plannedWater(key).then(ready => ready ?? this.fetchBytes(`${EXTRACTS.water}/cells/${key}.json`).then(async bytes => {
         this.loadedBytes.water += bytes.byteLength;
         await beforeParse('water-in');
         const geo = this.timed('parse:water', key, () => {
@@ -1687,10 +1721,20 @@ export class GroundStore {
           return geo;
         });
         return (this.options.openings === false ? Promise.resolve(geo) : this.withOpenings(key, geo)).then(out => { this.waterResident.set(key, out); this.noteWater(key); return out; });
-      }).catch(() => null);
+      })).catch(() => null);
       this.water.set(key, p);
     }
     return p;
+  }
+
+  /** The cell's water from its published plan, opened under the bridges; null: there is none, work it out. */
+  private async plannedWater(key: string): Promise<WaterGeometry | null> {
+    const ready = (await this.readyPlan(key))?.water;
+    if (!ready) return null;
+    for (const [id, sd] of ready.sides) this.wayOpeningSides.set(id, sd);
+    this.openingSidesOf.set(key, ready.sides);
+    this.waterResident.set(key, ready.geo); this.noteWater(key);
+    return ready.geo;
   }
 
   /** Measured deck profiles decoded for the openings rule (not placed on the surface), by register id. */
@@ -1739,6 +1783,7 @@ export class GroundStore {
         await yieldToFrame('openings-crossed');
         const w = openUnderFootbridges(r.geo, free.map(wayOpeningDeck), rect, WATER_Z, { maxWidth: Infinity, reach: WAY_OPENING_REACH_M, under, splitShores: this.options.openingShores !== false });
         for (const [id, sd] of w.sides) this.wayOpeningSides.set(id, sd);
+        this.openingSidesOf.set(key, [...w.sides]);
         r = { ...w, opened: [...r.opened, ...w.opened] };
       }
     }
@@ -1912,7 +1957,7 @@ export class GroundStore {
   /** Forget cached water/OSM data for cells far away (relief is evicted separately). */
   forgetCells(keep: ReadonlySet<string>): void {
     for (const k of this.waterResident.keys()) if (!keep.has(k)) this.noteWater(k);
-    for (const map of [this.water, this.osm, this.parks, this.roads, this.marks, this.rail, this.courtyards, this.openGround, this.extras, this.waterResident, this.cutWayCells] as Map<string, unknown>[]) for (const k of [...map.keys()]) if (!keep.has(k)) map.delete(k);
+    for (const map of [this.water, this.osm, this.parks, this.roads, this.marks, this.rail, this.courtyards, this.openGround, this.extras, this.waterResident, this.cutWayCells, this.readyPlans] as Map<string, unknown>[]) for (const k of [...map.keys()]) if (!keep.has(k)) map.delete(k);
   }
 
   /**

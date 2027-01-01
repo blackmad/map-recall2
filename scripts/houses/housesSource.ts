@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 
 const EXTRACT = 'public/data/extracts/amsterdam';
 /** The worker that makes a chunk, and the file format. Everything it is given is in the chunk's sign (houseSign). */
-const CODE = ['public/canal-drive/js/three-buildings-worker.bundle.js', 'src/canalRecall/finishedHouses/finishedChunk.ts', 'src/canalRecall/finishedHouses/finishedHouses.ts'];
+const CODE = ['public/canal-drive/js/three-buildings-worker.bundle.js', 'src/canalRecall/finishedHouses/finishedChunk.ts', 'src/canalRecall/finishedHouses/farChunk.ts', 'src/canalRecall/finishedHouses/finishedHouses.ts', 'src/canalRecall/finishedHouses/lightJobs.ts'];
 /** What decides the buildings, neighbours and settings of a job. A change missed here costs a rider some building, never a wrong house: the sign differs. */
 const DATA = ['public/canal-drive/js/three-buildings.bundle.js', 'public/canal-drive/js/signature-placement.bundle.js', 'public/canal-drive/js/engine.bundle.js', 'scripts/houses',
   ...['building-tiles', 'bag-facts', 'bag-tiles', 'building-facts', 'house-specs', 'roof-facts', 'ridge-axes', 'ground-floors.json', 'house-fronts.json', 'read-fronts.json', 'shopfronts.json', 'shops', 'streets-routing.json', 'design-units-v1'].map(f => `${EXTRACT}/${f}`)];
