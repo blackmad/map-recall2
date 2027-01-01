@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## The phone test waits by the clock after a stopped ride (2027-01-01)
+
+- David reloaded a ride by hand while it loaded; the page called it a crash and stood at "in 28 s" ("Stuck here"). The count of 30 s ran on timers, which stand still behind another app. It goes by the clock now, with "Go on now" and "Start over" beside it, and says "a crash, unless you reloaded it": Safari reloads a page that died by itself, so the two look the same when no goodbye was written.
+
 ## The house builder throws less memory away (2027-01-01)
 
 - The houses' worker collects garbage about 35 times a second while riding, every second time the whole heap (iPhone simulator, hooks in the collector). Safari's collector helpers are shared by the page and its workers. In the stops of 0.1 s on David's iPhone the page spends 31 % of the time collecting itself and 18 % idle while a helper runs; a wait for a compiler is 6 % for certain, 18 % at most (recording of 09:18 UTC, 36 stops, read again).
