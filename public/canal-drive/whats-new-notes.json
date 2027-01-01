@@ -3,6 +3,35 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "The Vondelpark's Picasso, drawn right",
+      "text": "Picasso's concrete bird in the Vondelpark now carries its real lines: wings, tail, two eyes, a beak and two clawed feet, traced from a photo. It also stands at its measured height of six metres, where it was under four and a half, and the dark stone shows through the concrete.",
+      "where": [
+        4.868025,
+        52.357456
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-vondelpark-picasso-before.jpg",
+          "alt": "The lawn in the Vondelpark: a small cream cut-out figure with a few crooked lines.",
+          "caption": "Before",
+          "guard": {
+            "target": [
+              0.4,
+              0.1,
+              0.22,
+              0.48
+            ]
+          }
+        },
+        {
+          "src": "whats-new/2027-01-01-vondelpark-picasso-after.jpg",
+          "alt": "The same spot: a much taller speckled concrete bird with curved wings, a fish tail, two ringed eyes and clawed feet drawn in dark lines.",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Michel de Klerk's rows on the Vrijheidslaan",
       "text": "Thirty-six more houses on the Vrijheidslaan now follow their street photos. Look for the pointed windows and curved balconies near the Victorieplein, the blue stair fronts across the road, and the long row where every balcony runs on into the next house and ends in a curve round a glass bay.",
       "where": [
@@ -284,7 +313,10 @@
       "date": "2026-12-31",
       "title": "A calmer screen on a phone",
       "text": "A ride on a phone starts with your street, the map and two arrows. Settings, help and Report a problem are behind one new pause button. The story of the street's name comes once you ride, and one place is named at a time instead of up to six.",
-      "where": [4.884, 52.37405],
+      "where": [
+        4.884,
+        52.37405
+      ],
       "images": [
         {
           "src": "whats-new/2026-12-31-calm-phone-before.jpg",

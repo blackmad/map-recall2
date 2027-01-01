@@ -419,11 +419,15 @@
   }
  },
  "figure-decoupee": {
+  "sourceHash": "ce8c3678f1a53291",
+  "buildVersion": 2,
+  "bytes": 17420,
+  "triangles": 719,
   "lod2": {
-   "sourceHash": "5a6de85a03cf46a9",
+   "sourceHash": "ce8c3678f1a53291",
    "buildVersion": 6,
-   "bytes": 2360,
-   "triangles": 16
+   "bytes": 4224,
+   "triangles": 84
   }
  },
  "huis-met-de-kolommen": {
