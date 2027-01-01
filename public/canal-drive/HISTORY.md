@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Canal rows read as separate houses (2027-01-01)
+
+- David, 1 Jan, on the Egelantiersgracht: "they actually are this flat in real life, but somehow this still looks less like riding past one flat wall". It was colour and lines, not depth.
+- **Black fronts were not dark.** A front read as black or very dark took `#54585c` or a dark brick swatch, L* 37 to 39, beside brown brick at 41. On street photos black fronts give back about half the light of the brown house next door or less (14 houses, median 0.5 with some window frame in the sample). `FRONT_WALLS` has its own black and very dark brown now; post-war anthracite cladding read per complex keeps its grey.
+- **A pale line under every floor of every old house.** It was painted into the window picture itself (`bayTextures.ts`), for canal houses and those of the 19th century alike, and a share got a second band on top. On the photos 1 of 52 canal houses has courses and 3 of 24 of the 19th century. The painted line is gone. The `floor-cornices` and `string-courses` extras still draw courses: on 5 % and 2 % of canal houses, and as before on 20 % and 45 % of 19th-century ones, where only these two canals were counted.
+- **82 fronts read**, one in five black or very dark. `scripts/look/row-photos.ts` makes one winter photo of up to ten numbered neighbours from across the water; `front-walls.ts --readings` takes them as `rows/<name>/<photo>`. A row photo beats a photo of the house alone: of 9 houses read both ways 3 had been called white for a white shopfront or a back wall.
+
 ## The phone test lists every hitch (2027-01-01)
 
 - David rode "Compare pauses" on 1 Jan: "#2 says smooth but I still saw some hitches". Ride 2 had two stops of 0.12 and 0.14 s and some 26 frames one refresh late. The page said `Smooth` with up to three stops of 0.1 s and did not count shorter ones.

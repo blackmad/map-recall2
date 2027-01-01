@@ -3,6 +3,27 @@
   "notes": [
     {
       "date": "2027-01-01",
+      "title": "Canal rows are made of separate houses again",
+      "text": "Every old house in the city had a pale line painted under each floor, which tied a whole row into one long wall. Most of those lines are gone. Houses that are black in real life are now properly black, and 82 fronts around the Bloemgracht have the colours of their street photos.",
+      "where": [
+        4.88002,
+        52.37443
+      ],
+      "images": [
+        {
+          "src": "whats-new/2027-01-01-canal-rows-before.jpg",
+          "alt": "The Bloemgracht from the saddle: a row of mostly brown houses with a pale line across every floor.",
+          "caption": "Before"
+        },
+        {
+          "src": "whats-new/2027-01-01-canal-rows-after.jpg",
+          "alt": "The same row: black, brown and red houses side by side, without the lines.",
+          "caption": "After"
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
       "title": "Michel de Klerk's rows on the Vrijheidslaan",
       "text": "Thirty-six more houses on the Vrijheidslaan now follow their street photos. Look for the pointed windows and curved balconies near the Victorieplein, the blue stair fronts across the road, and the long row where every balcony runs on into the next house and ends in a curve round a glass bay.",
       "where": [
