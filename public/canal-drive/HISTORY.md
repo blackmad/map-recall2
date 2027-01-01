@@ -9,6 +9,23 @@
 - Left out, because the door needs its real colour in the builder first: Haarlemmermeerstation (red), Oost-Indisch Huis (light wood). Peters' open stairs on the Amstelveenseweg and Haparandaweg 8-338 fail the openings check when dressed.
 - What is left: 79 models dressed before with patches nobody has judged (Amsterdams Lyceum 96, Spinoza Lyceum 55), models without a usable photo, and about 58 that other open pull requests are rebuilding.
 
+## Very large functions are split while the site is built (2027-01-01)
+
+- David's iPhone was recorded with Instruments on a ride of the live site (1 Jan, 09:18 UTC): 34 of 37 stops of 0.1 s or more hold the end of a memory clean-up on the page, none a busy graphics chip or a shader. In the longest, 0.17 to 0.27 s, the collector was done and for 50 to 125 ms only one of Safari's compiler threads ran before the clean-up ended.
+- Safari optimises a hot function as a whole, and the list of that work is shared with the workers. `buildChunk` in `threeBuildingMesh.ts` was 158 KB of bytecode, twice the next one. On the iPhone simulator each start took 0.24 to 0.48 s (on a Mac), and it was started again 25 times in a ride of 90 s: 40 % of all compile time.
+- `scripts/lib/split-large-functions.mjs` splits functions of more than about 13 KB of bytecode while esbuild makes the bundle: a run of statements becomes a function called at once, only where that cannot change what the code does. The source stays as it is. In use for the bundles made by `scripts/esbuild-data.mjs` (buildings, their worker, building types, special buildings); not for the ground worker, whose bytes key the finished ground.
+- Checked: 32 of 32 house chunks of a square in the centre are the same files as before; 2,344 building tests pass with every source file split this way.
+- iPhone simulator, two rides of 90 s a side: the longest single compile 485 and 477 ms -> 147 and 196 ms; compiles of 0.1 s or more 22 and 15 -> 4 and 5; compiling 279 and 231 -> 193 and 183 ms per second of ride. The worker builds houses as fast as before (68 and 65 -> 62 and 65 ms of processor per answer).
+- The simulator shows no difference in the page's own pauses (24 to 47 of 50 ms or more before, 24 to 29 after). That the phone's longest stops go away with it is an expectation until David's iPhone is recorded again.
+- The pieces are still thrown away and compiled again as often, only each is cheap now. What is left over 0.1 s are full optimisations of small functions: the piece with the contacts and recesses, `planRoof`, `dressWall`.
+
+## The Sarphatipark and the Nicolaas Maesstraat (2027-01-01)
+
+- Sarphatipark: 29 houses from 24 designs in `scripts/twins/designs/sarphatipark.ts`. One function, `park()`, holds what the houses of 1887 to 1891 share (three windows, a broad gutter, a mansard roof, a tall white dormer); balconies, stones, friezes and doors are read off each photo. The trees hide the fronts in summer: the winter photos of 2016 to 2019 show them whole.
+- Left out at the park: houses with a shop on the ground floor (161961 153326 156994 160734 163015 155690 153366 167220). 161136 and 153650 have no sharp photo of their own and take the design of the neighbour they were grouped with.
+- Nicolaas Maesstraat: 35 houses from 23 designs in `nicolaas-maes.ts`. 119364 and 113503 share one balcony: each design ends open at the party wall. The tops of 157775, 156566, 158546 and 162777 are behind leaves and follow the same house next door or an older photo.
+- Left out in the Nicolaas Maesstraat: 107142 (boarded up in the newest photo), 070627 (a container before it), 166032 134433 129710 107670 067174 131184 126879 (trees), 079951 086273 088937 (no photo) and the corner buildings.
+
 ## The phone test lists every hitch (2027-01-01)
 
 - David rode "Compare pauses" on 1 Jan: "#2 says smooth but I still saw some hitches". Ride 2 had two stops of 0.12 and 0.14 s and some 26 frames one refresh late. The page said `Smooth` with up to three stops of 0.1 s and did not count shorter ones.
