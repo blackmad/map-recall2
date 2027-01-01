@@ -417,6 +417,12 @@ export const facadeTopM = (wallTopM: number) => wallTopM - FACADE_CORNICE_M;
  * evaluates the real expression on the same properties to prove it.
  */
 export function wallTopHeightM(p: Record<string, unknown>): number {
+  const own = plainWallTopM(p), low = typeof p.modelWallM === 'number' ? (Number(p.minHeight) || 0) + p.modelWallM : Infinity;
+  // A building model stands here and its wall is lower: the plain body, which is not drawn, must not hide the side wall of
+  // the house next to it above that (buildingTypes/modelHeights.ts). Under half a metre there is no gap to see.
+  return low < own - 0.5 ? low : own;
+}
+function plainWallTopM(p: Record<string, unknown>): number {
   const num = (v: unknown, fallback: number) => (typeof v === 'number' && Number.isFinite(v) ? v : fallback);
   const height = num(p.height, 5), minHeight = num(p.minHeight, 0);
   const exposed = height - minHeight;

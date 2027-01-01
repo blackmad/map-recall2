@@ -1,0 +1,15 @@
+{
+  "pic": "2027-01-01-marnix-workers-after",
+  "sha": "6d3cf93ae3b76a38",
+  "at": "52.37998,4.88024,318",
+  "photo": "2025, 8 m away",
+  "faults": [
+    {
+      "kind": "window count",
+      "where": "gable-front (41-69 % from the left)",
+      "what": "9 windows side by side, the photo has 7",
+      "answer": "not a fault: the gable has seven windows side by side (3, 1, 3); the count ran on into the next block"
+    }
+  ],
+  "note": "read before the tiled roof behind the cornice was raised to its real height; nothing else in the picture changed"
+}

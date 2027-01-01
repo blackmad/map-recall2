@@ -8,6 +8,7 @@ import { fuelStationEnricher, fuelStationsEnabled } from './fuelStations.js';
 import { composeTileEnrichers, railInfraEnricher } from './railInfraBuildings.js';
 import { houseFrontsEnricher } from './houseFronts.js';
 import { lowJutsEnricher } from './lowJuts/table.js';
+import { modelHeightsEnricher } from './buildingTypes/modelHeights.js';
 import { industrialEnricher } from './industrial/industrialTable.js';
 import { readFrontsEnricher, readFrontsOn } from './houseLine/readFronts.js';
 import { ridgeAxesEnabled, ridgeAxesEnricher } from './roofs/ridgeFacts.js';
@@ -61,5 +62,7 @@ export function gameTileEnricher(lib: TileFactsLib, extractPath: string, options
   // The balconies and dormers read from street photos (houseLine/readFronts.ts, `?readFronts=0` off).
   const read = readFrontsOn(page) ? composeTileEnrichers(tables as any, readFrontsEnricher(extractPath, json) as any) as Enricher : tables;
   const specs = options.houseSpecs ?? houseSpecsEnabled(page);
-  return specs ? composeTileEnrichers(read as any, houseSpecEnricher(extractPath, fetchImpl, options.houseSpecsDir) as any) as Enricher : read;
+  const described = specs ? composeTileEnrichers(read as any, houseSpecEnricher(extractPath, fetchImpl, options.houseSpecsDir) as any) as Enricher : read;
+  // Last: the hidden body of a low building model, so that the plain house beside it keeps its side wall (buildingTypes/modelHeights.ts).
+  return composeTileEnrichers(described as any, modelHeightsEnricher(extractPath, json) as any) as Enricher;
 }
