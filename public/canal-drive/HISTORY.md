@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The loading screen is painted, without boxes (2027-01-02)
+
+- David, 2 Jan, on the flat canal row that had just gone live: "still less web-y, please. I think it needs more textures? fewer boxes".
+- `game/loadRowPaint.ts` paints every piece once by code: bricks one by one, glass, pantiles, leaves, cobbles, water, paper grain. Still no file to download. `loadRow.ts` lays the pieces each frame.
+- The words became things in the scene. The fact is sign painter's lettering on the quay wall, worn along the joints; the neighbourhood is the name on a boat that sails in; the progress is the cyclist, as before. The yellow card and the blue sign are gone.
+- A house no longer slides up whole. It is laid course by course behind a scaffold. The cutaway with piles in the mud gave its place to the wall, so the piles are driven in the open lot.
+- Cost, in a cloud browser: loads take as long as with the flat row (phone 18.9 s both, three pairs; computer 21.6 s both, two pairs). Painting takes 33 to 47 ms on the first frame, then about 0.5 ms a frame. The pieces hold about 6 MB on a phone and up to 11 MB on a computer, and `releaseLoadRow` gives it back when the ride starts.
+
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 
 - David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.

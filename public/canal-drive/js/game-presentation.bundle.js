@@ -144,7 +144,7 @@
     for (let travelled = LOOK_STEP; travelled <= LOOK_AHEAD + 0.5; travelled += LOOK_STEP) {
       const qx = x + Math.cos(direction) * LOOK_STEP;
       const qy = y + Math.sin(direction) * LOOK_STEP;
-      let pick2 = null;
+      let pick3 = null;
       for (const contact of probe(qx, qy)) {
         if (contact.x == null || contact.y == null || contact.dist > contact.width) continue;
         if ((contact.x - x) * Math.cos(direction) + (contact.y - y) * Math.sin(direction) < LOOK_STEP / 2) continue;
@@ -152,10 +152,10 @@
         const bend = Math.abs(normalizeAngle(along - direction));
         if (bend > LOOK_MAX_BEND) continue;
         const score = contact.dist + bend * 20 + (from.name && contact.name !== from.name ? 40 : 0) + (sameWay(contact.segIdx, way) ? 0 : 15);
-        if (!pick2 || score < pick2.score) pick2 = { contact, heading: along, score };
+        if (!pick3 || score < pick3.score) pick3 = { contact, heading: along, score };
       }
-      if (!pick2) break;
-      const point = { x: pick2.contact.x, y: pick2.contact.y, width: pick2.contact.width };
+      if (!pick3) break;
+      const point = { x: pick3.contact.x, y: pick3.contact.y, width: pick3.contact.width };
       const cx = point.x - from.x, cy = point.y - from.y;
       const chord = Math.hypot(cx, cy);
       if (chord < 1) break;
@@ -165,8 +165,8 @@
       best = point;
       x = point.x;
       y = point.y;
-      direction = normalizeAngle(pick2.heading);
-      way = pick2.contact.segIdx;
+      direction = normalizeAngle(pick3.heading);
+      way = pick3.contact.segIdx;
     }
     if (!best) return null;
     const chordHeading = Math.atan2(best.y - from.y, best.x - from.x);
@@ -3570,78 +3570,534 @@
     fontUi: 'system-ui, -apple-system, "Segoe UI", sans-serif'
   };
 
-  // src/canalRecall/enamelSign.ts
-  function enamelSignFont(size, family = enamelTheme.fontSign) {
-    return `500 condensed ${size}px ${family}`;
-  }
-  function enamelSignLayout(measure, opts) {
-    const { x, top: top2, height } = opts;
-    const family = opts.family ?? enamelTheme.fontSign;
-    const padX = Math.round(height * 0.38);
-    const maxFont = Math.round(height * 0.68);
-    const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "").toLocaleUpperCase("nl");
-    const room = Math.max(10, opts.maxWidth - padX * 2);
-    let size = maxFont;
-    while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
-    if (measure(text, enamelSignFont(size, family)) > room) {
-      let cut2 = text;
-      while (cut2.length > 1 && measure(`${cut2}\u2026`, enamelSignFont(size, family)) > room) cut2 = cut2.slice(0, -1);
-      text = `${cut2.trimEnd()}\u2026`;
-    }
-    const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
-    return {
-      x,
-      y: top2,
-      width,
-      height,
-      // Capitals are 0.7 of the type size.
-      baseline: Math.round(top2 + height / 2 + size * 0.35),
-      fontSize: size,
-      text,
-      radius: Math.max(3, Math.round(height * 0.17))
+  // src/canalRecall/game/loadRowPaint.ts
+  function seeded(seed) {
+    let a = seed * 2654435761 >>> 0;
+    return () => {
+      a = a + 1831565813 >>> 0;
+      let t2 = Math.imul(a ^ a >>> 15, 1 | a);
+      t2 = t2 + Math.imul(t2 ^ t2 >>> 7, 61 | t2) ^ t2;
+      return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
     };
   }
-  function roundedPath(ctx, x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
+  var paintQuality = (width, height, screen) => Math.max(0.75, Math.min(screen, 2, Math.sqrt(45e5 / Math.max(1, width * height))));
+  function paint(x, y, width, height, quality, draw, grain) {
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.ceil(width * quality));
+    canvas.height = Math.max(1, Math.ceil(height * quality));
+    const ctx = canvas.getContext("2d");
+    if (ctx) {
+      ctx.save();
+      ctx.scale(quality, quality);
+      ctx.translate(-x, -y);
+      draw(ctx);
+      ctx.restore();
+      if (grain) {
+        const pattern = ctx.createPattern(grain, "repeat");
+        if (pattern) {
+          ctx.globalCompositeOperation = "source-atop";
+          ctx.fillStyle = pattern;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+    }
+    return { canvas, x, y, width, height };
+  }
+  var lay = (ctx, p, x = 0, y = 0) => ctx.drawImage(p.canvas, p.x + x, p.y + y, p.width, p.height);
+  var shade = (c, by) => `rgb(${c.map((v) => Math.max(0, Math.min(255, Math.round(v * by)))).join(",")})`;
+  var shades = (c, spread) => Array.from({ length: 9 }, (_, i) => shade(c, 1 + spread * (i / 4 - 1)));
+  var pick2 = (list2, r) => list2[Math.floor(r * list2.length) % list2.length];
+  function gradient(ctx, x0, y0, x1, y1, ...stops) {
+    const g = ctx.createLinearGradient(x0, y0, x1, y1);
+    for (const [at, colour] of stops) g.addColorStop(at, colour);
+    return g;
+  }
+  function blob(ctx, x, y, r, rgb2, alpha) {
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(${rgb2},${alpha})`);
+    g.addColorStop(0.55, `rgba(${rgb2},${alpha * 0.55})`);
+    g.addColorStop(1, `rgba(${rgb2},0)`);
+    ctx.fillStyle = g;
+    ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  }
+  function evening(ctx, W, y, h) {
+    ctx.fillStyle = gradient(ctx, 0, 0, W, 0, [0, "rgba(28,30,62,0.16)"], [0.5, "rgba(28,30,62,0)"], [1, "rgba(255,196,110,0.15)"]);
+    ctx.fillRect(0, y, W, h);
+  }
+  function bricks(ctx, x, y, w, h, bw, bh, colour, mortar, rnd, spread = 0.2) {
+    ctx.fillStyle = mortar;
+    ctx.fillRect(x, y, w, h);
+    const tones = shades(colour, spread), joint = Math.max(0.5, bh * 0.16);
+    for (let row = 0, by = y; by < y + h; row++, by += bh) {
+      for (let bx = x - (row % 2 ? bw / 2 : 0); bx < x + w; bx += bw) {
+        ctx.fillStyle = pick2(tones, rnd());
+        ctx.fillRect(bx, by, bw - joint, bh - joint);
+      }
+    }
+  }
+  function paintGrain() {
+    const size = 192;
+    return paint(0, 0, size, size, 1, (ctx) => {
+      const image = ctx.createImageData(size, size), rnd = seeded(5);
+      for (let i = 0; i < image.data.length; i += 4) {
+        const v = rnd() + rnd() - 1;
+        image.data[i] = image.data[i + 1] = image.data[i + 2] = v > 0 ? 255 : 20;
+        image.data[i + 3] = Math.abs(v) * 40;
+      }
+      ctx.putImageData(image, 0, 0);
+    });
+  }
+  function paintSky(W, ground, scale, grain) {
+    return paint(0, 0, W, ground, Math.min(1, Math.sqrt(6e5 / (W * ground))), (ctx) => {
+      const rnd = seeded(11);
+      ctx.fillStyle = gradient(ctx, 0, 0, 0, ground, [0, "#5f9dc0"], [0.45, "#a3c8d2"], [0.78, "#ecdcb9"], [1, "#f3cf9a"]);
+      ctx.fillRect(0, 0, W, ground);
+      for (let i = 0; i < 130; i++) {
+        const y = rnd() * ground, len = W * (0.1 + rnd() * 0.3);
+        ctx.strokeStyle = rnd() > 0.5 ? "rgba(255,246,222,0.07)" : "rgba(52,104,138,0.06)";
+        ctx.lineWidth = 5 + rnd() * 16;
+        ctx.lineCap = "round";
+        const x = rnd() * W;
+        ctx.beginPath();
+        ctx.moveTo(x - len / 2, y);
+        ctx.quadraticCurveTo(x, y - 7 + rnd() * 14, x + len / 2, y + rnd() * 6 - 3);
+        ctx.stroke();
+      }
+      blob(ctx, W * 0.86, ground * 0.66, Math.max(W, ground) * 0.5, "255,229,170", 0.6);
+      for (const [height, colour] of [[120, "rgba(137,160,166,0.55)"], [78, "rgba(122,128,130,0.6)"]]) {
+        ctx.fillStyle = colour;
+        ctx.beginPath();
+        ctx.moveTo(0, ground);
+        for (let x = 0; x < W; ) {
+          const w = (34 + rnd() * 42) * scale, h = height * scale * (0.7 + rnd() * 0.5);
+          ctx.lineTo(x, ground - h);
+          ctx.lineTo(x + w * 0.5, ground - h - w * 0.45);
+          ctx.lineTo(x + w, ground - h);
+          x += w;
+        }
+        ctx.lineTo(W, ground);
+        ctx.fill();
+      }
+      const tx = W * 0.5, u = scale * 0.92;
+      const stage = (w, from, to, top2 = w) => {
+        ctx.fillStyle = "rgba(126,148,156,0.85)";
+        ctx.beginPath();
+        ctx.moveTo(tx - w * u / 2, ground - from * u);
+        ctx.lineTo(tx - top2 * u / 2, ground - to * u);
+        ctx.lineTo(tx + top2 * u / 2, ground - to * u);
+        ctx.lineTo(tx + w * u / 2, ground - from * u);
+        ctx.fill();
+        ctx.fillStyle = "rgba(255,226,172,0.28)";
+        ctx.fillRect(tx + top2 * u * 0.18, ground - to * u, top2 * u * 0.32, (to - from) * u);
+      };
+      stage(34, 0, 168);
+      stage(40, 168, 173);
+      stage(25, 173, 200);
+      stage(30, 200, 204);
+      stage(18, 204, 226);
+      stage(23, 226, 229);
+      stage(13, 229, 244);
+      stage(17, 244, 247);
+      stage(11, 247, 262, 3);
+      stage(1.6, 262, 282);
+      ctx.fillStyle = "rgba(84,106,118,0.8)";
+      ctx.beginPath();
+      ctx.arc(tx, ground - 152 * u, 9 * u, 0, 7);
+      ctx.fill();
+      for (const [w, y0, h] of [[8, 178, 18], [6, 208, 14], [4, 231, 10]]) ctx.fillRect(tx - w * u / 2, ground - (y0 + h) * u, w * u, h * u);
+      ctx.fillStyle = gradient(ctx, 0, ground * 0.55, 0, ground, [0, "rgba(246,220,172,0)"], [1, "rgba(246,220,172,0.5)"]);
+      ctx.fillRect(0, ground * 0.55, W, ground * 0.45);
+      evening(ctx, W, 0, ground);
+    }, grain);
+  }
+  function paintCloud() {
+    return paint(0, 0, 300, 130, 1, (ctx) => {
+      const rnd = seeded(23);
+      for (let i = 0; i < 44; i++) {
+        const t2 = rnd();
+        blob(ctx, 45 + t2 * 210, 92 - Math.sin(t2 * Math.PI) * 14 * rnd(), 20 + rnd() * 20, "150,166,176", 0.22);
+      }
+      for (let i = 0; i < 80; i++) {
+        const t2 = rnd(), lift = Math.sin(t2 * Math.PI) * (26 + 34 * rnd());
+        blob(ctx, 45 + t2 * 210, 86 - lift, 12 + rnd() * 20, rnd() > 0.4 ? "255,250,236" : "255,234,204", 0.5);
+      }
+    });
+  }
+  var GABLES = ["step", "bell", "neck", "cornice", "spout"];
+  var WALLS = [
+    { brick: [150, 66, 46], mortar: "#a88a70" },
+    { brick: [74, 62, 58], mortar: "#8b8176" },
+    { brick: [196, 150, 96], mortar: "#d5bd96" },
+    { brick: [118, 52, 44], mortar: "#967866" },
+    { brick: [222, 211, 184], mortar: "#cfc2a2", painted: true },
+    { brick: [92, 108, 88], mortar: "#84967c", painted: true },
+    { brick: [176, 88, 52], mortar: "#b99a7a" }
+  ];
+  var DOORS = [[30, 74, 52], [34, 44, 98], [132, 44, 40]];
+  var STONE = "#d9cdb2";
+  var WOOD = "#f3ecd9";
+  var GABLE = 0.62;
+  var GABLE_TOP = 1.12;
+  function gablePath(ctx, kind, w, h) {
+    const at = (points) => points.forEach(([x, y]) => ctx.lineTo(x * w, -y * h));
     ctx.beginPath();
-    ctx.moveTo(x + rr, y);
-    ctx.arcTo(x + w, y, x + w, y + h, rr);
-    ctx.arcTo(x + w, y + h, x, y + h, rr);
-    ctx.arcTo(x, y + h, x, y, rr);
-    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.moveTo(0, 1);
+    if (kind === "step") at([[0, 0.28], [0.14, 0.28], [0.14, 0.52], [0.28, 0.52], [0.28, 0.78], [0.4, 0.78], [0.4, 1], [0.6, 1], [0.6, 0.78], [0.72, 0.78], [0.72, 0.52], [0.86, 0.52], [0.86, 0.28], [1, 0.28]]);
+    else if (kind === "bell") {
+      ctx.bezierCurveTo(w * 0.02, -h * 0.35, w * 0.27, -h * 0.3, w * 0.27, -h * 0.8);
+      ctx.quadraticCurveTo(w * 0.5, -h * 1.15, w * 0.73, -h * 0.8);
+      ctx.bezierCurveTo(w * 0.73, -h * 0.3, w * 0.98, -h * 0.35, w, 0);
+    } else if (kind === "neck") {
+      at([[0.03, 0.04]]);
+      ctx.quadraticCurveTo(w * 0.24, -h * 0.1, w * 0.24, -h * 0.5);
+      at([[0.24, 0.84], [0.2, 0.86], [0.5, 1.08], [0.8, 0.86], [0.76, 0.84], [0.76, 0.5]]);
+      ctx.quadraticCurveTo(w * 0.76, -h * 0.1, w * 0.97, -h * 0.04);
+    } else if (kind === "spout") at([[0.38, 0.86], [0.38, 1], [0.62, 1], [0.62, 0.86]]);
+    ctx.lineTo(w, 1);
     ctx.closePath();
   }
-  function drawEnamelSign(ctx, layout, family = enamelTheme.fontSign) {
-    const { x, y, width: w, height: h, radius } = layout;
-    ctx.save();
-    ctx.shadowColor = "rgba(31,28,23,0.4)";
-    ctx.shadowBlur = Math.max(2, h * 0.14);
-    ctx.shadowOffsetY = Math.max(1, h * 0.06);
-    ctx.fillStyle = enamelTheme.enamel;
-    roundedPath(ctx, x, y, w, h, radius);
-    ctx.fill();
-    ctx.shadowColor = "transparent";
-    const gloss = ctx.createLinearGradient(0, y, 0, y + h);
-    gloss.addColorStop(0, "rgba(255,255,255,0.06)");
-    gloss.addColorStop(0.55, "rgba(255,255,255,0)");
-    ctx.fillStyle = gloss;
-    ctx.fill();
-    const edge = ctx.createLinearGradient(0, y, 0, y + h);
-    edge.addColorStop(0, "rgba(255,255,255,0.3)");
-    edge.addColorStop(0.4, "rgba(255,255,255,0)");
-    edge.addColorStop(0.8, "rgba(0,0,0,0)");
-    edge.addColorStop(1, "rgba(0,0,0,0.35)");
-    ctx.strokeStyle = edge;
-    ctx.lineWidth = 1;
-    roundedPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, radius - 0.5);
-    ctx.stroke();
-    ctx.fillStyle = enamelTheme.ink;
-    ctx.font = enamelSignFont(layout.fontSize, family);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "alphabetic";
-    ctx.fillText(layout.text, x + w / 2, layout.baseline);
-    ctx.restore();
+  function paintHouse(index2, w, h, s, quality, grain) {
+    const gh = w * GABLE, side = 5 * s, top2 = h + gh * GABLE_TOP + 5 * s;
+    return paint(-side, -top2, w + side * 2, top2 + 1, quality, (ctx) => {
+      const rnd = seeded(index2 + 31), wall = WALLS[index2 % WALLS.length], kind = GABLES[index2 % GABLES.length];
+      const box2 = (x, y, bw, bh, colour) => {
+        ctx.fillStyle = colour;
+        ctx.fillRect(x, y, bw, bh);
+      };
+      ctx.translate(0, -h);
+      const tiles = shades([126, 62, 44], 0.28);
+      box2(w * 0.74, -gh * 0.62, w * 0.12, gh * 0.6, shade([112, 60, 46], 1));
+      box2(w * 0.725, -gh * 0.68, w * 0.15, gh * 0.08, shade([84, 48, 40], 1));
+      if (kind !== "cornice") {
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(w * 0.02, 0);
+        ctx.lineTo(w * 0.5, -gh * 0.9);
+        ctx.lineTo(w * 0.98, 0);
+        ctx.closePath();
+        ctx.clip();
+        for (let y = -gh; y < 0; y += 3.6 * s) for (let x = 0; x < w; x += 5 * s) box2(x, y, 4.6 * s, 3.2 * s, pick2(tiles, rnd()));
+        ctx.restore();
+      }
+      ctx.save();
+      if (kind === "cornice") {
+        ctx.beginPath();
+        ctx.rect(0, 0, w, h);
+      } else {
+        gablePath(ctx, kind, w, gh);
+        ctx.rect(0, 0, w, h);
+      }
+      ctx.clip();
+      bricks(ctx, 0, -gh * 1.1, w, h + gh * 1.1, 9.5 * s, 4 * s, wall.brick, wall.mortar, rnd, wall.painted ? 0.05 : 0.24);
+      for (let i = 0; i < 12; i++) blob(ctx, rnd() * w, rnd() * (h + gh) - gh, (16 + rnd() * 34) * s, rnd() > 0.5 ? "255,226,178" : "38,22,18", 0.13);
+      box2(0, -gh, w, h + gh, gradient(ctx, 0, 0, w, 0, [0, "rgba(24,18,30,0.3)"], [0.14, "rgba(24,18,30,0.05)"], [0.7, "rgba(255,214,150,0.07)"], [1, "rgba(255,214,150,0.18)"]));
+      box2(0, h * 0.72, w, h * 0.28, gradient(ctx, 0, h * 0.72, 0, h, [0, "rgba(28,24,26,0)"], [1, "rgba(28,24,26,0.34)"]));
+      ctx.restore();
+      if (kind === "cornice") {
+        box2(0, 0, w, 9 * s, gradient(ctx, 0, 0, 0, 9 * s, [0, "rgba(18,12,12,0.6)"], [1, "rgba(18,12,12,0)"]));
+        box2(-3 * s, -gh * 0.2, w + 6 * s, gh * 0.2, gradient(ctx, 0, -gh * 0.2, 0, 0, [0, "#fbf4e2"], [0.35, "#e4d8bd"], [0.4, "#a99d86"], [0.5, "#efe5cd"], [1, "#c3b799"]));
+        for (let x = 3 * s; x < w; x += 9 * s) box2(x, -gh * 0.06, 4 * s, gh * 0.06, "#877c69");
+      } else {
+        ctx.lineJoin = "round";
+        for (const [width, colour, dx] of [[6.5, "rgba(30,20,18,0.55)", 1.2], [4.6, "#b9ab8d", 0], [2.6, "#ebe0c6", -0.5]]) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(-side, -top2, w + side * 2, top2);
+          ctx.clip();
+          ctx.translate(dx * s, dx * s);
+          gablePath(ctx, kind, w, gh);
+          ctx.strokeStyle = colour;
+          ctx.lineWidth = width * s;
+          ctx.stroke();
+          ctx.restore();
+        }
+        const lx = w * 0.4, ly = -gh * 0.6, lw = w * 0.2, lh = gh * 0.38;
+        box2(lx - 2 * s, ly - 2 * s, lw + 4 * s, lh + 4 * s, STONE);
+        for (let k = 0; k < 4; k++) box2(lx + k * lw / 4, ly, lw / 4 - 0.6 * s, lh, pick2(shades([66, 74, 58], 0.3), rnd()));
+        box2(w * 0.5 - 2 * s, -gh * 0.8, 4.4 * s, gh * 0.11, "#33241b");
+        box2(w * 0.5 + 2.4 * s, -gh * 0.78, 2 * s, gh * 0.16, "rgba(20,12,10,0.4)");
+        ctx.strokeStyle = "#33241b";
+        ctx.lineWidth = s;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5, -gh * 0.7);
+        ctx.lineTo(w * 0.5, -gh * 0.62);
+        ctx.stroke();
+      }
+      const pane = (x, y, ww2, wh, lit) => {
+        box2(x, y, ww2, wh, lit ? gradient(ctx, 0, y, 0, y + wh, [0, "#ffd985"], [1, "#d98f3d"]) : gradient(ctx, 0, y, ww2 * 0.3, y + wh, [0, "#1e2a30"], [0.45, "#3d5560"], [1, "#8fa7a6"]));
+        if (!lit) {
+          ctx.fillStyle = "rgba(225,236,228,0.25)";
+          ctx.beginPath();
+          ctx.moveTo(x + ww2 * 0.55, y);
+          ctx.lineTo(x + ww2 * 0.95, y);
+          ctx.lineTo(x + ww2 * 0.45, y + wh);
+          ctx.lineTo(x + ww2 * 0.05, y + wh);
+          ctx.fill();
+          if (rnd() > 0.5) box2(x, y, ww2 * 0.2, wh, "rgba(238,228,204,0.55)");
+        }
+        box2(x, y, ww2, Math.max(1, wh * 0.08), "rgba(10,8,10,0.55)");
+        box2(x, y, Math.max(0.8, ww2 * 0.07), wh, "rgba(10,8,10,0.4)");
+      };
+      const across = w > 100 * s ? 3 : 2, floors = Math.max(2, Math.round((h / s - 60) / 66));
+      const cell = w / (across + 0.9), storey = (h - 74 * s) / floors, ww = cell * 0.64;
+      for (let r = 0; r < floors; r++) for (let k = 0; k < across; k++) {
+        const wh = storey * (0.72 - (floors - 1 - r) * 0.035);
+        const x = (w - across * cell) / 2 + k * cell + cell * 0.18, y = 18 * s + r * storey + storey * 0.72 - wh;
+        box2(x - 4 * s, y - 7 * s, ww + 8 * s, 4.5 * s, index2 % 3 === 0 ? STONE : shade(wall.brick, 0.68));
+        box2(x - 3.2 * s, y - 3 * s, ww + 6.4 * s, wh + 5.5 * s, "rgba(18,12,12,0.5)");
+        box2(x - 2.4 * s, y - 2.4 * s, ww + 4.8 * s, wh + 4.8 * s, WOOD);
+        pane(x, y, ww, wh, (index2 * 7 + r * 3 + k) % 5 === 0);
+        box2(x + ww / 2 - s, y, 2 * s, wh, WOOD);
+        box2(x, y + wh * 0.38, ww, 2 * s, WOOD);
+        box2(x + ww / 2 + s, y, 0.7 * s, wh, "rgba(10,8,10,0.3)");
+        box2(x - 4.5 * s, y + wh + 2.4 * s, ww + 9 * s, 3 * s, STONE);
+        box2(x - 4.5 * s, y + wh + 5.4 * s, ww + 9 * s, 2 * s, "rgba(18,12,12,0.45)");
+        for (let d = 0; d < 3; d++) {
+          const dx = x + rnd() * ww, len = (8 + rnd() * 16) * s;
+          box2(dx, y + wh + 6 * s, 1.5 * s, len, gradient(ctx, 0, y + wh + 6 * s, 0, y + wh + 6 * s + len, [0, "rgba(22,16,16,0.3)"], [1, "rgba(22,16,16,0)"]));
+        }
+        if ((index2 + k + r) % 4 === 1 && r === floors - 1) for (let d = 0; d < 26; d++) {
+          ctx.fillStyle = d % 4 ? pick2(["#4b6a34", "#5f8040", "#365027"], rnd()) : pick2(["#d6503c", "#e8b94a", "#f0e4d4"], rnd());
+          ctx.beginPath();
+          ctx.arc(x + rnd() * ww, y + wh + (2 - rnd() * 6) * s, (1.2 + rnd() * 1.4) * s, 0, 7);
+          ctx.fill();
+        }
+      }
+      const gy = h - 54 * s, flip = index2 % 2 === 1, door = flip ? w * 0.13 : w * 0.63, dw = w * 0.24, shop = flip ? w * 0.47 : w * 0.1, sw = w * 0.42;
+      box2(0, gy - 4 * s, w, 4.5 * s, gradient(ctx, 0, gy - 4 * s, 0, gy, [0, "#f1e7cf"], [1, "#a59a80"]));
+      box2(0, gy + 0.5 * s, w, 4 * s, "rgba(14,10,10,0.5)");
+      box2(0, h - 9 * s, w, 9 * s, "#5c6064");
+      box2(0, h - 9 * s, w, 1.4 * s, "#8b9092");
+      box2(shop - 3 * s, gy + 7 * s, sw + 6 * s, 31 * s, WOOD);
+      pane(shop, gy + 10 * s, sw, 25 * s, index2 % 3 === 1);
+      box2(shop + sw / 2 - s, gy + 10 * s, 2 * s, 25 * s, WOOD);
+      box2(shop - 4 * s, gy + 38 * s, sw + 8 * s, 3 * s, STONE);
+      const paintwork = DOORS[index2 % DOORS.length];
+      box2(door - 3 * s, gy + 5 * s, dw + 6 * s, 49 * s, WOOD);
+      pane(door, gy + 8 * s, dw, 8 * s, true);
+      box2(door, gy + 18 * s, dw, 36 * s, gradient(ctx, door, 0, door + dw, 0, [0, shade(paintwork, 0.7)], [1, shade(paintwork, 1.2)]));
+      for (const [px, py, ph] of [[0.14, 21, 13], [0.56, 21, 13], [0.14, 37, 11], [0.56, 37, 11]]) {
+        box2(door + dw * px, gy + py * s, dw * 0.3, ph * s, "rgba(8,6,10,0.34)");
+        box2(door + dw * px + s, gy + (py + 1) * s, dw * 0.3 - s, (ph - 1) * s, shade(paintwork, 1.08));
+      }
+      box2(door + dw * 0.84, gy + 35 * s, 2 * s, 2 * s, "#e0b64c");
+      box2(door - 5 * s, h - 4 * s, dw + 10 * s, 4 * s, "#a7a599");
+      box2(door - 5 * s, h - 4 * s, dw + 10 * s, s, "#d5d2c4");
+      box2(w - 1.6 * s, 0, 1.6 * s, h, "rgba(16,10,12,0.55)");
+      if (index2 % 5 === 3) for (let i = 0; i < 420; i++) {
+        const t2 = rnd(), y = h - t2 * h * 0.66, spread = (1 - t2) * 26 * s + 5 * s;
+        ctx.fillStyle = pick2(["#2f4a26", "#456533", "#5d7c3c", "#23391f"], rnd());
+        ctx.beginPath();
+        ctx.ellipse(w - rnd() * rnd() * spread, y, 2.3 * s, 1.6 * s, rnd() * 3, 0, 7);
+        ctx.fill();
+      }
+    }, grain);
+  }
+  function paintTree(s, quality, grain) {
+    return paint(-85 * s, -268 * s, 170 * s, 270 * s, quality, (ctx) => {
+      const rnd = seeded(77);
+      ctx.scale(s, s);
+      ctx.lineCap = "round";
+      const limb = (x0, y0, x1, y1, width) => {
+        for (const [by, colour, dx] of [[1, "#3a2c22", 0], [0.5, "#6b543f", width * 0.18]]) {
+          ctx.strokeStyle = colour;
+          ctx.lineWidth = width * by;
+          ctx.beginPath();
+          ctx.moveTo(x0 + dx, y0);
+          ctx.quadraticCurveTo((x0 + x1) / 2 + 3, (y0 + y1) / 2 + 6, x1 + dx, y1);
+          ctx.stroke();
+        }
+      };
+      limb(0, 0, 2, -128, 10);
+      limb(1, -96, -40, -176, 5.5);
+      limb(2, -108, 38, -184, 5.5);
+      limb(2, -124, -6, -222, 6);
+      limb(-20, -140, -58, -150, 3);
+      limb(20, -146, 58, -156, 3);
+      const crowns = [[-42, -172, 34], [40, -178, 35], [-4, -214, 40], [0, -180, 40], [-24, -196, 34], [24, -200, 34], [-58, -152, 20], [58, -154, 20]];
+      for (const [tone, count, dx, dy] of [[["#26391f", "#31492a"], 560, 3, 5], [["#47662f", "#56773a", "#3c5829"], 760, 0, 0], [["#8aa04a", "#a9b45a", "#c9c26c"], 330, 6, -7]]) {
+        for (let i = 0; i < count; i++) {
+          const [cx, cy, r] = pick2(crowns, rnd()), a = rnd() * Math.PI * 2, d = Math.sqrt(rnd()) * r;
+          ctx.fillStyle = pick2(tone, rnd());
+          ctx.beginPath();
+          ctx.ellipse(cx + Math.cos(a) * d + dx, cy + Math.sin(a) * d * 0.85 + dy, 2 + rnd() * 2.4, 1.3 + rnd() * 1.3, rnd() * 3, 0, 7);
+          ctx.fill();
+        }
+      }
+    }, grain);
+  }
+  function paintQuay(W, streetY, quayY, waterY, text, quality, grain) {
+    const wallTop = quayY + 9, wallH = waterY - wallTop, bw = Math.max(15, Math.min(26, text.size)), bh = bw * 0.36;
+    return paint(0, streetY, W, waterY - streetY, quality, (ctx) => {
+      const rnd = seeded(3);
+      ctx.fillStyle = "#4f4640";
+      ctx.fillRect(0, streetY, W, quayY - streetY);
+      const stones = shades([136, 112, 96], 0.25);
+      for (let y = streetY, h = 2.4; y < quayY; y += h, h *= 1.25) for (let x = -rnd() * 9; x < W; x += h * 2.4 + 1) {
+        ctx.fillStyle = pick2(stones, rnd());
+        ctx.fillRect(x, y + 0.4, h * 2.4, h - 0.7);
+      }
+      ctx.fillStyle = gradient(ctx, 0, streetY, 0, streetY + 7, [0, "rgba(20,14,16,0.5)"], [1, "rgba(20,14,16,0)"]);
+      ctx.fillRect(0, streetY, W, 7);
+      bricks(ctx, 0, wallTop, W, wallH, bw, bh, [112, 58, 46], "#7b6455", rnd, 0.26);
+      for (let i = 0; i < W * wallH / 2600; i++) blob(ctx, rnd() * W, wallTop + rnd() * wallH, 18 + rnd() * 52, rnd() > 0.45 ? "28,18,18" : "196,124,86", 0.16);
+      if (text.lines.length) {
+        const letters = paint(0, wallTop, W, wallH, quality, (t2) => {
+          t2.textAlign = "center";
+          t2.textBaseline = "alphabetic";
+          let y = text.top;
+          if (text.title) {
+            y += text.titleSize;
+            t2.font = text.titleFont;
+            t2.fillStyle = "#f2bf4e";
+            t2.fillText(text.title, W / 2, y);
+            y += text.titleSize * 0.2;
+          }
+          t2.font = text.font;
+          t2.fillStyle = "#fbf3e0";
+          for (const line2 of text.lines) {
+            y += text.line;
+            t2.fillText(line2, W / 2, y);
+          }
+          t2.globalCompositeOperation = "destination-out";
+          t2.fillStyle = "rgba(0,0,0,0.3)";
+          for (let by = wallTop + bh - bh * 0.16; by < waterY; by += bh) t2.fillRect(0, by, W, bh * 0.16);
+          for (let i = 0; i < W * wallH / 34; i++) {
+            t2.fillStyle = `rgba(0,0,0,${0.15 + rnd() * 0.4})`;
+            t2.fillRect(rnd() * W, wallTop + rnd() * wallH, 0.6 + rnd() * 1.5, 0.5 + rnd());
+          }
+        });
+        ctx.save();
+        ctx.globalAlpha = 0.45;
+        const mid = (text.top + waterY) / 2;
+        ctx.translate(W / 2, mid);
+        ctx.scale(Math.max(1, Math.min(W * 0.62, 620) / (wallH * 0.62)), 1);
+        blob(ctx, 0, 0, wallH * 0.62, "26,14,14", 0.9);
+        ctx.restore();
+        lay(ctx, letters);
+        letters.canvas.width = 0;
+      }
+      ctx.fillStyle = gradient(ctx, 0, waterY - 26, 0, waterY, [0, "rgba(32,44,30,0)"], [1, "rgba(24,36,26,0.85)"]);
+      ctx.fillRect(0, waterY - 26, W, 26);
+      for (let i = 0; i < W / 3; i++) {
+        ctx.fillStyle = pick2(["rgba(74,98,48,0.55)", "rgba(48,70,38,0.6)"], rnd());
+        ctx.fillRect(rnd() * W, waterY - 2 - rnd() * 8, 2 + rnd() * 5, 2 + rnd() * 6);
+      }
+      ctx.fillStyle = gradient(ctx, 0, wallTop, 0, wallTop + 11, [0, "rgba(12,8,12,0.65)"], [1, "rgba(12,8,12,0)"]);
+      ctx.fillRect(0, wallTop, W, 11);
+      const slabs = shades([150, 152, 148], 0.12);
+      for (let x = -20; x < W; ) {
+        const w = 46 + rnd() * 34;
+        ctx.fillStyle = pick2(slabs, rnd());
+        ctx.fillRect(x, quayY, w - 1.2, 9);
+        ctx.fillStyle = "rgba(255,250,232,0.5)";
+        ctx.fillRect(x, quayY, w - 1.2, 1.6);
+        x += w;
+      }
+      evening(ctx, W, streetY, waterY - streetY);
+    }, grain);
+  }
+  function paintWater(W, waterY, H, quality, grain) {
+    return paint(0, waterY, W, H - waterY, Math.min(quality, 1.25), (ctx) => {
+      const rnd = seeded(9), h = H - waterY;
+      ctx.fillStyle = gradient(ctx, 0, waterY, 0, H, [0, "#1f2b27"], [0.3, "#33483f"], [1, "#2c4546"]);
+      ctx.fillRect(0, waterY, W, h);
+      for (let i = 0; i < W * h / 190; i++) {
+        const t2 = rnd(), y = waterY + t2 * h, len = (6 + rnd() * 26) * (0.4 + t2);
+        ctx.fillStyle = pick2(["rgba(150,178,168,0.14)", "rgba(16,28,28,0.25)", "rgba(232,206,150,0.1)"], rnd());
+        ctx.fillRect(rnd() * W, y, len, 0.8 + t2 * 1.6);
+      }
+      evening(ctx, W, waterY, h);
+    }, grain);
+  }
+  function paintGlints(h) {
+    return paint(0, 0, 420, h, 1, (ctx) => {
+      const rnd = seeded(41);
+      ctx.lineCap = "round";
+      for (let i = 0; i < h * 0.8; i++) {
+        const t2 = rnd(), len = (8 + rnd() * 22) * (0.4 + t2), x = len + rnd() * (420 - len * 2), y = 3 + t2 * (h - 5);
+        ctx.strokeStyle = rnd() > 0.4 ? "rgba(206,222,206,0.3)" : "rgba(250,222,160,0.34)";
+        ctx.lineWidth = 0.7 + t2 * 1.2;
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.quadraticCurveTo(x + len / 2, y + 2 * t2, x + len, y);
+        ctx.stroke();
+      }
+    });
+  }
+  function paintBoat(name, font, textWidth, u, quality, grain) {
+    const hull2 = Math.max(190 * u, textWidth + 104 * u), deck = -31 * u;
+    return paint(-4 * u, -74 * u, hull2 + 22 * u, 78 * u, quality, (ctx) => {
+      const rnd = seeded(61);
+      const box2 = (x, y, w, h, c) => {
+        ctx.fillStyle = c;
+        ctx.fillRect(x, y, w, h);
+      };
+      const cw = 44 * u, cx = 20 * u;
+      box2(cx, deck - 30 * u, cw, 31 * u, gradient(ctx, cx, 0, cx + cw, 0, [0, "#7c4a28"], [1, "#b87840"]));
+      for (let k = 1; k < 7; k++) box2(cx + k * cw / 7, deck - 30 * u, 0.8 * u, 31 * u, "rgba(40,20,8,0.45)");
+      box2(cx - 4 * u, deck - 34 * u, cw + 8 * u, 5 * u, "#e9dfc6");
+      box2(cx - 4 * u, deck - 30 * u, cw + 8 * u, 2 * u, "rgba(20,10,6,0.5)");
+      for (const k of [0, 1]) {
+        box2(cx + (6 + k * 18) * u, deck - 24 * u, 14 * u, 12 * u, "#efe4ca");
+        box2(cx + (7.5 + k * 18) * u, deck - 22.5 * u, 11 * u, 9 * u, k ? "#ffd27a" : "#4d646b");
+      }
+      ctx.fillStyle = gradient(ctx, 0, deck - 15 * u, 0, deck, [0, "#8c8a62"], [1, "#4e4f3a"]);
+      ctx.beginPath();
+      ctx.moveTo(74 * u, deck + 2 * u);
+      ctx.lineTo(80 * u, deck - 11 * u);
+      ctx.quadraticCurveTo(hull2 * 0.58, deck - 17 * u, hull2 - 38 * u, deck - 11 * u);
+      ctx.lineTo(hull2 - 32 * u, deck + 2 * u);
+      ctx.fill();
+      for (let x = 92 * u; x < hull2 - 44 * u; x += 17 * u) {
+        ctx.strokeStyle = "rgba(28,26,14,0.45)";
+        ctx.lineWidth = u;
+        ctx.beginPath();
+        ctx.moveTo(x, deck - 13 * u);
+        ctx.quadraticCurveTo(x + 3 * u, deck - 6 * u, x, deck + u);
+        ctx.stroke();
+      }
+      const path = () => {
+        ctx.beginPath();
+        ctx.moveTo(0, deck - 2 * u);
+        ctx.quadraticCurveTo(hull2 * 0.5, deck + 5 * u, hull2 + 14 * u, deck - 10 * u);
+        ctx.quadraticCurveTo(hull2 + 6 * u, -10 * u, hull2 - 10 * u, 3 * u);
+        ctx.lineTo(9 * u, 3 * u);
+        ctx.quadraticCurveTo(0, -12 * u, 0, deck - 2 * u);
+        ctx.closePath();
+      };
+      ctx.save();
+      path();
+      ctx.clip();
+      box2(-4 * u, deck - 12 * u, hull2 + 22 * u, 50 * u, gradient(ctx, 0, deck, 0, 2 * u, [0, "#2f5a45"], [0.55, "#21463a"], [1, "#162b26"]));
+      for (let y = deck + 9 * u; y < 0; y += 8 * u) box2(0, y, hull2 + 20 * u, 0.9 * u, "rgba(6,16,12,0.4)");
+      box2(0, -5 * u, hull2 + 20 * u, 9 * u, "#7c3126");
+      for (let i = 0; i < 70; i++) {
+        const x = rnd() * hull2;
+        box2(x, deck + rnd() * 24 * u, (1 + rnd() * 2) * u, (3 + rnd() * 11) * u, pick2(["rgba(160,86,42,0.28)", "rgba(220,226,200,0.1)", "rgba(6,14,12,0.25)"], rnd()));
+      }
+      ctx.restore();
+      ctx.strokeStyle = "#e6d6ae";
+      ctx.lineWidth = 3 * u;
+      ctx.beginPath();
+      ctx.moveTo(0, deck - 1 * u);
+      ctx.quadraticCurveTo(hull2 * 0.5, deck + 6 * u, hull2 + 13 * u, deck - 9 * u);
+      ctx.stroke();
+      ctx.font = font;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillStyle = "rgba(6,14,12,0.6)";
+      ctx.fillText(name, hull2 / 2 + 1.2 * u, -14.6 * u);
+      ctx.fillStyle = "#f6ecd0";
+      ctx.fillText(name, hull2 / 2, -16 * u);
+      for (const x of [26 * u, hull2 - 27 * u]) {
+        ctx.strokeStyle = "#15120f";
+        ctx.lineWidth = 4.2 * u;
+        ctx.beginPath();
+        ctx.arc(x, -13 * u, 6 * u, 0, 7);
+        ctx.stroke();
+      }
+    }, grain);
   }
 
   // src/canalRecall/game/loadRow.ts
@@ -3650,7 +4106,7 @@
   var CREEP_TO = 0.45;
   var CREEP_MS = 4500;
   function startLoadRow(fact, progress, now) {
-    return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, place: "", placeAt: 0 };
+    return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, place: "", placeAt: 0, art: /* @__PURE__ */ new Map(), artKey: "" };
   }
   function stepLoadRow(state, progress, now, place = "") {
     const dt = Math.min(MAX_STEP_MS, Math.max(0, now - state.at));
@@ -3665,22 +4121,9 @@
       state.placeAt = state.clock;
     }
   }
-  var GABLES = ["step", "bell", "neck", "cornice", "spout"];
   var WIDTHS = [96, 112, 88, 118, 100, 92, 124, 90, 108, 98];
   var HEIGHTS = [235, 228, 200, 250, 300, 225, 290, 210, 295, 245];
-  var WALLS = [
-    ["#a8432f", "#8d3425"],
-    ["#3c4a52", "#2c373e"],
-    ["#d8b27a", "#bd9560"],
-    ["#7b3a2c", "#652d21"],
-    ["#e9e0cc", "#cfc4ab"],
-    ["#4d6b57", "#3c5645"],
-    ["#c26a3c", "#a5562d"]
-  ];
-  var DOORS = ["#1f5b3a", "#1d2877", "#b23a3a"];
-  var TRIM = "#fffdf4";
-  var GLASS = "#31506a";
-  var TALLEST = 300 + 100 * 0.62 * 1.1;
+  var TALLEST = 300 + 100 * GABLE * GABLE_TOP;
   var factFont = (size) => `600 ${size}px ${enamelTheme.fontSign}`;
   var titleFont = (size) => `700 condensed ${size}px ${enamelTheme.fontSign}`;
   function balancedLines(text, maxWidth, width) {
@@ -3710,23 +4153,21 @@
   function loadRowLayout(size, fact, title, measure) {
     const W = size.width, H = size.height, top2 = size.safeTop ?? 0, bottom = size.safeBottom ?? 0;
     const narrow = W < 700, low = H < 480;
-    const text = narrow ? 20 : low ? 18 : Math.round(Math.min(36, Math.max(25, W / 64))), titleSize = Math.round(text * 0.8), line2 = Math.round(text * 1.26);
-    const pad = narrow || low ? 14 : 20;
-    const maxCard = Math.min(W - (narrow ? 24 : 80), text * 36);
+    const text = low ? 18 : narrow ? 21 : Math.round(Math.min(38, Math.max(26, W / 56))), titleSize = Math.round(text * (narrow ? 1.1 : 1.15)), line2 = Math.round(text * 1.24);
     const width = (t2) => measure(t2, factFont(text));
-    const lines = balancedLines(fact, maxCard - pad * 2, width);
-    const cardW = narrow ? maxCard : Math.ceil(Math.max(measure(title, titleFont(titleSize)), ...lines.map(width)) + pad * 2);
-    const cardH = fact ? Math.round(pad * 1.7 + titleSize * 1.3 + lines.length * line2) : 0;
-    const creditY = H - bottom - (low ? 7 : 12), saySize = narrow || low ? 15 : 18;
-    const sayY = creditY - (low ? 17 : 24);
-    const cardY = sayY - saySize - (low ? 8 : 14) - cardH;
-    const signH = low ? 34 : narrow ? 46 : 62;
-    const signY = top2 + (low ? 10 : narrow ? 16 : 28);
-    const pile = Math.min(130, Math.max(28, (cardY - signY) * 0.17));
-    const quay = low ? 16 : 30;
-    const quayY = Math.round(cardY - (narrow && !low ? 34 : 12) - pile - quay);
-    const skyTop = low ? top2 + 12 : signY + signH + 14;
-    const scale = Math.max(0.3, Math.min(1.9, (quayY - skyTop) / TALLEST));
+    const lines = balancedLines(fact, Math.min(W - (narrow ? 32 : 100), text * 30), width);
+    const widest = Math.max(title ? measure(title, titleFont(titleSize)) : 0, ...lines.map(width), 0);
+    const boat = low ? 0.85 : narrow ? 1.15 : Math.min(1.8, Math.max(1.35, H / 560));
+    const creditY = H - bottom - (low ? 6 : 12), saySize = low ? 14 : narrow ? 16 : Math.round(text * 0.68);
+    const boatY = creditY - 12 - (low ? 7 : 14);
+    const waterY = Math.round(boatY - (low ? 14 : 42) * boat);
+    const sayY = waterY - (low ? 11 : W < 1e3 ? 34 * boat : 20);
+    const factEnd = sayY - saySize - (low ? 7 : 14);
+    const factY = factEnd - (lines.length ? lines.length * line2 + (title ? titleSize * 1.2 : 0) : 0);
+    const quayY = Math.round(factY - 9 - (low ? 7 : 16));
+    const streetY = quayY - (low ? 8 : narrow ? 13 : 18);
+    const skyTop = top2 + (low ? 8 : narrow ? 26 : 34);
+    const scale = Math.max(0.3, Math.min(1.9, W / 390, (streetY - skyTop) / TALLEST));
     const count = Math.max(3, Math.round(W / (103 * scale)));
     const widths = Array.from({ length: count }, (_, i) => WIDTHS[i % WIDTHS.length]);
     const fit = W / widths.reduce((a, b) => a + b, 0);
@@ -3741,88 +4182,35 @@
       height: H,
       scale,
       houses,
+      streetY,
       quayY,
-      mudY: quayY + quay,
-      sandY: quayY + quay + pile,
-      card: { x: Math.round((W - cardW) / 2), y: cardY, width: cardW, height: cardH, title: titleSize, text, line: line2, pad },
+      waterY,
+      fact: { y: factY, bottom: factEnd, width: widest, title: titleSize, text, line: line2 },
       lines,
-      sign: { x: narrow ? 14 : 36, y: signY, height: signH, maxWidth: W - (narrow ? 28 : 72) },
       sayY,
       saySize,
-      creditY
+      creditY,
+      boat,
+      boatY
     };
   }
   var clamp012 = (v) => Math.min(1, Math.max(0, v));
-  var settle = (v) => {
-    const t2 = clamp012(v) - 1;
-    return 1 + 2.7 * t2 ** 3 + 1.7 * t2 ** 2;
-  };
   function buildStage(shown, house, count, pile = 0) {
     const at = shown * (count + 0.5) - house;
     const k = clamp012(at * 1.7 - pile * 0.25) * 4;
     return { pile: k >= 4 ? 1 : (Math.floor(k) + 1 - (1 - k % 1) ** 3) / 4, house: clamp012(at * 1.3 - 0.75) };
   }
-  function gablePath(ctx, kind, w, h) {
-    const at = (points) => points.forEach(([x, y]) => ctx.lineTo(x * w, -y * h));
-    ctx.beginPath();
-    ctx.moveTo(0, 0);
-    if (kind === "step") at([[0, 0.28], [0.14, 0.28], [0.14, 0.52], [0.28, 0.52], [0.28, 0.78], [0.4, 0.78], [0.4, 1], [0.6, 1], [0.6, 0.78], [0.72, 0.78], [0.72, 0.52], [0.86, 0.52], [0.86, 0.28], [1, 0.28]]);
-    else if (kind === "bell") {
-      ctx.bezierCurveTo(w * 0.02, -h * 0.35, w * 0.27, -h * 0.3, w * 0.27, -h * 0.8);
-      ctx.quadraticCurveTo(w * 0.5, -h * 1.15, w * 0.73, -h * 0.8);
-      ctx.bezierCurveTo(w * 0.73, -h * 0.3, w * 0.98, -h * 0.35, w, 0);
-    } else if (kind === "neck") at([[0.24, 0], [0.24, 0.82], [0.2, 0.82], [0.5, 1.08], [0.8, 0.82], [0.76, 0.82], [0.76, 0]]);
-    else if (kind === "spout") at([[0.38, 0.86], [0.38, 1], [0.62, 1], [0.62, 0.86]]);
-    ctx.lineTo(w, 0);
-    ctx.closePath();
-  }
-  function drawHouse(ctx, house, s) {
-    const { index: i, width: w, height: h } = house;
-    const [wall, foot] = WALLS[i % WALLS.length], gable = GABLES[i % GABLES.length], gh = w * 0.62;
-    const box2 = (x, y, bw, bh, colour) => {
-      ctx.fillStyle = colour;
-      ctx.fillRect(x, y, bw, bh);
-    };
-    if (gable === "cornice") box2(-2 * s, -gh * 0.16, w + 4 * s, gh * 0.16 + 1, TRIM);
-    else {
-      gablePath(ctx, gable, w, gh);
-      ctx.fillStyle = wall;
-      ctx.strokeStyle = TRIM;
-      ctx.lineWidth = 5 * s;
-      ctx.lineJoin = "round";
-      ctx.stroke();
-      ctx.fill();
-    }
-    box2(0, 0, w - s, h, wall);
-    box2(0, h - 52 * s, w - s, 52 * s, foot);
-    if (gable !== "cornice") {
-      box2(w * 0.41 - 2 * s, -gh * 0.62 - 2 * s, w * 0.18 + 4 * s, gh * 0.34 + 4 * s, TRIM);
-      box2(w * 0.41, -gh * 0.62, w * 0.18, gh * 0.34, "#2b2622");
-      box2(w * 0.5 - 2 * s, -gh * 0.78, 4 * s, gh * 0.12, "#2b2622");
-    }
-    const across = w > 100 * s ? 3 : 2, floors = Math.max(2, Math.round((h / s - 60) / 66));
-    const cell = w / (across + 0.9), storey = (h - 72 * s) / floors, ww = cell * 0.66, wh = storey * 0.7;
-    for (let r = 0; r < floors; r++) for (let k = 0; k < across; k++) {
-      const x = (w - across * cell) / 2 + k * cell + cell * 0.17, y = 16 * s + r * storey;
-      box2(x - 3 * s, y - 3 * s, ww + 6 * s, wh + 6 * s, TRIM);
-      box2(x, y, ww, wh, (i * 7 + r * 3 + k) % 5 === 0 ? "#ffd772" : GLASS);
-      box2(x + ww / 2 - 1.2 * s, y, 2.4 * s, wh, TRIM);
-      box2(x, y + wh * 0.4 - 1.2 * s, ww, 2.4 * s, TRIM);
-    }
-    const door = i % 2 ? w * 0.14 : w * 0.62, shop = i % 2 ? w * 0.5 : w * 0.12;
-    box2(door - 3 * s, h - 49 * s, w * 0.24 + 6 * s, 49 * s, TRIM);
-    box2(door, h - 46 * s, w * 0.24, 46 * s, DOORS[i % DOORS.length]);
-    box2(shop - 2 * s, h - 45 * s, w * 0.34 + 4 * s, 30 * s, TRIM);
-    box2(shop, h - 43 * s, w * 0.34, 26 * s, GLASS);
-  }
   function drawCyclist(ctx, turn) {
     const line2 = (colour, width, ...points) => {
-      ctx.strokeStyle = colour;
-      ctx.lineWidth = width;
-      ctx.beginPath();
-      ctx.moveTo(points[0], points[1]);
-      for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
-      ctx.stroke();
+      for (const [c, w, up] of [[colour, width, 0], ["rgba(255,226,170,0.28)", width > 8 ? width * 0.3 : 0, -width * 0.22]]) {
+        if (!w) continue;
+        ctx.strokeStyle = c;
+        ctx.lineWidth = w;
+        ctx.beginPath();
+        ctx.moveTo(points[0], points[1] + up);
+        for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1] + up);
+        ctx.stroke();
+      }
     };
     const disc = (x, y, r) => {
       ctx.beginPath();
@@ -3834,7 +4222,11 @@
     };
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    leg(turn + Math.PI, "#141c55");
+    ctx.fillStyle = "rgba(14,10,14,0.4)";
+    ctx.beginPath();
+    ctx.ellipse(-3, 0, 42, 3.6, 0, 0, Math.PI * 2);
+    ctx.fill();
+    leg(turn + Math.PI, "#232a3c");
     for (const x of [-21, 23]) {
       ctx.strokeStyle = "#111";
       ctx.lineWidth = 3.4;
@@ -3848,61 +4240,46 @@
     line2("#111", 3.4, -21, -15, -10, -38, 14, -38, 2, -15, -21, -15);
     line2("#111", 3.4, 2, -15, -10, -38);
     line2("#111", 3.4, 23, -15, 12, -47, 20, -47);
-    leg(turn, "#1d2877");
-    line2("#b23a3a", 10, -8, -43, -3, -64);
-    line2("#b23a3a", 5.5, -2, -62, 8, -53, 18, -48);
-    ctx.fillStyle = "#f0b48a";
+    leg(turn, "#37425c");
+    line2("#a8402f", 11, -8, -43, -3, -64);
+    line2("#8f3527", 5.5, -2, -62, 8, -53, 18, -48);
+    ctx.fillStyle = "#2b2018";
+    ctx.fillRect(13, -46, 17, 12);
+    ctx.fillStyle = "#9b6b3c";
+    for (const y of [-45, -41, -37]) ctx.fillRect(13, y, 17, 2.6);
+    line2("#e0b64c", 5, -4, -67, 3, -68);
+    line2("#e0b64c", 3, -4, -66, -14, -62 + Math.sin(turn) * 2);
+    ctx.fillStyle = "#d99a72";
     disc(2, -77, 8.5);
     ctx.fill();
+    ctx.fillStyle = "#f0bd94";
+    disc(4, -76, 6.6);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(10.3, -75.5, 1.8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#2b1a14";
+    ctx.fillRect(6.2, -78, 1.5, 2.2);
     ctx.fillStyle = "#5a3320";
     ctx.beginPath();
     ctx.arc(1, -79, 9, Math.PI * 0.95, Math.PI * 1.95);
     ctx.closePath();
     ctx.fill();
   }
-  function drawCloud(ctx, x, y, s) {
-    ctx.fillStyle = "#fff";
-    ctx.beginPath();
-    for (const [cx, cy, r] of [[22, -18, 20], [52, -30, 30], [88, -20, 24], [112, -14, 14]]) {
-      ctx.moveTo(x + (cx + r) * s, y + cy * s);
-      ctx.arc(x + cx * s, y + cy * s, r * s, 0, Math.PI * 2);
-    }
-    ctx.rect(x + 20 * s, y - 20 * s, 92 * s, 20 * s);
-    ctx.fill();
+  function drawScaffold(ctx, x, foot, width, height, s) {
+    const bar = (bx, by, bw, bh) => {
+      ctx.fillStyle = "#4b3220";
+      ctx.fillRect(bx, by, bw, bh);
+      ctx.fillStyle = "#a97b4a";
+      if (bw > bh) ctx.fillRect(bx, by, bw, bh * 0.45);
+      else ctx.fillRect(bx, by, bw * 0.5, bh);
+    };
+    for (let y = 46 * s; y < height + 8 * s; y += 52 * s) bar(x - 3 * s, foot - y, width + 6 * s, 4 * s);
+    for (const k of [0.03, 0.5, 0.97]) bar(x + width * k - 1.7 * s, foot - height - 24 * s, 3.4 * s, height + 24 * s);
   }
-  function roundedRect(ctx, x, y, w, h, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y);
-    ctx.arcTo(x + w, y, x + w, y + h, r);
-    ctx.arcTo(x + w, y + h, x, y + h, r);
-    ctx.arcTo(x, y + h, x, y, r);
-    ctx.arcTo(x, y, x + w, y, r);
-    ctx.closePath();
-  }
-  function drawCard(ctx, L2, title, failure) {
-    const c = L2.card;
-    ctx.save();
-    ctx.shadowColor = "rgba(31,20,8,0.35)";
-    ctx.shadowBlur = 14;
-    ctx.shadowOffsetY = 4;
-    roundedRect(ctx, c.x, c.y, c.width, c.height, 5);
-    ctx.fillStyle = failure ? "#fff" : plateTheme.yellow;
-    ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = plateTheme.black;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "alphabetic";
-    let y = c.y + c.pad * 0.8 + c.title;
-    if (title) {
-      ctx.font = titleFont(c.title);
-      ctx.fillText(title, c.x + c.pad, y);
-    }
-    y += c.title * 0.3;
-    ctx.font = factFont(c.text);
-    for (const line2 of L2.lines) {
-      y += c.line;
-      ctx.fillText(line2, c.x + c.pad, title ? y : y - c.title * 0.65);
-    }
+  function releaseLoadRow(state) {
+    for (const piece of state?.art.values() ?? []) piece.canvas.width = piece.canvas.height = 0;
+    state?.art.clear();
   }
   function drawLoadRow(ctx, size, state, words2, still = false) {
     const measure = (text, font) => {
@@ -3910,84 +4287,135 @@
       return ctx.measureText(text).width;
     };
     ctx.save();
-    const title = words2.failure || !state.fact ? "" : words2.title;
-    const L2 = loadRowLayout(size, words2.failure || state.fact, title, measure);
-    const { width: W, height: H, scale: s, quayY, mudY, sandY } = L2, n = L2.houses.length;
-    const fill2 = (x, y, w, h, colour) => {
-      ctx.fillStyle = colour;
-      ctx.fillRect(x, y, w, h);
-    };
-    fill2(0, 0, W, quayY, "#6fc0ee");
-    const sunR = Math.max(16, 46 * Math.min(1, s)), skyY = L2.sign.y + L2.sign.height / 2;
-    ctx.fillStyle = plateTheme.yellow;
-    ctx.beginPath();
-    ctx.arc(W - sunR * 2.1, skyY + sunR * 0.35, sunR, 0, Math.PI * 2);
-    ctx.fill();
-    const drift = still ? 0 : state.clock / 90, cs = Math.max(0.5, Math.min(1.1, s));
-    drawCloud(ctx, W * (W < 700 ? 0.38 : 0.5) + drift, skyY + 22 * cs, cs);
-    drawCloud(ctx, W * 0.26 + drift * 0.7, skyY + 74 * cs, cs * 0.8);
-    fill2(0, mudY, W, sandY - mudY, "#5b4433");
-    fill2(0, sandY, W, H - sandY, "#d9b36c");
-    for (let x = 0; x < W; x += 64) {
-      fill2(x + 7, mudY + 9, 34, 5, "#6d5340");
-      fill2(x + 30, sandY + 10, 15, 4, "#c69d55");
+    const title = words2.failure || !state.fact ? "" : words2.title, fact = words2.failure || state.fact;
+    const L2 = loadRowLayout(size, fact, title, measure);
+    const { width: W, height: H, scale: s, streetY, quayY, waterY } = L2, n = L2.houses.length;
+    const quality = paintQuality(W, H, ctx.getTransform().a || 1);
+    const key = [W, H, quality, fact, Math.round(L2.fact.width), streetY].join("|");
+    if (key !== state.artKey) {
+      releaseLoadRow(state);
+      state.artKey = key;
     }
-    const pileW = Math.max(5, 12 * Math.min(1, s)), deep = sandY - mudY + 8;
-    const built = L2.houses.map((house) => buildStage(state.shown, house.index, n));
+    const art = (name, make) => {
+      let piece = state.art.get(name);
+      if (!piece) state.art.set(name, piece = make());
+      return piece;
+    };
+    const grain = art("grain", paintGrain).canvas;
+    lay(ctx, art("sky", () => paintSky(W, streetY, s, grain)));
+    const cloud = art("cloud", paintCloud), drift = still ? 0 : state.clock / 130, cs = Math.max(0.55, Math.min(1.5, s * 1.1));
+    for (const [x, y, k] of [[0.02, 0.05, 1], [0.5, 0.02, 0.7], [0.78, 0.14, 0.95]]) ctx.drawImage(cloud.canvas, W * x + drift * k, (size.safeTop ?? 0) + streetY * y, 300 * cs * k, 130 * cs * k);
+    const pileW = Math.max(5, 11 * s), long = 78 * s;
     for (const house of L2.houses) for (let k = 0; k < 3; k++) {
       const { pile } = buildStage(state.shown, house.index, n, k);
-      if (pile <= 0) continue;
-      const y = mudY - (1 - pile) * (deep + (mudY - quayY));
-      const x = house.x + house.width * (0.2 + k * 0.3) - pileW / 2;
-      fill2(x, y, pileW, deep, "#8a5a32");
-      fill2(x, y, pileW * 0.3, deep, "#a06c40");
+      if (pile <= 0 || pile >= 1) continue;
+      const x = house.x + house.width * (0.2 + k * 0.3) - pileW / 2, up = (1 - pile) * long;
+      ctx.fillStyle = "#5d3d25";
+      ctx.fillRect(x, streetY - up, pileW, up);
+      ctx.fillStyle = "#9a6d43";
+      ctx.fillRect(x, streetY - up, pileW * 0.4, up);
+      const blow = pile * 4 % 1, lift = still ? 0 : Math.max(0, blow - 0.9) * 200 * s;
+      ctx.fillStyle = "#2d2c30";
+      ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 13 * s);
+      ctx.fillStyle = "#6a6a70";
+      ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 2.5 * s);
     }
+    const risen = [];
+    for (const house of L2.houses) {
+      const raw = buildStage(state.shown, house.index, n).house, up = still ? raw >= 0.5 ? 1 : 0 : raw;
+      risen.push(up);
+      if (up <= 0) continue;
+      const piece = art(`house${house.index}`, () => paintHouse(house.index, house.width, house.height, s, quality, grain));
+      if (up >= 1) {
+        lay(ctx, piece, house.x, streetY);
+        continue;
+      }
+      const tall = up * piece.height, course = 4 * s, tooth = 19 * s;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(house.x - 6 * s, streetY);
+      for (let x = -6 * s, i = 0; x < house.width + 6 * s; x += tooth, i++) {
+        const y = streetY - Math.max(0, Math.floor(tall / course) - (i * 7 + house.index * 3) % 4) * course;
+        ctx.lineTo(house.x + x, y);
+        ctx.lineTo(house.x + Math.min(x + tooth, house.width + 6 * s), y);
+      }
+      ctx.lineTo(house.x + house.width + 6 * s, streetY);
+      ctx.clip();
+      lay(ctx, piece, house.x, streetY);
+      ctx.restore();
+      drawScaffold(ctx, house.x, streetY, house.width, Math.min(tall, house.height), s);
+    }
+    const words0 = `${title}|${L2.lines.join("|")}`;
+    lay(ctx, art(`quay${words0}`, () => paintQuay(W, streetY, quayY, waterY, {
+      title,
+      lines: L2.lines,
+      titleFont: titleFont(L2.fact.title),
+      font: factFont(L2.fact.text),
+      titleSize: L2.fact.title,
+      size: L2.fact.text,
+      line: L2.fact.line,
+      top: L2.fact.y
+    }, quality, grain)));
+    lay(ctx, art("water", () => paintWater(W, waterY, H, quality, grain)));
     ctx.save();
     ctx.beginPath();
-    ctx.rect(0, 0, W, quayY);
+    ctx.rect(0, waterY, W, H - waterY);
     ctx.clip();
+    ctx.globalAlpha *= 0.3;
     for (const house of L2.houses) {
-      const up = built[house.index].house;
-      if (up <= 0) continue;
-      const rise = still ? up >= 0.5 ? 1 : 0 : settle(up);
+      const piece = state.art.get(`house${house.index}`), up = risen[house.index];
+      if (!piece || up <= 0) continue;
+      const squash = 0.62, sway = still ? 0 : Math.sin(state.clock / 900 + house.index) * 1.5;
       ctx.save();
-      ctx.translate(house.x, quayY - house.height + (1 - rise) * (house.height + house.width * 0.8));
-      drawHouse(ctx, house, s);
+      ctx.translate(house.x + sway, waterY);
+      ctx.scale(1, -squash);
+      ctx.beginPath();
+      ctx.rect(-6, -up * piece.height, house.width + 12, up * piece.height + 2);
+      ctx.clip();
+      lay(ctx, piece);
       ctx.restore();
     }
     ctx.restore();
-    const quay = mudY - quayY;
-    fill2(0, quayY, W, quay, "#a8654a");
-    for (let row = 0; row < 3; row++) {
-      const y = quayY + quay * row / 3;
-      fill2(0, y, W, 1.5, "#8d4f38");
-      for (let x = row % 2 ? 0 : 14; x < W; x += 28) fill2(x, y, 1.5, quay / 3, "#8d4f38");
+    const glints = art("glints", () => paintGlints(H - waterY)), slide = still ? 0 : state.clock / 70;
+    for (const [speed, offset] of [[1, 0], [-0.6, 190]]) {
+      for (let x = -((offset + slide * speed) % 420 + 420) % 420 - 420; x < W; x += 420) if (x > -420) ctx.drawImage(glints.canvas, x, waterY, 420, H - waterY);
     }
-    fill2(0, quayY - 3, W, 6, "#e8e0d0");
-    const rs = Math.max(0.55, Math.min(1.15, s * 1.05)), rideX = state.shown * (W - 76 * rs) + 32 * rs;
+    const rs = Math.max(0.55, Math.min(1.3, s * 1.05)), rideX = state.shown * (W - 76 * rs) + 32 * rs;
+    const tree = art("tree", () => paintTree(s, quality, grain)), trees = Math.max(1, Math.round(W / (430 * Math.max(0.7, s))));
+    for (let i = 0; i < trees; i++) lay(ctx, tree, W * (i + 0.74) / trees, streetY + (quayY - streetY) * 0.35);
     ctx.save();
     ctx.translate(rideX, quayY - 2);
     ctx.scale(rs, rs);
     drawCyclist(ctx, rideX / rs / 15);
     ctx.restore();
     if (state.place) {
-      const drop = still ? 1 : settle((state.clock - state.placeAt) / 380);
-      const sign = enamelSignLayout(measure, { x: L2.sign.x, top: L2.sign.y, height: L2.sign.height, maxWidth: L2.sign.maxWidth, text: state.place });
-      ctx.save();
-      ctx.translate(0, (drop - 1) * (L2.sign.y + L2.sign.height + 12));
-      drawEnamelSign(ctx, sign);
-      ctx.restore();
+      const u = L2.boat, longest = W - 140 * u;
+      let boatFont = titleFont(Math.round(22 * u)), wide = measure(state.place.toUpperCase(), boatFont);
+      if (wide > longest) {
+        boatFont = titleFont(Math.max(11, Math.floor(22 * u * longest / wide)));
+        wide = measure(state.place.toUpperCase(), boatFont);
+      }
+      const boat = art(`boat${Math.round(wide)}`, () => paintBoat(state.place.toUpperCase(), boatFont, wide, u, quality, grain));
+      const come = still ? 1 : 1 - (1 - clamp012((state.clock - state.placeAt) / 1700)) ** 3;
+      const rest = W < 1e3 && L2.height >= 480 ? (W - boat.width) / 2 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
+      const x = -boat.width + (rest + boat.width) * come;
+      ctx.fillStyle = "rgba(10,20,18,0.45)";
+      ctx.beginPath();
+      ctx.ellipse(x + boat.width / 2, L2.boatY + 3, boat.width * 0.5, 7 * u, 0, 0, Math.PI * 2);
+      ctx.fill();
+      lay(ctx, boat, x, L2.boatY + bob);
     }
-    const c = L2.card;
-    if (c.height) drawCard(ctx, L2, title, !!words2.failure);
     ctx.textAlign = "center";
-    ctx.fillStyle = "#33210f";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#ecd9b4";
+    const alpha = ctx.globalAlpha;
     if (words2.say && !words2.failure) {
-      ctx.globalAlpha = clamp012(words2.say.alpha);
+      ctx.globalAlpha = alpha * clamp012(words2.say.alpha) * 0.9;
       ctx.font = factFont(L2.saySize);
       ctx.fillText(words2.say.text, W / 2, L2.sayY);
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = alpha;
     }
+    ctx.fillStyle = "#f0e6cc";
     ctx.font = `500 12px ${enamelTheme.fontSign}`;
     ctx.fillText(words2.credit, W / 2, L2.creditY);
     ctx.restore();
@@ -4164,7 +4592,7 @@
     ferry: { ...FERRY[0], fill: SHADOW },
     transit: box(SHADOW, -51, -8, 102, 16)
   };
-  function paint(ctx, part) {
+  function paint2(ctx, part) {
     ctx.beginPath();
     part.path(ctx);
     if (part.fill) {
@@ -4188,11 +4616,11 @@
     ctx.save();
     ctx.translate(1.5, 2.5);
     ctx.transform(...transform);
-    paint(ctx, SHADOWS[kind]);
+    paint2(ctx, SHADOWS[kind]);
     ctx.restore();
     ctx.transform(...transform);
-    for (const part of PARTS[kind]) paint(ctx, { path: part.path, fill: part.fill && HALO, stroke: HALO, width: (part.width ?? 0) + 2 * RIM_PX / scale });
-    for (const part of PARTS[kind]) paint(ctx, part);
+    for (const part of PARTS[kind]) paint2(ctx, { path: part.path, fill: part.fill && HALO, stroke: HALO, width: (part.width ?? 0) + 2 * RIM_PX / scale });
+    for (const part of PARTS[kind]) paint2(ctx, part);
     ctx.restore();
   }
 
@@ -6239,10 +6667,10 @@
       item: poi,
       weight: destinationWeight(poi, openness, floor)
     }));
-    const pick2 = pickWeighted(scored, chooseUnit);
-    if (!pick2 || kmBetween(pick2, from) >= SURPRISE_MIN_PAIR_KM) return pick2;
+    const pick3 = pickWeighted(scored, chooseUnit);
+    if (!pick3 || kmBetween(pick3, from) >= SURPRISE_MIN_PAIR_KM) return pick3;
     const apart = scored.filter((entry) => kmBetween(entry.item, from) >= SURPRISE_MIN_PAIR_KM);
-    return apart.length ? pickWeighted(apart, chooseUnit) ?? pick2 : pick2;
+    return apart.length ? pickWeighted(apart, chooseUnit) ?? pick3 : pick3;
   }
 
   // src/canalRecall/landmarks/surveyedLandmarks.json
@@ -7673,6 +8101,80 @@
     };
   }
 
+  // src/canalRecall/enamelSign.ts
+  function enamelSignFont(size, family = enamelTheme.fontSign) {
+    return `500 condensed ${size}px ${family}`;
+  }
+  function enamelSignLayout(measure, opts) {
+    const { x, top: top2, height } = opts;
+    const family = opts.family ?? enamelTheme.fontSign;
+    const padX = Math.round(height * 0.38);
+    const maxFont = Math.round(height * 0.68);
+    const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
+    let text = String(opts.text || "").toLocaleUpperCase("nl");
+    const room = Math.max(10, opts.maxWidth - padX * 2);
+    let size = maxFont;
+    while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
+    if (measure(text, enamelSignFont(size, family)) > room) {
+      let cut2 = text;
+      while (cut2.length > 1 && measure(`${cut2}\u2026`, enamelSignFont(size, family)) > room) cut2 = cut2.slice(0, -1);
+      text = `${cut2.trimEnd()}\u2026`;
+    }
+    const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
+    return {
+      x,
+      y: top2,
+      width,
+      height,
+      // Capitals are 0.7 of the type size.
+      baseline: Math.round(top2 + height / 2 + size * 0.35),
+      fontSize: size,
+      text,
+      radius: Math.max(3, Math.round(height * 0.17))
+    };
+  }
+  function roundedPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function drawEnamelSign(ctx, layout, family = enamelTheme.fontSign) {
+    const { x, y, width: w, height: h, radius } = layout;
+    ctx.save();
+    ctx.shadowColor = "rgba(31,28,23,0.4)";
+    ctx.shadowBlur = Math.max(2, h * 0.14);
+    ctx.shadowOffsetY = Math.max(1, h * 0.06);
+    ctx.fillStyle = enamelTheme.enamel;
+    roundedPath(ctx, x, y, w, h, radius);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    const gloss = ctx.createLinearGradient(0, y, 0, y + h);
+    gloss.addColorStop(0, "rgba(255,255,255,0.06)");
+    gloss.addColorStop(0.55, "rgba(255,255,255,0)");
+    ctx.fillStyle = gloss;
+    ctx.fill();
+    const edge = ctx.createLinearGradient(0, y, 0, y + h);
+    edge.addColorStop(0, "rgba(255,255,255,0.3)");
+    edge.addColorStop(0.4, "rgba(255,255,255,0)");
+    edge.addColorStop(0.8, "rgba(0,0,0,0)");
+    edge.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = 1;
+    roundedPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, radius - 0.5);
+    ctx.stroke();
+    ctx.fillStyle = enamelTheme.ink;
+    ctx.font = enamelSignFont(layout.fontSize, family);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(layout.text, x + w / 2, layout.baseline);
+    ctx.restore();
+  }
+
   // src/canalRecall/game/wordRider.ts
   var SEEN_M = 20;
   var EYE_M = 20;
@@ -7890,8 +8392,8 @@
     }
     found.sort((p, q) => p.cost - q.cost);
     let tries = 0, second = null;
-    for (const { pick: pick2 } of found.slice(0, 80)) {
-      const { at, out } = pick2, across = { x: -out.y, y: out.x };
+    for (const { pick: pick3 } of found.slice(0, 80)) {
+      const { at, out } = pick3, across = { x: -out.y, y: out.x };
       const stand = (along, off2) => ({ x: at.x + across.x * along + out.x * off2, y: at.y + across.y * along + out.y * off2 });
       if (![[0, DOORSTEP_M], [-DOOR_FRONT_M / 2, 0.45], [DOOR_FRONT_M / 2, 0.45], [0, 0.45]].every(([s, o]) => free(stand(s, o)))) continue;
       if (!clear(rider, stand(0, 0.5))) continue;
@@ -8137,7 +8639,7 @@
         const ll = this._deliveryLatLng({ x: p.x * M, y: p.y * M });
         return !ll || !!map.insideBuilding?.([ll.lng, ll.lat], reachM);
       };
-      const pick2 = pickDoor({
+      const pick3 = pickDoor({
         walls: map.wallsNear([here.lng, here.lat], DOOR_REACH_M[1]).map(([a, b]) => ({ a: point(a), b: point(b) })),
         rider,
         facing,
@@ -8153,13 +8655,13 @@
         front: (at, out) => look.front({ x: at.x - rider.x, y: at.y - rider.y }, out),
         seen: (p) => [1, 1.6].every((up) => look.seen({ x: p.x - rider.x, y: p.y - rider.y }, up))
       });
-      const wall = pick2 && this._deliveryLatLng({ x: pick2.at.x * M, y: pick2.at.y * M });
-      if (!pick2 || !wall) return false;
+      const wall = pick3 && this._deliveryLatLng({ x: pick3.at.x * M, y: pick3.at.y * M });
+      if (!pick3 || !wall) return false;
       round.atDoor = true;
       const stop = { x: rider.x * M, y: rider.y * M };
-      const { meet, world } = this._deliveryMeet(stop, { x: (pick2.at.x + pick2.out.x * DOORSTEP_M) * M, y: (pick2.at.y + pick2.out.y * DOORSTEP_M) * M }, pick2.out);
+      const { meet, world } = this._deliveryMeet(stop, { x: (pick3.at.x + pick3.out.x * DOORSTEP_M) * M, y: (pick3.at.y + pick3.out.y * DOORSTEP_M) * M }, pick3.out);
       round.door = { stage: "shut", world };
-      map.setDeliveryScene?.({ stall: round.stall, customer: { ...wall, yaw: Math.atan2(-pick2.out.y, pick2.out.x) - Math.PI / 2, look: round.results.length, door: true, meet } });
+      map.setDeliveryScene?.({ stall: round.stall, customer: { ...wall, yaw: Math.atan2(-pick3.out.y, pick3.out.x) - Math.PI / 2, look: round.results.length, door: true, meet } });
       return true;
     }
     /** Where they meet a bike standing at `stop`, coming from `home`. World points; `out`: the way their wall faces. */
@@ -12112,7 +12614,10 @@
           prevDom.tucked = tucked;
         }
       }
-      if (this.state !== GameState.LOADING && !this._revealDissolve) this._loadRow = null;
+      if (this._loadRow && this.state !== GameState.LOADING && !this._revealDissolve) {
+        releaseLoadRow(this._loadRow);
+        this._loadRow = null;
+      }
       if (this.state === GameState.MENU) {
         this._renderMenu();
         return;

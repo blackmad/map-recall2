@@ -45,7 +45,7 @@ import { introFrame, introOverview, introPlan, playerZoom } from './introFlight'
 import { loadQuipAlpha, loadQuipKey, loadQuipOffset } from './loadQuips';
 import { neighborhoodAt } from './landmarkData';
 import { nextLoadFact } from './loadFacts';
-import { drawLoadRow, startLoadRow, stepLoadRow } from './loadRow';
+import { drawLoadRow, releaseLoadRow, startLoadRow, stepLoadRow } from './loadRow';
 import { introHoldCapMs, revealDissolveAlpha, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
 import { boatZoomScale, ferryZoomScale, transitZoomScale, vehicleZoomScale } from './vehicleZoomScale';
 import { drawVehicleGlyph, glyphLengthPx, glyphTransform } from './vehicleGlyph';
@@ -1121,7 +1121,7 @@ export class GamePresentationRuntime {
     }
 
     // The next load builds a new row, with the next fact.
-    if (this.state !== GameState.LOADING && !this._revealDissolve) this._loadRow = null;
+    if (this._loadRow && this.state !== GameState.LOADING && !this._revealDissolve) { releaseLoadRow(this._loadRow); this._loadRow = null; }
     if (this.state === GameState.MENU) { this._renderMenu(); return; }
     if (this.state === GameState.MAP_SELECT) {
       // Paper, like the setup it sits between; it flashed black before.
