@@ -17,6 +17,8 @@ import { BEAT_MS, type Beat, type Held, RIDE_S, HOUSES, type HousesLike, STATE_K
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
   [52.37437, 4.88373], [52.36413, 4.88262], [52.36626, 4.8966], [52.36752, 4.9025], [52.37272, 4.90032], [52.37791, 4.8995], [52.37306, 4.89263], [52.37466, 4.88382],
 ];
+/** `round=1`: round one block of canal houses at the Westermarkt, so that after the first round nothing new comes in (can the phone stay fast at all? 2 Jan 2027). */
+const BLOCK: typeof WAYPOINTS = [WAYPOINTS[0], [52.37392, 4.88655], [52.37583, 4.88712], [52.37622, 4.88497], WAYPOINTS[0]];
 const LOAD_LIMIT_S = 180;
 /** The game's own drawing of the world after the start; then the ride sets off. */
 const STAND_STILL_S = 3;
@@ -103,7 +105,7 @@ function run(state: TestState, variant: string): void {
     const frame = () => [l._lastCenterLat, l._lastCenterLng, l._lastOffsetX, l._lastOffsetY] as const;
     // The road loader may move its world's centre under way, so the rail is kept in degrees.
     const degrees = (q: XY): [number, number] => { const [lat, lng, ox, oy] = frame(); return [lat - (q.y - oy) / (111320 * PX_PER_M), lng + (q.x - ox) / (metresPerDegreeLng(lat) * PX_PER_M)]; };
-    const ends = [{ x: p.x, y: p.y }, ...WAYPOINTS.slice(1).map(([lat, lng]) => l.latLngToWorld(lat, lng))];
+    const ends = [{ x: p.x, y: p.y }, ...(flags.get('round') === '1' ? BLOCK : WAYPOINTS).slice(1).map(([lat, lng]) => l.latLngToWorld(lat, lng))];
     const path: XY[] = [];
     for (let i = 0; i + 1 < ends.length; i++) { const leg = g.track.findRoute(ends[i], ends[i + 1]); path.push(...(leg.length > 1 ? leg : [ends[i], ends[i + 1]])); }
     const line = path.map(degrees);

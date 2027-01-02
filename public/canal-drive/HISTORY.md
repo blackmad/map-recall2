@@ -4,7 +4,8 @@
 
 - David: "are you SURE we are running the latest code/tests?" The version in a result was read from the site when the result was sent. Every driven ride of 2 Jan had the version live at that moment, but a tab left open since an older build sent the newer number. The version field now also holds the content marks of the two large scripts the page loaded (`bbbdf54 3b422dc86d.b29904282e`), for a crashed ride too; `curl rideamsterdam.nl/ride` shows the live ones.
 - In rides over about two minutes the pauses had negative times: once its ring is full, the hitch recorder's first row is the frame just being written. The phone test now counts from when the ride set off. The recorder itself is unchanged, because a change there builds the whole city's ground again.
-- The last half minute of a long ride is told as well.
+- The last half minute of a long ride is told as well, and the middle frame time of each: an even 33 ms would mean that Safari itself holds a hot page back.
+- `round=1` rides round one block of canal houses, so that nothing new comes in after the first round: it tells whether the phone can stay fast at all.
 
 ## Long rides in the phone test, half minute by half minute (2027-01-02)
 

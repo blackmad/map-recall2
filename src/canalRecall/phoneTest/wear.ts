@@ -18,22 +18,22 @@ export function workSince(rows: Rows, from: number, to: number): { own: number; 
 }
 
 export class Wear {
-  private frames = 0; private stood = 0;
+  private frames = 0; private stood = 0; private times: number[] = [];
   private readonly pieces: string[] = [];
   /** `from`: when the ride set off, clock ms. */
   constructor(private from = 0) {}
   /** One drawn frame that ended at `now` and took `ms`; `rows` is read once for every half minute. */
   drawn(now: number, ms: number, rows: Rows | undefined, city?: () => string): void {
     this.from ||= now - ms;
-    this.frames++; if (ms >= HITCH_MS) this.stood += ms;
+    this.frames++; this.times.push(ms); if (ms >= HITCH_MS) this.stood += ms;
     if (now - this.from < PIECE_MS) return;
     const s = (now - this.from) / 1000, w = rows ? workSince(rows, this.from, now) : { own: 0, busy: 0 };
-    this.pieces.push(`${w.own.toFixed(1)}/${w.busy}/${Math.round(this.frames / s)}/${(this.stood / s / 10).toFixed(1)}${city ? `/${city()}` : ''}`);
+    this.pieces.push(`${w.own.toFixed(1)}/${w.busy}/${Math.round(this.frames / s)}/${Math.round(this.times.sort((a, b) => a - b)[this.times.length >> 1])}/${(this.stood / s / 10).toFixed(1)}${city ? `/${city()}` : ''}`);
     // By the clock: counted from the last frame, the pieces slipped and the sixth of three minutes was never whole.
-    this.from += PIECE_MS; if (now - this.from >= PIECE_MS) this.from = now; this.frames = this.stood = 0;
+    this.from += PIECE_MS; if (now - this.from >= PIECE_MS) this.from = now; this.frames = this.stood = 0; this.times = [];
   }
-  /** `each 30 s own/busy%/fps/stood%/blocks/ktris: 5.1/28/55/1.2/13.13.9/950 7.4/…`; the rest after the last whole piece is left out. */
-  text(): string { return this.pieces.length ? `each 30 s own/busy%/fps/stood%/blocks/ktris: ${this.pieces.join(' ')}` : ''; }
+  /** `each 30 s own/busy%/fps/mid ms/stood%/blocks/ktris: 5.1/28/55/17/1.2/13.13.9/950 7.4/…` (`mid`: the middle frame; an even 33 means that Safari itself holds the page back); the rest after the last whole piece is left out. */
+  text(): string { return this.pieces.length ? `each 30 s own/busy%/fps/mid ms/stood%/blocks/ktris: ${this.pieces.join(' ')}` : ''; }
 }
 
 /** How much city stands there: squares with houses, with their windows and with their far shape, and thousands of triangles drawn. A phone that builds houses itself falls behind and draws a barer, cheaper city than one that gets them from files. */
