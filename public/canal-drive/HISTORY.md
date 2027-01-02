@@ -1,11 +1,17 @@
 # Canal Recall — what is built
 
+## Phones draw far houses plain (2027-01-02)
+
+- On a phone (`isPhoneScreen`: touch, short side 500 px or less) world cells of ordinary houses past 600 m come as the plain far prisms, without window pattern (`engine/phoneSimpler.ts`). David chose it from pictures. Tablets and computers are unchanged; `?simpler=0` gives a phone the old drawing. Counted, not timed on an iPhone: 93,000 triangles and 12 MB of graphics memory less at the Leidseplein, about nothing at the Westermarkt. In phone pictures no house looked different, so there is no What's New note.
+- David also chose simpler paving (`?simpler=ground`: flat kerbs, no manhole covers; about 255,000 triangles less at the Westermarkt), but it stays off: the coarse ground level of `groundCell.ts` also leaves out park lamps, benches, play pieces, bollards and fences, which the pictures he chose from did not show (the Vondelpark lost its lamps).
+- Not taken: light landmarks from 150 m (`?landmarkFarFormM=150`), which cost the Westertoren its cross.
+
 ## Far houses beside and behind the rider are no longer drawn (2027-01-02)
 
 - The far city comes as one mesh a square kilometre (`farShells.ts`). The rider stands in one of them, so its bounding sphere is always in view and all of it was sent to the graphics chip: on a phone, from the saddle, 85 % of those triangles were off screen.
 - The worker that decodes a cell now puts its index in 8 x 8 blocks (`FAR_SPAN_GRID`, `writeSpans`), and the page draws only the run that holds the blocks on screen (`drawSpans`, the method the ground and houses use on a computer). One draw a cell, as before. `?farSpans=0` draws the cells whole.
 - Counted at phone size in the main pass of one frame, off to on: Leidseplein 220,000 to 79,000 far triangles, Westermarkt 85,000 to 22,000. Three phone pictures (Reesluis, Blauwbrug, Keizersgracht) are the same apart from street furniture that had not loaded in one of them. Not timed on an iPhone.
-- The same search looked at what a phone could leave out. Off, for a picture first: `?simpler=houses` (ordinary houses past 600 m without window pattern: Leidseplein 93,000 triangles and 12 MB of graphics memory less, hardly visible) and `?simpler=ground` (the rider's own square with flat kerbs and no manhole covers: Westermarkt 255,000 triangles less, visible underfoot).
+- The same search looked at what a phone could leave out; See the entry above for what David chose: `?simpler=houses` (ordinary houses past 600 m without window pattern: Leidseplein 93,000 triangles and 12 MB of graphics memory less, hardly visible) and `?simpler=ground` (the rider's own square with flat kerbs and no manhole covers: Westermarkt 255,000 triangles less, visible underfoot).
 - `?tileDraw=spans` gives a phone the computer's way of drawing ground and houses, in few large draws: Westermarkt 408 to 159 draws, Leidseplein 286 to 181, with 10 to 20 % more triangles, all off screen. Four pictures were identical. Which of the two an iPhone prefers is being ridden; the default follows from that.
 - `?landmarkFarFormM=150` (light forms of the heavy landmarks from 150 m instead of 400) saves 74,000 triangles at the Leidseplein, nothing at the Westermarkt, and takes the cross off the Westertoren. Not before tall models are left out of it.
 
