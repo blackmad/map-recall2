@@ -1,8 +1,9 @@
 # Canal Recall — what is built
 
-## The coarse ground keeps lamps, benches and bollards (2027-01-02)
+## Simpler paving on phones, with lamps, benches and bollards kept (2027-01-02)
 
-- The `touch` level of `groundCell.ts` was made for cells far from the rider and left out every small object. With `?simpler=ground` a phone's rider stands in such a cell, and the Vondelpark lost its lamps. Park lamps, benches, play pieces, park fences and walls, the walls, fences and gates of the city's own survey, and the guessed bollards along canals are now built at both levels; only the surfaces, kerbs and quay walls are coarser. Files of four squares grew by 1 to 3 %; a coarse square has 38 to 50 % fewer triangles than a full one.
+- Phones (`isPhoneScreen`) draw the rider's own square at the coarse ground level too: flat kerbs, no manhole covers. David said yes to the pictures. Seen in them as well: a faint line along the Jacob van Lennepstraat, and the grey strip in the paving of the Reesluis lies elsewhere. Counted, not timed on an iPhone: about 255,000 triangles less at the Westermarkt, before the objects below were put back. `?simpler=houses` gives a phone the old paving.
+- The `touch` level of `groundCell.ts` was made for cells far from the rider and left out every small object. With `?simpler=ground` a phone's rider stands in such a cell, and in the first try the Vondelpark lost its lamps. Park lamps, benches, play pieces, park fences and walls, the walls, fences and gates of the city's own survey, and the guessed bollards along canals are now built at both levels; only the surfaces, kerbs and quay walls are coarser. Files of four squares grew by 1 to 3 %; a coarse square has 38 to 50 % fewer triangles than a full one.
 - This also shows those objects in the squares beside the rider's own on every phone and tablet, where they used to appear only on entering the square.
 - The worker changes, so the whole city's ground is built again.
 
@@ -49,7 +50,7 @@
 ## Phones draw far houses plain (2027-01-02)
 
 - On a phone (`isPhoneScreen`: touch, short side 500 px or less) world cells of ordinary houses past 600 m come as the plain far prisms, without window pattern (`engine/phoneSimpler.ts`). David chose it from pictures. Tablets and computers are unchanged; `?simpler=0` gives a phone the old drawing. Counted, not timed on an iPhone: 93,000 triangles and 12 MB of graphics memory less at the Leidseplein, about nothing at the Westermarkt. In phone pictures no house looked different, so there is no What's New note.
-- David also chose simpler paving (`?simpler=ground`: flat kerbs, no manhole covers; about 255,000 triangles less at the Westermarkt), but it stays off: the coarse ground level of `groundCell.ts` also leaves out park lamps, benches, play pieces, bollards and fences, which the pictures he chose from did not show (the Vondelpark lost its lamps).
+- David also chose simpler paving (`?simpler=ground`: flat kerbs, no manhole covers; about 255,000 triangles less at the Westermarkt), but it waited a round: the coarse ground level of `groundCell.ts` also leaves out park lamps, benches, play pieces, bollards and fences, which the pictures he chose from did not show (the Vondelpark lost its lamps).
 - Not taken: light landmarks from 150 m (`?landmarkFarFormM=150`), which cost the Westertoren its cross.
 
 ## Far houses beside and behind the rider are no longer drawn (2027-01-02)
