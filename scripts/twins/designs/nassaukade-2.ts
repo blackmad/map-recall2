@@ -2,6 +2,7 @@
  * The Nassaukade, second part: 36 quay houses of 1881 to 1904, each read off its straight photo of 2022 to 2025 (Gemeente Amsterdam,
  * CC BY 4.0). Photos of 22 March 2021 stand up to a house too far along the quay there, so none of them is used.
  */
+import {FLUSH} from '../flush.ts';
 import {balustrade, juliet, piers, quoins, type Piece} from '../../landmarks/amsterdam-1870-row';
 import {tall, top, arch} from '../../landmarks/amsterdam-1890-row';
 import {BRICK, TRIM} from '../../landmarks/amsterdam-1910-row';
@@ -46,7 +47,7 @@ export const corbels = (a: number, z: number, y: number, step = 0.42): Piece => 
 const roundLight = (t: number, w: number, y0: number, y1: number): Piece => p => { const ring = (d: number): Pt[] => [[t - w / 2 + d, y0 + d], [t + w / 2 - d, y0 + d], ...archPoints(t, w - 2 * d, y1 - w / 2, y1 - d).reverse()]; p.face(ring(0), [], 0.02, 'green'); p.face(ring(0.09), [], 0.032, 'glass'); p.box(t - w / 2, t + w / 2, y1 - w * 0.62, y1 - w * 0.62 + 0.08, 0, 0.05, 'green'); p.box(t - w / 2 - 0.1, t + w / 2 + 0.1, y0 - 0.1, y0, 0, 0.1, TRIM); };
 /** White stones in a flat brick arch, leaning out from the middle. */
 export const fan = (ts: number[], ys: number[], w: number, n = 5, h = 0.42): Piece => p => { for (const y of ys) for (const t of ts) { p.face([[t - w / 2 - 0.04, y], [t + w / 2 + 0.04, y], [t + w / 2 + 0.16, y + h], [t - w / 2 - 0.16, y + h]], [], 0.014, 'greyBrick');
-  for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, x = t + u * w / 2, d = 0.075, up = h + 0.1 + (1 - Math.abs(u)) * 0.16; p.slab([[x - d, y + 0.03], [x + d, y + 0.03], [x + d * 1.3 + u * 0.14, y + up], [x - d * 1.3 + u * 0.14, y + up]], 0, 0.045, TRIM); } } };
+  for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, x = t + u * w / 2, d = 0.075, up = h + 0.1 + (1 - Math.abs(u)) * 0.16; p.slab([[x - d, y + 0.03], [x + d, y + 0.03], [x + d * 1.3 + u * 0.14, y + up], [x - d * 1.3 + u * 0.14, y + up]], 0, Math.abs(u) > 0.1 ? FLUSH : 0.045, TRIM); } } };
 /** A stair that climbs behind an arch in the front: the opening is real, `opens` keeps the wall out of it. */
 const openStair = (t: number, w: number, spring: number, crown: number, rise: number, sill: number, pair = false): Piece => Object.assign(((p): void => {
   const a = t - w / 2, z = t + w / 2, D = -1.7, n = pair ? 6 : 7; p.box(a - 0.3, z + 0.3, -0.2, crown + 0.3, D - 0.1, D, 'voidLining'); for (const x of [a - 0.06, z]) p.box(x, x + 0.06, 0, crown + 0.1, D, 0, 'greyBrick'); for (const x of [a - 0.01, z - 0.01]) p.box(x, x + 0.02, 0, sill - 0.35, D, -0.02, 'ochre'); p.box(a, z, crown, crown + 0.06, D, 0, 'voidLining');

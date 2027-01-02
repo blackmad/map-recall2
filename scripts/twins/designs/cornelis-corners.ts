@@ -3,6 +3,7 @@
  * photos of both walls of December 2024 and July 2025 (Gemeente Amsterdam, CC BY 4.0). The ground storey of no. 6 is cut off at the corner in
  * reality, with its door there; here that door stands beside the corner.
  */
+import {FLUSH} from '../flush.ts';
 import {type Piece} from '../../landmarks/amsterdam-1870-row';
 import {top} from '../../landmarks/amsterdam-1890-row';
 import {BRICK, TRIM} from '../../landmarks/amsterdam-1910-row';
@@ -67,7 +68,7 @@ const creamShops = corner('corner-cream-shops', '160975', '#7d5a4d', 11.86, 1,
   {green: '#26292a', gold: '#9a5740', stone: '#b9b4a8', ochre: '#dfdccf'});
 
 /* Brown brick with pale yellow bands and arch stones, dark sashes, a dentilled gutter. */
-const pale = {ends: (ts: number[], heads: number[]): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 0, 1]) { const x = t + s * 0.55; p.face([[x - 0.08, y + 0.05], [x + 0.08, y + 0.05], [x + 0.11 + s * 0.09, y + 0.39], [x - 0.11 + s * 0.09, y + 0.39]], [], 0.045, 'gold'); } }};
+const pale = {ends: (ts: number[], heads: number[]): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 0, 1]) { const x = t + s * 0.55; p.face([[x - 0.08, y + 0.05], [x + 0.08, y + 0.05], [x + 0.11 + s * 0.09, y + 0.39], [x - 0.11 + s * 0.09, y + 0.39]], [], s ? FLUSH : 0.045, 'gold'); } }};
 const yellow: Pick<Read, 's' | 'e' | 'h' | 'gap' | 'up' | 'foot' | 'heads' | 'look' | 'leaf'> = {s: [[4.35, 6.2], [7.2, 9.1], [10.05, 11.95]], e: 13.95, h: 0.95, gap: 0.42, up: 0.5, foot: 4.0, heads: ['arch', 'arch', 'flat'], look: {k: {...BRICK, sash: 'green'}}, leaf: 'green'};
 const yellowFront = [1.2, 2.72, 4.27, 5.85, 7.95], yellowSide = [1.95, 3.68, 5.42];
 const yellowStones = corner('corner-yellow-stones', '153540', '#866150', 6.3, 1,

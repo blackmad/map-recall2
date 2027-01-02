@@ -50,6 +50,17 @@ export function frontFaults({mesh, nominal, openings, entrances}: Front): string
     // a wall of windows at the back is light enough by itself
     if (back.length > 60 && back.length > all.length * 0.75 && median(back.map(q => light(q!.tint))) > 0.55) faults.push(`the open landing ${where(o)} has a pale back`);
   }
+  // the slanted end stone of an arch is laid in the brick, level with it; only a carved middle stone stands out
+  const stones = new Set<string>(); let raised = 0;
+  for (const o of openings) for (const s of [-1, 1]) for (const y of range(o[3] - 0.45, o[3] + 0.3)) for (const u of [0.04, 0.12, 0.2]) {
+    const [i, j] = [Math.floor((o[s < 0 ? 0 : 1] + s * u + m.W / 2) / STEP), Math.floor(y / STEP)], cell = (k: number, n: number) => m.at((k + 0.5) * STEP - m.W / 2, (n + 0.5) * STEP), c = cell(i, j); if (!c || c.out < 0.03 || c.out > 0.09 || light(c.tint) < 0.5 || stones.has(`${i},${j}`)) continue;
+    const same = (k: number, n: number) => { const q = cell(k, n); return q && q.tint === c.tint && Math.abs(q.out - c.out) < 0.004; }, seen: [number, number][] = [[i, j]], keys = new Set([`${i},${j}`]);
+    for (let n = 0; n < seen.length && n < 160; n++) for (const [k, l] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const [x, v] = [seen[n][0] + k, seen[n][1] + l]; if (!keys.has(`${x},${v}`) && same(x, v)) { keys.add(`${x},${v}`); seen.push([x, v]); } }
+    for (const k of keys) stones.add(k); if (seen.length > 150 || seen.length < 12) continue;
+    const rows = [...new Set(seen.map(q => q[1]))].sort((a, b) => a - b), mid = (n: number) => { const q = seen.filter(v => v[1] === n).map(v => v[0]); return q.reduce((a, b) => a + b, 0) / q.length * STEP; }; if (rows.length * STEP < 0.2 || rows.length * STEP > 0.7) continue;
+    if (s * (mid(rows[rows.length - 2]) - mid(rows[1])) > 0.04) raised++; }
+  // fewer than four is a balcony's corner or a bracket cut off by something before it
+  if (raised > 3) faults.push(`${raised} end stones of arches stand out of the brick`);
   // a dark board by itself on a light wall, over the height of a door: a beam has bolts, a sign its name; the fascia of a dark shop front has dark wood or glass under it
   const dark = (x: number, y: number) => { const q = m.at(x, y); return q && q.out > 0.05 && q.out < 0.9 && q.slot !== 'glass' && light(q.tint) < 0.45 ? `${q.tint} ${q.out.toFixed(2)}` : ''; };
   const xs = range(-m.W / 2, m.W / 2), ys = range(2.1, Math.min(4.6, m.E)), cells = ys.map(y => xs.map(x => dark(x, y))), done = new Set<number>();
