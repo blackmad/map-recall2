@@ -8,6 +8,7 @@ import { STREET_CRUISE_FRACTION } from '../streetFollow.ts';
 import { type FrameLike, type HostLike, measureParts } from './parts.ts';
 import { WHY_MAX, whyStalled } from './why.ts';
 import { RideWatch } from './watch.ts';
+import { Ballast, ballastAsked } from './ballast.ts';
 import { BEAT_MS, type Beat, type Held, RIDE_S, HOUSES, type HousesLike, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, housesText, nearestBare, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
@@ -50,6 +51,8 @@ function run(state: TestState, variant: string): void {
   const t0 = performance.now(), clock = () => performance.now();
   let phase: Beat['phase'] = 'loading', over = false, gone = false, setOff = 0, startedAt = 0, hidden = document.hidden;
   const held: Held[] = [];
+  const extra = ballastAsked(location.search), ballast = extra && new Ballast(extra);
+  if (ballast) (w as { __phoneTestBallast?: Ballast }).__phoneTestBallast = ballast; // kept until the page goes
   const beat = () => {
     if (over || gone) return;
     const steps = w.__canalRecallLoadSteps ?? [], step = steps.at(-1)?.[0], map = w.canalRecallGame?.vectorMap, gl = w.__canalPerf?.rendererInfo?.();
@@ -61,6 +64,7 @@ function run(state: TestState, variant: string): void {
   const finish = (o: Outcome) => { if (over) return; over = true; clearInterval(timer); restoreSaves(); write(withOutcome(state, o)); back(); };
   const timer = setInterval(() => {
     beat();
+    if (phase === 'loading') ballast?.add(100_000);
     if (phase === 'loading' && clock() - t0 > LOAD_LIMIT_S * 1000) finish({ variant, kind: 'failed', why: `not ready after ${LOAD_LIMIT_S} s (${state.beat?.step ?? 'no step'})` });
     if (phase === 'loading' && w.canalRecallGame) tryStart(w.canalRecallGame);
   }, BEAT_MS);
@@ -89,6 +93,7 @@ function run(state: TestState, variant: string): void {
     const loopRail = Number.isFinite(askedRideS) && askedRideS > 0;
     if (flags.get('view') === 'north' && g.camera) { g.viewMode = g.camera.viewMode = 'north'; g.camera.northUp = true; }
     if (flags.has('cam') && g.camera && g.viewMode !== 'chase') { g.viewMode = g.camera.viewMode = 'chase'; g.camera.northUp = false; g.vectorMap?.setDetailedBuildingsVisible?.(true); }
+    ballast?.finish();
     phase = 'riding'; startedAt = clock();
     const loadS = Math.round((startedAt) / 100) / 10;
     setOff = startedAt + STAND_STILL_S * 1000;
