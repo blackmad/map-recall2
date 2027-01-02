@@ -1,5 +1,9 @@
 # Canal Recall — what is built
 
+## The city's house files are built even when a square stalls (2027-01-01)
+
+- The first build with the light far city published nothing: 15 of 1,475 squares did not finish on GitHub's machines (ten far squares and one near one never said their houses were loaded, four dense ones ran over two minutes), and more than ten missing stops the publishing. `build-houses.ts` now takes such a square once more at the end, on a fresh page and with three times as long. A far square that stalled there loads here in 4.5 s.
+
 ## The rest of the Plantage, 37 houses (2027-01-01)
 
 - The Kerklaan (dark brick with yellow strings, and the white front with a pediment), the Parklaan (dark painted brick over a white pavement storey), the Badlaan (brick between white strips of blocks), the brick street behind it, the whole north-west row of the Westermanlaan (cream plaster with garlands of iron, two in brown brick, a slate roof, and the corner house on all three of its streets), and the rows across the Muidergracht with tiles in their arches. 36 designs in `plantage.ts`.

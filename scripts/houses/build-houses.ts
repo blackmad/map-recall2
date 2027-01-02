@@ -119,16 +119,20 @@ async function open() {
 
 const files: HouseIndex['files'] = {}, missed: string[] = [], left: string[] = [], t0 = Date.now();
 let bytes = 0, page = await open();
-for (const stop of stops) {
+// On GitHub's machines some squares stall while loading, and the densest need longer than the limit: 15 of 1,475 on
+// 1 January 2027, so nothing was published. Such a square goes to the back of the queue once, with three times as long.
+const queue = [...stops], again = new Set<string>();
+for (const stop of queue) {
+  const patience = again.has(stop) ? 3 : 1;
   const t1 = Date.now(), far = stop.startsWith('far/') ? stop.slice(4) : '', wide = far ? 2 : 1, [x, y] = (far || stop).split('/').map(v => +v * wide), box = [lngOf(x), latOf(y + wide), lngOf(x + wide), latOf(y)], lng = (box[0] + box[2]) / 2, lat = (box[1] + box[3]) / 2;
   const dy = PAD_M / 111_320, dx = dy / Math.cos(lat * Math.PI / 180);
   const px = PAD_M / 756, lo = [Math.floor((x - px) / 2), Math.floor((y - px) / 2)], hi = [Math.floor((x + wide + px) / 2), Math.floor((y + wide + px) / 2)], near: string[] = [];
   for (let i = lo[0]; i <= hi[0]; i++) for (let j = lo[1]; j <= hi[1]; j++) near.push(`14/${i}/${j}`);
-  const until = async (what: string, ms: number, ok: () => Promise<boolean>) => { const end = Date.now() + ms; while (!await ok()) { if (Date.now() > end) throw new Error(what); await page.waitForTimeout(100); } };
+  const until = async (what: string, ms: number, ok: () => Promise<boolean>) => { const end = Date.now() + ms * patience; while (!await ok()) { if (Date.now() > end) throw new Error(what); await page.waitForTimeout(100); } };
   try {
     await page.evaluate(([lng, lat, pad, need]: any) => (window as any).__stand(lng, lat, pad, need), [lng, lat, [box[0] - dx, box[1] - dy, box[2] + dx, box[3] + dy], near.filter(k => listed.has(k))]);
     let was = '', still = 0;
-    await until('its houses did not come', 60_000, async () => { const now = await page.evaluate(() => (window as any).__loading()); still = now === was && now.startsWith('0/') ? still + 1 : 0; was = now; return still >= 8; });
+    await until('its houses did not come', 60_000, async () => { const now: string = await page.evaluate(() => (window as any).__loading()); still = now === was && now.startsWith('0/') ? still + 1 : 0; was = now; return still >= 8; });
     const t2 = Date.now(), keys = far ? [] : Array.from({ length: 16 }, (_, i) => `${4 * x + i % 4}/${4 * y + (i >> 2)}`), n = await page.evaluate(([k, f, m]) => (window as any).__build(k, f, m), [keys, far, SQUARE_KINDS.filter(([kind]) => (kind === 'boats:') === !!far).map(([kind, zoom]) => far ? `${kind}|${zoom - ZOOM + 1}|${x / 2}|${y / 2}` : `${kind}|${zoom - ZOOM}|${x}|${y}`)] as const);
     if (n) {
       await until('not all built', 120_000, async () => await page.evaluate(() => (window as any).__left()) === 0);
@@ -141,7 +145,8 @@ for (const stop of stops) {
       console.log(`${stop} no houses, ${inside} buildings, ${((Date.now() - t1) / 1000).toFixed(1)} s`);
     }
   } catch (error) {
-    missed.push(stop); console.log(`${stop} NOT FINISHED: ${String((error as Error).message).slice(0, 200)}`);
+    const last = again.has(stop); console.log(`${stop} ${last ? 'NOT FINISHED' : 'once more at the end'}: ${String((error as Error).message).slice(0, 200)}`);
+    if (last) missed.push(stop); else { again.add(stop); queue.push(stop); }
     await page.context().close().catch(() => {}); page = await open();
   }
 }
