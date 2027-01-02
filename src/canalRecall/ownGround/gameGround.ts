@@ -75,6 +75,7 @@ import { disc, emptyMesh, merge, type MeshArrays } from './drape.js';
 import { riderPose as surfaceRiderPose, type HeightFn, type Vec2 } from './surface.js';
 import { finishedFrom, finishedGroundFlag, groundSign } from './finishedGround.js';
 import { GROUND_REST_MS, groundRestFlag, mayRest, REST_MESSAGE, restStore } from './groundRest.js';
+import { groundReaderOn, RestingGround, type GroundWorkerLike } from './restingGround.js';
 import { poseHeight, type PoseIndex } from './groundV2Pose.js';
 import { gardenTone, MEADOW_TONE, GROUND_LOOK_DEFAULT, groundPalette, isRoadLookId, roadLookTones, type GroundLook, type RoadLookId } from './groundLook.js';
 import { asphaltGrain, herringboneBricks, KLINKER_TONES, klinkerJitter, klinkerToneFlag, klinkerTones } from './streetTextures.js';
@@ -567,9 +568,9 @@ export class OwnGround {
   private readonly frame: any;
   private readonly host: GroundHost;
   private readonly opts: Required<OwnGroundOptions>;
-  private worker: Worker | null = null;
+  private worker: GroundWorkerLike | null = null;
   /** Every ground worker (`worker` is the first; far blocks go there). Lane R5-A #260. */
-  private workers: Worker[] = [];
+  private workers: GroundWorkerLike[] = [];
   /** The worker each requested cell was sent to (the affinity dispatch). */
   private readonly workerOf = new Map<string, number>();
   /** Pull dispatch (groundWorkers.ts nextDispatch): the cells each worker holds, the best-first order, what to ask per cell. */
@@ -766,7 +767,8 @@ export class OwnGround {
       const files = finishedFrom((init as { groundV2?: boolean }).groundV2 === true || !readyMade ? undefined : readyMade, groundSign(init), httpFetchBytes(root));
       if (files) { const opened = files.init(); this.store.plansFrom = key => opened.then(() => files.plan(key)); }
       for (let i = 0; i < count; i++) {
-        const worker = new Worker(this.opts.workerUrl);
+        // With ready-made ground a phone's worker only reads; the one that builds comes when there is something to build (restingGround.ts).
+        const worker: GroundWorkerLike = files && init.compact && groundReaderOn(this.opts.detail === 'touch') ? new RestingGround(this.opts.workerUrl) : new Worker(this.opts.workerUrl);
         const wi = i;
         worker.onmessage = event => this.onWorker(event.data, wi);
         worker.onerror = event => { this.stats.errors.push(`worker: ${event.message}`); };

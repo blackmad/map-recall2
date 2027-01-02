@@ -25,6 +25,14 @@ const shareThree = {
   },
 };
 
+/** The ground reader takes two small functions of groundStore.ts, not its tables (ownGround/groundFetch.ts). */
+const lightGround = {
+  name: 'light-ground',
+  setup(pluginBuild) {
+    pluginBuild.onResolve({ filter: /\/groundStore\.js$/ }, () => ({ path: resolve('src/canalRecall/ownGround/groundFetch.ts') }));
+  },
+};
+
 const targets = [
   {
     entry: 'public/canal-drive/js/inventory-trees-source.js',
@@ -70,6 +78,11 @@ const targets = [
     out: 'public/canal-drive/js/own-ground-worker.bundle.js',
   },
   {
+    // The small worker that only reads ready-made ground (ownGround/restingGround.ts).
+    entry: 'src/canalRecall/ownGround/groundReaderWorker.ts',
+    out: 'public/canal-drive/js/ground-reader-worker.bundle.js',
+  },
+  {
     // Compresses the painted facade arrays (look/atlasCompress.ts), in a worker (DOM-free).
     entry: 'src/canalRecall/look/atlasCompressWorker.ts',
     out: 'public/canal-drive/js/texture-compress-worker.bundle.js',
@@ -106,7 +119,7 @@ for (const target of selected) {
     // upload; the workflow deletes them before the site is assembled.
     sourcemap: 'external',
     // Large tables as data, not code; the ground worker keeps its bytes (json-as-data.mjs says why).
-    plugins: target.out.endsWith('/own-ground-worker.bundle.js') ? [shareThree] : [shareThree, jsonAsData],
+    plugins: target.out.endsWith('/own-ground-worker.bundle.js') ? [shareThree] : target.out.endsWith('/ground-reader-worker.bundle.js') ? [lightGround] : [shareThree, jsonAsData],
     logLevel: 'warning',
   });
   const { size } = await import('node:fs').then((fs) => fs.statSync(target.out));
