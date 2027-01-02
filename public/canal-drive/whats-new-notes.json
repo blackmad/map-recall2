@@ -3,6 +3,33 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "Simpler paving on phones",
+    "text": "On a phone the street under your wheels is drawn with fewer shapes, so the phone has less to draw. Kerbs are flat now and manhole covers are gone. Lamps, benches and play equipment in the parks stay. Tablets and computers keep the detailed paving.",
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-phone-paving-lennep-before.jpg",
+        "alt": "Brick paving from the saddle, with a manhole cover beside the wheel.",
+        "caption": "Jacob van Lennepstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-phone-paving-lennep-after.jpg",
+        "alt": "The same paving without the manhole cover, with a faint line along the road.",
+        "caption": "Jacob van Lennepstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-phone-paving-reesluis-before.jpg",
+        "alt": "A smooth rounded kerb right in front of the wheel.",
+        "caption": "Reesluis — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-phone-paving-reesluis-after.jpg",
+        "alt": "The same kerb as a flat row of stone blocks.",
+        "caption": "Reesluis — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "The loading screen is painted now",
     "text": "The canal row is built from brick, glass and wood, behind scaffolding, with its reflection in the water. The boxes are gone. The fact is lettered on the quay wall, and a boat brings the name of the neighbourhood you start in. The cyclist still shows how far along the ride is.",
     "images": [

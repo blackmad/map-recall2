@@ -16,7 +16,8 @@
 // Detail (CANAL-RECALL-7): a `touch` cell (a touch device, far from the rider)
 // is built as LOD 0's layers — the surveyed roads, kerbs, paint, tram — with the
 // land grid, the drapes, the quay wall and the kerbs at the far ring's coarser
-// steps and without bollards or park furniture. Every layer keeps its footprint,
+// steps. Bollards, benches, lamps, play pieces, fences and walls stand in both: on a
+// phone the rider's own cell may be such a cell. Every layer keeps its footprint,
 // so the seams with a `full` neighbour are unchanged.
 //
 // The water mask (signed distance, R = water, G = water minus decks) covers
@@ -150,8 +151,8 @@ export interface PackedMesh { positions: Float32Array; normals: Float32Array; uv
 
 /**
  * How much detail a cell is built with (CANAL-RECALL-7). `full` is the desktop build and the near ring on every
- * device: every drape at its finest step, bollards and park furniture included. `touch` is a cell far from the rider
- * on a touch device: coarser drape steps and no small objects, with every layer's footprint unchanged (no holes at
+ * device: every drape at its finest step, manhole covers included. `touch` is a cell far from the rider
+ * on a touch device (on a phone `?simpler=ground` also the rider's own): coarser drape steps and flat kerbs, with every layer's footprint unchanged (no holes at
  * the cell seams). It is a level of its own, not LOD 1: a touch cell keeps the surveyed road partition, kerbs, paint
  * and tram rails that LOD 1 drops.
  */
@@ -550,7 +551,7 @@ export function landedRings(surface: Pick<GroundSurface, 'height' | 'ground' | '
 export function buildCell(input: CellInput): BuiltCell {
   const t0 = Date.now();
   const { key, lod, rect, surface } = input;
-  /** A cell far from the rider on a touch device: coarser drapes, no bollards or furniture (CellDetail). */
+  /** A cell far from the rider on a touch device: coarser drapes (CellDetail). */
   const detail: CellDetail = input.detail === 'touch' ? 'touch' : 'full';
   const touch = detail === 'touch';
   /** The finest level this build uses: LOD 0 at `full` detail. */
@@ -721,7 +722,7 @@ export function buildCell(input: CellInput): BuiltCell {
   let roads: BuiltCell['stats']['roads'] = null, stopIslandStats: StopIslandStats | null = null;
   let roadCover: SurfaceRaster | null = null, roadSkipped: ReadonlySet<number> = new Set(), lowDeck: ((k: number) => boolean) | undefined, landedCut: ((x: number, y: number) => boolean) | undefined;
   // The rows of bollards along a canal are a guess: where the street photos were read the real ones stand (street-posts-v1).
-  const canalSide = fine && mask && !READ_POST_CELLS.has(`${Math.round(x0 / 1000)}_${Math.round(y0 / 1000)}`) ? (x: number, y: number) => { const d = maskDistance(mask, x, y); return d > 0 && d < MASK_RANGE_M - 0.2; } : undefined;
+  const canalSide = lod === 0 && mask && !READ_POST_CELLS.has(`${Math.round(x0 / 1000)}_${Math.round(y0 / 1000)}`) ? (x: number, y: number) => { const d = maskDistance(mask, x, y); return d > 0 && d < MASK_RANGE_M - 0.2; } : undefined;
   // deckSideFine leaves the ground near a deck with hole ranges (a viaduct over streets) as it was: the streets under it
   // drape on the relief (holeStreets) and a finer split there sampled the deck's lateral blend (Lelylaan 07ec0473).
   const holeDeckBoxes = surface.decks.filter(d => d.profile.under?.length).map(d => d.profile.bbox);
@@ -1139,7 +1140,7 @@ export function buildCell(input: CellInput): BuiltCell {
   // nothing here runs, the cell is byte-identical to before.
   let extras: GroundExtrasStats | undefined;
   if (input.extras) {
-    const clipLines = !touch && lod === 0 && input.extras.lines.length > 0;
+    const clipLines = lod === 0 && input.extras.lines.length > 0;
     const wayBlocked = clipLines ? wayBarrierBlocker(ways.map(w => ({ points: w.points, halfWidth: w.section.halfWidth, tags: w.tags }))) : null;
     const barrierClip = clipLines
       ? {
@@ -1153,7 +1154,7 @@ export function buildCell(input: CellInput): BuiltCell {
           },
         }
       : undefined;
-    const built = buildGroundExtras(input.extras, onStreet, touch ? 1 : lod, drapeBound, barrierClip); // a touch cell draws the fills only, as its doc says
+    const built = buildGroundExtras(input.extras, onStreet, touch ? 1 : lod, drapeBound, barrierClip, lod === 0);
     addAll(built.layers, 'park');
     extras = built.stats;
   }
