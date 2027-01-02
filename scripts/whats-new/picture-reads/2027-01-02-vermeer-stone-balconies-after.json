@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-02-vermeer-stone-balconies-after",
+ "sha": "99eabfee4080821f",
+ "at": "52.35630,4.88407,59",
+ "photo": "2025, 4 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "stone-house-left-of-drainpipe (10-29 % from the left)",
+   "what": "ground floor has single narrow doors; photo has wide double doors with ironwork under the far balcony (photo does not show it)",
+   "answer": "fixed: the doors are wider now, with a narrow light beside them"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "stone-house-right (29-100 % from the left)",
+   "what": "doors 41 and 43 are narrow single doors half the height of the porch, with a plain glass pane; photo has tall, wide panelled doors with grilles (left one double)",
+   "answer": "fixed: wider doors with a side light, and greyer stone"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "stone-house-right (29-100 % from the left)",
+   "what": "ball finials on the balcony corners and the wall lanterns are missing",
+   "answer": "fixed: stone balls stand on the corners now; lanterns are left out"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "row of small black T-shaped brackets hanging on the brick wall above the two tall ivy strips (x 7%, y 26%)",
+   "answer": "not a fault: iron rails of window guards on a house that is not one of these"
+  }
+ ]
+}

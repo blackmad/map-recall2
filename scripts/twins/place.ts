@@ -39,6 +39,7 @@ for (const t of all) {
   const {wall, note} = await pickWall(fp, await neighbourhood(mid));
   if (!wall) { wrong.push(`${name}: ${note}`); continue; }
   const f = localFrame(rdToLngLat(mid));
+  if (t.front) { const r = fp.ring, side = (q: {x: number; y: number}, n: {x: number; y: number}) => Math.sign((n.x - q.x) * (mid.y - q.y) - (n.y - q.y) * (mid.x - q.x)), edges = r.map((q, i) => [q, r[(i + 1) % r.length]] as const).map(([q, n]) => ({q, n, off: Math.abs(Math.hypot(n.x - q.x, n.y - q.y) - t.front!)})).sort((u, v) => u.off - v.off), {q, n, off} = edges[0]; if (off > 0.1) { wrong.push(`${name}: no wall of ${t.front} m`); continue; } [wall.a, wall.b] = side(q, n) === side(wall.a, wall.b) ? [q, n] : [n, q]; }
   let a = f.fromRd(wall.a), b = f.fromRd(wall.b), len = Math.hypot(b[0] - a[0], b[1] - a[1]);
   if (len < d.W * (1 - STRETCH)) {
     // the register draws a small step in some fronts: then the whole width of the house along that wall counts

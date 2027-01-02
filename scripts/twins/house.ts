@@ -6,6 +6,7 @@
  * scripts/landmarks/amsterdam-1900/pieces.ts. `unitOf` turns it into one mesh, centred on the house as building types want it
  * (src/canalRecall/buildingTypes/runtime.ts): the front at +z, the pavement at 0.
  */
+import {FLUSH} from './flush.ts';
 import * as T from 'three';
 import type {BuildingTools} from '../landmarks/cultural-builders';
 import {archedLight, archPoints, archRing, dormer, downpipe, hoistBeam, mansard, Pen, railing, rect, sashWindow, type Col, type Look, type Pt} from '../landmarks/amsterdam-1900/pieces';
@@ -34,7 +35,7 @@ export interface Design {
    *  other street walls by edge number (the front is 0), each drawn from its own left end at 0 with the heights of the front; an edge without one is plain */ outline?: {ring: Pt[]; draw: Record<number, (h: House) => void>};
 }
 /** One house that takes a design. */
-export interface Twin {/** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** pieces the tiles cut from this pand (`tower:` ids, in full) that the model stands in for too: check:osm-under-models names them */ hides?: string[]; /** another wall colour on this house */ tint?: string}
+export interface Twin {/** a corner house whose front is another wall than the one picked: its length in the register */ front?: number; /** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** pieces the tiles cut from this pand (`tower:` ids, in full) that the model stands in for too: check:osm-under-models names them */ hides?: string[]; /** another wall colour on this house */ tint?: string}
 
 export class House {
   readonly p: Pen;
@@ -59,7 +60,7 @@ export class House {
       if (o.flat) p.face(rect(a - 0.06, z + 0.06, head + 0.03, head + 0.27), [], 0.014, ARCH);
       if (o.post) p.box(t - 0.025, t + 0.025, sill + 0.1, head - (head - sill) * 0.315 - 0.05, -0.2, -0.16, k.sash);
       if (o.key) p.slab([[t - 0.09, top - 0.02], [t + 0.09, top - 0.02], [t + 0.15, top + th + 0.16], [t - 0.15, top + th + 0.16]], 0, 0.07, WHITE);
-      if (o.blocks) for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.08, head + 0.02], [x + s * 0.13, head - 0.08], [x + s * 0.24, head + 0.36], [x + s * 0.04, head + 0.42]]; p.slab(s > 0 ? q : q.reverse(), 0, 0.04, WHITE); }
+      if (o.blocks) for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.08, head + 0.02], [x + s * 0.13, head - 0.08], [x + s * 0.24, head + 0.36], [x + s * 0.04, head + 0.42]]; p.slab(s > 0 ? q : q.reverse(), 0, FLUSH, WHITE); }
       if (o.rail) this.rail(t, w, sill);
       this.curtains(t, w, sill, head);
     }

@@ -194,11 +194,6 @@ export interface ParticleSystem {
   addSkidMark(x: number, y: number, alpha?: number): void;
 }
 
-export interface LoadingScreen {
-  /** `quip`: the SimCity-style line under the bar (loadQuips.ts), with its fade. */
-  draw(ctx: CanvasRenderingContext2D, message: string, progress: number, quip?: { text: string; alpha: number } | null): void;
-}
-
 /** The canvas HUD. Everything here draws; nothing here decides. */
 export interface Hud {
   /** Pointer in canvas coordinates; desktop-only hover details read it. */

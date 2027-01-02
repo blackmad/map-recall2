@@ -53,6 +53,8 @@ Measured (`frontFaults.ts`, `gutters.ts`), on every design:
   painted: give the back a dark colour.
 - A dark board by itself over a shop front. Look at the newest photo what it is: a sign gets its name (`sign`), an iron beam its bolts and
   edge, and a sign that has gone since goes here too.
+- End stones of an arch that stand out of the brick (David, 2 January 2027). A mason lays them level with it: use `FLUSH` (`flush.ts`).
+  Only a carved middle stone stands out.
 - A gutter that steps a few centimetres between joined houses. `place.ts` gives joined houses of one height one level. Houses of one row
   get one roof edge `e` in their designs: read the whole row off one photo.
 

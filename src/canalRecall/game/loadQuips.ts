@@ -4,7 +4,7 @@
 // four quips in a rush while the bar crawled through its last stretch. They now run on their own clock from the moment
 // the load starts, one every LOAD_QUIP_MS, on a line of their own under the bar; the title keeps the real status.
 //
-// Pure policy: presentationRuntime.ts keeps the clock per load (_loadToken) and loading-screen.js draws the line.
+// Pure policy: presentationRuntime.ts keeps the clock per load (_loadToken) and loadRow.ts draws the line.
 
 /**
  * The lines, as message keys (src/i18n/messages). David's picks (2026-12-17): building and engineering steps done to
