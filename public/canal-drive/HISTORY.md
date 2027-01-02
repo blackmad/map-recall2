@@ -10,6 +10,25 @@
 - `scripts/twins/corners.ts` lists the placed houses whose wall on a side street nobody drew.
 - Left out: 151346, 151264, 062705 (folded fronts, passages under the flats), 155890 and 236442.
 
+## The memory room gets a fair test: nine rides and a rule (2027-01-02)
+
+- David, 2 Jan, after six more rides: "Are we actually making any progress?" Two rides a side can't answer that: rides of one version had 6 and 16 stops, and the picture stood still longer with nearly every ride as the phone warmed up (0.5 s in the first, 1.3 s in the fourth).
+- "Compare memory room" is now one ride to warm up, then eight in turn (without, with, with, without, with, without, without, with), so warming hits both alike. About seven minutes by itself.
+- It compares how long the picture stood still in all stops of 0.05 s and more (`stoodMs`), not their number. The rule is in `roomVerdict` and was written before the rides: yes for a quarter less in all and less in three of the four pairs, anything else is no. Played through with 30 % of chance between rides, a room that does nothing gets a yes one time in ten, one that saves half nearly always.
+
+## The phone test does not ride in Low Power Mode (2027-01-02)
+
+- David, 2 Jan, about the iPhone test rides: "They should refuse in low power mode". Safari then holds every page to 30 frames a second, on purpose (https://bugs.webkit.org/show_bug.cgi?id=215745), and a page has no other way to know.
+- `/phone-test` draws nothing itself, so it times twenty of its own frames before a test and before each ride. Held to 30, it says to switch the mode off, looks again every second and goes on by itself.
+- It also looks when a ride comes back: one with a middle frame of 30 ms or more is then made again and not sent. A mode that is switched on and off within one ride is not seen; the verdict still asks about an even 30.
+- WebKit has worked on slowing pages down on a hot phone too, which would look the same here, so the text names that as well.
+
+## Houses from files wait for their neighbours before they are built (2027-01-02)
+
+- On David's iPhone 27 to 29 chunks a ride did not come from their file, against one in the cloud. A recorded ride of the live site on a Mac: 9 of 11 chunks that did not fit were asked for before the last neighbouring houses were there. The worker built them, and some 1 to 2.5 s later the file fitted after all and was loaded as well.
+- Such a chunk now waits 4 s (`MISFIT_MS`); when a neighbour comes the page asks again by itself. What still does not fit then is built as before. Only with `?finishedHouses`, off for players.
+- Three far shells were refused on that ride as well: houses had landed after the files were made. In the cloud ten were refused with files one day old and none once they were made again, so the files have to be made again after houses land.
+
 ## The Jacob van Lennepkade, 113 buildings on both sides of the canal (2027-01-02)
 
 - Numbers 2 to 73, 105 to 237 and 249 to 309, 86 designs in `lennepkade.ts`, `lennepkade-2.ts` and `lennepkade-3.ts`, each held beside its street photo. The quay was picked from a list of every building on a street with who draws it, which showed about 190 plain houses here where the work list named 40.

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pausesText, restText, whyText } from './why.ts';
 import { classifyHitches } from '../engine/hitchClassify.ts';
-import { startAsked, housesText, nearestBare, atRiderSpeed, type Figures, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
+import { roomVerdict, heldTo30, withoutHeldRide, startAsked, housesText, nearestBare, atRiderSpeed, type Figures, type Outcome, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -77,7 +77,7 @@ test('nothing under way, nothing to settle; the plan runs out', () => {
 
 test('frame figures count a second that drew nothing', () => {
   const f = frameFigures([...Array(99).fill(10), 1010]);
-  assert.deepEqual(f, { rodeS: 2, fps: 50, medianMs: 10, p95Ms: 10, pauses: 1, hitches: 1, late: 1, longestMs: 1010 });
+  assert.deepEqual(f, { rodeS: 2, fps: 50, medianMs: 10, p95Ms: 10, pauses: 1, hitches: 1, stoodMs: 1010, late: 1, longestMs: 1010 });
   assert.equal(frameFigures([]).fps, 0);
 });
 
@@ -198,7 +198,7 @@ test('the edges test rides both ways twice, the old way first and last', () => {
 });
 
 test('the memory room test rides both ways twice, as now first and last', () => {
-  assert.deepEqual(planRides('room', ''), ['room-without', 'room-with', 'room-with', 'room-without']);
+  assert.equal(planRides('room', '').map(id => id === 'room-with' ? 'B' : 'A').join(''), 'AABBABAAB');
   assert.deepEqual(['room-without', 'room-with'].map(id => new URLSearchParams(rideQuery(id)).get('gcRoom')), ['0', '1']);
   assert.ok(atRiderSpeed('room-with')); assert.equal(startAsked('?start=room'), 'room');
 });
@@ -218,4 +218,31 @@ test('the houses test rides both ways twice, plain first and last, and says how 
   assert.equal(housesText([null, 40, 90, 150], { stats, off: null }, true), 'bare houses within 50 m 1, 100 m 2, 200 m 3 of 4 looks; 34 from files, 6 built');
   assert.match(housesText([null], { stats, off: 'made by other building code' }, true), /no files: made by other building code$/);
   assert.ok(!housesText([null], { stats, off: 'index not read' }).includes('files'));
+});
+
+test('Low Power Mode is told from a still page: an even 30 frames a second, not a few slow ones', () => {
+  const even = (ms: number, n = 20) => Array.from({ length: n }, (_, i) => ms + (i % 3 - 1));
+  assert.ok(heldTo30(even(33.3)));
+  assert.ok(heldTo30([...even(33.3, 17), 90, 16, 120]), 'busy for a moment');
+  assert.ok(!heldTo30(even(16.7)) && !heldTo30(even(8.3)));
+  assert.ok(!heldTo30([...even(16.7, 8), ...even(33.3, 12)]), 'a page at full speed that misses frames');
+  assert.ok(!heldTo30(even(100)) && !heldTo30(even(33.3, 5)));
+});
+
+test('a ride in Low Power Mode is made again; a sent, a fast or a crashed one stays', () => {
+  const ride = (medianMs: number): Outcome => ({ variant: 'hitches', kind: 'done', figures: figures({ medianMs }) }), s = withOutcome(newTest('hitches', ['hitches', 'hitches'], 1), ride(33.3));
+  assert.equal(nextRide(withoutHeldRide(s)), 'hitches');
+  assert.equal(withoutHeldRide(s).results.length, 0);
+  assert.equal(withoutHeldRide({ ...s, sent: 1 }).results.length, 1);
+  assert.equal(withoutHeldRide(withOutcome(s, ride(17))).results.length, 2);
+  assert.equal(withoutHeldRide(withOutcome(s, { variant: 'hitches', kind: 'crashed', phase: 'riding', s: 3 })).results.length, 2);
+});
+
+test('the memory room gets a yes only for a quarter less standing still and three of four pairs', () => {
+  const after = (stood: (number | null)[]) => planRides('room', '').reduce((s, variant, i) => withOutcome(s, stood[i] === null ? { variant, kind: 'interrupted' } : { variant, kind: 'done', figures: figures({ stoodMs: stood[i]! }) }), newTest('room', planRides('room', ''), 1));
+  assert.match(roomVerdict(after([9000, 1000, 500, 500, 1000, 500, 1000, 1000, 500])), /^Yes.* 2\.0 s with it and 4\.0 s without, less in 4 of 4/, 'the warm-up does not count');
+  assert.match(roomVerdict(after([0, 1000, 900, 900, 1000, 900, 1000, 1000, 900])), /^No,/, 'a tenth less');
+  assert.match(roomVerdict(after([0, 1000, 1100, 1100, 1000, 500, 4000, 1000, 900])), /^No,.*2 of 4/, 'one bad ride makes no yes');
+  assert.match(roomVerdict(after([0, 1000, null, 500, 1000, 1000, 500, 1000, 500])), /^No answer: only 3/);
+  assert.equal(frameFigures([16, 60, 17, 150]).stoodMs, 210);
 });
