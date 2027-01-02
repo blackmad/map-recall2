@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## The phone test does not ride in Low Power Mode (2027-01-02)
+
+- David, 2 Jan, about the iPhone test rides: "They should refuse in low power mode". Safari then holds every page to 30 frames a second, on purpose (https://bugs.webkit.org/show_bug.cgi?id=215745), and a page has no other way to know.
+- `/phone-test` draws nothing itself, so it times twenty of its own frames before a test and before each ride. Held to 30, it says to switch the mode off, looks again every second and goes on by itself.
+- It also looks when a ride comes back: one with a middle frame of 30 ms or more is then made again and not sent. A mode that is switched on and off within one ride is not seen; the verdict still asks about an even 30.
+- WebKit has worked on slowing pages down on a hot phone too, which would look the same here, so the text names that as well.
+
 ## The Jacob van Lennepkade, 113 buildings on both sides of the canal (2027-01-02)
 
 - Numbers 2 to 73, 105 to 237 and 249 to 309, 86 designs in `lennepkade.ts`, `lennepkade-2.ts` and `lennepkade-3.ts`, each held beside its street photo. The quay was picked from a list of every building on a street with who draws it, which showed about 190 plain houses here where the work list named 40.

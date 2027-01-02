@@ -243,6 +243,21 @@ export function searchVerdict(s: TestState): string {
   return s.results.length === 1 ? 'It crashes even with almost everything off.' : `It crashed at: ${name}.`;
 }
 
+/**
+ * Whether a page that stands still is held to 30 frames a second, from the ms between its frames. Safari does that on
+ * purpose in Low Power Mode and tells a page nothing else about it (https://bugs.webkit.org/show_bug.cgi?id=215745).
+ * At full speed nearly every frame of such a page comes within 17 ms.
+ */
+export function heldTo30(intervals: readonly number[]): boolean {
+  const sorted = [...intervals].sort((a, b) => a - b), at = (part: number) => sorted[Math.floor(sorted.length * part)];
+  return sorted.length >= 10 && at(0.2) >= 27 && at(0.5) <= 45;
+}
+/** The phone was found in Low Power Mode right after a ride: that ride is made again, unless it ran too fast to have been in it. */
+export function withoutHeldRide(s: TestState): TestState {
+  const last = s.results.at(-1);
+  return last?.kind === 'done' && last.figures.medianMs >= 30 && (s.sent ?? 0) < s.results.length ? { ...s, results: s.results.slice(0, -1) } : s;
+}
+
 /** A frame that took this long is a pause. */
 export const PAUSE_MS = 100;
 /** A little less than two refreshes of a 60 Hz screen: one was missed. */
