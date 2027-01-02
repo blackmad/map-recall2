@@ -37,6 +37,7 @@ import { HIGH_FACADE_ANISOTROPY, pageCoarsePointer, pageTextureParams, pageTextu
 import { withMonumentGable } from './monumentGables.js';
 import { withRegisterFacts, registerFactsEnabled, registerFactsFromExtract } from './facade/registerRecipe.js';
 import { withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher } from './houseSpec/decorate.js';
+import { plainFeatures } from './world/packedGeometry.js';
 import { withRowFront, rowFrontOn, loadRowFrontRecords } from './houseLine/rowFront.js';
 import { withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments } from './designUnits/draw.js';
 import { terraceRowsOn } from './terraceRows.js';
@@ -2508,7 +2509,11 @@ export class ThreeBuildings {
       this.inflightOptions.set(key, options);
       this.busy.set(w, key);
       if (finished) pool.post(w, { key, gen, finished, houses, appearanceRevision: options.appearanceRevision, hostOpeningRevision: options.hostOpeningRevision, surveyedEnvelopeRevision: options.surveyedEnvelopeRevision, tiles: settings.tiles, tileMin: settings.tileMin }, [finished.buffer as ArrayBuffer]);
-      else pool.post(w, { key, gen, ...options, features: source, ...settings, ...(sign ? { sign, houses, neighbours, parts } : {}) });
+      else {
+        // Outlines held as plain numbers go out as GeoJSON; a house that is in both lists stays one house there.
+        const seen = new Map<unknown, unknown>(), plain = (list: readonly Feature[]) => plainFeatures(list, seen);
+        pool.post(w, { key, gen, ...options, ...(options.contextFeatures ? { contextFeatures: plain(options.contextFeatures) } : {}), features: plain(source), ...settings, ...(sign ? { sign, houses, neighbours, parts } : {}) });
+      }
       return;
     }
     this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
