@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Fewer memory clean-ups in the workers (2027-01-02)
+
+- Why: an iPhone's stops hang together with Safari's memory clean-ups, and the workers' run on the same helper threads as the page's. Measured in Safari's engine in the cloud (WebKitGTK 2.52.6, phone emulation, rides of 24 s). Not yet on a phone, and the page's own clean-ups did not change (20 to 23 a ride).
+- The small worker that reads the ready-made houses (`?restBuilder=1`, off) keeps 64 MB of memory that nobody touches, so that its tiny heap may grow: 228 clean-ups became 39 to 47. `?gcRoom=0,0` rides without it.
+- `?groundRoom=1` (128 MB, or a number of MB; off without it) does the same for the ground worker: 116 to 139 became 41 to 49, its stopped time 600 to 720 ms became 230 to 310. The process measured the same within its spread of about 150 MB between rides. Own script `roomy-worker.bundle.js`, since the ready-made ground is keyed on the bytes of the ground worker's.
+- Looking for a bridge under the wheels no longer makes a gate for every bridge of the city on every frame.
+- What does not help: canvas settings. Safari counts the whole picture as new memory for each frame it shows (about 70 MB/s for an empty canvas of a phone's size), and ours is the cheapest set already; Apple's next branch counts only growth. Reusing throwaway arrays would save at most 5 % of the clean-ups.
+
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 
 - David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.

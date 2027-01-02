@@ -181,7 +181,7 @@ export class TrackTrail {
   }
 }
 
-function crossingAngleDeg(p: WorldPoint, q: WorldPoint, a: WorldPoint, b: WorldPoint): number {
+export function crossingAngleDeg(p: WorldPoint, q: WorldPoint, a: WorldPoint, b: WorldPoint): number {
   const ux = q.x - p.x, uy = q.y - p.y, vx = b.x - a.x, vy = b.y - a.y;
   const cross = Math.abs(ux * vy - uy * vx);
   const dot = Math.abs(ux * vx + uy * vy);
@@ -279,11 +279,16 @@ export function findGateCrossing<T extends CrossableBridge>(
   gateHalfWidth: number,
   maxOffAxisDeg = 90 - CROSSING_MIN_ANGLE_DEG,
 ): T | null {
+  // A gate lies within its half width of the middle of its span. This runs over every bridge of the city each frame, so the far
+  // ones go without making a gate.
+  const minX = Math.min(previous.x, current.x) - gateHalfWidth, maxX = Math.max(previous.x, current.x) + gateHalfWidth;
+  const minY = Math.min(previous.y, current.y) - gateHalfWidth, maxY = Math.max(previous.y, current.y) + gateHalfWidth;
   for (const bridge of bridges) {
     for (const line of bridge.lines) {
       if (isClosedRing(line)) continue;
       for (let i = 1; i < line.length; i++) {
-        const a = line[i - 1], b = line[i];
+        const a = line[i - 1], b = line[i], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+        if (mx < minX || mx > maxX || my < minY || my > maxY) continue;
         const gate = bridgeGate(a, b, gateHalfWidth);
         if (!segmentsIntersect(previous, current, gate[0], gate[1])) continue;
         if (crossingAngleDeg(trailStart, current, a, b) > maxOffAxisDeg) continue;

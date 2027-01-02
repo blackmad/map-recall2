@@ -16,6 +16,7 @@
 // `UNIMPLEMENTED` and answers as a no-op until its step lands (overlays,
 // labels, landmarks, trees: steps 4–5, lane L5).
 
+import { groundWorkerUrl } from './roomyWorkerUrl';
 import { ownSmoothingWanted } from './ownMultisample';
 import { pageLoadsEarly } from '../earlyLoad.js';
 import { DEFAULT_CENTRE, headingCentre, isDefaultCentre, linkedStart } from './startCentre.js';
@@ -1046,7 +1047,7 @@ export class OwnWorldView implements WorldViewOracles {
         startView: () => { const c = this.cameraMap.camera; return isDefaultCentre(c.lng, c.lat) ? null : { lngLat: [c.lng, c.lat], zoom: c.zoom, pitch: c.pitch }; },
         // Under the loading screen: cells install without the dissolve, several a frame (startHold.ts, `?startHoldFrames=0` off).
         covered: () => this.startHoldFramesOn && W().canalRecallGame?.state === LOADING_STATE,
-      }, { workerUrl: new URL(OWN_GROUND_WORKER, W().location.href).href, ...budget });
+      }, { workerUrl: groundWorkerUrl(new URL(OWN_GROUND_WORKER, W().location.href).href, W().location.search), ...budget });
       await this._ownGround.load(this.absoluteExtractRoot());
       if (this._threeBuildings?.setWaterLevel) this._threeBuildings.setWaterLevel(this._ownGround.waterLevelM());
       const s = this.ownGroundState;
