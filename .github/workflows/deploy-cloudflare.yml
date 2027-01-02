@@ -56,7 +56,7 @@ jobs:
       - run: npm run build:whats-new-landed
       # What this site's ground is made of: a page takes finished ground squares only when they were built from the same.
       - run: npx tsx scripts/own-ground/finishedSource.ts --write public/data/extracts/amsterdam/finished-ground.json
-      # And the building code: ready-made house detail (?finishedHouses=1, a trial) made by other code is refused.
+      # And the format of the ready-made houses (?finishedHouses=all, a trial) it can read: files of another one are refused.
       - run: npx tsx scripts/houses/housesSource.ts --write public/data/extracts/amsterdam/finished-houses.json
       # No DEPLOY_TARGET here: each Firebase site serves from its own domain
       # root, so the build keeps Vite's default '/' base.

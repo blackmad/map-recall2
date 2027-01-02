@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Ready-made houses stay in use after a landing (2027-01-02)
+
+- The site refused every ready-made house file (`?finishedHouses=`, a trial) from the moment the building code changed until new files were there: 8 times since 31 December, for 13 to 55 minutes, once 111. Yet those builds changed 1 to 415 of some 12,000 files. And landings that changed only the data or the page's own code started no build at all (10 of 31), so files went stale without a word.
+- **Older files are used.** A house may look as it did in the version before for the half hour until the new files are there. What must be equal is the format (`scripts/houses/housesSource.ts`): the code that signs and writes a chunk (`finishedHouses/chunkSign.ts`, `finishedChunk.ts`, `farChunk.ts`), the fields of `Chunk`, and the order of the pictures on the walls (`scripts/houses/lookLayout.ts`), because a chunk names its picture by number. It is a fingerprint, so nobody has to raise a number. Only when a number in a chunk gets another meaning with none of that changed, `MEANING` in `chunkSign.ts` is raised by hand.
+- Data stays as strict as it was: each chunk carries the sign of its buildings, neighbours, streets and settings. When eight chunks do not fit and none has, the files are left alone for that ride, so that it does not wait four seconds for each.
+- **Every push to `main` compares** code and data with what the live files were built from, and builds when they differ. If a build fails the last good files stay up, and `npm run gate:land` says so at the next landing (the same for the ready-made ground).
+- Tried with files made before six changes of the builder: a ride used 130 pieces and refused 4; three places (Damrak, Herengracht, Jordaan) used 113 and looked the same as built ones, at most 2 pixels in 100,000 apart.
+- The fingerprint itself is new, so this landing refuses the live files one last time, until its own build is there.
+
 ## Long rides in the phone test, half minute by half minute (2027-01-02)
 
 - David's iPhone slows down within the first or second ride of 25 s: our work in a drawn frame went from 5 ms to 7-10 on the same street (six tests, 2 Jan), and a complete memory clean-up stopped the picture 150-220 ms instead of 52-104. Short rides on a rested phone do not show that.
@@ -12,7 +21,7 @@
   - As it is (five rides): 74 to 78 for the whole page, of which the house-building worker 18, the ground worker 4, compiling 13 to 16, clean-up helpers 10.
   - `?groundRoom=1` (three rides): 76. Two thirds fewer clean-ups of the ground worker saved no measurable time, so the switch and its `roomy-worker.bundle.js` are gone. Room for the house builder too (`gcRoom=0,128`, three rides): 76 to 78; its helpers took a third less, but it has more work waiting than a ride can hold and used what it won.
   - Ready-made houses (`?finishedHouses=all`, three rides, files that fit): 57 to 58. The workers take 6 to 8 instead of 22, compiling 10, the helpers 5, and the page drew slightly more frames. Ending the builder (`restBuilder=1`) added nothing to that.
-- The iPhone said otherwise the same day: with ready-made houses the picture stood still longer in three of three pairs.
+- The iPhone said otherwise the same day: with ready-made houses the picture stood still longer in three of three pairs. In the evening, in rides of two minutes, it agreed: 51 frames a second against 48, loading 3 to 4 s faster, and a fuller city. A page that builds its houses falls behind and has less to draw, which made the short rides look cheap.
 
 
 ## Trees as tall as they are on the street (2027-01-02)

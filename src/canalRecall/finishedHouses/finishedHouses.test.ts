@@ -72,6 +72,17 @@ test('a chunk that does not fit waits for its neighbours, and is built when they
   assert.equal(houses.stats.otherSign, 1);
 });
 
+test('when nothing fits the files are left alone; when something did, they are not', async () => {
+  const keys = Array.from({ length: 9 }, (_, i) => `near:${i}/1`), file = joinChunks(keys.map(key => ({ key, sign: 's', bytes: Uint8Array.of(1) })));
+  const ride = async (first: string) => {
+    const houses = new FinishedHouses({ root: 'h' }, () => {}, async u => u.endsWith('index.json') ? utf({ version: 2, files: Object.fromEntries(keys.map(k => [fileOf(k), 'x.bin'])) }) : file, 0);
+    for (let i = 0; i < 2; i++) { for (const k of keys) houses.ask(k, () => 's'); await new Promise(r => setTimeout(r, 5)); }
+    houses.ask(keys[0], () => first); for (const k of keys.slice(1)) houses.ask(k, () => 'other');
+    return [houses.off, houses.has(keys[1])];
+  };
+  assert.deepEqual([await ride('other'), await ride('s')], [['made of other data', false], [null, true]]);
+});
+
 test('landmark parts fit while some of their buildings are still to come, not with one the file does not know', async () => {
   const files: Record<string, Uint8Array> = { 'h/index.json': utf({ version: 2, files: { 'wide/1/1': 'k.bin' } }), 'h/k.bin': joinChunks([{ key: 'kit:1/1', sign: 's', bytes: Uint8Array.of(5), parts: [11, 12, 13] }]) };
   const houses = new FinishedHouses({ root: 'h' }, () => {}, async u => files[u], 0), ask = (parts: number[]) => houses.ask('kit:1/1', () => 's', () => parts);
@@ -79,7 +90,7 @@ test('landmark parts fit while some of their buildings are still to come, not wi
   assert.deepEqual([ask([12]), ask([13, 11, 12]), ask([12, 14])], [Uint8Array.of(5), Uint8Array.of(5), null]);
 });
 
-test('the live files are read only by a site of the same building code', async () => {
+test('the live files are read only by a site of the same format', async () => {
   const live = { hostname: 'rideamsterdam.nl' }, flag = (search: string, at = {}) => { const f = finishedHousesFlag({ search, ...at }); return f && `${f.from}${f.near ? ' near' : ''}${f.far ? ' far' : ''}`; };
   assert.deepEqual([flag(''), flag('', live), flag('?finishedHouses=1'), flag('?a=1&finishedHouses=1', live), flag('?finishedHouses=site'), flag('?finishedHouses=0', live)], [null, null, 'local near', 'site near', 'site near', null]);
   assert.deepEqual([flag('?finishedHouses=far', live), flag('?finishedHouses=all'), flag('?finishedHouses=sitefar'), flag('?finishedHouses=record'), flag('?finishedHouses=farther')], ['site far', 'local near far', 'site far', 'record near far', null]);
@@ -92,7 +103,7 @@ test('the live files are read only by a site of the same building code', async (
     return [houses.ask('near:1/1', () => 's'), houses.off];
   };
   assert.deepEqual(await ask('new'), ['loading', null]);
-  assert.deepEqual(await ask('old'), [null, 'made by other building code']);
+  assert.deepEqual(await ask('old'), [null, 'of another format']);
   assert.deepEqual(await ask(null), [null, '404']);
 });
 
