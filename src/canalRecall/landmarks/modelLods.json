@@ -26382,5 +26382,54 @@
    "bytes": 12708,
    "triangles": 315
   }
+ },
+ "theo-thijssen-school": {
+  "sourceHash": "ba6d25057f24c24f",
+  "buildVersion": 2,
+  "bytes": 65476,
+  "triangles": 2908,
+  "lod2": {
+   "sourceHash": "ba6d25057f24c24f",
+   "buildVersion": 6,
+   "bytes": 11724,
+   "triangles": 361
+  }
+ },
+ "anjeliersstraat-155": {
+  "sourceHash": "4ec6f7807268329f",
+  "buildVersion": 2,
+  "bytes": 68088,
+  "triangles": 2788,
+  "lod2": {
+   "sourceHash": "4ec6f7807268329f",
+   "buildVersion": 6,
+   "bytes": 15408,
+   "triangles": 527,
+   "cap": 550
+  }
+ },
+ "van-brienenhofje": {
+  "sourceHash": "b87fc9a6f389d8f5",
+  "buildVersion": 2,
+  "bytes": 100724,
+  "triangles": 4688,
+  "lod2": {
+   "sourceHash": "b87fc9a6f389d8f5",
+   "buildVersion": 6,
+   "bytes": 32768,
+   "triangles": 1422
+  }
+ },
+ "prinsengracht-151": {
+  "sourceHash": "091c2b93edbcf60e",
+  "buildVersion": 2,
+  "bytes": 36424,
+  "triangles": 1273,
+  "lod2": {
+   "sourceHash": "091c2b93edbcf60e",
+   "buildVersion": 6,
+   "bytes": 10728,
+   "triangles": 280
+  }
  }
 }

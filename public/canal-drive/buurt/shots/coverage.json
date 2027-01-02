@@ -84,7 +84,7 @@
  {
   "slug": "da-costabuurt",
   "buildings": 45,
-  "kits": 113,
+  "kits": 112,
   "facts": 23,
   "origins": 22,
   "bridges": 2,
@@ -128,7 +128,7 @@
  {
   "slug": "duivelseiland",
   "buildings": 5,
-  "kits": 80,
+  "kits": 75,
   "facts": 3,
   "origins": 4,
   "bridges": 0,
@@ -155,7 +155,7 @@
  {
   "slug": "frederik-hendrikbuurt",
   "buildings": 13,
-  "kits": 116,
+  "kits": 115,
   "facts": 35,
   "origins": 40,
   "bridges": 4,
@@ -191,7 +191,7 @@
  },
  {
   "slug": "grachtengordel",
-  "buildings": 267,
+  "buildings": 269,
   "kits": 0,
   "facts": 220,
   "origins": 91,
@@ -286,7 +286,7 @@
  },
  {
   "slug": "jordaan",
-  "buildings": 90,
+  "buildings": 92,
   "kits": 51,
   "facts": 148,
   "origins": 140,
@@ -422,7 +422,7 @@
  {
   "slug": "museumkwartier",
   "buildings": 127,
-  "kits": 158,
+  "kits": 153,
   "facts": 83,
   "origins": 84,
   "bridges": 6,
@@ -528,7 +528,7 @@
  {
   "slug": "oud-zuid",
   "buildings": 195,
-  "kits": 230,
+  "kits": 225,
   "facts": 197,
   "origins": 286,
   "bridges": 17,
@@ -848,7 +848,7 @@
  {
   "slug": "vondelparkbuurt",
   "buildings": 31,
-  "kits": 52,
+  "kits": 82,
   "facts": 23,
   "origins": 14,
   "bridges": 0,

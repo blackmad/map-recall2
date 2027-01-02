@@ -1,0 +1,20 @@
+{
+ "pic": "2027-01-02-visscher-stone-porches-after",
+ "sha": "7cc1da2e033a222c",
+ "at": "52.36133,4.87669,38",
+ "photo": "2025, 5 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "double-arched-porch (47-59 % from the left)",
+   "what": "the arched porches show steps and a plain pale or brick surface, no door; the photo has a wooden door in each porch",
+   "answer": "not a fault: the doors stand back at the top of the steps, seen here almost along the wall"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "very thick smooth brown post with an angular arm at the top standing on the pavement, unlike the other tree trunks, x 80 y 30",
+   "answer": "not a fault: a tree trunk close to the camera, with its first branch"
+  }
+ ]
+}

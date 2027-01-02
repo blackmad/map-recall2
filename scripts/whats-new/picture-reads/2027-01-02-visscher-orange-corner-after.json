@@ -1,0 +1,44 @@
+{
+ "pic": "2027-01-02-visscher-orange-corner-after",
+ "sha": "3e8e8a9e338a1472",
+ "at": "52.36121,4.87639,289",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "far-left-turret-house (7-18 % from the left)",
+   "what": "tall windowless red wall slab rises above the neighbouring bay house (photo does not show it)",
+   "answer": "known: the turret house further along is drawn from its own photo; its wall beside the lower neighbour has no windows"
+  },
+  {
+   "kind": "off centre",
+   "where": "blue-door-house (22-26 % from the left)",
+   "what": "2 % of the front is wall left of the windows, 16 % right",
+   "answer": "known: a house without a model of its own yet"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner-house-front (26-42 % from the left)",
+   "what": "2 % of the front is wall left of the windows, 13 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; its windows stand as in its own photo"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner-house-side (42-73 % from the left)",
+   "what": "49 % of the front is wall left of the windows, 9 % right; the photo has them centred",
+   "answer": "not a fault: in the photo too the wall left of the windows is bare"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "far-brick-block (73-90 % from the left)",
+   "what": "four-storey brick block with grey hipped roof; the photo shows a garden wall and tall trees after the corner house",
+   "answer": "known: the school building behind the trees has no model of its own yet; trees in gardens are placed by the plant rules"
+  },
+  {
+   "kind": "off centre",
+   "where": "white-building (90-94 % from the left)",
+   "what": "13 % of the front is wall left of the windows, 38 % right",
+   "answer": "known: no model of its own yet"
+  }
+ ]
+}

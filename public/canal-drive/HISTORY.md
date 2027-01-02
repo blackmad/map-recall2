@@ -1,5 +1,29 @@
 # Canal Recall — what is built
 
+## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
+
+- David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.
+- `van-brienenhofje`: the almshouses De Star (Abraham van der Hart, 1804-1806, rijksmonument 4268), five panden in one model: gate building with its clock, bell turret and sandstone gateway, two rows with blind ends, the two low walls with the doors in daily use, and the houses at the back of the court. The rail and the yews in barrels on the pavement are in the model too.
+- `prinsengracht-151`: the pink front of the former Louise school. The gateway and the arch over it are really open, with the yard behind them, since the front stands loose before the flats of about 1980.
+- The gate building is cut in two by a passage in the map data, so its parts are hidden by their own ids (`extraSuppressOsmIds`: `passage:NL.IMBAG.Pand.0363100012167722:0` and `:1`).
+- The yews had been read from the street photos as ivy on the blank walls. `LOW_EAVES` takes `top: -1` now, for a stretch of wall that gets no leaves at all.
+- `zeroAt` of the clock building lies 1.7 m out, just past its raised pavement: at 3.2 m out the game's pavement covered the blue stone.
+- `plan-solids.ts` holds small helpers for a model made of several footprints: a grown ring, a flat sheet with holes, a hipped roof.
+- Left: Prinsengracht 135 and 145 between the two are still houses made by rule.
+
+## The Roemer Visscherstraat, 30 houses, and no house drawn twice (2027-01-02)
+
+- 26 designs in `visscher-4.ts` to `visscher-7.ts` on the pieces of `visscher.ts` and `visscher-kit.ts`, each held beside its street photo and then beside the street photo in the game: wooden chalet gables, striped brick, scrolled and stepped gables, arches of toothed brick, and three corner houses with both their streets (41 with the white bay, 42 with the veranda and the corner turret, 44 in orange brick).
+- The seven country houses (20 to 30A) already are the landmark `zevenlandenhuizen`. They were drawn a second time by mistake and that showed only in the game picture: two models in one place. Counting the whole city then gave seven older houses with the same fault: five on the Cornelis Anthoniszstraat (`chunk-face-anthonisz-40-72-r1`), Da Costastraat 20 (`eldering-dacostaplein-zuidwest`) and 159954 in the Frederik Hendrikbuurt. The building type is gone from all of them.
+- `place.ts` now refuses a house that `models/covers.json` gives to a hand-made model or a street face, and `designs.test.ts` fails on one in `rows.ts`.
+- Brick read from the straight photos came out too red again. The tints here are a third closer to grey than the photo; the 2025 street photo of the same spot decided.
+- Left out: 164845, 156785, 236479, 153783, 156643 and 136985 (blurred, or behind trees).
+
+## The phone test takes a comparison from its address (2027-01-02)
+
+- David lets a computer drive the phone over a cable. `/phone-test?start=try&sides=|trees=0|treesReach=200` rides any switches of the game against each other without putting the site live again: each side between the bars is a list of switches, the first empty one is the game as it is. One ride to warm up, then in turn; `order=0110` sets the turns. At the end it says per side how long the picture stood still and the frames a second. There is no button for it.
+- An address with `start=` now starts its test also when an earlier one is still on the page; until now someone had to tap "Start over" first.
+
 ## The steps of the canal houses stand on closed stone fronts (2027-01-02)
 
 - David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.

@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-02-theo-thijssen-gate-after",
+ "sha": "f576138a1a22cdc0",
+ "at": "52.37727,4.88050,135",
+ "photo": "2025, 12 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "school-left-wing (0-29 % from the left)",
+   "what": "white beam with an upright post sticks out from the roof edge at the top (about x 11-18 %, y 0-6 %) (photo does not show it)",
+   "answer": "not a fault: the white beam is on the street photos of July 2025 (recording_2025-07-03_07-31-54_01111 to _01119), just outside this photo"
+  },
+  {
+   "kind": "off centre",
+   "where": "school-stair-window-wall (29-50 % from the left)",
+   "what": "5 % of the front is wall left of the windows, 33 % right; the photo has them centred",
+   "answer": "not a fault: measured on a straight photo; the two cameras stand 12 m apart"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "school-gate-wall-rounded (50-93 % from the left)",
+   "what": "the brick arch ring over the gate is only a faint pale see-through-looking outline; the photo has a clear raised brick arch with stone springer blocks",
+   "answer": "not a fault: the ring is the same yellow brick as the wall, nearly flush; its two rings and the granite blocks are modelled"
+  }
+ ]
+}

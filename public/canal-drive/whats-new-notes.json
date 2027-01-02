@@ -3,6 +3,119 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "30 houses on the Roemer Visscherstraat",
+    "text": "The houses around the seven country houses now follow their street photos. Look for the wooden chalet gables, the long iron balconies, the striped brick, and the corner villa with its white veranda and turret, which is drawn on both its streets. Seven older houses on the Cornelis Anthoniszstraat, the Da Costastraat and in the Frederik Hendrikbuurt were drawn twice in the same place; they are now drawn once.",
+    "where": [
+      4.8772,
+      52.3614
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-visscher-corner-turret-before.jpg",
+        "alt": "A plain red corner block with equal windows.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-corner-turret-after.jpg",
+        "alt": "A brown brick villa with a white wooden veranda on two floors and a turret over the corner, and a house with a scrolled gable across the street.",
+        "caption": "Roemer Visscherstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-orange-corner-before.jpg",
+        "alt": "A plain yellow brick corner block.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-orange-corner-after.jpg",
+        "alt": "An orange brick corner house with stone bands, arched windows and a small slate roof over its door.",
+        "caption": "Roemer Visscherstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-balcony-row-before.jpg",
+        "alt": "Plain brick houses, each much like the next.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-balcony-row-after.jpg",
+        "alt": "Brown brick houses with white corner stones, a white hood over the door and a long iron balcony on stone brackets.",
+        "caption": "Roemer Visscherstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-stone-porches-before.jpg",
+        "alt": "A plain brick wall with single doors.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-stone-porches-after.jpg",
+        "alt": "Brown brick houses with white stone porches, stone balconies and white bands.",
+        "caption": "Roemer Visscherstraat — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "The clock almshouses and the pink house on the Prinsengracht",
+    "text": "Two buildings on the Prinsengracht are themselves now. The Van Brienenhofje, numbers 85 to 133, has its clock from 1804, the bell on its roof, the sandstone gateway with steps on both sides, and the court behind. A few doors on, number 151 is pink again, with diamond-shaped panes in its tall windows and an open gateway to the yard behind.",
+    "where": [
+      4.887,
+      52.3786
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-clock-before.jpg",
+        "alt": "Plain brick houses with rows of white windows along the canal.",
+        "caption": "Van Brienenhofje — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-clock-after.jpg",
+        "alt": "A low brown brick building with a clock over its cream cornice, a sandstone gateway with steps, and yews in barrels behind an iron rail.",
+        "caption": "Van Brienenhofje — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-pink-before.jpg",
+        "alt": "Brown brick houses beside the canal.",
+        "caption": "Prinsengracht 151 — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-pink-after.jpg",
+        "alt": "A pale pink front with white piers, tall windows with diamond-shaped panes and yellow doors, and the bell turret further along the canal.",
+        "caption": "Prinsengracht 151 — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "The Theo Thijssen school in the Anjeliersstraat",
+    "text": "This Jordaan school now looks like itself. The kindergarten of 1924 has its yellow brick wall with the round gate, the stone relief, the iron letters and the big window that runs round the corner. The old school of 1874 beside it has its arched windows, yellow brick bands and the house with the pointed gable. Before, both were drawn as plain brick blocks.",
+    "where": [
+      4.8805,
+      52.3772
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-gate-before.jpg",
+        "alt": "A plain red brick block with square windows on a street corner.",
+        "caption": "Anjeliersstraat, the gate — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-gate-after.jpg",
+        "alt": "A yellow brick wall with a round gate, a stone relief and iron letters, and a white window that runs round the corner above it.",
+        "caption": "Anjeliersstraat, the gate — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-old-before.jpg",
+        "alt": "A long plain brick wall with square windows along a narrow street.",
+        "caption": "Anjeliersstraat, the old school — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-old-after.jpg",
+        "alt": "A dark brick school with tall arched windows, yellow brick bands and stone-footed buttresses along a narrow street.",
+        "caption": "Anjeliersstraat, the old school — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "A canal row goes up while you wait",
     "text": "The loading screen is now a building site. Piles go into the mud, a canal house rises on each set, and a cyclist shows how far along you are. Every ride brings a fact about the city, and each one was checked on a page of the museum, palace or garden it is about, or another public source.",
     "images": [

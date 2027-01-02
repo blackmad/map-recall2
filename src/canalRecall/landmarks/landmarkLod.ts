@@ -151,6 +151,7 @@ export const LOD2_MAX_TRIANGLES = 1500;
  * outline, courts and roof forms read at 700. Absent: LOD2_MAX_TRIANGLES.
  */
 export const LOD2_MAX_TRIANGLES_BY_ID: Readonly<Record<string, number>> = {
+  'anjeliersstraat-155': 550,
   'cec-amsterdam-poeldijkstraat': 500, 'looiersgracht-70': 400,
   'louise-wentstraat-230': 800, 'van-beuningenstraat-48': 500,
   'nieuwmarkt-14': 400, 'herengracht-245a': 350, 'keizersgracht-248': 350,

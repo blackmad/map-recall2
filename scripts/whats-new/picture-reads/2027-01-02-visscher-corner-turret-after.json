@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-02-visscher-corner-turret-after",
+ "sha": "db64f161f048dcfb",
+ "at": "52.36141,4.87619,99",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "rear-red-wall (20-23 % from the left)",
+   "what": "no window or door; the photo does not show it, so look at another photo",
+   "answer": "known: the house next door has no model of its own yet; its plain side wall is from before"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "brown-bay-wing (23-30 % from the left)",
+   "what": "narrow brown four-storey bay stands free on a lawn; the photo has a white rear building behind a hedge and wall with a dark door",
+   "answer": "known: the same house next door, not drawn in this round"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner-house-balcony-and-turret-front (34-72 % from the left)",
+   "what": "21 % of the front is wall left of the windows, 5 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; its windows stand as in its own photo"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "corner-house-balcony-and-turret-front (34-72 % from the left)",
+   "what": "two narrow ground-floor openings right of the bay are flat cream blank panels",
+   "answer": "not a fault: those two windows are closed with white boards in the street photo too"
+  }
+ ]
+}

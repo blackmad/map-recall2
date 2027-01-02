@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-02-prinsengracht-clock-after",
+ "sha": "a87adc8bc65be760",
+ "at": "52.378542,4.886840,58",
+ "photo": "2025, 5 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "gate-building (bay right of the gateway)",
+   "what": "white four-pane window on the side wall, where the photo shows plain brick",
+   "answer": "fixed: the side walls of the gate building are plain brick now"
+  },
+  {
+   "kind": "detail",
+   "where": "gate-building (bay right of the gateway)",
+   "what": "side door reads as a flat dark green shape almost level with the wall; the photo's door is black and panelled",
+   "answer": "not a fault: a double door of six panels, 0.34 m back in the wall; its green shows more in the game's light than on the shaded photo"
+  },
+  {
+   "kind": "detail",
+   "where": "gate-building (bay right of the gateway)",
+   "what": "blank pale board above that door",
+   "answer": "not a fault: the stone tablet over the door, which the photo shows as well"
+  }
+ ]
+}

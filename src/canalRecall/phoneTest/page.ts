@@ -1,5 +1,5 @@
 /** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
-import { type Outcome, STATE_KEY, heldTo30, roomVerdict, withoutHeldRide, type TestState, newTest, nextRide, parseState, startAsked, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
+import { type Outcome, STATE_KEY, heldTo30, roomVerdict, tryVerdict, withoutHeldRide, type TestState, newTest, nextRide, parseState, startAsked, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
 import { deviceLabel, sendResults, sends } from './send.ts';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -38,6 +38,9 @@ async function fullSpeed(): Promise<void> {
   $('status').classList.remove('bad');
 }
 
+/** A comparison named in the address starts over from its own plan: the address of a ride no longer names it. */
+function again(s: TestState): void { write(newTest(s.kind, s.plan, Date.now())); void show(read()!); }
+
 async function start(kind: TestState['kind']): Promise<void> {
   const buttons = [...document.querySelectorAll('button')];
   for (const b of buttons) b.disabled = true;
@@ -47,7 +50,8 @@ async function start(kind: TestState['kind']): Promise<void> {
     $('status').textContent = 'Looking which parts this site has…';
     try { engine = (await Promise.all(['js/engine.bundle.js', 'js/three-buildings.bundle.js'].map(async u => (await fetch(u)).text()))).join('\n'); } catch { /* then only the plain ride */ }
   }
-  const s = newTest(kind, planRides(kind, engine), Date.now());
+  const s = newTest(kind, planRides(kind, engine, location.search), Date.now());
+  if (!s.plan.length) { $('status').textContent = 'This address names no comparison.'; return; }
   write(s);
   location.href = rideUrl(s.plan[0]);
 }
@@ -56,7 +60,7 @@ function el(tag: string, cls: string, text = ''): HTMLElement { const e = docume
 
 function card(o: Outcome, n: number, again: boolean, kind: TestState['kind']): HTMLElement {
   const box = el('section', 'ride');
-  box.append(el('h2', '', `${n}. ${nameOf(o.variant)}${kind === 'room' && n === 1 ? ', to warm up: not counted' : again ? ', once more' : ''}`));
+  box.append(el('h2', '', `${n}. ${nameOf(o.variant)}${(kind === 'room' || kind === 'try') && n === 1 ? ', to warm up: not counted' : again ? ', once more' : ''}`));
   if (o.kind === 'done') {
     const f = o.figures, dl = el('dl', '');
     box.append(el('p', 'verdict', verdict(f)));
@@ -108,13 +112,13 @@ async function show(s: TestState): Promise<void> {
     };
     if (crashed) {
       const now = el('button', 'quiet', 'Go on now'), over = el('button', 'quiet', 'Start over');
-      now.addEventListener('click', go); over.addEventListener('click', () => void start(s.kind));
+      now.addEventListener('click', go); over.addEventListener('click', () => s.kind === 'try' ? again(s) : void start(s.kind));
       $('results').append(now, over);
     }
     tick();
     return;
   }
-  const done = s.kind === 'search' ? searchVerdict(s) : s.kind === 'room' ? roomVerdict(s) : 'Done.';
+  const done = s.kind === 'search' ? searchVerdict(s) : s.kind === 'room' ? roomVerdict(s) : s.kind === 'try' ? tryVerdict(s) : 'Done.';
   $('status').textContent = done;
   $('again').hidden = false;
   const about = [device()], v = await version();
@@ -135,17 +139,17 @@ $('hitches').addEventListener('click', () => void start('hitches'));
 $('room').addEventListener('click', () => void start('room'));
 $('houses').addEventListener('click', () => void start('houses'));
 $('search').addEventListener('click', () => void start('search'));
-$('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.reload(); });
+$('again').addEventListener('click', () => { localStorage.removeItem(STATE_KEY); location.replace(location.pathname); });
 
-const found = read();
-if (found) {
+const found = read(), kindAsked = startAsked(location.search);
+// An address that names a test starts it, whatever was ridden before (2 Jan 2027: a computer opens it and can't tap `Start over`).
+// The rides come back without that name, so it does not start twice.
+if (kindAsked) void start(kindAsked);
+else if (found) {
   // Opened with a ride still under way (the browser gave up reloading a page that crashed): count it and go on.
   const s = settleUnfinished(found);
   write(s);
   void show(s);
-} else {
-  const kind = startAsked(location.search);
-  if (kind) void start(kind);
 }
 // Back from the ride page through the browser's own memory of this one: read the state afresh.
 addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
