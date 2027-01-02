@@ -97,6 +97,32 @@ export const ROOM: readonly Variant[] = [
   { id: 'room-without', name: 'As phones get the game now', flags: { cam: 'fps', gcRoom: '0' }, rideS: ABOVE_S },
   { id: 'room-with', name: 'With more room between memory clean-ups', flags: { cam: 'fps', gcRoom: '1' }, rideS: ABOVE_S },
 ];
+/**
+ * A comparison named in the address, so that one can be made without putting the site live again (2 Jan 2027: the phone on a
+ * cable, a computer opens the page): `?start=try&sides=|trees=0|treesReach=200;shadows=0`, each side the switches of the game it
+ * rides with, the first usually none. A ride's id is its switches: `try:trees=0`. `order=00110`: which side rides when, else
+ * one to warm up and then in turn.
+ */
+const TRY = 'try:', SIDE = /^(?:\w+=[\w.,-]*(?:;(?!$)|$))*$/;
+function tryOf(id: string): Variant | undefined {
+  if (!id.startsWith(TRY) || !SIDE.test(id.slice(TRY.length))) return undefined;
+  const side = id.slice(TRY.length);
+  return { id, name: side ? `With ${side.replaceAll(';', ', ')}` : 'As phones get the game now', flags: { cam: 'fps', ...Object.fromEntries(side.split(';').filter(Boolean).map(f => f.split('='))) }, rideS: ABOVE_S };
+}
+export function planTry(search: string): string[] {
+  const q = new URLSearchParams(search), sides = (q.get('sides') ?? '').split('|').slice(0, 9).map(s => TRY + s);
+  if (sides.length < 2 || sides.some(s => !tryOf(s))) return [];
+  const turn = sides.map((_, i) => i).join(''), back = [...turn].reverse().join('');
+  const order = q.get('order') ?? `0${sides.length === 2 ? '01101001' : turn + back}`;
+  return /^\d{1,20}$/.test(order) && [...order].every(c => sides[+c]) ? [...order].map(c => sides[+c]) : [];
+}
+/** What each side of such a comparison came to, the ride to warm up left out. */
+export function tryVerdict(s: TestState): string {
+  return [...new Set(s.plan)].map(id => {
+    const f = s.results.flatMap((r, i) => i && r.variant === id && r.kind === 'done' ? [r.figures] : []), mean = (of: (x: Figures) => number) => f.reduce((a, x) => a + of(x), 0) / f.length;
+    return `${variantOf(id)?.name}: ${f.length ? `stood still ${(mean(x => x.stoodMs ?? 0) / 1000).toFixed(1)} s a ride, ${Math.round(mean(x => x.fps))} frames a second (${f.length} rides)` : 'not measured'}.`;
+  }).join(' ');
+}
 /** Two rides as phones get the game, for the list of hitches (watch.ts). */
 export const HITCHES: readonly Variant[] = [{ id: 'hitches', name: 'As phones get the game now', flags: { cam: 'fps' }, rideS: ABOVE_S }];
 export interface HousesLike { detailTiles?: ReadonlySet<string>; sourceGroups?: ReadonlyMap<string, unknown>; chunks?: ReadonlyMap<string, unknown>; finishedHouses?: { stats: { used: number; otherSign: number; noFile: number; failed: number }; off: string | null } }
@@ -119,15 +145,16 @@ export function housesText(looks: ReadonlyArray<number | null>, from?: HousesLik
   return `bare houses within 50 m ${near(50)}, 100 m ${near(100)}, 200 m ${near(200)} of ${looks.length} looks${files}`;
 }
 /** Rides at the speed a rider has; the others keep the top speed, to compare with earlier results. */
-export const atRiderSpeed = (id: string): boolean => [...STUTTER, ...VIEWS, ...HOUSES, ...EDGES, ...HITCHES, ...ROOM].some(v => v.id === id);
-export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id) ?? EDGES.find(v => v.id === id) ?? HITCHES.find(v => v.id === id) ?? ROOM.find(v => v.id === id);
-export const TEST_KINDS = ['quick', 'compare', 'search', 'stutter', 'views', 'houses', 'edges', 'hitches', 'room'] as const;
+export const atRiderSpeed = (id: string): boolean => id.startsWith(TRY) || [...STUTTER, ...VIEWS, ...HOUSES, ...EDGES, ...HITCHES, ...ROOM].some(v => v.id === id);
+export const variantOf = (id: string): Variant | undefined => VARIANTS.find(v => v.id === id) ?? SEARCH.find(v => v.id === id) ?? STUTTER.find(v => v.id === id) ?? VIEWS.find(v => v.id === id) ?? HOUSES.find(v => v.id === id) ?? EDGES.find(v => v.id === id) ?? HITCHES.find(v => v.id === id) ?? ROOM.find(v => v.id === id) ?? tryOf(id);
+export const TEST_KINDS = ['quick', 'compare', 'search', 'stutter', 'views', 'houses', 'edges', 'hitches', 'room', 'try'] as const;
 export type TestKind = typeof TEST_KINDS[number];
 /** `phone-test?start=edges` starts that test by itself, for a phone that a computer opens it on; null for any other address. */
 export const startAsked = (search: string): TestKind | null => TEST_KINDS.find(k => k === new URLSearchParams(search).get('start')) ?? null;
 
 /** The rides of a test. A comparison ends with the plain ride again: a warm phone slows down, and that shows how much. */
-export function planRides(kind: TestKind, engineText: string): string[] {
+export function planRides(kind: TestKind, engineText: string, search = ''): string[] {
+  if (kind === 'try') return planTry(search);
   if (kind === 'search') return SEARCH.map(v => v.id);
   if (kind === 'stutter') return STUTTER.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
   if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];

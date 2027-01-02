@@ -1,5 +1,10 @@
 # Canal Recall — what is built
 
+## The phone test takes a comparison from its address (2027-01-02)
+
+- David lets a computer drive the phone over a cable. `/phone-test?start=try&sides=|trees=0|treesReach=200` rides any switches of the game against each other without putting the site live again: each side between the bars is a list of switches, the first empty one is the game as it is. One ride to warm up, then in turn; `order=0110` sets the turns. At the end it says per side how long the picture stood still and the frames a second. There is no button for it.
+- An address with `start=` now starts its test also when an earlier one is still on the page; until now someone had to tap "Start over" first.
+
 ## The steps of the canal houses stand on closed stone fronts (2027-01-02)
 
 - David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.
