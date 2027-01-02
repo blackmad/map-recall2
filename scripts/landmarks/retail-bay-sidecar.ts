@@ -122,6 +122,20 @@ export function joinBayParts(bays: (CutRetailBay & {pandId: string})[]): (CutRet
   return out;
 }
 
+/** A sign slot may name the colour its letters stand on by the model's colour key (a kit knows the board's key, not its hex):
+ * that key becomes the hex here, so the live letters take the contrasting colour. A slot with a hex, or none, is left as it is. */
+function behindByKey<S extends Record<string, unknown>>(signs: S, hexOf: (c: string) => string | undefined): S {
+  const out: Record<string, unknown> = {...signs};
+  for (const [k, v] of Object.entries(signs)) {
+    const b = (v as {behindHex?: unknown} | undefined)?.behindHex;
+    if (typeof b !== 'string' || b.startsWith('#')) continue;
+    const hex = hexOf(b);
+    const {behindHex: _, ...rest} = v as Record<string, unknown>;
+    out[k] = hex && /^#[0-9a-f]{6}$/i.test(hex) ? {...rest, behindHex: hex.toLowerCase()} : rest;
+  }
+  return out as S;
+}
+
 export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRetailBay[], hexOf: (c: string) => string | undefined):
   {sidecar: RetailBaySidecar; notes: string[]} {
   const notes: string[] = [];
@@ -150,7 +164,7 @@ export function retailBaySidecar(spec: SurveyedSpec, fp: Footprints, bays: CutRe
       ...(paint && /^#[0-9a-f]{6}$/i.test(paint) ? {paint: paint.toLowerCase()} : {}),
       ...(bay.storeys ? {storeys: bay.storeys} : {}),
       ...(bay.canopySoffitM !== undefined ? {canopySoffitM: bay.canopySoffitM} : {}),
-      ...(bay.signs ? {signs: mapSignSlots(bay.signs, y => +y.toFixed(3))} : {}),
+      ...(bay.signs ? {signs: behindByKey(mapSignSlots(bay.signs, y => +y.toFixed(3)), hexOf)} : {}),
       ...(bay.setbackM ? {setbackM: bay.setbackM} : {}),
       ...(bay.pavementM ? {pavementM: bay.pavementM} : {}),
       ...(bay.glass ? {glass: bay.glass} : {}),

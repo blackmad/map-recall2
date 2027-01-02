@@ -15,7 +15,16 @@
    "y0": 0.1,
    "y1": 3.1,
    "depthM": 4,
-   "paint": "#e9e7df"
+   "paint": "#e9e7df",
+   "signs": {
+    "main": {
+     "y0": 3.2,
+     "y1": 3.44,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#343a43"
+    }
+   }
   },
   {
    "pandId": "0363100012236471",
@@ -30,7 +39,16 @@
    "y0": 0.1,
    "y1": 3,
    "depthM": 4,
-   "paint": "#e9e7df"
+   "paint": "#e9e7df",
+   "signs": {
+    "main": {
+     "y0": 3.1,
+     "y1": 3.44,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#e9e7df"
+    }
+   }
   },
   {
    "pandId": "0363100012235988",
@@ -75,7 +93,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#262a2f"
+   "paint": "#262a2f",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#343a43"
+    }
+   }
   },
   {
    "pandId": "0363100012236814",
@@ -90,7 +117,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#262a2f"
+   "paint": "#262a2f",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#343a43"
+    }
+   }
   },
   {
    "pandId": "0363100012236360",
@@ -105,7 +141,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#262a2f"
+   "paint": "#262a2f",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#262a2f"
+    }
+   }
   },
   {
    "pandId": "0363100012236379",
@@ -120,7 +165,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#262a2f"
+   "paint": "#262a2f",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#262a2f"
+    }
+   }
   },
   {
    "pandId": "0363100012163174",
@@ -135,7 +189,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#9c7f52"
+   "paint": "#9c7f52",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#9c7f52"
+    }
+   }
   },
   {
    "pandId": "0363100012155541",
@@ -150,7 +213,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#9c7f52"
+   "paint": "#9c7f52",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#9c7f52"
+    }
+   }
   },
   {
    "pandId": "0363100012236383",
@@ -165,7 +237,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#9c7f52"
+   "paint": "#9c7f52",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#9c7f52"
+    }
+   }
   },
   {
    "pandId": "0363100012164188",
@@ -180,7 +261,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#262a2f"
+   "paint": "#262a2f",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#262a2f"
+    }
+   }
   },
   {
    "pandId": "0363100012162482",
@@ -195,7 +285,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#262a2f"
+   "paint": "#262a2f",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#262a2f"
+    }
+   }
   },
   {
    "pandId": "0363100012237357",
@@ -210,7 +309,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#262a2f"
+   "paint": "#262a2f",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#262a2f"
+    }
+   }
   },
   {
    "pandId": "0363100012237357",
@@ -225,7 +333,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#6b2a33"
+   "paint": "#6b2a33",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.19,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#6b2a33"
+    }
+   }
   },
   {
    "pandId": "0363100012163325",
@@ -240,7 +357,16 @@
    "y0": 0.1,
    "y1": 3.35,
    "depthM": 4,
-   "paint": "#e9e7df"
+   "paint": "#e9e7df",
+   "signs": {
+    "main": {
+     "y0": 3.45,
+     "y1": 4.24,
+     "outM": 0.06,
+     "mount": "letters",
+     "behindHex": "#e9e7df"
+    }
+   }
   },
   {
    "pandId": "0363100012161331",
@@ -255,7 +381,15 @@
    "y0": 0.1,
    "y1": 2.75,
    "depthM": 3.2,
-   "paint": "#e9e7df"
+   "paint": "#e9e7df",
+   "signs": {
+    "main": {
+     "y0": 3.13,
+     "y1": 4.2,
+     "outM": 0.07,
+     "mount": "letters"
+    }
+   }
   },
   {
    "pandId": "0363100012157476",

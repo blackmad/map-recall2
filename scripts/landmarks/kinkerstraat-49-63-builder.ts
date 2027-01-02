@@ -97,7 +97,7 @@ function corner49(b: BuildingTools, F: Front) {
   S.hood(attic, C.arch, 0.28, 0.06); key(S, m, 15.18, 0.3); S.box(m - 1.05, m + 1.05, 13.46, 13.58, 0, 0.12, C.ink); bands(S, 0.1, L - 0.1, [13.75], [{...attic, w: 2.5}], 0.14); bands(S, m - 1.9, m + 1.9, [14.62], [{...attic, w: 2.3, y1: 16}], 0.14); bands(S, m - 1.0, m + 1.0, [16.0], [], 0.14); beam(S, m, 15.75);
   // white shop front under a dark fascia on both streets
   const g = {top: foot, c: C.white, trim: false, board: false, plinth: false, frame: C.ink, divide: () => ({split: 0, edge: 0.07})} as const;
-  pui(F, {...g, t0: 0, t1, head: 2.45, bays: [[0.45, 2.98], [5.82, 8.25]], doors: [{...door(4.2, 0.95, 2.05, 2.45, C.white, C.white), glass: true}], piers: [0.2, 3.4, 5.1, 8.55], pierW: 0.3});
+  pui(F, {nameOnBoard: true, ...g, t0: 0, t1, head: 2.45, bays: [[0.45, 2.98], [5.82, 8.25]], doors: [{...door(4.2, 0.95, 2.05, 2.45, C.white, C.white), glass: true}], piers: [0.2, 3.4, 5.1, 8.55], pierW: 0.3});
   pui(S, {...g, t0: 0, t1: L, head: 2.45, doors: [door(0.72, 0.8, 2.1, 2.42, C.white, C.white)], lights: [pane(1.75, 3.65, 0.35, 2.4)]});
   F.box(0, t1, 2.6, 3.5, 0, 0.1, C.ink); S.box(0, L, 2.6, 3.5, 0, 0.1, C.ink); sweep(b, [E1, P(0), P(t1)], [[0, 3.5], [0.12, 3.52], [0.24, 3.64], [0.26, 3.78], [0, 3.84]], C.stone);
 }
@@ -126,7 +126,7 @@ function rosie(b: BuildingTools, F: Front) {
     for (const t of [ts[4], ts[5]]) for (const k of [-1, 1]) { const x = t + k * 0.62; F.slab(k > 0 ? [[x - 0.1, 12.55], [x + 0.1, 12.55], [x + 0.28, 13.05], [x + 0.06, 13.05]] : [[x - 0.1, 12.55], [x + 0.1, 12.55], [x - 0.06, 13.05], [x - 0.28, 13.05]], 0, 0.07, C.stone); }
   }
   // one oxblood shop front under all four
-  pui(F, {t0, t1, top: foot, c: C.red, head: 3.2, bays: [[10.35, 13.45], [14.3, 16.78], [17.55, 20.5]], doors: [door(9.5, 0.9, 2.35, 2.9, C.ink, C.red), door(21.2, 0.8, 2.35, 2.9, C.ink, C.red)], piers: [10.14, 13.88, 17.16, 20.68], pierW: 0.2, trim: false, board: false, plinth: C.red});
+  pui(F, {nameOnBoard: true, t0, t1, top: foot, c: C.red, head: 3.2, bays: [[10.35, 13.45], [14.3, 16.78], [17.55, 20.5]], doors: [door(9.5, 0.9, 2.35, 2.9, C.ink, C.red), door(21.2, 0.8, 2.35, 2.9, C.ink, C.red)], piers: [10.14, 13.88, 17.16, 20.68], pierW: 0.2, trim: false, board: false, plinth: C.red});
   F.box(t0 + 0.02, t1 - 0.02, 4.38, 4.6, 0, 0.16, C.red); F.box(t0 + 0.1, t1 - 0.1, 3.42, 3.5, 0, 0.1, C.red);
 }
 
@@ -149,7 +149,7 @@ function twins(b: BuildingTools, F: Front) {
   // striped ground floor: porches with their steps at the ends, glazed shop doors between, shells over all four
   const at = [23.4, 25.15, 27.28, 28.95], porch = [0, 3].map((i): Hole => ({t: at[i], w: 1.05, y0: 0.6, y1: 3.25})), glass = pane(24.58, 25.72, 0.1, 3.25), bay = [26.7, 27.86], fan = at.map((t): Hole => ({t, w: 1.28, y0: 4.02, y1: 4.38, rise: 0.34, seg: 8}));
   const cut = [...porch, glass, {t: (bay[0] + bay[1]) / 2, w: bay[1] - bay[0], y0: 0.1, y1: 3.25}];
-  pui(F, {t0, t1, top: foot, c: C.brick, head: 3.25, bays: [[bay[0], bay[1]]], lights: [...porch, glass], trim: false, board: false, plinth: false, frame: C.ink, divide: h => ({split: 0.75, edge: 0.07})});
+  pui(F, {nameOnBoard: true, t0, t1, top: foot, c: C.brick, head: 3.25, bays: [[bay[0], bay[1]]], lights: [...porch, glass], trim: false, board: false, plinth: false, frame: C.ink, divide: h => ({split: 0.75, edge: 0.07})});
   for (const h of porch) { for (let k = 0; k < 3; k++) F.box(h.t - 0.52, h.t + 0.52, 0, 0.6 - k * 0.2, 0, 0.1 + k * 0.1, C.step); for (let k = 0; k < 4; k++) F.box(h.t - 0.45 + k * 0.26, h.t - 0.33 + k * 0.26, 3.42, 3.8, 0, 0.03, C.ink); }
   course(F, t0, t1, {y0: 0, y1: 1.65, c: C.ink, out: 0.06}, cut); bands(F, t0, t1, [1.9, 2.55], cut, 0.2); F.box(t0, t1, 3.28, 3.4, 0, 0.09, C.stone); F.box(t0, t1, 3.86, 3.98, 0, 0.1, C.stone);
   for (const h of fan) { F.slab(outline(h), 0, 0.06, C.stone); F.hood(h, C.arch, 0.2, 0.05); }
@@ -184,7 +184,7 @@ function storeys(F: Front, t0: number, t1: number, at: number[], h: Pick<House, 
 }
 function house(b: BuildingTools, F: Front, h: House) {
   const {t0, t1, at, eave: [c0, c1], shop, brackets: bs} = h, last = t1 > 60;
-  storeys(F, t0, t1, at, h); pui(F, {...shop, t0, t1}); if (!last) cornice(b, [P(t0), P(t1)], c0, c1, C.stone, 0.46);
+  storeys(F, t0, t1, at, h); pui(F, {nameOnBoard: true, ...shop, t0, t1}); if (!last) cornice(b, [P(t0), P(t1)], c0, c1, C.stone, 0.46);
   for (const t of bs ?? (last ? [] : [t0 + 0.14, t1 - 0.14])) bracket(F, t, bs ? c0 + 0.1 : c0 - 0.05, c1 - 0.36, C.stone, bs ? 0.2 : 0.26, bs ? 0.34 : 0.18);
   dormer(F, h.dorm, c1 - 0.05, {w: 1.45, h: h.dormH ?? 1.2, glass: [0.84, 0.88], crown: 'pediment', depth: 2.0, cap: C.slate});
   if (t0 === 30.4) { F.box(t0 + 0.04, t1 - 0.04, 2.75, 3.82, 0, 0.14, C.stone); F.box(t0 + 0.12, t1 - 0.4, 2.82, 2.88, 0.14, 0.17, C.red); }

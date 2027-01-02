@@ -181,7 +181,7 @@ function shops(F: Front) {
     {t0: 66.2, t1: 70.05, top: T, c: C.wine, bays: [[67.75, 69.8]], doors: [{t: 67.0, w: 0.95, y: 2.2, top: 3.3, c: C.ink, frame: C.wine}], piers: [66.32, 67.6, 69.93], pierW: 0.22},
     {t0: 70.05, t1: 74.98, top: y(5.15), c: C.white, bays: [[71.55, 74.6]], doors: [{t: 70.88, w: 0.9, y: 2.3, top: 3.4, c: C.ink}], piers: [70.22, 74.8], pierW: 0.3},
   ];
-  S.forEach(g => pui(F, {...g, frame: C.frame}));
+  S.forEach(g => pui(F, {nameOnBoard: true, ...g, frame: C.frame}));
   for (const [a, e] of [[43.15, 45.42], [47.8, 50.05], [50.8, 53.12]]) for (const t of [a - 0.05, e + 0.05]) F.column(t, 0.09, 0.5, y(4.25), 0.07, C.wood, 6);
   // the big fluted pilasters of the timber fronts stand across the party walls, with their carved consoles
   for (const t of [46.65, 50.35]) { F.box(t - 0.27, t + 0.27, 0, 0.6, 0, 0.24, C.black); F.box(t - 0.23, t + 0.23, 0.6, y(4.2), 0, 0.16, C.wood); for (const k of [-0.13, 0, 0.13]) F.box(t + k - 0.03, t + k + 0.03, 0.75, y(4.05), 0.16, 0.21, C.wood); F.box(t - 0.3, t + 0.3, y(4.2), y(4.38), 0, 0.26, C.wood); F.box(t - 0.27, t + 0.27, y(1.98), y(2.12), 0, 0.22, C.wood); F.run([[0, y(4.38)], [0.12, y(4.38)], [0.16, y(4.6)], [0.3, y(4.82)], [0, y(4.82)]], t - 0.2, t + 0.2, C.wood); }
@@ -193,7 +193,7 @@ function shops(F: Front) {
 function cafe(F: Front) {
   const top = y(5.42), big: Hole = {t: 76.6, w: 2.05, y0: y(2.7), y1: y(4.75), rise: 0.14, seg: 6}, low: Hole = {t: 76.6, w: 1.9, y0: y(0.7), y1: y(1.7), rise: 0.1, seg: 4}, bay = [79.25, 82.55] as const;
   F.face(rect(74.98, W, 0, top), [outline(big), outline(low), rect(bay[0], bay[1], 0.1, 2.75)], 0, C.white); for (const h of [big, low]) { F.rim(outline(h), -0.2, 0, C.white, true); sash(F, h, {split: h === big ? 0.42 : 0, bars: [1, 1]}); }
-  openShop(F, bay[0], bay[1], [0.1, 2.75], C.white, 3.2);
+  openShop(F, bay[0], bay[1], [0.1, 2.75], C.white, 3.2, {signs: {main: {y0: y(3.68), y1: y(4.75), outM: 0.07, mount: 'letters'}}}); // the name on the bare board over the window
   F.box(79.3, 82.35, y(3.68), y(4.75), 0, 0.07, C.bare); sill(F, big, C.white);
 }
 

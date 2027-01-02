@@ -214,14 +214,15 @@ export function stairDoor(F: Front, d: Door) {
 export interface Pui {
   t0: number; t1: number; /** top of the shop front, where the brick starts */ top: number;
   c: Col; /** open retail bays: from, to, head (default `head`) */ bays?: [number, number, number?][]; head?: number; doors?: Door[]; /** glazed openings that stay with the building */ lights?: Hole[];
-  /** pilaster centres */ piers?: number[]; pierW?: number; /** the moulding on top, or false */ trim?: Col | false; /** fascia board between head and top */ board?: Col | false; bayDepth?: number; plinth?: Col | false; frame?: Col; /** how a light is divided, when not by the usual transom */ divide?: (h: Hole) => SashOpts;
+  /** pilaster centres */ piers?: number[]; pierW?: number; /** the moulding on top, or false */ trim?: Col | false; /** fascia board between head and top */ board?: Col | false; bayDepth?: number; /** The tenant's name goes in letters on this front's own fascia board (photo-read fronts whose board stands over the glass); off: byte-identical. */ nameOnBoard?: boolean; plinth?: Col | false; frame?: Col; /** how a light is divided, when not by the usual transom */ divide?: (h: Hole) => SashOpts;
 }
 /** A wooden shop front over a house's width: its open bays, doors and lights cut in, pilasters with caps, fascia and cornice. */
 export function pui(F: Front, g: Pui) {
   const {t0, t1, top, c, bays = [], head = 3.35, doors = [], lights = [], piers = [], pierW = 0.26, trim = c, board = c, bayDepth, plinth = 'gold', frame = 'frame', divide} = g, y0 = 0.1;
   const open = bays.map(([a, e, y = head]) => rect(a, e, y0, y)), cut = [...doors.map(doorHole), ...lights].map(h => outline(h)), deep = (i: number) => Math.max(0.24, (doors[i]?.depth ?? 0) + 0.02);
   F.face(rect(t0, t1, 0, top), [...open, ...cut], 0, c); cut.forEach((r, i) => F.rim(r, -deep(i), 0, c, true));
-  bays.forEach(([a, e, y = head]) => openShop(F, a, e, [y0, y], c, bayDepth));
+  const boarded = !!board && top - 0.36 - head > 0.3;
+  bays.forEach(([a, e, y = head]) => openShop(F, a, e, [y0, y], c, bayDepth, g.nameOnBoard && boarded ? {signs: {main: {y0: head + 0.1, y1: top - 0.36, outM: 0.06, mount: 'letters', behindHex: board as string}}} : {}));
   doors.forEach(d => stairDoor(F, {...d, ...(d.depth ? {} : {depth: 0.2})})); lights.forEach(h => {
     if (divide) return sash(F, h, {frame, ...divide(h)});
     if (frame !== c) return sash(F, h, {frame, split: 0.72});
@@ -230,7 +231,7 @@ export function pui(F: Front, g: Pui) {
   const shut = [...bays.map(([a, e]): P2 => [a, e]), ...doors.map((d): P2 => [d.t - (d.w ?? 0.95) / 2, d.t + (d.w ?? 0.95) / 2])].sort((a, b) => a[0] - b[0]);
   if (plinth) { let t = t0; for (const [a, e] of [...shut, [t1, t1] as P2]) { if (a - t > 0.08) F.box(t, a, 0, 0.42, 0, 0.05, plinth); t = Math.max(t, e); } }
   if (trim) F.run([[0, top - 0.3], [0.1, top - 0.28], [0.13, top - 0.16], [0.3, top - 0.09], [0.32, top], [0, top + 0.05]], t0, t1, trim);
-  if (board && top - 0.36 - head > 0.3) F.box(t0 + 0.12, t1 - 0.12, head + 0.1, top - 0.36, 0, 0.06, board);
+  if (boarded) F.box(t0 + 0.12, t1 - 0.12, head + 0.1, top - 0.36, 0, 0.06, board as Col);
   for (const t of piers) {
     const a = Math.max(t0, t - pierW / 2), e = Math.min(t1, t + pierW / 2), y = head + 0.05;
     F.box(a, e, 0, 0.5, 0, 0.16, c); F.box(a + 0.03, e - 0.03, 0.5, y - 0.18, 0, 0.1, c); F.box(a, e, y - 0.18, y, 0, 0.17, trim || c);

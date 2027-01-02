@@ -87,7 +87,7 @@ function windows(F: Front, ring: P2[], ts: number[], rows: P2[], g: {w?: number;
 }
 function house(b: BuildingTools, F: Front, h: House) {
   const {t0, t1, at, rows, wall, eave: [c0, c1], dorm, shop, keys = []} = h;
-  windows(F, rect(t0, t1, shop.top, c1 - 0.05), at, rows, {wall, keys, bars: h.bars, rise: h.rise}); pui(F, {...shop, t0, t1});
+  windows(F, rect(t0, t1, shop.top, c1 - 0.05), at, rows, {wall, keys, bars: h.bars, rise: h.rise}); pui(F, {nameOnBoard: true, ...shop, t0, t1});
   if (wall !== C.black) { cornice(b, [P(t0), P(t1)], c0, c1, C.stone, 0.4); for (const t of [t0 + 0.16, t1 - 0.16]) bracket(F, t, c0 - 0.06, c1 - 0.3, C.stone, 0.28, 0.2); }
   if (h.bars) roses(F, [t0 + 0.42, t1 - 0.42], rows.map(r => r[1] - 0.2)); else if (wall !== C.black) roses(F, [(at[0] + at[1]) / 2, (at[1] + at[2]) / 2], rows.map(r => r[1] - 0.2));
   if (h.bars) for (const [y] of rows) for (const t of at) F.box(t - 0.5, t + 0.5, y + 0.3, y + 0.33, -0.05, 0.02, C.ink); // window rails
@@ -151,7 +151,7 @@ function corner49(b: BuildingTools, F: Front) {
   // black shop front, its corner cut off under the square fascia
   const fy = 3.35, k = 57.45, d = -1.14, G = [P(k), plan(58.62, d)] as const, K = new Front(b, ...G), w = K.len / 2, at = -(d + 0.05);
   const low = {top: fy, c: C.ink, head: 2.42, trim: false, board: false, plinth: false, frame: C.frame, divide: (h: Hole) => (h.y1 - h.y0 < 1 ? {split: 0, bars: [Math.round(h.w / 0.62) - 1, 0] as [number, number], edge: 0.08} : {split: 0, edge: 0.08})} as const;
-  pui(F, {...low, t0, t1: k, bays: [[54.48, 56.95]], doors: [door(53.52, 0.8, 2.2, 2.5, C.ink, C.ink)], lights: [pane(53.15, 53.92, 2.68, 3.28), pane(54.52, 56.9, 2.68, 3.28)]});
+  pui(F, {nameOnBoard: true, ...low, t0, t1: k, bays: [[54.48, 56.95]], doors: [door(53.52, 0.8, 2.2, 2.5, C.ink, C.ink)], lights: [pane(53.15, 53.92, 2.68, 3.28), pane(54.52, 56.9, 2.68, 3.28)]});
   pui(K, {...low, t0: 0, t1: K.len, doors: [{t: w, w: 0.98, y: 2.1, top: 2.42, c: C.ink, frame: C.white, glass: true}], lights: [pane(w - 0.45, w + 0.45, 2.68, 3.28)]});
   pui(S, {...low, t0: at, t1: L, doors: [door(10.8, 0.85, 2.15, 2.42, C.ink, C.ink)], lights: [pane(1.6, 3.85, 0.65, 2.4), pane(4.6, 6.9, 0.65, 2.4), pane(1.75, 3.7, 2.68, 3.28), pane(4.65, 6.75, 2.68, 3.28), pane(7.3, 9.35, 2.68, 3.28), pane(9.9, 10.55, 2.68, 3.28)]});
   F.wall(rect(t0, F.len, fy, foot), [], C.ink); S.wall(rect(0, L, fy, foot), [], C.ink); F.tris([[k, fy, 0], [F.len, fy, -at], [F.len, fy, 0]], C.ink);

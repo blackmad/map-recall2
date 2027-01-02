@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Shop names on the fascia boards of three Kinkerstraat blocks (2027-01-02)
+
+- The awnings lane asked whether the live names on the five rebuilt Kinkerstraat blocks hang too low. Laid beside the June 2025 street photos: on 2-30, 31-49 and 49-63 the names stand high on the fascia boards over the shop fronts (Momento, De Kinker, Annet Design); on 65-87 they sit right over the glass (Seoul Food, Larry's), which is what the game already drew; 112-116 has its name on a dark fascia the model does not draw.
+- `pui({nameOnBoard: true})` (shop-row-kit) gives each bay of a front with a fascia board a `letters` sign slot on that board (head + 0.1 to top - 0.36). Off, the output is byte-identical. Turned on in 2-30, 31-49 and 49-63; 65-87 and 112-116 stay as they were.
+- Dark boards first made the names vanish: loose letters pick their colour against the bay's wall paint, and on 2-30 that is the cream pui under a black board. A sign slot's `behindHex` may now be a colour key; the sidecar writer turns it into the model's hex (`behindByKey` in retail-bay-sidecar.ts), so the letters contrast with the board they stand on.
+
 ## Side shop windows in generated blocks are real shops (2027-01-01)
 
 - The flat side pictures Xenos had (ride note ee5ffaf3) stood on 49 side bays, all in block-face chunks: a corner shop's side street had no open bay, so `side-bays.json` gave it a roomless one. 45 of the 49 stand where the blank-wall pass had already read shop glass off a photo (`faces/<face>/wall-windows.json`, `kind: 'shop'`), drawn as a pane on the wall.
