@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## Trees as tall as they are on the street (2027-01-02)
+
+- David: "are our trees too short? Should we try to scale them by age". Somewhat: with the drawn height marked on summer street photos, 20 trees were half a metre to a metre short on average, a few 3 to 4 m. (A crown's near edge reads about a metre too high on such a photo; that is taken off.)
+- **Crown tops.** The crowns grown in the browser for computers were set 1 high by their top twig, so their top tenth was 0.2 as wide as the widest part; on street photos it is 0.44. `grownTrees.ts` now stretches the crown, from its foot up, until it is full at 97 % (`fullHeight`, `raised`). The foot stays, so nothing hangs lower over a rider. The models phones use were full already.
+- **Trees the laser saw more than 3 m under their class** (32,000): a third up the class, not at its lowest height. Trees planted since the survey stay at the lowest.
+- **Trees with no class and nothing seen by the laser** (8,249): 7 m, not 4.5 m. Their species' usual height would be too much: most of the 14 read on photos were young trees of 5 to 9 m. A species that stays lower keeps its own height.
+- **Age** helps only for small trees planted since 2000: up to 1 m more for 2000 to 2009, up to 2.3 m from 2010 on, nothing from 10.5 m up. As the only source it is poor: species and age together miss the city's height class by 2.6 m on average, and only 610 of the 8,249 have a planting year.
+- 77,572 trees of 311,544 are drawn taller, 27,031 of them by more than a metre, none shorter. The city's list of today has the same class as ours for all but 13 trees.
+
 ## The steps of the canal houses stand on closed stone fronts (2027-01-02)
 
 - David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.

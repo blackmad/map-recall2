@@ -49,6 +49,7 @@ It is built and off (`?groundWhole=1`). It goes on when the trial squares (-5_-3
 - **Steep relief under real streets, no deck there:** -8_3 (port yard, 52.403621,4.796821), 10_-5 (brick parking), 8_2 (Uitdammerdijk). Give them a level or smooth them.
 - **Test places from the weird-ground lane:** the bank beside the Houtmankade (52.38640,4.88262, heading 180: paving and grass tear through each other), the heaped pavement at Tussen de
   Bogen, the brick wall on the bus-station side of Centraal, the flickering alley floor in the Museumkwartier.
+- **Nieuwezijds Voorburgwal, the green strip between the tracks** (52.371397,4.890828 heading 330): drawn as one waist-high flat green block; the 2025 street photo shows low mixed planting and grass beside the tram.
 - **Cornelis Lelylaan, both tram bridges** (52.35782,4.84213 and 52.35815,4.84286): the street meets the deck at 3.97 m and dips to 3.2 m within 5 m. Let the ramp ends run on at
   deck level; the gravel patches of PR 763 can go then.
 
