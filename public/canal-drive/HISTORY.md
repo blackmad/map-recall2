@@ -3,7 +3,7 @@
 ## Painting the walls holds one picture at a time (2027-01-02)
 
 - On a first visit after a deploy the phone paints the 190 wall bays in a worker. It kept all of them, two pictures of 520 x 310 pixels each, until the last was copied. `paintLookArrays` now frees each pair as soon as its pixels are in the texture array, and closes the worker's bitmaps.
-- On Safari's engine (WebKitGTK, one page with only this worker): highest 709 and 724 MB before, 247 and 267 after, and what stays behind when the worker has ended 425 and 433 against 147 and 142. The painted pixels are the same to the last byte. In whole rides the loading peak fell by about 200 to 300 MB (1,937 to 1,635, 2,013 to 1,800), one ride each, with a spread of about 100.
+- On Safari's engine (WebKitGTK, one page with only this worker): highest 709 and 724 MB before, 247 and 267 after, and what stays behind when the worker has ended 425 and 433 against 147 and 142. The painted pixels are the same to the last byte. In whole first rides the loading peak was 1,937 and 2,013 MB before, 1,721 and 1,813 after: about 200 less, two rides a side.
 - Later visits read the painted pictures from the browser's own store, so they gain nothing. Nor does the ride itself.
 - Tried and set aside (branch `claude/small-ground-reader`): a 41 KB ground worker that only reads ready-made cells while the large one rests. Ending the ground worker in a ride frees 110 MB, but the small one unpacks the same cells and makes the same garbage: 1,283 against 1,284 and 1,253 against 1,302 MB, within chance.
 
