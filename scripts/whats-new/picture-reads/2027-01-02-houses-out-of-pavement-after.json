@@ -8,19 +8,19 @@
    "kind": "off centre",
    "where": "far-terrace-house (2-15 % from the left)",
    "what": "59 % of the front is wall left of the windows, 4 % right; the photo has them centred",
-   "answer": ""
+   "answer": "not a fault: a front seen at a slant; the straight photo gave the window places"
   },
   {
    "kind": "blank wall",
    "where": "brick-gap-side-wall (15-21 % from the left)",
    "what": "no window or door; photo: home",
-   "answer": ""
+   "answer": "not a fault: the flank of a house that stands forward; it is blank in the photo too"
   },
   {
    "kind": "object",
    "where": "picture",
    "what": "large leafy bush arches over the right ground-floor window, its top hanging over the glass; not in the photo, at x 88, y 30",
-   "answer": ""
+   "answer": "known: climbing plants are placed by the plant layer, not by the house"
   }
  ]
 }

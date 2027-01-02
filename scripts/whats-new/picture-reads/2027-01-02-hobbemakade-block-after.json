@@ -8,31 +8,31 @@
    "kind": "broken or missing",
    "where": "centre-arched-porch-entrance (28-56 % from the left)",
    "what": "side stairs run into the wall and do not lead up to the arched upper porch",
-   "answer": ""
+   "answer": "not a fault: the stairs turn behind their wall to the landing under the arch, as in the photo"
   },
   {
    "kind": "broken or missing",
    "where": "centre-arched-porch-entrance (28-56 % from the left)",
    "what": "two front doors at ground level where the photo shows one",
-   "answer": ""
+   "answer": "known: the photo shows one, half under the hedge; the other is read from the straight photo"
   },
   {
    "kind": "off centre",
    "where": "middle-right-section (56-84 % from the left)",
    "what": "40 % of the front is wall left of the windows, 16 % right; the photo has them centred",
-   "answer": ""
+   "answer": "not a fault: a front seen at a slant; the straight photo gave the window places"
   },
   {
    "kind": "broken or missing",
    "where": "far-right-towers (84-100 % from the left)",
    "what": "upper entrance arch is blank brick with no door",
-   "answer": ""
+   "answer": "known: the arch is seen from the side here, its door stands back in the porch"
   },
   {
    "kind": "detail",
    "where": "far-right-towers (84-100 % from the left)",
    "what": "pale slanted blank panel above the far entrance, nothing on it, at x 84, y 38 (photo does not show it)",
-   "answer": ""
+   "answer": "not a fault: the sloping cap of a stair wall seen from the side"
   }
  ]
 }

@@ -128,7 +128,7 @@
  {
   "slug": "duivelseiland",
   "buildings": 5,
-  "kits": 75,
+  "kits": 85,
   "facts": 3,
   "origins": 4,
   "bridges": 0,
@@ -203,7 +203,7 @@
  {
   "slug": "helmersbuurt",
   "buildings": 52,
-  "kits": 54,
+  "kits": 75,
   "facts": 13,
   "origins": 26,
   "bridges": 1,
@@ -422,7 +422,7 @@
  {
   "slug": "museumkwartier",
   "buildings": 127,
-  "kits": 153,
+  "kits": 180,
   "facts": 83,
   "origins": 84,
   "bridges": 6,
@@ -528,7 +528,7 @@
  {
   "slug": "oud-zuid",
   "buildings": 195,
-  "kits": 225,
+  "kits": 252,
   "facts": 197,
   "origins": 286,
   "bridges": 17,
@@ -822,7 +822,7 @@
  {
   "slug": "van-lennepbuurt",
   "buildings": 23,
-  "kits": 169,
+  "kits": 170,
   "facts": 30,
   "origins": 32,
   "bridges": 2,
@@ -848,7 +848,7 @@
  {
   "slug": "vondelparkbuurt",
   "buildings": 31,
-  "kits": 82,
+  "kits": 128,
   "facts": 23,
   "origins": 14,
   "bridges": 0,
