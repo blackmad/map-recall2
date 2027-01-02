@@ -203,7 +203,7 @@
  {
   "slug": "helmersbuurt",
   "buildings": 52,
-  "kits": 5,
+  "kits": 54,
   "facts": 13,
   "origins": 26,
   "bridges": 1,
@@ -561,7 +561,7 @@
  {
   "slug": "overtoomse-sluis",
   "buildings": 27,
-  "kits": 0,
+  "kits": 39,
   "facts": 19,
   "origins": 25,
   "bridges": 0,
@@ -822,7 +822,7 @@
  {
   "slug": "van-lennepbuurt",
   "buildings": 23,
-  "kits": 81,
+  "kits": 106,
   "facts": 30,
   "origins": 32,
   "bridges": 2,

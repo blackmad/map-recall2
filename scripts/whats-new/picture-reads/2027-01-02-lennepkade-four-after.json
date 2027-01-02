@@ -1,0 +1,68 @@
+{
+ "pic": "2027-01-02-lennepkade-four-after",
+ "sha": "9d0e25a2440ac0d2",
+ "at": "52.36214,4.86058,106",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "yellow-brick (32-40 % from the left)",
+   "what": "blank grey panel on the ground floor where a door or window would be (photo does not show it)",
+   "answer": "not a fault: closed white boards and a letter box panel stand there in the street photo"
+  },
+  {
+   "kind": "wrong use",
+   "where": "red-brick (40-57 % from the left)",
+   "what": "game: none; photo: gym",
+   "answer": "known: the gym has no entry in the shop list, so it has no live front; its lettering is left out"
+  },
+  {
+   "kind": "detail",
+   "where": "red-brick (40-57 % from the left)",
+   "what": "black door with one pane is a plain dark shape level with the wall; photo has a grey ribbed garage door",
+   "answer": "fixed: the garage door has ribs and a door in it"
+  },
+  {
+   "kind": "off centre",
+   "where": "dark-brick (57-91 % from the left)",
+   "what": "14 % of the front is wall left of the windows, 43 % right; the photo has them centred",
+   "answer": "not a fault: the picture is cut off; on the whole front the windows stand as in its own photo"
+  },
+  {
+   "kind": "wrong use",
+   "where": "dark-brick (57-91 % from the left)",
+   "what": "game: none; photo: gym (\"GROEPS LESSEN SMALL GROUP VOEDING PERSONAL TRAINING bodytime gym\")",
+   "answer": "known: as the second one"
+  },
+  {
+   "kind": "strip",
+   "where": "dark-brick (57-91 % from the left)",
+   "what": "wide blank cream plaster to the right of the ground-floor window (photo does not show it)",
+   "answer": "not a fault: plastered wall with joints in the photo, and no more windows"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "dark-brick (57-91 % from the left)",
+   "what": "solid black panels across the upper windows where the photo has open-bar balcony railings",
+   "answer": "fixed: open railings in front of the windows"
+  },
+  {
+   "kind": "detail",
+   "where": "dark-brick (57-91 % from the left)",
+   "what": "black panel with nothing on it above the ground-floor window (above the white band)",
+   "answer": "fixed: it was the same closed panel"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "orange-brick-right (91-100 % from the left)",
+   "what": "large blank brick wall with no door or window (photo does not show it)",
+   "answer": "not a fault: the next building begins at the edge of the picture, with a strip of wall before its first window"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "orange-brick-right (91-100 % from the left)",
+   "what": "cream vertical strip that ends in mid-wall above the ground (photo does not show it)",
+   "answer": "known: every downpipe stops about half a metre above the pavement"
+  }
+ ]
+}

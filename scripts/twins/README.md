@@ -68,7 +68,8 @@ To look at yourself, because no number says it:
 - Before a picture is published, look at it at full size, door by door, and along the roof edge from joint to joint. `picture:read` asks
   its reader the same four questions since that day.
 
-Shops: a building type has no live shop, so a house with an open shop stays out of `rows.ts` until it can have one.
+Shops: a building type has no live shop, so a house with an open shop stays out of `rows.ts` until it can have one. `designs.test.ts` checks
+every row against `shop-templates.json` (the Yoga Garage at 52.36141, 4.85800 was nearly lost this way).
 
 ## Houses as one line
 

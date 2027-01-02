@@ -3,6 +3,47 @@
   "notes": [
   {
    "date": "2027-01-02",
+   "title": "113 houses on the Jacob van Lennepkade",
+   "text": "The houses on the odd side of this canal now follow their street photos nearly all the way along, and so do the first ones on the even side. Look for the white flats with an upright strip of glass bricks, the block in four colours of brick, and the long row near the western end with its brick dormers, black balconies and wide glazed doors.",
+   "where": [
+    4.866,
+    52.3634
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-02-lennepkade-white-before.jpg",
+     "alt": "Plain brown flats beside a plain brick house.",
+     "caption": "Jacob van Lennepkade — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennepkade-white-after.jpg",
+     "alt": "White flats with small windows and a strip of glass bricks, beside a black house with white stones over its windows.",
+     "caption": "Jacob van Lennepkade — After"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennepkade-four-before.jpg",
+     "alt": "Plain brown flats with pale balconies.",
+     "caption": "Jacob van Lennepkade — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennepkade-four-after.jpg",
+     "alt": "A block of flats in black, red, yellow and brown brick over a pale ground floor, with black balconies.",
+     "caption": "Jacob van Lennepkade — After"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennepkade-long-before.jpg",
+     "alt": "Plain brick houses, each much like the next.",
+     "caption": "Jacob van Lennepkade — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennepkade-long-after.jpg",
+     "alt": "A long brick row with balconies, black beams over wide glazed doors, and brick dormers along the roof.",
+     "caption": "Jacob van Lennepkade — After"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
    "title": "The houses on the Bilderdijkkade and more of the Da Costakade",
    "text": "92 more houses in Oud-West now follow their street photos. Look on the Da Costakade for the long row of about 1905, with a yellow house under deep white eaves, red arches over the windows and little brick towers, and on the Bilderdijkkade for the porches with doors side by side under a round arch.",
    "where": [
