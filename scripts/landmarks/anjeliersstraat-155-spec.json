@@ -1,0 +1,19 @@
+{
+  "id": "anjeliersstraat-155",
+  "pand": "0363100012168811",
+  "replaces": "nothing: the rule-made school",
+  "identity": {
+    "addresses": "Anjeliersstraat 153-157",
+    "bouwjaar": 1874,
+    "architect": "A.L. van Gendt (municipal monument 200455)"
+  },
+  "streetNAP": 0.87,
+  "partyWallBearings": [
+    71,
+    251
+  ],
+  "zeroAt": [
+    4.881251,
+    52.377291
+  ]
+}

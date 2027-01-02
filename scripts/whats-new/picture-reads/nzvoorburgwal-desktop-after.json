@@ -8,47 +8,43 @@
    "kind": "broken or missing",
    "where": "red-brick-left (2-9 % from the left)",
    "what": "blank tan block with pilasters rising behind the roof, no windows (photo does not show it)",
-   "answer": ""
+   "answer": "known: nobody has it yet, listed in TODO.md; older than this change, which only touches trees"
   },
   {
    "kind": "off centre",
    "where": "brick-narrow-windows (9-14 % from the left)",
    "what": "18 % of the front is wall left of the windows, 5 % right",
-   "answer": ""
+   "answer": "known: nobody has it yet, listed in TODO.md; older than this change, which only touches trees"
   },
   {
    "kind": "detail",
    "where": "brown-white-bay-flats (50-55 % from the left)",
    "what": "dark fascia boards with red blocks and no readable lettering above the shop windows (photo does not show it)",
-   "answer": ""
+   "answer": "known: nobody has it yet, listed in TODO.md; older than this change, which only touches trees"
   },
   {
    "kind": "detail",
    "where": "dark-low-bay-house (55-58 % from the left)",
    "what": "dark fascia boards with no readable lettering above the shop windows (photo does not show it)",
-   "answer": ""
+   "answer": "known: nobody has it yet, listed in TODO.md; older than this change, which only touches trees"
   },
   {
    "kind": "broken or missing",
    "where": "step-gable-house (85-87 % from the left)",
    "what": "windows on the dark and brown walls show only as tiny pale dots",
-   "answer": ""
+   "answer": "known: nobody has it yet, listed in TODO.md; older than this change, which only touches trees"
   },
   {
    "kind": "broken or missing",
    "where": "cream-mauve-tall (92-100 % from the left)",
    "what": "tall blank dark red slab on its left side; the photo shows a narrow dark glazed strip with windows there",
-   "answer": ""
+   "answer": "known: nobody has it yet, listed in TODO.md; older than this change, which only touches trees"
   },
   {
    "kind": "object",
    "where": "picture",
-   "what": {
-    "what": "raised lawn is a huge flat solid green slab with tall vertical sides; the photo has low mixed planting",
-    "x": 20,
-    "y": 62
-   },
-   "answer": ""
+   "what": "the green strip between the tracks is one waist-high flat green block; the photo shows low mixed planting and grass",
+   "answer": "known: nobody has it yet, listed in TODO.md; older than this change, which only touches trees"
   }
  ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "theo-thijssen-school",
+  "pand": "0363100012170167",
+  "replaces": "nothing: the rule-made school",
+  "identity": {
+    "addresses": "Anjeliersstraat 157",
+    "bouwjaar": 1924,
+    "architect": "Dienst der Publieke Werken, Amsterdam (municipal monument 209001)"
+  },
+  "streetNAP": 0.87,
+  "partyWallBearings": [
+    71
+  ],
+  "zeroAt": [
+    4.880687,
+    52.377178
+  ]
+}

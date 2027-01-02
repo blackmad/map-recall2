@@ -25,6 +25,8 @@ import {rows} from './rows.ts';
 const OUT = 'public/canal-drive/building-types', publish = process.argv.includes('--publish'), STRETCH = 0.12, OURS = 'twins-';
 const list = JSON.parse(fs.readFileSync(path.join(OUT, 'instances.json'), 'utf8')) as RuntimeInstance[], others = list.filter(i => !i.area?.startsWith(OURS)), taken = new Set(others.map(i => i.pand));
 // a building type has no live shop: a house with one keeps its own front
+/** houses that already stand in a hand-made model or a street face: a design on top of one is drawn twice, in the same place */
+const modelled = new Map(Object.entries((JSON.parse(fs.readFileSync('public/canal-drive/models/covers.json', 'utf8')) as {models: Record<string, {p?: string[]}>}).models).flatMap(([id, m]) => (m.p ?? []).map((p): [string, string] => [p, id])));
 const shops = new Set((JSON.stringify(JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-anchors.json', 'utf8'))).match(/0363100\d{9}/g)) ?? []);
 const all = rows.flatMap(r => r.twins.map(t => ({...t, row: r}))), found = await findPands(all.map(t => normId(t.pand)));
 const units = new Map<string, () => ReturnType<(typeof made)[number]['unit']>>(), placed: RuntimeInstance[] = [], feet = new Map<string, [number, number][]>(), fronts = new Map<string, {a: [number, number]; b: [number, number]; e: number}>(), wrong: string[] = [];
@@ -33,6 +35,7 @@ for (const t of all) {
   if (!d) throw new Error(`no design ${t.row.design}`);
   if (!fp) { wrong.push(`${name}: not in the building tiles`); continue; }
   if (shops.has(t.pand)) { wrong.push(`${name}: holds a live shop`); continue; }
+  if (modelled.has(t.pand)) { wrong.push(`${name}: stands in the model ${modelled.get(t.pand)} already`); continue; }
   if (taken.has(t.pand)) { wrong.push(`${name}: placed already`); continue; }
   taken.add(t.pand);
   const mid = {x: fp.ring.reduce((s, p) => s + p.x, 0) / fp.ring.length, y: fp.ring.reduce((s, p) => s + p.y, 0) / fp.ring.length};

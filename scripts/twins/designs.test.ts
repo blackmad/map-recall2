@@ -28,6 +28,12 @@ test('no house with an open shop is drawn as a building type', () => {
   assert.deepEqual(lost, [], 'take these out of rows.ts');
 });
 
+test('no house stands in the same place as a hand-made model or a street face', () => {
+  // both would be drawn, one inside the other: seven older houses were (2 Jan 2027)
+  const covers = JSON.parse(fs.readFileSync('public/canal-drive/models/covers.json', 'utf8')) as {models: Record<string, {p?: string[]}>}, model = new Map(Object.entries(covers.models).flatMap(([id, m]) => (m.p ?? []).map((p): [string, string] => [p, id])));
+  assert.deepEqual(rows.flatMap(r => r.twins).filter(t => model.has(t.pand)).map(t => `${t.pand} ${model.get(t.pand)}`), [], 'take these out of rows.ts');
+});
+
 test('half a porch always stands beside the house with its other half', () => {
   const unit = new Map(made.flatMap(d => d.grounds.flatMap(g => [false, true].map(m => [`twin__${d.id}__${g}${m ? '__mirror' : ''}`, {W: d.W, half: d.unit(g, m).half}] as const))));
   const halves = placed.map(i => ({i, u: unit.get(i.unit)})).filter(q => q.u?.half);

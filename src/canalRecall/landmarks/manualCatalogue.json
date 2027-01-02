@@ -448186,6 +448186,263 @@
     }
   },
   {
+    "id": "theo-thijssen-school",
+    "name": "Theo Thijssenschool",
+    "modelUrl": "./models/theo-thijssen-school.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012170167"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88084209,
+        52.37712301
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 38.0,
+      "widthMetres": 35.3
+    },
+    "surveyed": {
+      "anchor": [
+        4.88084209,
+        52.37712301
+      ],
+      "northOffsetDegrees": -0.401,
+      "source": "Fixed RD point 120520, 487815 of the BAG 0363100012170167 ring (PDOK BAG WFS, CC0) in native east/south metres above the pavement, 0.87 m NAP (scripts/landmarks/theo-thijssen-school-footprints.json). Roofs from the AHN surface model (PDOK WCS, CC0). Walls measured on Gemeente Amsterdam panoramas of 2022 to 2025 (CC BY 4.0), listed in scripts/landmarks/theo-thijssen-school-inventory.json. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 13.2,
+    "bagYear": 1924,
+    "materialOverrides": {
+      "brick": "#6f675a",
+      "greyBrick": "#524a49",
+      "red": "#835b55",
+      "gold": "#7b7262",
+      "frame": "#e4e8e8",
+      "concrete": "#9b9383",
+      "blue": "#3e3d35",
+      "iron": "#25282a",
+      "ochre": "#6f7173",
+      "sandstone": "#e3e7e6",
+      "stone": "#a69e8f",
+      "pink": "#5d5750",
+      "bronze": "#7c858b",
+      "green": "#2f4038",
+      "copper": "#817a6d",
+      "glass": "#5f737d"
+    },
+    "attribution": {
+      "title": "Theo Thijssenschool, Anjeliersstraat 157 (1924)",
+      "author": "Map Recall",
+      "sourceUrl": "https://nl.wikipedia.org/wiki/Anjeliersstraat_157",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the city's Amsterdam School kindergarten with its round gate, relief, iron letters and corner window, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.88108524,
+            52.37712064
+          ],
+          [
+            4.88109519,
+            52.3771228
+          ],
+          [
+            4.88103234,
+            52.37723167
+          ],
+          [
+            4.88062028,
+            52.37714331
+          ],
+          [
+            4.88063892,
+            52.37711074
+          ],
+          [
+            4.88063168,
+            52.3771085
+          ],
+          [
+            4.8806256,
+            52.37710519
+          ],
+          [
+            4.88062114,
+            52.37710104
+          ],
+          [
+            4.88061855,
+            52.37709627
+          ],
+          [
+            4.88061808,
+            52.37709126
+          ],
+          [
+            4.88061975,
+            52.37708634
+          ],
+          [
+            4.88057775,
+            52.37707734
+          ],
+          [
+            4.88069287,
+            52.3768889
+          ],
+          [
+            4.88080339,
+            52.37691236
+          ],
+          [
+            4.88084073,
+            52.37692029
+          ],
+          [
+            4.88076083,
+            52.37705109
+          ],
+          [
+            4.88108524,
+            52.37712064
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "anjeliersstraat-155",
+    "name": "Theo Thijssenschool, old school",
+    "modelUrl": "./models/anjeliersstraat-155.glb",
+    "suppressOsmIds": [
+      "NL.IMBAG.Pand.0363100012168811"
+    ],
+    "spatialSuppression": false,
+    "footprint": {
+      "centre": [
+        4.88084209,
+        52.37712301
+      ],
+      "headingDegrees": 0,
+      "lengthMetres": 29.4,
+      "widthMetres": 30.0
+    },
+    "surveyed": {
+      "anchor": [
+        4.88084209,
+        52.37712301
+      ],
+      "northOffsetDegrees": -0.401,
+      "source": "Fixed RD point 120520, 487815, shared with the school of 1924 next door (theo-thijssen-school), so the party wall stays shut; native east/south metres above the pavement, 0.87 m NAP (scripts/landmarks/anjeliersstraat-155-footprints.json, PDOK BAG WFS, CC0). Roofs from the AHN surface model (PDOK WCS, CC0). Walls measured on Gemeente Amsterdam panoramas of 2022 to 2025 (CC BY 4.0), listed in scripts/landmarks/anjeliersstraat-155-inventory.json. North offset -0.40: RD grid north against true north here."
+    },
+    "groundAltitudeMetres": 0,
+    "facingOffsetDegrees": 0,
+    "heightMetres": 16.2,
+    "bagYear": 1874,
+    "materialOverrides": {
+      "brick": "#585452",
+      "greyBrick": "#4b4746",
+      "gold": "#978e78",
+      "frame": "#e4e8e8",
+      "dark": "#2b3032",
+      "concrete": "#8c8a80",
+      "stone": "#4b4b46",
+      "blue": "#d9dcda",
+      "bronze": "#20272a",
+      "green": "#8b98a2",
+      "iron": "#25282a",
+      "ochre": "#655c57",
+      "slate": "#6d6f70",
+      "pink": "#dddcd6",
+      "glass": "#5f737d"
+    },
+    "attribution": {
+      "title": "Anjeliersstraat 153-157, school with houses (1874)",
+      "author": "Map Recall",
+      "sourceUrl": "https://nl.wikipedia.org/wiki/Anjeliersstraat",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the city school of 1874 with its buttresses, yellow brick bands, name tablet and the gabled house beside it, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+    },
+    "buildingFootprint": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            4.88144536,
+            52.377196
+          ],
+          [
+            4.88138043,
+            52.37730756
+          ],
+          [
+            4.8811289,
+            52.37725272
+          ],
+          [
+            4.88109838,
+            52.37724606
+          ],
+          [
+            4.88106615,
+            52.37723904
+          ],
+          [
+            4.88103978,
+            52.37723329
+          ],
+          [
+            4.88103234,
+            52.37723167
+          ],
+          [
+            4.88109519,
+            52.3771228
+          ],
+          [
+            4.88114106,
+            52.37704369
+          ],
+          [
+            4.88114195,
+            52.37704213
+          ],
+          [
+            4.88115724,
+            52.37704554
+          ],
+          [
+            4.88116496,
+            52.37704726
+          ],
+          [
+            4.88123893,
+            52.37706375
+          ],
+          [
+            4.88122237,
+            52.37709158
+          ],
+          [
+            4.88147357,
+            52.37714755
+          ],
+          [
+            4.88144536,
+            52.377196
+          ]
+        ]
+      ]
+    }
+  },
+  {
     "id": "kloveniersburgwal-105-115",
     "name": "Kloveniersburgwal 105-115",
     "modelUrl": "./models/kloveniersburgwal-105-115.glb",
@@ -563577,5 +563834,444 @@
         ]
       ]
     }
+  },
+ {
+  "id": "van-brienenhofje",
+  "name": "Van Brienenhofje",
+  "modelUrl": "./models/van-brienenhofje.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012167722",
+   "NL.IMBAG.Pand.0363100012177254",
+   "NL.IMBAG.Pand.0363100012167733",
+   "NL.IMBAG.Pand.0363100012177325",
+   "NL.IMBAG.Pand.0363100012177323",
+   "passage:NL.IMBAG.Pand.0363100012167722:0",
+   "passage:NL.IMBAG.Pand.0363100012167722:1"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88714736,
+    52.37860299
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 45.6,
+   "widthMetres": 51.4
+  },
+  "surveyed": {
+   "anchor": [
+    4.88714736,
+    52.37860299
+   ],
+   "northOffsetDegrees": -0.4,
+   "source": "Vertex average of the BAG 0363100012167722 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the street, 0.6 m NAP (scripts/landmarks/van-brienenhofje-footprints.json). Street, eaves and ridges from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/van-brienenhofje-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 17.5,
+  "galleryView": {
+   "yawDeg": -60,
+   "pitchDeg": 10
+  },
+  "bagYear": 1804,
+  "materialOverrides": {
+   "brick": "#5f534d",
+   "greyBrick": "#67635c",
+   "stone": "#e6e0d0",
+   "bronze": "#b3a68c",
+   "concrete": "#8f9494",
+   "slate": "#3c3e42",
+   "copper": "#686e73",
+   "green": "#1d2424",
+   "red": "#1c2826",
+   "gold": "#c8a24f",
+   "pink": "#d6d0bf",
+   "frame": "#e9e4d6",
+   "blue": "#20262c",
+   "ochre": "#c9779a",
+   "sandstone": "#33483f",
+   "iron": "#7d6a55",
+   "paintBlack": "#47603a",
+   "glass": "#5d6f7a"
+  },
+  "attribution": {
+   "title": "Van Brienenhofje (De Star), Prinsengracht 85-133 (1804-1806)",
+   "author": "Map Recall",
+   "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4268",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the closed brick front with its stone gateway, clock gable and open bell turret, and the rows of homes round the court, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "MultiPolygon",
+   "coordinates": [
+    [
+     [
+      [
+       4.8871166,
+       52.3786682
+      ],
+      [
+       4.8871012,
+       52.3786514
+      ],
+      [
+       4.8870899,
+       52.3786389
+      ],
+      [
+       4.8870635,
+       52.3786097
+      ],
+      [
+       4.887053,
+       52.378598
+      ],
+      [
+       4.8870361,
+       52.3785792
+      ],
+      [
+       4.8871236,
+       52.3785497
+      ],
+      [
+       4.8871438,
+       52.378572
+      ],
+      [
+       4.8871789,
+       52.3785601
+      ],
+      [
+       4.8871871,
+       52.3785693
+      ],
+      [
+       4.88719,
+       52.3785683
+      ],
+      [
+       4.8872135,
+       52.3785944
+      ],
+      [
+       4.8872107,
+       52.3785954
+      ],
+      [
+       4.8872189,
+       52.3786045
+      ],
+      [
+       4.8871838,
+       52.3786164
+      ],
+      [
+       4.887204,
+       52.3786387
+      ],
+      [
+       4.8871166,
+       52.3786682
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8875102,
+       52.3786235
+      ],
+      [
+       4.8873294,
+       52.3786842
+      ],
+      [
+       4.8871786,
+       52.3787348
+      ],
+      [
+       4.8871774,
+       52.3787352
+      ],
+      [
+       4.8871366,
+       52.3786903
+      ],
+      [
+       4.8876691,
+       52.3785117
+      ],
+      [
+       4.8876895,
+       52.3785048
+      ],
+      [
+       4.8877301,
+       52.3785498
+      ],
+      [
+       4.8875767,
+       52.3786012
+      ],
+      [
+       4.8875102,
+       52.3786235
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.887016,
+       52.3785573
+      ],
+      [
+       4.8869766,
+       52.3785136
+      ],
+      [
+       4.8869751,
+       52.3785119
+      ],
+      [
+       4.88712,
+       52.3784632
+      ],
+      [
+       4.8871206,
+       52.3784639
+      ],
+      [
+       4.8872442,
+       52.3784223
+      ],
+      [
+       4.8873991,
+       52.3783702
+      ],
+      [
+       4.8875284,
+       52.3783268
+      ],
+      [
+       4.8875657,
+       52.378368
+      ],
+      [
+       4.8875688,
+       52.3783714
+      ],
+      [
+       4.8875486,
+       52.3783782
+      ],
+      [
+       4.887016,
+       52.3785573
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8876716,
+       52.3784851
+      ],
+      [
+       4.8876514,
+       52.3784919
+      ],
+      [
+       4.887599,
+       52.3785097
+      ],
+      [
+       4.8875483,
+       52.3784539
+      ],
+      [
+       4.8876211,
+       52.3784292
+      ],
+      [
+       4.887647,
+       52.3784579
+      ],
+      [
+       4.8876716,
+       52.3784851
+      ]
+     ]
+    ],
+    [
+     [
+      [
+       4.8876211,
+       52.3784292
+      ],
+      [
+       4.8875483,
+       52.3784539
+      ],
+      [
+       4.8875141,
+       52.3784161
+      ],
+      [
+       4.8875667,
+       52.3783983
+      ],
+      [
+       4.8875869,
+       52.3783915
+      ],
+      [
+       4.8876049,
+       52.3784114
+      ],
+      [
+       4.8876211,
+       52.3784292
+      ]
+     ]
+    ]
+   ]
   }
+ },
+ {
+  "id": "prinsengracht-151",
+  "name": "Prinsengracht 151",
+  "modelUrl": "./models/prinsengracht-151.glb",
+  "suppressOsmIds": [
+   "NL.IMBAG.Pand.0363100012167720"
+  ],
+  "spatialSuppression": false,
+  "footprint": {
+   "centre": [
+    4.88722291,
+    52.37820167
+   ],
+   "headingDegrees": 0,
+   "lengthMetres": 41.3,
+   "widthMetres": 42.6
+  },
+  "surveyed": {
+   "anchor": [
+    4.88722291,
+    52.37820167
+   ],
+   "northOffsetDegrees": -0.4,
+   "source": "Vertex average of the BAG 0363100012167720 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the street, 0.6 m NAP (scripts/landmarks/prinsengracht-151-footprints.json). Street, eaves and ridges from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/prinsengracht-151-inventory.json."
+  },
+  "groundAltitudeMetres": 0,
+  "facingOffsetDegrees": 0,
+  "heightMetres": 14.9,
+  "galleryView": {
+   "yawDeg": -60,
+   "pitchDeg": 10
+  },
+  "bagYear": 1980,
+  "materialOverrides": {
+   "brick": "#e2bcb3",
+   "stone": "#e9e6dd",
+   "frame": "#efede6",
+   "greyBrick": "#5f4f47",
+   "ochre": "#d2a544",
+   "slate": "#77797a",
+   "concrete": "#a5a59e",
+   "copper": "#44494b",
+   "bronze": "#3d4143",
+   "pink": "#c9c3ba",
+   "glass": "#5d6f7a"
+  },
+  "attribution": {
+   "title": "Prinsengracht 151, front of the former Louise nursery school",
+   "author": "Map Recall",
+   "sourceUrl": "https://data.amsterdam.nl/",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the pink plaster front with its diamond-leaded windows, open arch and gateway, and the stone balustrade, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+  },
+  "buildingFootprint": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      4.8872589,
+      52.3781257
+     ],
+     [
+      4.887206,
+      52.3780672
+     ],
+     [
+      4.8872218,
+      52.3780619
+     ],
+     [
+      4.8872454,
+      52.3780539
+     ],
+     [
+      4.8872949,
+      52.378108
+     ],
+     [
+      4.8873158,
+      52.3781009
+     ],
+     [
+      4.8873975,
+      52.3781901
+     ],
+     [
+      4.887406,
+      52.3781995
+     ],
+     [
+      4.8874397,
+      52.3782364
+     ],
+     [
+      4.8872539,
+      52.3783001
+     ],
+     [
+      4.8870692,
+      52.3783633
+     ],
+     [
+      4.8868923,
+      52.378424
+     ],
+     [
+      4.8868132,
+      52.3783401
+     ],
+     [
+      4.8871436,
+      52.3782249
+     ],
+     [
+      4.8871804,
+      52.3782644
+     ],
+     [
+      4.8873417,
+      52.3782081
+     ],
+     [
+      4.8872634,
+      52.3781241
+     ],
+     [
+      4.8872589,
+      52.3781257
+     ]
+    ]
+   ]
+  }
+ }
 ]

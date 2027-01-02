@@ -58,7 +58,6 @@ export const frederikHendrik: LineHouse[] = [
   {...of1887('fh-1887-corner', '0363100012165776', [0, 0.75], {white: false, doors: 1}), W: 5.2, deep: 8.4, side: {end: 1, line: side1887}},
   of1887('fh-1887-white-stones', '0363100012157692', [0, 0.75], {white: true}),
   of1887('fh-1887-plain', '0363100012159135', [0, 0.75], {white: false}),
-  of1887('fh-1887-gable', '0363100012159954', [0, 0.75], {white: false, gable: true}),
   of1898('fh-1898-tiles', '0363100012156097', 0.15, {tiles: true, roof: lid(1.75, 1.05)}),
   of1898('fh-1898-white-cornice', '0363100012162901', -0.55, {tiles: false, roof: lid(1.75, 1.05)}),
   of1898('fh-1898-brick-hoist', '0363100012155828', 0.15, {tiles: true, roof: box(2.4, 1.0)}),

@@ -50,6 +50,8 @@ export interface FinishedFlag { /** The live files, this checkout's own, or (`re
  * (`site`, `sitefar`, `siteall`: the live ones there too). Off without a word. */
 export function finishedHousesFlag(at: { search?: string; hostname?: string } = (globalThis as { location?: { search?: string; hostname?: string } }).location ?? {}): FinishedFlag | null {
   const asked = /[?&]finishedHouses=(\w+)/.exec(at.search ?? '')?.[1];
+  // The files hold straight houses (crooked/crooked.ts, a trial).
+  if (/[?&]crooked=(?!0(&|$))/.test(at.search ?? '')) return null;
   if (asked === 'record') return { from: 'record', near: true, far: true };
   const m = /^(?:(site)?(1|far|all)|site)$/.exec(asked ?? '');
   return m ? { from: m[1] || asked === 'site' || SITES.has(at.hostname ?? '') ? 'site' : 'local', near: m[2] !== 'far', far: m[2] === 'far' || m[2] === 'all' } : null;

@@ -21,23 +21,23 @@
   },
   "stats": {
     "buildingsModelled": {
-      "count": 2289,
-      "note": "Buildings with their own individually modelled 3D model in the ride: 1828 landmark models plus 461 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
+      "count": 2293,
+      "note": "Buildings with their own individually modelled 3D model in the ride: 1832 landmark models plus 461 individually modelled ordinary buildings and blocks (the game's draw list, manual + ordinary catalogues).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json",
         "public/canal-drive/ordinary-buildings-data/catalogue.json"
       ]
     },
     "landmarkModels": {
-      "count": 1828,
+      "count": 1832,
       "note": "Of the individually modelled buildings, the ones in the landmark category (museums, churches, stations, monuments…).",
       "sources": [
         "src/canalRecall/landmarks/manualCatalogue.json"
       ]
     },
     "kitBuildings": {
-      "count": 15001,
-      "note": "Buildings drawn from a reusable building-type kit (1381 kit designs placed on their real footprints, mostly Nieuw-West).",
+      "count": 15024,
+      "note": "Buildings drawn from a reusable building-type kit (1401 kit designs placed on their real footprints, mostly Nieuw-West).",
       "sources": [
         "public/canal-drive/building-types/instances.json"
       ]

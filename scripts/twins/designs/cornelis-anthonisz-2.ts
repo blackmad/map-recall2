@@ -180,9 +180,6 @@ const plain = (id: string, pand: string, W: number, at: Span, t: number[], dy: n
   at, W, t, w: 1.08, s: [[3.7 + dy, 5.68 + dy], [6.55 + dy, 8.55 + dy], [9.4 + dy, 11.35 + dy]], e: 13.4 + dy, h: 0.52, gap: 0, fr: false, heads: FFF, foot: 3.25 + dy, bal: [], door: {i: 1, on: strips ? [0] : [0, 1], kind: 'none'}, doors: [[doorsAt - 0.57, 2, 0.53]], doorTop: 2.85 + dy, g: g.map(q => [q, 1.08, 0.85 + dy, 2.85 + dy]), hoist: roof, plinth: 0.55, leaf: 'dark', ...r,
   more: (x, y) => [...deep.map(q => ironBalcony(x(t[1]), 1.5, y(q + dy))), ...(strips ? [(p => { p.box(0, W, y(12.15 + dy), y(12.7 + dy), 0, 0.03, 'greyBrick'); for (const q of t) { p.box(x(q) - 0.54, x(q) + 0.54, y(12.32 + dy), y(12.58 + dy), 0, 0.05, 'stone'); p.box(x(q) - 0.5, x(q) + 0.5, y(12.36 + dy), y(12.54 + dy), 0, 0.06, 'pink'); } p.box(0, W, y(12.02 + dy), y(12.12 + dy), 0, 0.05, 'greyBrick'); }) as Piece] : [teeth(0, W, y(12.85 + dy)), striped([Math.max(0.13, x(doorsAt - 0.72)), Math.min(W - 0.13, x(doorsAt + 0.72))], y(0.55 + dy), y(2.25 + dy))]), arches([x(doorsAt)], [y(2.85 + dy)], 1.2, true), ...(more?.(x, y) ?? [])]}, {green: '#262c29', pink: '#a9a69b'}); };
 const plains = [
-  plain('plain-doors-left', '160204', 5.25, [0.65, 0.15], [1.85, 3.45, 5.05], 0, 1.85, {hoist: hoist(1.6, 1.3), deep: [3.15, 6.0]}),
-  plain('plain-low-arches', '159040', 5.51, [0.68, 0.45], [1.98, 3.58, 5.15], 0.3, 5.3, {hoist: hoist(1.6, 1.3), deep: [3.25, 6.1], heads: AAF}),
-  plain('plain-pointed-dormer', '158092', 4.98, [0.7, 0.45], [1.75, 3.3, 4.88], 0.3, 4.95, {hoist: hooded(1.15, 1.75), deep: [3.15, 6.0]}),
   plain('plain-strips', '159956', 5.44, [0.68, 0.45], [1.75, 3.4, 5.05], 0.3, 1.75, {hoist: hooded(1.25, 1.6), deep: [3.25], strips: true}),
 ];
 

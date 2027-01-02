@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pausesText, restText, whyText } from './why.ts';
 import { classifyHitches } from '../engine/hitchClassify.ts';
-import { roomVerdict, heldTo30, withoutHeldRide, startAsked, housesText, nearestBare, atRiderSpeed, type Figures, type Outcome, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
+import { planTry, tryVerdict, roomVerdict, heldTo30, withoutHeldRide, startAsked, housesText, nearestBare, atRiderSpeed, type Figures, type Outcome, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -245,4 +245,16 @@ test('the memory room gets a yes only for a quarter less standing still and thre
   assert.match(roomVerdict(after([0, 1000, 1100, 1100, 1000, 500, 4000, 1000, 900])), /^No,.*2 of 4/, 'one bad ride makes no yes');
   assert.match(roomVerdict(after([0, 1000, null, 500, 1000, 1000, 500, 1000, 500])), /^No answer: only 3/);
   assert.equal(frameFigures([16, 60, 17, 150]).stoodMs, 210);
+});
+
+test('a comparison named in the address', () => {
+  const plan = planTry('?start=try&sides=|trees=0;gcRoom=768,32');
+  assert.equal(plan.map(id => id === 'try:' ? 0 : 1).join(''), '001101001');
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(rideQuery(plan[2]))), { ride: 'free', travel: 'car', phoneTest: 'try:trees=0;gcRoom=768,32', cam: 'fps', trees: '0', gcRoom: '768,32' });
+  assert.equal(planTry('?sides=|a=1|b=2').map(id => id.slice(4)).join('/'), '//a=1/b=2/b=2/a=1/');
+  assert.deepEqual(planTry('?sides=|a=1&order=010'), ['try:', 'try:a=1', 'try:']);
+  for (const bad of ['', '?sides=a=1', '?sides=|a', '?sides=|a=1&order=02', '?sides=|a=<b>']) assert.deepEqual(planTry(bad), [], bad);
+  assert.equal(startAsked('?start=try'), 'try'); assert.ok(atRiderSpeed(plan[2]));
+  const s = planTry('?sides=|a=1').slice(0, 3).reduce((t, variant, i) => withOutcome(t, { variant, kind: 'done', figures: figures({ stoodMs: 1000 * (i + 1) }) }), newTest('try', planTry('?sides=|a=1'), 1));
+  assert.match(tryVerdict(s), /now: stood still 2\.0 s a ride, 58 .*1 rides.*With a=1: stood still 3\.0 s/);
 });
