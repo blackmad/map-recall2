@@ -21,14 +21,20 @@ export class Wear {
   private from = 0; private frames = 0; private stood = 0;
   private readonly pieces: string[] = [];
   /** One drawn frame that ended at `now` and took `ms`; `rows` is read once for every half minute. */
-  drawn(now: number, ms: number, rows: Rows | undefined): void {
+  drawn(now: number, ms: number, rows: Rows | undefined, city?: () => string): void {
     this.from ||= now - ms;
     this.frames++; if (ms >= HITCH_MS) this.stood += ms;
     if (now - this.from < PIECE_MS) return;
     const s = (now - this.from) / 1000, w = rows ? workSince(rows, this.from, now) : { own: 0, busy: 0 };
-    this.pieces.push(`${w.own.toFixed(1)}/${w.busy}/${Math.round(this.frames / s)}/${(this.stood / s / 10).toFixed(1)}`);
+    this.pieces.push(`${w.own.toFixed(1)}/${w.busy}/${Math.round(this.frames / s)}/${(this.stood / s / 10).toFixed(1)}${city ? `/${city()}` : ''}`);
     this.from = now; this.frames = this.stood = 0;
   }
-  /** `each 30 s own/busy%/fps/stood%: 5.1/28/55/1.2 7.4/…`; the rest after the last whole piece is left out. */
-  text(): string { return this.pieces.length ? `each 30 s own/busy%/fps/stood%: ${this.pieces.join(' ')}` : ''; }
+  /** `each 30 s own/busy%/fps/stood%/blocks/ktris: 5.1/28/55/1.2/13.13.9/950 7.4/…`; the rest after the last whole piece is left out. */
+  text(): string { return this.pieces.length ? `each 30 s own/busy%/fps/stood%/blocks/ktris: ${this.pieces.join(' ')}` : ''; }
+}
+
+/** How much city stands there: squares with houses, with their windows and with their far shape, and thousands of triangles drawn. A phone that builds houses itself falls behind and draws a barer, cheaper city than one that gets them from files. */
+export function cityText(chunks: ReadonlyMap<string, unknown> | undefined, triangles: number | undefined): string {
+  const n = (kind: string) => [...chunks?.keys() ?? []].filter(k => k.startsWith(kind)).length;
+  return `${n('near:')}.${n('extras:')}.${n('coarse:')}/${Math.round((triangles ?? 0) / 1000)}`;
 }
