@@ -1496,6 +1496,8 @@ import {buildMercatorplein10} from './mercatorplein-10-builder';
 import {buildElandsgracht13} from './elandsgracht-13-builder';
 import {buildFerdinandBolstraat93} from './ferdinand-bolstraat-93-builder';
 import {buildGuntersMeuser} from './gunters-meuser-builder';
+import {buildAnjeliersstraat155} from './anjeliersstraat-155-builder';
+import {buildTheoThijssenSchool} from './theo-thijssen-school-builder';
 import {buildTweedeNassaustraat23} from './tweede-nassaustraat-23-builder';
 import {buildWaterlooplein131} from './waterlooplein-131-builder';
 import {buildSarphatistraat141} from './sarphatistraat-141-builder';
@@ -3420,6 +3422,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='elandsgracht-13')buildElandsgracht13(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='ferdinand-bolstraat-93')buildFerdinandBolstraat93(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='gunters-meuser')buildGuntersMeuser(helpers);
+    else if(id==='anjeliersstraat-155')buildAnjeliersstraat155(helpers);
+    else if(id==='theo-thijssen-school')buildTheoThijssenSchool(helpers);
     else if(id==='tweede-nassaustraat-23')buildTweedeNassaustraat23(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='waterlooplein-131')buildWaterlooplein131(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='haarlemmerstraat-165')buildHaarlemmerstraat165(helpers,(g,hex)=>addDecal(g,hex,false));

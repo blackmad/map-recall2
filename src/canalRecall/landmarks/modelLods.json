@@ -26382,5 +26382,30 @@
    "bytes": 12708,
    "triangles": 315
   }
+ },
+ "theo-thijssen-school": {
+  "sourceHash": "ba6d25057f24c24f",
+  "buildVersion": 2,
+  "bytes": 65476,
+  "triangles": 2908,
+  "lod2": {
+   "sourceHash": "ba6d25057f24c24f",
+   "buildVersion": 6,
+   "bytes": 11724,
+   "triangles": 361
+  }
+ },
+ "anjeliersstraat-155": {
+  "sourceHash": "594be66dae2b245c",
+  "buildVersion": 2,
+  "bytes": 65460,
+  "triangles": 2640,
+  "lod2": {
+   "sourceHash": "594be66dae2b245c",
+   "buildVersion": 6,
+   "bytes": 15392,
+   "triangles": 527,
+   "cap": 550
+  }
  }
 }

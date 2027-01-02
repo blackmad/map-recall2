@@ -3,6 +3,37 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "The Theo Thijssen school in the Anjeliersstraat",
+    "text": "This Jordaan school now looks like itself. The kindergarten of 1924 has its yellow brick wall with the round gate, the stone relief, the iron letters and the big window that runs round the corner. The old school of 1874 beside it has its arched windows, yellow brick bands and the house with the pointed gable. Before, both were drawn as plain brick blocks.",
+    "where": [
+      4.8805,
+      52.3772
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-gate-before.jpg",
+        "alt": "A plain red brick block with square windows on a street corner.",
+        "caption": "Anjeliersstraat, the gate — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-gate-after.jpg",
+        "alt": "A yellow brick wall with a round gate, a stone relief and iron letters, and a white window that runs round the corner above it.",
+        "caption": "Anjeliersstraat, the gate — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-old-before.jpg",
+        "alt": "A long plain brick wall with square windows along a narrow street.",
+        "caption": "Anjeliersstraat, the old school — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-theo-thijssen-old-after.jpg",
+        "alt": "A dark brick school with tall arched windows, yellow brick bands and stone-footed buttresses along a narrow street.",
+        "caption": "Anjeliersstraat, the old school — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "A canal row goes up while you wait",
     "text": "The loading screen is now a building site. Piles go into the mud, a canal house rises on each set, and a cyclist shows how far along you are. Every ride brings a fact about the city, and each one was checked on a page of the museum, palace or garden it is about, or another public source.",
     "images": [

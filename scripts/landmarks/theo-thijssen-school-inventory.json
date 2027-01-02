@@ -1,0 +1,407 @@
+{
+ "schemaVersion": 1,
+ "id": "theo-thijssen-school",
+ "pand": "0363100012170167",
+ "brief": "scripts/landmarks/theo-thijssen-school-brief.md",
+ "signature": [
+  "gate",
+  "relief",
+  "iron-letters",
+  "corner-window",
+  "strips"
+ ],
+ "walls": [
+  {
+   "tag": "w01-160",
+   "bearing": 160,
+   "lengthM": 0.72,
+   "centre": [
+    4.88109,
+    52.377122
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w02-71",
+   "bearing": 71,
+   "lengthM": 12.85,
+   "centre": [
+    4.881064,
+    52.377177
+   ],
+   "evidence": "inferred",
+   "note": "against the neighbour",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w03-341",
+   "bearing": 341,
+   "lengthM": 29.73,
+   "centre": [
+    4.880826,
+    52.377187
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [
+    {
+     "id": "gate",
+     "kind": "window-shape",
+     "where": "round gate in the garden wall: two rings of brick on granite blocks, iron leaves with bars and mesh",
+     "approxSizeM": [
+      1.6,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "street()"
+    },
+    {
+     "id": "relief",
+     "kind": "other",
+     "where": "stone relief over the gate: Theo Thijssen in a dark worn coat between a dancing child and a woman",
+     "approxSizeM": [
+      1.4,
+      0.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "relief()"
+    },
+    {
+     "id": "iron-letters",
+     "kind": "lettering",
+     "where": "OPENB. SCHOOL VOOR VOORBEREIDEND ONDERWIJS in iron on the brick, right of the relief",
+     "approxSizeM": [
+      1.4,
+      0.8
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "signs()"
+    },
+    {
+     "id": "balloon",
+     "kind": "lettering",
+     "where": "white speech balloon with two black t's, two black boards with the school's name",
+     "approxSizeM": [
+      1.35,
+      1.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "signs()"
+    },
+    {
+     "id": "corner-window",
+     "kind": "window-shape",
+     "where": "white window of five rows of panes whose upper two rows run on round the corner",
+     "approxSizeM": [
+      6,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "street(), corner()"
+    },
+    {
+     "id": "strips",
+     "kind": "window-shape",
+     "where": "two strips of sixteen white windows each",
+     "approxSizeM": [
+      17.3,
+      1.3
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "strip()"
+    },
+    {
+     "id": "granite-window",
+     "kind": "window-shape",
+     "where": "three small lights over a wide one between granite posts, three office lights beside it",
+     "approxSizeM": [
+      6.4,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "street()"
+    },
+    {
+     "id": "bay",
+     "kind": "other",
+     "where": "bay at the east end on a granite ledge, falling back in a hollow line",
+     "approxSizeM": [
+      3.5,
+      4.5
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "bay()"
+    },
+    {
+     "id": "coping",
+     "kind": "other",
+     "where": "dark round coping, a step down with a round granite end",
+     "approxSizeM": [
+      30,
+      0.25
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "roll()"
+    },
+    {
+     "id": "tower",
+     "kind": "tower",
+     "where": "red brick stair tower behind the corner",
+     "approxSizeM": [
+      4.4,
+      13
+     ],
+     "plan": "modelled",
+     "seenIn": "recording_2025-07-03_07-31-54_01113",
+     "how": "roofs()"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "tag": "w04-251",
+   "bearing": 251,
+   "lengthM": 3.84,
+   "centre": [
+    4.88063,
+    52.377127
+   ],
+   "evidence": "photo",
+   "note": "over the garden wall",
+   "panoId": "b_20241216_0911_Track06_Sphere_00142",
+   "capturedAt": "2024-12-16",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w05-333",
+   "bearing": 333,
+   "lengthM": 0.55,
+   "centre": [
+    4.880635,
+    52.37711
+   ],
+   "evidence": "photo",
+   "note": "courtyard behind the gate, seen only through it; shapes approximate",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w06-318",
+   "bearing": 318,
+   "lengthM": 0.55,
+   "centre": [
+    4.880629,
+    52.377107
+   ],
+   "evidence": "photo",
+   "note": "courtyard behind the gate, seen only through it; shapes approximate",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w07-303",
+   "bearing": 303,
+   "lengthM": 0.55,
+   "centre": [
+    4.880623,
+    52.377103
+   ],
+   "evidence": "photo",
+   "note": "courtyard behind the gate, seen only through it; shapes approximate",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w08-288",
+   "bearing": 288,
+   "lengthM": 0.56,
+   "centre": [
+    4.88062,
+    52.377099
+   ],
+   "evidence": "photo",
+   "note": "courtyard behind the gate, seen only through it; shapes approximate",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w09-273",
+   "bearing": 273,
+   "lengthM": 0.56,
+   "centre": [
+    4.880618,
+    52.377094
+   ],
+   "evidence": "photo",
+   "note": "courtyard behind the gate, seen only through it; shapes approximate",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w10-258",
+   "bearing": 258,
+   "lengthM": 0.56,
+   "centre": [
+    4.880619,
+    52.377089
+   ],
+   "evidence": "photo",
+   "note": "courtyard behind the gate, seen only through it; shapes approximate",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w11-341",
+   "bearing": 341,
+   "lengthM": 3.03,
+   "centre": [
+    4.880599,
+    52.377082
+   ],
+   "evidence": "photo",
+   "note": "courtyard behind the gate, seen only through it; shapes approximate",
+   "panoId": "recording_2025-07-03_07-31-54_01113",
+   "capturedAt": "2025-07-03",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w12-250",
+   "bearing": 250,
+   "lengthM": 22.38,
+   "centre": [
+    4.880635,
+    52.376983
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241216_0911_Track06_Sphere_00142",
+   "capturedAt": "2024-12-16",
+   "items": [
+    {
+     "id": "corner-bay",
+     "kind": "other",
+     "where": "white corner bay under a flat white roof, a canted corner",
+     "approxSizeM": [
+      3.9,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track06_Sphere_00142",
+     "how": "wing()"
+    },
+    {
+     "id": "railings",
+     "kind": "other",
+     "where": "iron railings stepped to the middle post, between the garden wall and the next house",
+     "approxSizeM": [
+      4.8,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track06_Sphere_00142",
+     "how": "gardenWall()"
+    }
+   ],
+   "checked": true
+  },
+  {
+   "tag": "w13-161",
+   "bearing": 161,
+   "lengthM": 7.97,
+   "centre": [
+    4.880748,
+    52.376901
+   ],
+   "evidence": "photo",
+   "note": "plain brick end with one standing course",
+   "panoId": "b_20241216_0911_Track38_Sphere_00071",
+   "capturedAt": "2024-12-16",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w14-161",
+   "bearing": 161,
+   "lengthM": 2.69,
+   "centre": [
+    4.880822,
+    52.376916
+   ],
+   "evidence": "photo",
+   "note": "plain brick end with one standing course",
+   "panoId": "b_20241216_0911_Track38_Sphere_00071",
+   "capturedAt": "2024-12-16",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w15-70",
+   "bearing": 70,
+   "lengthM": 15.54,
+   "centre": [
+    4.880801,
+    52.376986
+   ],
+   "evidence": "photo",
+   "note": "seen at a sharp angle; window widths approximate",
+   "panoId": "b_20241216_0911_Track38_Sphere_00068",
+   "capturedAt": "2024-12-16",
+   "items": [],
+   "checked": true
+  },
+  {
+   "tag": "w16-161",
+   "bearing": 161,
+   "lengthM": 23.41,
+   "centre": [
+    4.880923,
+    52.377086
+   ],
+   "evidence": "photo",
+   "panoId": "b_20241216_0911_Track38_Sphere_00069",
+   "capturedAt": "2024-12-16",
+   "items": [
+    {
+     "id": "yard-windows",
+     "kind": "window-shape",
+     "where": "six wide classroom windows of four lights, three rows of panes",
+     "approxSizeM": [
+      6,
+      2.9
+     ],
+     "plan": "modelled",
+     "seenIn": "b_20241216_0911_Track38_Sphere_00069",
+     "how": "classroom()"
+    }
+   ],
+   "checked": true
+  }
+ ]
+}
