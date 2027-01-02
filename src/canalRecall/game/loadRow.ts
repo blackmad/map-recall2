@@ -1,5 +1,5 @@
 // The loading screen (2027-01-02, David picked "Build the row" of four, then asked for texture and fewer boxes): a canal row
-// is built while the game loads. Piles are driven in, a brick house goes up behind its scaffold, and a cyclist rides along
+// is built while the game loads. Brick houses go up behind their scaffolds, and a cyclist rides along
 // as the progress bar. The fact is lettered on the quay wall, and a boat brings the name of the neighbourhood.
 //
 // loadRowLayout and the policies are pure; loadRowPaint.ts paints the pieces once; drawLoadRow lays them each frame.
@@ -139,11 +139,9 @@ export function loadRowLayout(
 
 const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
 
-/** How far pile `pile` of house `house` is in (0 to 1, in four blows) and how far the house is up. */
-export function buildStage(shown: number, house: number, count: number, pile = 0): { pile: number; house: number } {
-  const at = shown * (count + 0.5) - house;
-  const k = clamp01(at * 1.7 - pile * 0.25) * 4;
-  return { pile: k >= 4 ? 1 : (Math.floor(k) + 1 - (1 - (k % 1)) ** 3) / 4, house: clamp01(at * 1.3 - 0.75) };
+/** How far house `house` of `count` is up, 0 to 1. They overlap a little, and all stand when `shown` is 1. */
+export function houseUp(shown: number, house: number, count: number): number {
+  return clamp01((shown * (count + 0.5) - house) / 1.25);
 }
 
 /** The cyclist, wheels on y = 0, riding right. `turn` is the wheels' and pedals' angle. */
@@ -232,23 +230,10 @@ export function drawLoadRow(
   const cloud = art('cloud', paintCloud), drift = still ? 0 : state.clock / 130, cs = Math.max(0.55, Math.min(1.5, s * 1.1));
   for (const [x, y, k] of [[0.02, 0.05, 1], [0.5, 0.02, 0.7], [0.78, 0.14, 0.95]]) ctx.drawImage(cloud.canvas, W * x + drift * k, (size.safeTop ?? 0) + streetY * y, 300 * cs * k, 130 * cs * k);
 
-  // Piles, driven into the lot by an iron block
-  const pileW = Math.max(5, 11 * s), long = 78 * s;
-  for (const house of L.houses) for (let k = 0; k < 3; k++) {
-    const { pile } = buildStage(state.shown, house.index, n, k);
-    if (pile <= 0 || pile >= 1) continue;
-    const x = house.x + house.width * (0.2 + k * 0.3) - pileW / 2, up = (1 - pile) * long;
-    ctx.fillStyle = '#5d3d25'; ctx.fillRect(x, streetY - up, pileW, up);
-    ctx.fillStyle = '#9a6d43'; ctx.fillRect(x, streetY - up, pileW * 0.4, up);
-    const blow = (pile * 4) % 1, lift = still ? 0 : Math.max(0, blow - 0.9) * 200 * s;
-    ctx.fillStyle = '#2d2c30'; ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 13 * s);
-    ctx.fillStyle = '#6a6a70'; ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 2.5 * s);
-  }
-
   // Houses go up course by course: the painted house, cut off along the bricks that are laid so far
   const risen: number[] = [];
   for (const house of L.houses) {
-    const raw = buildStage(state.shown, house.index, n).house, up = still ? (raw >= 0.5 ? 1 : 0) : raw;
+    const raw = houseUp(state.shown, house.index, n), up = still ? (raw >= 0.5 ? 1 : 0) : raw;
     risen.push(up);
     if (up <= 0) continue;
     const piece = art(`house${house.index}`, () => paintHouse(house.index, house.width, house.height, s, quality, grain));

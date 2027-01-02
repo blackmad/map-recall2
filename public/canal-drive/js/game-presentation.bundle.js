@@ -3224,104 +3224,235 @@
       sources: ["https://guinnessworldrecords.com/world-records/637317-most-bicycles-recovered-from-waterways-city", "https://www.nhnieuws.nl/nieuws/321686/fietsvissers-halen-amsterdamse-grachten-leeg-10-tot-15-duizend-fietsen-per-jaar-komen-eruit/"]
     },
     {
-      id: "palacePoles",
-      en: "The Royal Palace on Dam Square stands on 13,659 wooden poles.",
-      nl: "Het Koninklijk Paleis op de Dam staat op 13.659 houten palen.",
-      sources: ["https://www.paleisamsterdam.nl/en/discover-palace/new-town-hall-amsterdam"]
-    },
-    {
-      id: "stationIslands",
-      en: "Central Station stands on three islands that were made for it in the water.",
-      nl: "Het Centraal Station staat op drie eilanden die er speciaal voor in het water zijn gemaakt.",
-      sources: ["https://www.iamsterdam.com/en/whats-on/calendar/attractions-and-sights/sights/amsterdam-central-station"]
-    },
-    {
-      id: "nightWatch",
-      en: "In 1715 pieces were cut off Rembrandt\u2019s Night Watch to fit it between two doors. They were never found.",
-      nl: "In 1715 werden er stukken van de Nachtwacht gesneden, zodat hij tussen twee deuren paste. Ze zijn nooit gevonden.",
-      sources: ["https://www.rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch", "https://www.rijksmuseum.nl/en/stories/operation-night-watch/story/missing-pieces"]
-    },
-    {
-      id: "catBoat",
-      en: "One boat on the Singel canal is a home for stray cats.",
-      nl: "Op het Singel ligt een boot waar zwerfkatten worden opgevangen.",
-      sources: ["https://www.iamsterdam.com/en/see-and-do/things-to-do/attractions-and-sights/overview-of-attractions/de-poezenboot"]
-    },
-    {
       id: "airport",
       en: "Amsterdam\u2019s airport lies on the bottom of a drained lake, about four metres below sea level.",
       nl: "Schiphol ligt op de bodem van een drooggelegd meer, ongeveer vier meter onder zeeniveau.",
       sources: ["https://www.schiphol.nl/en/blog/10-fascinating-historical-facts-about-schiphol"]
     },
     {
-      id: "bikeGarage",
-      en: "In front of Central Station, 7,000 bikes can be parked under the water.",
-      nl: "Voor het Centraal Station kun je 7.000 fietsen onder water parkeren.",
-      sources: ["https://bicyclenetwork.com.au/newsroom/2023/01/31/amsterdams-underwater-bike-garage-opens-with-7000-spaces/", "https://www.iamexpat.nl/lifestyle/lifestyle-news/end-era-underwater-bike-parking-replaces-fietsflat-amsterdam-centraal"]
+      id: "amsterdamTime",
+      en: "From 1909 to 1940 the whole country ran on Amsterdam time, about 20 minutes ahead of Greenwich.",
+      nl: "Van 1909 tot 1940 gold in heel Nederland de Amsterdamse tijd, zo\u2019n 20 minuten voor op Greenwich.",
+      sources: ["https://en.wikipedia.org/wiki/UTC%2B00:20"]
     },
     {
-      id: "oldChurch",
-      en: "The city\u2019s oldest building is a church, the Oude Kerk. Around 60,000 people were buried in it.",
-      nl: "Het oudste gebouw van de stad is een kerk, de Oude Kerk. Er zijn zo\u2019n 60.000 mensen begraven.",
-      sources: ["https://www.oudekerk.nl/en/about-the-oude-kerk"]
+      id: "seaLevel",
+      en: "How high is a mountain in Europe? The official zero, where the measuring starts, was set in Amsterdam.",
+      nl: "Hoe hoog is een berg in Europa? Het offici\xEBle nulpunt waar het meten begint, komt uit Amsterdam.",
+      sources: ["https://www.rijkswaterstaat.nl/zakelijk/open-data/normaal-amsterdams-peil/geschiedenis-nap", "https://www.normaalamsterdamspeil.nl/en/?p=2128"]
     },
     {
-      id: "cycad",
-      en: "One of the plants in the Hortus, the city\u2019s botanical garden, is 300 years old.",
-      nl: "Een van de planten in de Hortus, de botanische tuin van de stad, is 300 jaar oud.",
-      sources: ["https://www.dehortus.nl/en/garden-and-greenhouses/cycads/"]
+      id: "internet",
+      en: "Europe\u2019s first connection to the public internet was made in Amsterdam, on 17 November 1988.",
+      nl: "De eerste Europese verbinding met het openbare internet werd in Amsterdam gelegd, op 17 november 1988.",
+      sources: ["https://www.cwi.nl/en/news/the-netherlands-first-in-europe-to-connect-to-the-public-internet-35-years-ago/"]
     },
     {
-      id: "nemo",
-      en: "NEMO, the green science museum, stands on top of a road tunnel. Its curve follows the tunnel\u2019s.",
-      nl: "NEMO, het groene wetenschapsmuseum, staat boven op een verkeerstunnel en volgt de bocht ervan.",
-      sources: ["https://www.nemosciencemuseum.nl/en/about-nemo/organization/nemosciencemuseum/building/"]
+      id: "python",
+      en: "Python, the programming language, was born in Amsterdam in December 1989. It is named after Monty Python.",
+      nl: "De programmeertaal Python ontstond in december 1989 in Amsterdam. De naam komt van Monty Python.",
+      sources: ["https://cwi.nl/en/news/25-years-of-python-at-cwi"]
     },
     {
-      id: "forest",
-      en: "The Amsterdamse Bos is a planted forest. It gave work to more than 20,000 unemployed men in the 1930s.",
-      nl: "Het Amsterdamse Bos is aangeplant. Meer dan 20.000 werklozen vonden er in de jaren dertig werk.",
-      sources: ["https://www.amsterdamsebos.nl/english/history"]
+      id: "weddings",
+      en: "The world\u2019s first legal same-sex weddings were in Amsterdam, on 1 April 2001. The mayor married four couples.",
+      nl: "De eerste wettige homohuwelijken ter wereld waren op 1 april 2001 in Amsterdam. De burgemeester trouwde vier paren.",
+      sources: ["https://www.wsls.com/news/world/2026/04/01/amsterdam-celebrates-25-years-since-the-worlds-first-same-sex-weddings/"]
     },
     {
-      id: "arena",
-      en: "Ajax\u2019s football stadium stores electricity in 148 batteries made for electric cars.",
-      nl: "Het stadion van Ajax bewaart stroom in 148 accu\u2019s voor elektrische auto\u2019s.",
-      sources: ["https://johancruijffarena.nl/en/news/duurzaam/mega-batterij"]
+      id: "streetLamps",
+      en: "By 1670 Amsterdam had 1,800 street lamps. The plan for them came from a painter, Jan van der Heyden.",
+      nl: "In 1670 had Amsterdam al 1.800 straatlantaarns. Het plan kwam van een schilder, Jan van der Heyden.",
+      sources: ["https://daily.jstor.org/jan-van-der-heyden-and-the-dawn-of-efficient-street-lights/", "https://worksinprogress.co/issue/how-amsterdam-invented-the-fire-department/"]
     },
     {
-      id: "townHall",
-      en: "The Royal Palace was built as Amsterdam\u2019s city hall. A king took it over in 1808.",
-      nl: "Het Koninklijk Paleis is gebouwd als stadhuis van Amsterdam. In 1808 nam een koning het over.",
-      sources: ["https://royal-house.nl/topics/royal-palace-amsterdam/history"]
+      id: "fireHose",
+      en: "Around 1672 an Amsterdam painter and his brother gave firefighters a hose that bends. It was made of leather.",
+      nl: "Rond 1672 gaven een Amsterdamse schilder en zijn broer de brandweer een buigzame slang, gemaakt van leer.",
+      sources: ["https://worksinprogress.co/issue/how-amsterdam-invented-the-fire-department/"]
     },
     {
-      id: "smallHouse",
-      en: "The house at Oude Hoogstraat 22 is only 2.02 metres wide and 6 metres deep.",
-      nl: "Het huis op Oude Hoogstraat 22 is maar 2,02 meter breed en 6 meter diep.",
-      sources: ["https://www.iamsterdam.com/en/see-and-do/things-to-do/attractions-and-sights/architecture/weird-wonderful-houses"]
+      id: "parkingSign",
+      en: "The international parking sign was first shown in Amsterdam, for the 1928 Olympic Games.",
+      nl: "Het internationale parkeerbord was voor het eerst te zien in Amsterdam, bij de Olympische Spelen van 1928.",
+      sources: ["https://www.olympics.com/ioc/news/amsterdam-1928-dutch-sport-finds-its-feet-as-the-olympic-games-hit-significant-milestones"]
     },
     {
-      id: "microbes",
-      en: "Amsterdam has a museum about microbes, Micropia. It was the first in the world.",
-      nl: "Amsterdam heeft een museum over microben, Micropia. Het was het eerste ter wereld.",
-      sources: ["https://www.artis.nl/en/over-artis/history-of-artis"]
+      id: "diamond",
+      en: "In 1908 the largest diamond ever found came to Amsterdam in a coat pocket. A navy ship carried an empty box.",
+      nl: "In 1908 kwam de grootste diamant ooit in een jaszak naar Amsterdam. Een marineschip vervoerde een lege doos.",
+      sources: ["https://royalasscher.com/blogs/blog/the-cullinan", "https://en.wikipedia.org/wiki/Cullinan_Diamond"]
+    },
+    {
+      id: "mokum",
+      en: "Amsterdammers call their city Mokum. It is a Yiddish word that simply means \u201Cplace\u201D.",
+      nl: "Amsterdammers noemen hun stad Mokum. Dat is een Jiddisch woord en het betekent gewoon \u2018plaats\u2019.",
+      sources: ["https://www.timesofisrael.com/why-amsterdams-beloved-nickname-is-a-centuries-old-yiddish-word-mokum/"]
+    },
+    {
+      id: "fish",
+      en: "About 65 species of fish live in the water of Amsterdam.",
+      nl: "In het water van Amsterdam leven zo\u2019n 65 soorten vissen.",
+      sources: ["https://grachten.museum/en/?p=1270"]
+    },
+    {
+      id: "trees",
+      en: "The city of Amsterdam has about 270,000 trees: one for every three people.",
+      nl: "Amsterdam heeft zo\u2019n 270.000 bomen: \xE9\xE9n op elke drie inwoners.",
+      sources: ["https://grachten.museum/en/?p=1270"]
+    },
+    {
+      id: "springSnow",
+      en: "Every spring it \u201Csnows\u201D in Amsterdam: about 75,000 elm trees drop their seeds over the city.",
+      nl: "Elk voorjaar \u2018sneeuwt\u2019 het in Amsterdam: zo\u2019n 75.000 iepen laten dan hun zaadjes vallen.",
+      sources: ["https://www.iamexpat.nl/lifestyle/expat-events-festivals/springsnow-amsterdam", "https://thewaterchannel.tv/thewaterblog/signature-trees-in-cities-the-amsterdam-elm/"]
+    },
+    {
+      id: "oldestPaper",
+      en: "The oldest document that names Amsterdam, from 1275, is about money: its people no longer had to pay toll.",
+      nl: "Het oudste document met de naam Amsterdam, uit 1275, gaat over geld: de bewoners hoefden geen tol meer te betalen.",
+      sources: ["https://euronext.com/en/about/media/bell-ceremony-archive/stadsarchief-amsterdam-amsterdam-744-years"]
+    },
+    {
+      id: "housemaid",
+      en: "When the Dutch East India Company first sold shares, in 1602, one of the buyers was a housemaid.",
+      nl: "Toen de VOC in 1602 voor het eerst aandelen verkocht, was een van de kopers een dienstmeid.",
+      sources: ["https://www.euronews.com/business/2025/04/13/how-a-dutch-trading-company-started-the-worlds-first-stock-exchange"]
+    },
+    {
+      id: "capital",
+      en: "Amsterdam is the capital of the Netherlands, but the government has sat in The Hague since 1588.",
+      nl: "Amsterdam is de hoofdstad van Nederland, maar de regering zit al sinds 1588 in Den Haag.",
+      sources: ["https://en.wikipedia.org/wiki/Capital_of_the_Netherlands"]
+    },
+    {
+      id: "seaBattle",
+      en: "For the visit of Tsar Peter of Russia in 1697, Amsterdam staged a mock sea battle with 41 ships.",
+      nl: "Voor het bezoek van tsaar Peter van Rusland in 1697 speelde Amsterdam een zeeslag na, met 41 schepen.",
+      sources: ["https://www.rmg.co.uk/collections/objects/rmgc-object-12196"]
+    },
+    {
+      id: "repairCafe",
+      en: "The world\u2019s first Repair Caf\xE9, where neighbours help fix your broken things, was in Amsterdam in 2009.",
+      nl: "Het eerste Repair Caf\xE9 ter wereld, waar buurtgenoten kapotte spullen helpen maken, was in 2009 in Amsterdam.",
+      sources: ["https://www.repaircafe.org/en/about/"]
+    },
+    {
+      id: "motorway",
+      en: "A plan of 1967 would have turned a canal into a six-lane motorway and torn down a whole district, De Pijp.",
+      nl: "Een plan uit 1967 wilde van een gracht een zesbaansweg maken en een hele wijk slopen, De Pijp.",
+      sources: ["https://en.wikipedia.org/wiki/Jokinen_Plan"]
+    },
+    {
+      id: "policeChief",
+      en: "In the 1950s Amsterdam\u2019s chief of police wanted to fill in canals to make room for cars.",
+      nl: "In de jaren vijftig wilde de Amsterdamse hoofdcommissaris van politie grachten dempen voor het autoverkeer.",
+      sources: ["https://www.amsterdam.info/nl/grachten/geschiedenis/"]
+    },
+    {
+      id: "tapWater",
+      en: "Much of Amsterdam\u2019s tap water comes from the river Rhine. Sand dunes by the sea help to clean it.",
+      nl: "Veel kraanwater in Amsterdam komt uit de Rijn. Het zand van de duinen helpt het schoon te maken.",
+      sources: ["https://thewaterchannel.tv/thewaterblog/the-dune-water-machine/"]
+    },
+    {
+      id: "bridgePuller",
+      en: "Amsterdam had \u201Cbridge pullers\u201D, who helped pull carts over steep bridges. The last one died in 1940, aged 82.",
+      nl: "Amsterdam had \u2018brugtrekkers\u2019: zij hielpen karren over steile bruggen. De laatste stierf in 1940, 82 jaar oud.",
+      sources: ["https://grachten.museum/en/bridges/"]
+    },
+    {
+      id: "otter",
+      en: "In 2021 an otter was filmed in Amsterdam, the first one seen in the city in more than 50 years.",
+      nl: "In 2021 werd er in Amsterdam een otter gefilmd, de eerste in de stad in meer dan 50 jaar.",
+      sources: ["https://www.dutchnews.nl/news/2021/12/otter-caught-on-film-near-ijburg-first-amsterdam-sighting-in-over-50-years/"]
+    },
+    {
+      id: "englishNews",
+      en: "News sheets in English were already printed in Amsterdam in 1620, before any that survive from London.",
+      nl: "In 1620 werden in Amsterdam al Engelstalige nieuwsbladen gedrukt, eerder dan de oudste die uit Londen bewaard zijn.",
+      sources: ["https://www.bl.uk/stories/blogs/posts/400-years-of-british-newspapers"]
+    },
+    {
+      id: "yiddishNews",
+      en: "The world\u2019s first newspaper in Yiddish was printed in Amsterdam, in 1686.",
+      nl: "De eerste krant ter wereld in het Jiddisch werd in Amsterdam gedrukt, in 1686.",
+      sources: ["https://www.the-low-countries.com/article/the-worlds-first-yiddish-newspaper-was-printed-in-amsterdam/"]
+    },
+    {
+      id: "armenianBible",
+      en: "The first printed Bible in Armenian was not made in Armenia but in Amsterdam, in 1666.",
+      nl: "De eerste gedrukte Bijbel in het Armeens werd niet in Armeni\xEB gemaakt, maar in Amsterdam, in 1666.",
+      sources: ["https://www.joh.cam.ac.uk/node/2316"]
+    },
+    {
+      id: "naked",
+      en: "In 1535 twelve believers threw their clothes in the fire and ran naked through Amsterdam.",
+      nl: "In 1535 gooiden twaalf gelovigen hun kleren in het vuur en renden naakt door Amsterdam.",
+      sources: ["https://anabaptisthistorians.org/2020/06/04/public-nudity-and-prophecy-in-early-anabaptism-the-cases-of-lienhard-jost-and-the-naaktlopers/"]
+    },
+    {
+      id: "iceBreaker",
+      en: "Amsterdam\u2019s brewers once got their fresh water by boat. In winter, horses pulled an icebreaker to clear the way.",
+      nl: "Bierbrouwers in Amsterdam kregen hun water vroeger per boot. \u2019s Winters trokken paarden een ijsbreker voor hen.",
+      sources: ["https://www.environmentandsociety.org/arcadia/winter-water-and-mobility-early-modern-amsterdam"]
+    },
+    {
+      id: "elephant",
+      en: "In 1637 Rembrandt drew a live elephant at a fair in Amsterdam. She could hold a sword and fire a gun.",
+      nl: "In 1637 tekende Rembrandt een levende olifant op de kermis in Amsterdam. Ze kon een zwaard vasthouden en schieten.",
+      sources: ["https://www.rembrandthuis.nl/en/?p=1073", "https://www.smithsonianmag.com/smart-news/tragic-life-hansken-rembrandts-elephant-180978186/"]
+    },
+    {
+      id: "newYork",
+      en: "Until 1664 New York had another name: New Amsterdam.",
+      nl: "Tot 1664 had New York een andere naam: Nieuw-Amsterdam.",
+      sources: ["https://www.history.com/this-day-in-history/new-amsterdam-becomes-new-york"]
+    },
+    {
+      id: "newcomers",
+      en: "In the early 1600s about 40 percent of the people in Amsterdam had been born in another country.",
+      nl: "Begin zeventiende eeuw was ongeveer 40 procent van de Amsterdammers in een ander land geboren.",
+      sources: ["https://pure.uva.nl/ws/files/34980396/migration.pdf"]
+    },
+    {
+      id: "growth",
+      en: "Amsterdam had about 30,000 people in 1570. A hundred years later there were about 200,000.",
+      nl: "In 1570 had Amsterdam zo\u2019n 30.000 inwoners. Honderd jaar later waren het er ongeveer 200.000.",
+      sources: ["https://pure.uva.nl/ws/files/34980396/migration.pdf"]
+    },
+    {
+      id: "poems",
+      en: "In 2002 Amsterdam poets began writing a poem for people whose funeral nobody comes to, and reading it there.",
+      nl: "In 2002 begonnen Amsterdamse dichters een gedicht te schrijven en voor te lezen bij uitvaarten waar niemand komt.",
+      sources: ["https://www.the-low-countries.com/article/poems-for-lonely-funerals"]
+    },
+    {
+      id: "bikesAtHome",
+      en: "In 2015 the people of Amsterdam owned 847,000 bikes: about one for everyone, babies included.",
+      nl: "In 2015 hadden Amsterdammers samen 847.000 fietsen: ongeveer \xE9\xE9n per inwoner, baby\u2019s meegerekend.",
+      sources: ["https://en.wikipedia.org/wiki/Cycling_in_Amsterdam"]
     }
   ];
   var LOAD_FACT_STORAGE_KEY = "canal-recall-load-fact";
   function nextLoadFact(store, random = Math.random()) {
-    const n = LOAD_FACTS.length;
-    let last = Number.NaN;
+    let seen = [];
     try {
-      last = Number.parseInt(store?.getItem(LOAD_FACT_STORAGE_KEY) ?? "", 10);
+      seen = JSON.parse(store?.getItem(LOAD_FACT_STORAGE_KEY) ?? "[]");
     } catch {
     }
-    const i = last >= 0 && last < n ? (last + 1) % n : Math.min(n - 1, Math.floor(Math.max(0, random) * n));
+    let had = Array.isArray(seen) ? seen : [];
+    let left = LOAD_FACTS.filter((f) => !had.includes(f.id));
+    if (!left.length) {
+      had = had.slice(-1);
+      left = LOAD_FACTS.filter((f) => !had.includes(f.id));
+    }
+    const fact = left[Math.min(left.length - 1, Math.floor(Math.max(0, random) * left.length))];
     try {
-      store?.setItem(LOAD_FACT_STORAGE_KEY, String(i));
+      store?.setItem(LOAD_FACT_STORAGE_KEY, JSON.stringify([...had, fact.id]));
     } catch {
     }
-    return LOAD_FACTS[i];
+    return fact;
   }
 
   // src/canalRecall/look/palette.ts
@@ -4152,10 +4283,8 @@
     };
   }
   var clamp012 = (v) => Math.min(1, Math.max(0, v));
-  function buildStage(shown, house, count, pile = 0) {
-    const at = shown * (count + 0.5) - house;
-    const k = clamp012(at * 1.7 - pile * 0.25) * 4;
-    return { pile: k >= 4 ? 1 : (Math.floor(k) + 1 - (1 - k % 1) ** 3) / 4, house: clamp012(at * 1.3 - 0.75) };
+  function houseUp(shown, house, count) {
+    return clamp012((shown * (count + 0.5) - house) / 1.25);
   }
   function drawCyclist(ctx, turn) {
     const line2 = (colour, width, ...points) => {
@@ -4262,24 +4391,9 @@
     lay(ctx, art("sky", () => paintSky(W, streetY, s, grain)));
     const cloud = art("cloud", paintCloud), drift = still ? 0 : state.clock / 130, cs = Math.max(0.55, Math.min(1.5, s * 1.1));
     for (const [x, y, k] of [[0.02, 0.05, 1], [0.5, 0.02, 0.7], [0.78, 0.14, 0.95]]) ctx.drawImage(cloud.canvas, W * x + drift * k, (size.safeTop ?? 0) + streetY * y, 300 * cs * k, 130 * cs * k);
-    const pileW = Math.max(5, 11 * s), long = 78 * s;
-    for (const house of L2.houses) for (let k = 0; k < 3; k++) {
-      const { pile } = buildStage(state.shown, house.index, n, k);
-      if (pile <= 0 || pile >= 1) continue;
-      const x = house.x + house.width * (0.2 + k * 0.3) - pileW / 2, up = (1 - pile) * long;
-      ctx.fillStyle = "#5d3d25";
-      ctx.fillRect(x, streetY - up, pileW, up);
-      ctx.fillStyle = "#9a6d43";
-      ctx.fillRect(x, streetY - up, pileW * 0.4, up);
-      const blow = pile * 4 % 1, lift = still ? 0 : Math.max(0, blow - 0.9) * 200 * s;
-      ctx.fillStyle = "#2d2c30";
-      ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 13 * s);
-      ctx.fillStyle = "#6a6a70";
-      ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 2.5 * s);
-    }
     const risen = [];
     for (const house of L2.houses) {
-      const raw = buildStage(state.shown, house.index, n).house, up = still ? raw >= 0.5 ? 1 : 0 : raw;
+      const raw = houseUp(state.shown, house.index, n), up = still ? raw >= 0.5 ? 1 : 0 : raw;
       risen.push(up);
       if (up <= 0) continue;
       const piece = art(`house${house.index}`, () => paintHouse(house.index, house.width, house.height, s, quality, grain));
