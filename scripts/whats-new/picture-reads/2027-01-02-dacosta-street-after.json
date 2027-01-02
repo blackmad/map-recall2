@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-02-dacosta-street-after",
+ "sha": "1217a7207cb0d55b",
+ "at": "52.36936,4.87384,130",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "L2-arched-and-flat (22-50 % from the left)",
+   "what": "paired dark green doors are flat plain shapes, almost level with the wall; the photo shows glazed doors with white frames under arched heads",
+   "answer": "not a fault: the straight photos show square wooden double doors in a white frame, 15 cm deep; the arched pair in the photo is the house next to it"
+  },
+  {
+   "kind": "off centre",
+   "where": "L4-red-white-bands (59-64 % from the left)",
+   "what": "2 % of the front is wall left of the windows, 14 % right",
+   "answer": "not a fault: a front seen at a slant; it is half of a pair that shares a gable"
+  },
+  {
+   "kind": "detail",
+   "where": "L4-red-white-bands (59-64 % from the left)",
+   "what": "roof cornice steps at the joint with L3: yellow edge stops and white cornice starts at another height (photo does not show it)",
+   "answer": "not a fault: two houses with gutters at two heights, as in the straight photos"
+  }
+ ]
+}

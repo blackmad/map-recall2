@@ -210,7 +210,7 @@ const tall: Design = {
 
 /** 1884 to 1890: two windows wide, brick striped with white, every arch with white ends and a key, a plastered top under the cornice. */
 const striped: Design = {
-  id: 'striped-two-wide', from: '0363100012163461', W: 4.0, left: 0.4, base: 0.3, e: 15.2, deep: 12, roof: [0.25, 3], tints: {brick: '#7a5452', greyBrick: '#64423f', ochre: '#d6cfbd', gold: '#7a5149'},
+  id: 'striped-two-wide', from: '0363100012163461', W: 4.0, left: 0.4, base: 0.3, e: 15.2, deep: 12, roof: [0.25, 3], tints: {brick: '#7a5452', greyBrick: '#64423f', ochre: '#d6cfbd', gold: '#7a5149', pink: '#87939a', dark: '#2b3034'},
   draw: h => {
     const T = [1.6, 3.45];
     for (const [a, z] of [[5.3, 7.0], [8.2, 9.9]]) h.win(T, 1.04, a, z, {rise: 0.12, th: 0.32, key: true, blocks: true, rail: true});
@@ -224,6 +224,10 @@ const striped: Design = {
   grounds: {
     stair: h => { h.casement(0.88, 2.52, 2.25, 4.2, {posts: [1.7], bar: 3.5}); h.arch(1.7, 1.7, 4.22, 4.42, 'greyBrick', 0.25); h.porch(3.12, 4.32, 0.3, 4.4, 1.9); h.box(h.l, 3.05, 0, 1.45, 0.05, SILL); h.casement(1.15, 2.1, 0.55, 1.2, {}); },
     front: h => { h.box(h.l, h.r, 4.25, 4.8, 0.12, WHITE); h.box(h.l, h.r, 4.8, 4.92, 0.3, WHITE); for (const [l, r] of [[0.55, 1.35], [3.45, 4.25]]) h.door(l, r, 0.4, 4.1, {light: 1.5, leaf: 'bronze', frame: WHITE}); h.pane(1.5, 3.3, 1.0, 4.1, {cols: 1, bar: 2.7, tops: 4}); for (const t of [0.46, 1.42, 3.38, 4.34]) h.box(t - 0.07, t + 0.07, 0.3, 4.25, 0.08, WHITE); },
+    /** a grey plastered front with three lights over a door and a glazed pair of doors */
+    studio: h => { h.zones.push([4.86, 'pink']); h.casement(1.02, 1.98, 2.5, 4.15, {bar: 3.55, frame: WHITE}); h.casement(2.14, 4.14, 2.5, 4.15, {posts: [3.14], bar: 3.55, frame: WHITE}); h.box(0.96, 4.2, 2.18, 2.42, 0.05, WHITE); h.door(1.02, 1.98, 0.36, 2.15, {leaf: 'bronze', frame: WHITE}); h.casement(2.14, 4.14, 0.4, 2.15, {posts: [3.14], frame: WHITE, f: 0.16}); },
+    /** a black timber front, five small lights over a wide window, its door on the left */
+    black: h => { h.zones.push([4.4, 'dark']); h.box(h.l, h.r, 4.34, 4.44, 0.14, WHITE); h.box(h.l, h.r, 2.3, 2.48, 0.1, 'dark'); h.casement(0.95, 3.95, 2.65, 3.55, {posts: [1.55, 2.15, 2.75, 3.35], frame: 'dark', sill: 'dark'}); h.door(0.72, 1.55, 0.36, 2.24, {leaf: 'bronze', frame: 'dark'}); h.casement(1.68, 4.12, 0.75, 2.24, {posts: [2.9], frame: 'dark', sill: 'dark'}); },
   },
 };
 
