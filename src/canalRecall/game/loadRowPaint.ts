@@ -353,9 +353,9 @@ export function paintGlints(h: number): Piece {
   });
 }
 
-/** An old canal boat with the neighbourhood painted on its side; waterline on y = 0, bow to the right. */
-export function paintBoat(name: string, font: string, textWidth: number, u: number, quality: number, grain?: HTMLCanvasElement): Piece {
-  const hull = Math.max(190 * u, textWidth + 104 * u), deck = -31 * u;
+/** An old canal boat; waterline on y = 0, bow to the right. */
+export function paintBoat(u: number, quality: number, grain?: HTMLCanvasElement): Piece {
+  const hull = 200 * u, deck = -31 * u;
   return paint(-4 * u, -74 * u, hull + 22 * u, 78 * u, quality, ctx => {
     const rnd = seeded(61);
     const box = (x: number, y: number, w: number, h: number, c: string | CanvasGradient) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
@@ -377,8 +377,6 @@ export function paintBoat(name: string, font: string, textWidth: number, u: numb
     for (let i = 0; i < 70; i++) { const x = rnd() * hull; box(x, deck + rnd() * 24 * u, (1 + rnd() * 2) * u, (3 + rnd() * 11) * u, pick(['rgba(160,86,42,0.28)', 'rgba(220,226,200,0.1)', 'rgba(6,14,12,0.25)'], rnd())); }
     ctx.restore();
     ctx.strokeStyle = '#e6d6ae'; ctx.lineWidth = 3 * u; ctx.beginPath(); ctx.moveTo(0, deck - 1 * u); ctx.quadraticCurveTo(hull * 0.5, deck + 6 * u, hull + 13 * u, deck - 9 * u); ctx.stroke();
-    ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(6,14,12,0.6)'; ctx.fillText(name, hull / 2 + 1.2 * u, -14.6 * u); ctx.fillStyle = '#f6ecd0'; ctx.fillText(name, hull / 2, -16 * u);
-    for (const x of [26 * u, hull - 27 * u]) { ctx.strokeStyle = '#15120f'; ctx.lineWidth = 4.2 * u; ctx.beginPath(); ctx.arc(x, -13 * u, 6 * u, 0, 7); ctx.stroke(); }
+    for (const x of [26 * u, hull / 2, hull - 27 * u]) { ctx.strokeStyle = '#15120f'; ctx.lineWidth = 4.2 * u; ctx.beginPath(); ctx.arc(x, -13 * u, 6 * u, 0, 7); ctx.stroke(); }
   }, grain);
 }

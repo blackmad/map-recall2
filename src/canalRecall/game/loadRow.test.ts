@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { balancedLines, buildStage, loadRowLayout, startLoadRow, stepLoadRow } from './loadRow';
+import { balancedLines, houseUp, loadRowLayout, startLoadRow, stepLoadRow } from './loadRow';
 import { LOAD_FACTS, LOAD_FACT_STORAGE_KEY, MAX_FACT_CHARS, nextLoadFact } from './loadFacts';
 
 const measure = (text: string, font: string) => text.length * Number(/(\d+)px/.exec(font)![1]) * 0.5;
@@ -17,14 +17,20 @@ test('every fact is written in both languages, short enough, and linked to a pag
   }
 });
 
-test('each load takes the next fact, and all come up before one returns', () => {
-  const kept = new Map<string, string>();
+test('a device has every fact once before one returns, whatever the older version kept', () => {
+  const kept = new Map<string, string>([[LOAD_FACT_STORAGE_KEY, '7']]);
   const store = { getItem: (k: string) => kept.get(k) ?? null, setItem: (k: string, v: string) => void kept.set(k, v) };
-  const seen = LOAD_FACTS.map(() => nextLoadFact(store, 0.7));
-  assert.equal(new Set(seen).size, LOAD_FACTS.length);
-  assert.equal(nextLoadFact(store), seen[0]);
+  for (let round = 0, last = ''; round < 3; round++) {
+    const seen = LOAD_FACTS.slice(round && 1).map((_, i) => nextLoadFact(store, ((i * 7 + round) % 10) / 10).id);
+    assert.equal(new Set(seen).size, seen.length);
+    assert.ok(!seen.includes(last));
+    last = seen[seen.length - 1];
+  }
+  // A fact that has left the list does not use up a turn
+  kept.set(LOAD_FACT_STORAGE_KEY, JSON.stringify(['catBoat', ...LOAD_FACTS.slice(1).map(f => f.id)]));
+  assert.equal(nextLoadFact(store, 0.9).id, LOAD_FACTS[0].id);
   kept.set(LOAD_FACT_STORAGE_KEY, 'junk');
-  assert.equal(nextLoadFact(store, 0).id, 'bikes');
+  assert.ok(nextLoadFact(store, 0));
   assert.ok(nextLoadFact(null, 0.999999));
 });
 
@@ -47,15 +53,12 @@ test('lines are as few as fit, and even', () => {
   assert.deepEqual(lines, ['aaa bbb ccc', 'ddd eee']);
 });
 
-test('a house rises only on driven piles, and the whole row stands at the end', () => {
+test('the first house starts at once, each follows the one before, and the whole row stands at the end', () => {
   for (const n of [3, 4, 12]) {
-    for (let p = 0; p <= 1.0001; p += 0.01) for (let h = 0; h < n; h++) {
-      const stage = buildStage(p, h, n);
-      assert.ok(stage.pile >= 0 && stage.pile <= 1);
-      if (stage.house > 0) assert.ok(stage.pile > 0.5, `${n} houses, ${h} at ${p}`);
-    }
-    assert.deepEqual(buildStage(1, n - 1, n, 2), { pile: 1, house: 1 });
-    assert.deepEqual(buildStage(0, 1, n), { pile: 0, house: 0 });
+    assert.ok(houseUp(0.02, 0, n) > 0);
+    for (let p = 0; p <= 1.0001; p += 0.01) for (let h = 1; h < n; h++) assert.ok(houseUp(p, h, n) <= houseUp(p, h - 1, n));
+    assert.equal(houseUp(1, n - 1, n), 1);
+    assert.equal(houseUp(0, 0, n), 0);
   }
 });
 
@@ -75,9 +78,6 @@ test('a blocked frame does not make the row jump', () => {
   const row = startLoadRow('fact', 0.03, 0);
   stepLoadRow(row, 0.9, 5000);
   assert.ok(row.shown < 0.35);
-  assert.equal(row.place, '');
-  stepLoadRow(row, 0.9, 5016, 'Jordaan');
-  assert.equal(row.place, 'Jordaan');
 });
 
 test('houses go up while the streets download, and wait under half for the real progress', () => {

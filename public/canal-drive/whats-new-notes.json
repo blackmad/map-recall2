@@ -3,6 +3,33 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "36 surprising facts while the game loads",
+    "text": "The loading screen had 15 facts, most of them about one building. Now it has 36 about the city as a whole that you would not hear on a ride: the diamond in a coat pocket, the twelve naked believers, the last man who pulled carts over bridges. You see all of them before one comes back. The houses now simply go up, with no wooden piles driven in first, and the boat no longer carries the name of a neighbourhood.",
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-loading-facts-phone-before.jpg",
+        "alt": "Canal houses being built, with wooden piles driven into the next lot and a fact about a cat boat.",
+        "caption": "On a phone — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-facts-phone-after.jpg",
+        "alt": "A second canal house going up behind its scaffold, and a fact about the last bridge puller.",
+        "caption": "On a phone — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-facts-computer-before.jpg",
+        "alt": "Two canal houses and a third going up, with a fact about a cat boat.",
+        "caption": "On a computer — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-facts-computer-after.jpg",
+        "alt": "Three canal houses and a fourth going up, with a fact about a diamond carried in a coat pocket.",
+        "caption": "On a computer — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "The loading screen is painted now",
     "text": "The canal row is built from brick, glass and wood, behind scaffolding, with its reflection in the water. The boxes are gone. The fact is lettered on the quay wall, and a boat brings the name of the neighbourhood you start in. The cyclist still shows how far along the ride is.",
     "images": [
