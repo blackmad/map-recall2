@@ -3,8 +3,8 @@ import { isPhoneScreen } from './fpsCamera.ts';
 /**
  * What a phone leaves out because its picture is small. Phones draw one pixel a point: a phone's pixel covers about three
  * times as much as a desktop's, so a distance at which detail went unseen on a desktop is a third of that on a phone.
- * `houses` is on for phones (David, 2 Jan 2027, from pictures); tablets and computers keep all. `ground` waits: the
- * coarse level also drops park lamps, benches, play pieces and bollards beside the rider.
+ * `houses` is on for phones (David, 2 Jan 2027, from pictures); tablets and computers keep all. `ground` (flat
+ * kerbs, no manhole covers) waits for David's yes to its last pictures.
  * `?simpler=0` draws everything on a phone too, `?simpler=1` turns both on, `ground` or `houses` one (on any touch
  * screen); `?plainHouses=<m>` sweeps the distance.
  */

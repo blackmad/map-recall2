@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The coarse ground keeps lamps, benches and bollards (2027-01-02)
+
+- The `touch` level of `groundCell.ts` was made for cells far from the rider and left out every small object. With `?simpler=ground` a phone's rider stands in such a cell, and the Vondelpark lost its lamps. Park lamps, benches, play pieces, park fences and walls, the walls, fences and gates of the city's own survey, and the guessed bollards along canals are now built at both levels; only the surfaces, kerbs and quay walls are coarser. Files of four squares grew by 1 to 3 %; a coarse square has 38 to 50 % fewer triangles than a full one.
+- This also shows those objects in the squares beside the rider's own on every phone and tablet, where they used to appear only on entering the square.
+- The worker changes, so the whole city's ground is built again.
+
 ## Phones draw far houses plain (2027-01-02)
 
 - On a phone (`isPhoneScreen`: touch, short side 500 px or less) world cells of ordinary houses past 600 m come as the plain far prisms, without window pattern (`engine/phoneSimpler.ts`). David chose it from pictures. Tablets and computers are unchanged; `?simpler=0` gives a phone the old drawing. Counted, not timed on an iPhone: 93,000 triangles and 12 MB of graphics memory less at the Leidseplein, about nothing at the Westermarkt. In phone pictures no house looked different, so there is no What's New note.
