@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-02-visscher-balcony-row-after",
+ "sha": "1a2ff0bbbbc709c1",
+ "at": "52.36149,4.87744,188",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "two-window-canopy-door-house (8-53 % from the left)",
+   "what": "19 % of the front is wall left of the windows, 8 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; its windows stand as in its own photo"
+  },
+  {
+   "kind": "off centre",
+   "where": "long-balcony-house (53-74 % from the left)",
+   "what": "21 % of the front is wall left of the windows, 9 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; its windows stand as in its own photo"
+  },
+  {
+   "kind": "detail",
+   "where": "arched-door-house (74-85 % from the left)",
+   "what": "entrance in the white-pillared arch is a narrow dark slot with no door leaf drawn (photo does not show it)",
+   "answer": "not a fault: the door stands back in a deep porch, which hides it from this side"
+  },
+  {
+   "kind": "detail",
+   "where": "triangle-ornament-house (85-93 % from the left)",
+   "what": "arched entrance under the small balcony has a plain brick back, no door or window (photo does not show it)",
+   "answer": "not a fault: the door stands back in a deep porch, and a plant stands before it"
+  }
+ ]
+}
