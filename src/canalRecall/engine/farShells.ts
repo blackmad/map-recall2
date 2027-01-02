@@ -16,6 +16,7 @@ import { alignedAttribute } from '../rendererShared/alignedAttribute.js';
 import { CELL_GRID, cellBounds, parseCellKey } from '../world/cellGrid.js';
 export { farPartHidden, nearTileCells, tileBounds } from './farHandover.js';
 import { shellOrigin } from '../world/shellMesh.js';
+import { drawSpans, type IndexSpan } from '../rendererShared/tiledGeometry.js';
 import { LeavingFades, farHandFadeFlag, popFadeFlag } from './popFade.js';
 import { computeBoundingSphereFast, fastBoundsFlag } from '../geometryBounds.js';
 import { hitchBegin, hitchEnd } from './hitchRecorder.js';
@@ -40,7 +41,10 @@ export const FAR_SHELL_FADE_MS = 600;
 export const FAR_SHELL_KEEP_M = 2000;
 
 /** A decoded, extruded cell (world/worldCells.ts FarCell): positions in decimetres from the cell origin, `parts` each z14 tile's vertex range. */
-export type FarCellData = { key: string; positions: Int16Array; layers: Uint8Array; tints: Uint8Array; indices: Uint16Array | Uint32Array; parts: readonly { tile: string; start: number; count: number }[]; gzBytes: number };
+export type FarCellData = { key: string; positions: Int16Array; layers: Uint8Array; tints: Uint8Array; indices: Uint16Array | Uint32Array; parts: readonly { tile: string; start: number; count: number }[]; gzBytes: number; /** Runs of the index by place (worldCells.ts far). */ spans?: readonly IndexSpan[] };
+
+/** Only the run of each far cell that is on screen is drawn: most of the prisms stand beside or behind the rider. `?farSpans=0` draws the cells whole (same picture). */
+export const farSpansFlag = (search = (globalThis as { location?: { search?: string } }).location?.search ?? ''): boolean => !/[?&]farSpans=0/.test(search);
 
 export interface FarShellHost {
   THREE: any;
@@ -210,6 +214,7 @@ export class FarShells {
     mesh.scale.set(0.1, 0.1, 0.1); // decimetres
     mesh.castShadow = false; mesh.receiveShadow = false;
     mesh.userData.farShell = true;
+    if (data.spans?.length && farSpansFlag()) drawSpans(THREE, mesh, data.spans);
     const r: Resident = { key: data.key, mesh, parts: data.parts.map(p => ({ ...p, hidden: false })), triangles: data.indices.length / 3, bytes: data.positions.byteLength + data.layers.byteLength + data.tints.byteLength + data.indices.byteLength + n, gzBytes: data.gzBytes, ...(clone ? { fade: { start: performance.now(), clone, source: material } } : {}) };
     this.applyHidden(r, true);
     scene.add(mesh);

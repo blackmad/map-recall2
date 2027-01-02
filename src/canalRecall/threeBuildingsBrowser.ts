@@ -83,6 +83,7 @@ import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } f
 import { loadLookAtlas, lookAtlasStamp, readCachedLookAtlas, storeCachedLookAtlas } from './look/lookAtlas.js';
 import { SwapSlots, clearSlot, paintSlot } from './swapComplement.js';
 import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
+import { plainHousesM } from './engine/phoneSimpler.js';
 import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled, tileBoxOf } from './coarseSplit.js';
 import { isAerialView } from './rendererShared/aerialView.js';
 import { shellLayerHash } from './world/shellLayers.js';
@@ -3483,6 +3484,8 @@ export class ThreeBuildings {
     });
   }
 
+  /** Cells past this come as the far prisms, without window patterns (engine/phoneSimpler.ts); null: as far as the tiles reach. */
+  private readonly plainHousesM = isTouchPointer() ? plainHousesM() : null;
   private readonly offscreenCulledCoarse = new Set<string>();
   private readonly offscreenCulledCoarseTiles = new Set<string>();
 
@@ -3519,7 +3522,10 @@ export class ThreeBuildings {
       if (!box) continue;
       const w = box[0] - padLng, s = box[1] - padLat, e = box[2] + padLng, n = box[3] + padLat;
       const nx = Math.max(w, Math.min(e, refLng)), ny = Math.max(s, Math.min(n, refLat));
-      if (Math.hypot((nx - refLng) * kx, (ny - refLat) * ky) <= 260) continue;
+      const away = Math.hypot((nx - refLng) * kx, (ny - refLat) * ky);
+      // Not among the culled ones: the far prisms of that cell stand in (farShellHost coarseDrawn).
+      if (this.plainHousesM !== null && key.startsWith(COARSE_PREFIX) && away > this.plainHousesM) { groups.delete(key); continue; }
+      if (away <= 260) continue;
       let keep = false;
       for (const cx of [w, e]) {
         for (const cy of [s, n]) {

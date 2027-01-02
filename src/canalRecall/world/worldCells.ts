@@ -12,6 +12,8 @@
  * so no cell is ever one long main-thread task. Without a worker (Node, a worker that failed) it all runs here.
  */
 import { decodeCell, decodeGlobalStrings, decodeShellCell, cellGlobalRef, GLOBAL_STRINGS_FILE, inflateCell, type GlobalStrings, rawFeature, styledFeature, WORLD_FORMAT_VERSIONS, type Cell, type Props, type Geometry } from './cellFormat.js';
+import { splitIntoTiles } from '../ownGround/cellTiles.js';
+import { writeSpans, type IndexSpan } from '../rendererShared/tiledGeometry.js';
 import { farCellArrays, shellOrigin, type FarCellArrays } from './shellMesh.js';
 import { boundingSphereOf } from '../geometryBounds.js';
 import { bakedCellArrays, bakedRecordArrays, type BakedCellArrays, type BakedRecordArrays } from './bakedCellArrays.js';
@@ -36,7 +38,10 @@ function viewCellRank(): ((key: string) => number) | null {
 /** `shells` and a cell's `far` / `shell` (gzip bytes of far/<key>.bin, shells/<key>.bin): a `world:compile --shell` index (format-6 shell files, lane R2-B #229). */
 export type WorldIndex = { version: 1; format: number; compiler: string; tileCells: Record<string, string[]>; cells: Record<string, { gzBytes: number; buildings: number; sha256: string; far?: number; shell?: number; /** F1: the record shell's gzip bytes (`world:compile --facade-records`). */ facade?: number }>; shells?: { format: number; look: string; shel: boolean; far: boolean; records?: boolean; recordVersion?: number; /** world/shellLayers.ts shellLayerHash() of the compile (lane R4-A #243); absent: shells predate the check. */ layers?: string } };
 /** A far cell decoded and extruded (world/shellMesh.ts farCellArrays), with the bytes fetched. */
-export type FarCell = FarCellArrays & { key: string; gzBytes: number };
+/** `spans`: the index in `FAR_SPAN_GRID`² blocks, so that only the run on screen is drawn (rendererShared/tiledGeometry.ts). */
+export type FarCell = FarCellArrays & { key: string; gzBytes: number; spans: IndexSpan[] };
+/** Blocks of 125 m. Over the nine cells round each of four squares, 1-34 % of the prisms are on screen and 3-39 % are drawn. */
+export const FAR_SPAN_GRID = 8;
 /** A baked coarse cell (SHEL, lane R4-A #243) decoded in the worker: per-building contiguous ranges named by building id. */
 /** Set by the worker (placeShell): the positions already stand in metres from ORIGIN, and their bounding sphere. */
 export type PlacedShell = { placed?: boolean; sphere?: { center: [number, number, number]; radius: number } };
@@ -141,7 +146,8 @@ export class WorldCellReader {
     if (!response.ok) throw Error(`world far ${key}: HTTP ${response.status}`);
     const bytes = new Uint8Array(await response.arrayBuffer());
     const shell = decodeShellCell(await inflateCell(bytes), `world far ${key}`);
-    return { key, gzBytes: bytes.length, ...farCellArrays(shell.far ?? []) };
+    const far = farCellArrays(shell.far ?? []), tiles = splitIntoTiles(far.positions, far.indices, FAR_SPAN_GRID);
+    return { key, gzBytes: bytes.length, ...far, spans: tiles ? writeSpans(tiles, FAR_SPAN_GRID, far.indices) : [] };
   }
 
   /**
