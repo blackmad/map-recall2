@@ -1,0 +1,50 @@
+{
+ "pic": "2027-01-02-lennepkade-corner-after",
+ "sha": "022d132637f70cef",
+ "at": "52.36361,4.86560,306",
+ "photo": "2025, 9 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "beige-side-wall (61-70 % from the left)",
+   "what": "brown lower storey and pale band stop partway along the side; beyond that the wall is beige to the ground",
+   "answer": "fixed: the rounded corner now has its windows, the open porch, the dark foot and pale band all the way round, and the rail of its roof terrace"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "dark-red-block (70-77 % from the left)",
+   "what": "grey blurred slabs lie over parts of the window rows (photo does not show it)",
+   "answer": "not a fault of this change: the next building, which has no design of its own yet, looks the same in the before picture"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "dark-red-block (70-77 % from the left)",
+   "what": "flat grey panel stands up above the roof next to the corner turret (photo does not show it)",
+   "answer": "not a fault of this change: the next building, which has no design of its own yet, looks the same in the before picture"
+  },
+  {
+   "kind": "blank wall",
+   "where": "cream-blank-wall (87-99 % from the left)",
+   "what": "no window or door; the photo does not show it, so look at another photo",
+   "answer": "known: a building across the side street, the same in the before picture"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "cream-blank-wall (87-99 % from the left)",
+   "what": "long cream wall with no window or door (photo does not show it)",
+   "answer": "known: as the one before"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "very large flat creeper cut-out on the wall ends spans the gap between the red and the beige building, partly hanging with no wall behind it (x 23, y 38)",
+   "answer": "known: the free plants are placed by the plant rules, not by this change; the same creeper hangs there in the before picture"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "flat grey panel above the dark red building's roof looks unsupported (x 76, y 16)",
+   "answer": "not a fault of this change: the next building, which has no design of its own yet, looks the same in the before picture"
+  }
+ ]
+}

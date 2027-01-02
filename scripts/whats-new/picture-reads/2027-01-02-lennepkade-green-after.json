@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-02-lennepkade-green-after",
+ "sha": "568090344eef4e0c",
+ "at": "52.36301,4.86283,47",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "green-panel-front (0-27 % from the left)",
+   "what": "six black horizontal bars run across each of the two grey door panels; the photo has only small letterbox plates",
+   "answer": "not a fault: two sets of letter boxes stand on those doors in the street photo"
+  },
+  {
+   "kind": "wrong use",
+   "where": "green-door-studio (27-46 % from the left)",
+   "what": "game: none; photo: jazz piano studio (\"Alles Jazz Latin Impro / Jazzy Piano Studio\")",
+   "answer": "known: the piano studio is not in the shop list, so it has no live front; its lettering is left out"
+  },
+  {
+   "kind": "detail",
+   "where": "chequer-front (47-59 % from the left)",
+   "what": "black horizontal bars across a pale door or porch at the left of the ground floor (photo does not show it)",
+   "answer": "not a fault: one of the ground floor doors has letter boxes in its own photo"
+  },
+  {
+   "kind": "detail",
+   "where": "red-cornice-front (59-62 % from the left)",
+   "what": "pale blank board above the white ground-floor front (photo does not show it)",
+   "answer": "not a fault: the white board over the cream front next door, in its own photo too"
+  }
+ ]
+}
