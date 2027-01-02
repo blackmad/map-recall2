@@ -87,7 +87,7 @@ test('on touch only far prisms hold, and the held world is not ticked', () => {
   assert.equal(startHoldTicks(false), true);
 });
 
-test('the hold title stays on "Building the city"; the quips run under the bar (loadQuips.ts)', () => {
+test('the hold title stays on "Building the city"', () => {
   assert.equal(startHoldMessageKey(START_HOLD_MESSAGE_AFTER_MS - 1), 'ride.load.settling');
   for (const t of [START_HOLD_MESSAGE_AFTER_MS, 5000, 9999]) assert.equal(startHoldMessageKey(t), 'ride.load.buildingCity');
   assert.equal(startHoldMessageKey(9999, 'ride.load.findingWay'), 'ride.load.buildingCity');

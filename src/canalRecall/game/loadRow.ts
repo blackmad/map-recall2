@@ -66,7 +66,7 @@ export interface LoadRowLayout {
   /** The lettering on the wall: its top and foot, widest line and sizes. */
   fact: { y: number; bottom: number; width: number; title: number; text: number; line: number };
   lines: string[];
-  sayY: number; saySize: number; creditY: number;
+  creditY: number;
   /** The boat's size, 1 is a hull of 31 px. */
   boat: number; boatY: number;
 }
@@ -105,19 +105,19 @@ export function loadRowLayout(
   const narrow = W < 700, low = H < 480;
   const text = low ? 18 : narrow ? 21 : Math.round(Math.min(38, Math.max(26, W / 56))), titleSize = Math.round(text * (narrow ? 1.1 : 1.15)), line = Math.round(text * 1.24);
   const width = (t: string) => measure(t, factFont(text));
-  const lines = balancedLines(fact, Math.min(W - (narrow ? 32 : 100), text * 30), width);
+  const lines = balancedLines(fact, Math.min(W - (low ? 150 : narrow ? 32 : 100), text * 30), width);
   const widest = Math.max(title ? measure(title, titleFont(titleSize)) : 0, ...lines.map(width), 0);
 
   // From the foot up: water with the boat and the credit, the wall with the words, the street, the houses.
   const boat = low ? 0.85 : narrow ? 1.15 : Math.min(1.8, Math.max(1.35, H / 560));
-  const creditY = H - bottom - (low ? 6 : 12), saySize = low ? 14 : narrow ? 16 : Math.round(text * 0.68);
+  const creditY = H - bottom - (low ? 6 : 12);
   const boatY = creditY - 12 - (low ? 7 : 14);
   const waterY = Math.round(boatY - (low ? 14 : 42) * boat);
   // On a narrow screen the boat lies under the words, so they stand clear of its wheelhouse
-  const sayY = waterY - (low ? 11 : W < 1000 ? 34 * boat : 20);
-  const factEnd = sayY - saySize - (low ? 7 : 14);
+  // The words stand clear of the boat's bow, or of its wheelhouse where it lies right under them
+  const factEnd = waterY - (low ? 26 : (W < 1000 ? 42 : 31) * boat);
   const factY = factEnd - (lines.length ? lines.length * line + (title ? titleSize * 1.2 : 0) : 0);
-  const quayY = Math.round(factY - 9 - (low ? 7 : 16));
+  const quayY = Math.round(factY - 9 - (low ? 9 : 20));
   const streetY = quayY - (low ? 8 : narrow ? 13 : 18);
   const skyTop = top + (low ? 8 : narrow ? 26 : 34);
   const scale = Math.max(0.3, Math.min(1.9, W / 390, (streetY - skyTop) / TALLEST));
@@ -133,7 +133,7 @@ export function loadRowLayout(
   return {
     width: W, height: H, scale, houses, streetY, quayY, waterY,
     fact: { y: factY, bottom: factEnd, width: widest, title: titleSize, text, line },
-    lines, sayY, saySize, creditY, boat, boatY,
+    lines, creditY, boat, boatY,
   };
 }
 
@@ -197,8 +197,7 @@ function drawScaffold(ctx: CanvasRenderingContext2D, x: number, foot: number, wi
 
 export interface LoadRowWords {
   title: string; credit: string;
-  /** The joke line under the fact, with its fade; or what went wrong, which takes the fact's place as well. */
-  say: { text: string; alpha: number } | null;
+  /** What went wrong; it takes the fact's place. */
   failure?: string | null;
 }
 
@@ -299,19 +298,13 @@ export function drawLoadRow(
     if (wide > longest) { boatFont = titleFont(Math.max(11, Math.floor(22 * u * longest / wide))); wide = measure(state.place.toUpperCase(), boatFont); }
     const boat = art(`boat${Math.round(wide)}`, () => paintBoat(state.place.toUpperCase(), boatFont, wide, u, quality, grain));
     const come = still ? 1 : 1 - (1 - clamp01((state.clock - state.placeAt) / 1700)) ** 3;
-    const rest = W < 1000 && L.height >= 480 ? (W - boat.width) / 2 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
+    const rest = W < 1000 && L.height >= 480 ? (W - boat.width) / 2 : L.height < 480 ? 6 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
     const x = -boat.width + (rest + boat.width) * come;
     ctx.fillStyle = 'rgba(10,20,18,0.45)'; ctx.beginPath(); ctx.ellipse(x + boat.width / 2, L.boatY + 3, boat.width * 0.5, 7 * u, 0, 0, Math.PI * 2); ctx.fill();
     lay(ctx, boat, x, L.boatY + bob);
   }
 
-  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = '#ecd9b4';
-  const alpha = ctx.globalAlpha;
-  if (words.say && !words.failure) {
-    ctx.globalAlpha = alpha * clamp01(words.say.alpha) * 0.9;
-    ctx.font = factFont(L.saySize); ctx.fillText(words.say.text, W / 2, L.sayY); ctx.globalAlpha = alpha;
-  }
-
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#f0e6cc'; ctx.font = `500 12px ${enamelTheme.fontSign}`; ctx.fillText(words.credit, W / 2, L.creditY);
   ctx.restore();
   return L;

@@ -33,7 +33,7 @@ test('on every screen the longest fact and the houses fit, and nothing overlaps'
   for (const screen of SCREENS) {
     const L = loadRowLayout(screen, longest, 'Did you know?', measure), at = `${screen.width}x${screen.height}`;
     assert.ok(L.fact.width <= screen.width - 30, `${at}: words inside`);
-    assert.ok(L.streetY < L.quayY && L.quayY + 9 < L.fact.y && L.fact.bottom < L.sayY - L.saySize && L.sayY < L.waterY && L.waterY < L.creditY - 12, `${at}: street, wall, words, water, credit in order`);
+    assert.ok(L.streetY < L.quayY && L.quayY + 9 < L.fact.y && L.fact.bottom < L.waterY - 14 && L.waterY < L.creditY - 12, `${at}: street, wall, words, water, credit in order`);
     assert.ok(L.creditY <= screen.height - (screen.safeBottom ?? 0), `${at}: credit above the home bar`);
     const last = L.houses[L.houses.length - 1];
     assert.ok(Math.abs(last.x + last.width - screen.width) < 0.01, `${at}: the row fills the quay`);

@@ -487,15 +487,11 @@ export interface PresentationHost extends GameCoreHost {
   /** Lane S1 (#313, presentationRuntime.ts _startHoldWait): the start holds so far, and the reveal's dissolve. */
   _startHold?: { spentMs: number; capped: boolean; holds: Array<{ kind: 'ride' | 'intro'; ms: number; capMs: number; timedOut: boolean; pending: string[] }> } | null;
   _revealDissolve?: { at: number; capped: boolean } | null;
-  /** The loading quip's clock for the current load (presentationRuntime._loadQuipNow, loadQuips.ts). */
-  _loadQuip?: { token: unknown; startedAt: number; offset: number } | null;
   /** The row the loading screen is building, one per load (loadRow.ts). */
   _loadRow?: import('./loadRow').LoadRowState | null;
   _loadRowStill?: boolean;
   /** `loadingMessage` says what went wrong; game-route.js sets both. */
   _loadFailed?: boolean;
-  /** The quip on screen now, for probes. */
-  _loadingQuipText?: string;
   /** True while a start hold waits: the loading frame ticks the held world (presentationRuntime._tickHeldWorld). */
   _startHoldTicking?: boolean;
   _startHoldTickAt?: number | null;
