@@ -10,7 +10,7 @@ import {archPoints} from '../../landmarks/amsterdam-1900/pieces';
 import {box, lid, type Roof} from '../../landmarks/java-builder';
 import {brown, keys, read, shade, wedges, type LineHouse, type Read} from '../line.ts';
 
-const TINTS = {ochre: '#e9ebe9', white: '#e6e8e6', frame: '#eceded', pink: '#a9a8a2', red: '#861a24'};
+const TINTS = {ochre: '#e9ebe9', white: '#e6e8e6', frame: '#eceded', pink: '#a9a8a2', red: '#a23f2f'};
 type Pane = [number, number, number, number];
 
 /** The hoisting beam that sticks out over the street. */

@@ -357,7 +357,7 @@ export class SignatureLandmarks {
                 if (window.__canalRecallBuildingTypes) delete window.__canalRecallBuildingTypes[area];
               }
             },
-            surveyed: { anchor, northOffsetDegrees: 0, source: 'Building types: one shared unit mesh per design, instance list from BAG footprints and 3DBAG roofs.' },
+            surveyed: { anchor, northOffsetDegrees: 0, ownHeights: true, source: 'Building types: one shared unit mesh per design, instance list from BAG footprints and 3DBAG roofs.' },
             attribution: { title: `Building types: ${area}`, author: 'Ride Amsterdam', sourceUrl: 'https://data.amsterdam.nl/', licence: 'CC BY 4.0', licenceUrl: 'https://creativecommons.org/licenses/by/4.0/', modifications: 'Parametric facade types fitted to BAG footprints; photo-confirmed per building.' },
             sceneFactory: async () => {
               const loader = this._loader;

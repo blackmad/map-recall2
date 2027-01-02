@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-02-red-balconies-after",
+ "sha": "47f711663b7a13e8",
+ "at": "52.36666,4.87658,345",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "grey-stone-red-doors (0-43 % from the left)",
+   "what": "two red pennant-like triangles on the balcony railing",
+   "answer": "not a fault: number 4 has these iron points on its railing in the photo"
+  },
+  {
+   "kind": "detail",
+   "where": "grey-render-black-doors (43-79 % from the left)",
+   "what": "joint with the left house: the stone cornice stops and the ground-floor top band drops clearly lower (white thin band instead of the deep stone cornice)",
+   "answer": "known: in the photo the stone band runs on level into number 2, an older drawing; on TODO.md with the older houses"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "dark grate/manhole cover on the road with a ragged, broken edge at x 80, y 87",
+   "answer": "known: drawn road grates with a ragged edge, a ground matter, on no list of this street"
+  }
+ ]
+}

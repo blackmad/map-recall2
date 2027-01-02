@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-02-vondel-porches-after",
+ "sha": "237ee61479b29a24",
+ "at": "52.360529,4.870931,32",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "blank wall",
+   "where": "blank-side-wall (59-63 % from the left)",
+   "what": "no window or door; photo: home",
+   "answer": "not a fault: the flank of a house that stands forward; it is blank in the photo too"
+  },
+  {
+   "kind": "off centre",
+   "where": "white-balcony-house (63-71 % from the left)",
+   "what": "15 % of the front is wall left of the windows, 55 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; the straight photo gave the window places"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "jagged pale triangular patches on the road surface at x 84, y 53 and x 82, y 48",
+   "answer": "not a fault: sunlight between the shadows of the houses on the street"
+  }
+ ]
+}

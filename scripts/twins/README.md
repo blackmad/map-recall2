@@ -62,6 +62,12 @@ Measured (`frontFaults.ts`, `gutters.ts`), on every design:
 
 To look at yourself, because no number says it:
 
+- Railings and front doors in one standard colour (David, 2 January 2027, on the red balconies of Jacob van Lennepkade 4). Each house has its
+  own: read both off the straight photo and give them in `rows.ts` (`iron`, `leaf`, or `#…` and `/…` in a list). `rails.mts` with `railsheet.py`
+  and `doors.mts` with `doorsheet.py` (project files, `twins/tools`) print a crop of every railing and door beside the colour we give it, a
+  hundred or more houses on one sheet: look at it before the pictures. Above all a saturated colour must not be missed.
+- A house left out for its bad photo: look whether the back wall was photographed (`front: <metres>` names the street wall). Number 4 was missing
+  for that.
 - A ground storey that is all black, or boarded up: look at the older years too. No. 161511 was drawn with the builders' hoarding of 2024 as
   its front; the photos of 2016 to 2023 show a cream shop window. `altc.mts` prints every year side by side.
 - Two bricks in one front: hold the game's frame beside a photo in shade and one in sun. The game makes red redder; the step between the
@@ -85,6 +91,7 @@ and adds the parts those kits lacked. A line is 500 to 900 characters; a design 
 - `designs/frederik-hendrik.ts`, in the game: 57 houses on 8 designs (31 of 1887, 26 of 1898). Two builders repeated one house each, so two
   functions (`of1887`, `of1898`) with a few switches make nearly all of them.
 - A corner house has a `side`: a second line for its wall in the side street.
+- Take one of the pictures after riding in from 200 m away (give `npm run frame` a first `--at` down the street). A group of houses that loads from afar was once set down 0.7 to 1 m too deep, and every picture that began beside the houses looked right (`ownHeights.test.ts`).
 - A corner house: `outline` in a `Design` holds its own ground plan and a drawing per street wall, each from its own left end. Look at the photo from the side street first: a front photo never shows that wall. `node --import tsx scripts/twins/corners.ts <area prefix>` lists the houses whose side wall nobody drew; run it before the pictures.
 - `brown` takes the evening sun out of a wall colour read from a photo; `stoop` is the height of the front door.
 - Beyond 140 m a line house keeps its windows, white ground storey and cornice as flat panes (`nominal.far`, about 100 triangles).

@@ -61,6 +61,9 @@ export interface SurveyedAnchor {
   readonly northOffsetDegrees: number;
   /** Optional explicit map projection; georeferencing, never model fitting. */
   readonly horizontalBasis?: HorizontalProjectionBasis;
+  /** The scene carries its own heights over the anchor's ground, so its y = 0 stays there even when nothing in it reaches
+   *  that low: a building-types area whose houses all stand higher, or whose far meshes have no foot yet. */
+  readonly ownHeights?: boolean;
   /** Where the anchor came from, so a wrong building can be traced back. */
   readonly source: string;
 }
@@ -457,7 +460,7 @@ function surveyedPlacement(
   // intentional substructure (e.g. Homomonument's canal steps to -2.1 m, quay walls, pontoons,
   // foundation skirts). Loaders translate the mesh vertically by -bounds.min[1], so compensate in
   // altitudeMetres when bounds.min[1] < 0 so y = 0 stays grounded instead of levitating.
-  const belowGroundOffset = Number.isFinite(bounds.min[1]) && bounds.min[1] < 0 ? bounds.min[1] : 0;
+  const belowGroundOffset = Number.isFinite(bounds.min[1]) && (bounds.min[1] < 0 || surveyed.ownHeights) ? bounds.min[1] : 0;
   return {
     ...(basis ? { horizontalBasis: basis } : {}),
     // `?modelDatum=1` (streetChunks/chunkDatum.ts): onto the building tiles' datum; street chunks move in chunkAnchor.

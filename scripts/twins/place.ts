@@ -55,8 +55,8 @@ for (const t of all) {
   // out of the wall towards the street, in east and south
   const n = [-(b[1] - a[1]) / len, (b[0] - a[0]) / len], D = d.deep, ground = t.ground ?? d.grounds[0];
   const at = rdToLngLat(f.toRd([(a[0] + b[0]) / 2 - n[0] * D / 2, (a[1] + b[1]) / 2 - n[1] * D / 2])), bearing = Math.atan2(n[0], -n[1]) * 180 / Math.PI;
-  const unit = ['twin', d.id, ground, ...(t.tint ? [t.tint.slice(1)] : []), ...(t.mirror ? ['mirror'] : [])].join('__');
-  units.set(unit, () => d.unit(ground, t.mirror, t.tint));
+  const unit = ['twin', d.id, ground, ...(t.tint ? [t.tint.slice(1)] : []), ...(t.iron ? [`iron-${t.iron.slice(1)}`] : []), ...(t.leaf ? [`leaf-${t.leaf.slice(1)}`] : []), ...(t.mirror ? ['mirror'] : [])].join('__');
+  units.set(unit, () => d.unit(ground, t.mirror, t));
   // where its pavement is measured: 0.6 m before the wall
   feet.set(t.pand, [0.15, 0.5, 0.85].map(u => { const q = rdToLngLat(f.toRd([a[0] + (b[0] - a[0]) * u + n[0] * 0.6, a[1] + (b[1] - a[1]) * u + n[1] * 0.6])); return [q[0], q[1]]; }));
   const [ra, rb] = [f.toRd(a), f.toRd(b)]; fronts.set(t.pand, {a: [ra.x, ra.y], b: [rb.x, rb.y], e: d.high()});

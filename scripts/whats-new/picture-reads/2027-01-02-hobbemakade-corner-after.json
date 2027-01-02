@@ -1,0 +1,38 @@
+{
+ "pic": "2027-01-02-hobbemakade-corner-after",
+ "sha": "b9a31e6da1f0d347",
+ "at": "52.351479,4.885543,235",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "centre-stair-window-door (50-61 % from the left)",
+   "what": "front door is a flat plain black shape without panels, glass or depth; the photo door has a decorated glazed panel",
+   "answer": "known: the photo door stands in deep shade; its panel could not be read"
+  },
+  {
+   "kind": "off centre",
+   "where": "right-bay-corner (61-71 % from the left)",
+   "what": "50 % of the front is wall left of the windows, 13 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; the straight photo gave the window places"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-ribbon-window-block (86-96 % from the left)",
+   "what": "continuous ribbon window bands and a glass rooftop box that the photo does not show",
+   "answer": "not a fault of this change: the next building is still drawn by rule"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "long pale hoist beams stick out far from the roof at x 3, y 5",
+   "answer": "not a fault: the photo shows the same beams"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "detached ivy clumps sit mid-wall with nothing connecting them to the ground at x 51, y 31 and x 65, y 29",
+   "answer": "known: climbing plants are placed by the plant layer, not by the house"
+  }
+ ]
+}

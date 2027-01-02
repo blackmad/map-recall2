@@ -56,7 +56,7 @@ const broad: Design = {
 
 /** 1928: dark red brick under tiles; two tall strips of stair glass, a window, and a white bay that meets the next house's. */
 const strips: Design = {
-  id: 'stair-strips', from: '0363100012061272', W: 9.5, left: -0.2, base: 0.6, e: 11.75, deep: 9.5, roof: [2.9, 3.2], slots: {slate: 'roofTile'}, tints: {brick: '#6f4a47', greyBrick: '#5e3e3c', slate: '#5b5650', bronze: '#8a5730'},
+  id: 'stair-strips', from: '0363100012061272', W: 9.5, left: -0.2, base: 0.6, e: 11.75, deep: 9.5, roof: [2.9, 3.2], slots: {slate: 'roofTile'}, tints: {brick: '#6f4a47', greyBrick: '#5e3e3c', slate: '#5b5650', bronze: '#5a3a2a'},
   draw: h => {
     const S = [[4.35, 5.88], [7.05, 8.65], [9.8, 11.35]];
     h.casement(0.42, 1.02, 5.15, 11.45, {bar: 9.95, sill: FRAME}); for (const y of [6.0, 8.75]) h.box(0.42, 1.02, y, y + 0.72, 0, FRAME, -0.12); for (const y of [5.6, 7.3, 8.0, 10.8]) h.box(0.45, 0.99, y, y + 0.05, -0.08, FRAME, -0.14);

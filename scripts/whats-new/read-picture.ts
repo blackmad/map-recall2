@@ -49,9 +49,10 @@ Do NOT judge the picture as a whole. Fill in one form for each front: each house
   2. above the doors and shop windows: a dark or coloured box or board with nothing written on it?
   3. each arch or opening without a window in it: is its back a pale blank wall?
   4. the joint with the next front: does the gutter or roof edge jump up or down a little there, or do corner blocks, bands or courses stop halfway? inPhoto says whether the photo has the same jump or stop.
+  5. railings, balconies, front doors and shutters: does the photo show one in a strong colour (red, blue, green, yellow, white) that is another colour in the game? Name both colours.
 And per picture, objects: a list of texts for things that are no building and are clearly far too large or small, broken or hanging in the air, with x,y in percent; [] if none.
 
-The game is drawn simply on purpose. Less detail, other colours, weather, trees, cars, people, bicycles, scaffolding and graffiti never count. If you can't see it, say "unseen": don't guess.
+The game is drawn simply on purpose. Less detail, other colours of walls, weather, trees, cars, people, bicycles, scaffolding and graffiti never count. If you can't see it, say "unseen": don't guess.
 
 Write one JSON file, a list of {"pic": "NAME", "fronts": [form, ...], "objects": [...]}. Start no other agents and read nothing else.
 `;

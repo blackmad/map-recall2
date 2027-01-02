@@ -3,6 +3,141 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "Plain houses stand at street level again",
+    "text": "Groups of plain houses could stand too deep, by 20 centimetres to more than a metre, when you came riding from further away. They now stand on the street from wherever you come. You see it best on the Nieuwendammerdijk, where the window sills had sunk almost to the street, and it holds for about 850 houses.",
+    "where": [
+      4.92958,
+      52.39157
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-houses-out-of-pavement-before.jpg",
+        "alt": "A dark brick dike house with its window sill almost at street level and its door half sunk.",
+        "caption": "Nieuwendammerdijk — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-houses-out-of-pavement-after.jpg",
+        "alt": "The same house standing a good metre higher, with its plinth and its whole green door in view.",
+        "caption": "Nieuwendammerdijk — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "37 houses on the Vondelstraat",
+    "text": "The even side on both sides of the Vondelkerk now follows its street photos: brick porches that stand forward in pairs under white-stoned arches, long balconies on brackets, a house of black brick with white stone, and gables with their hoists.",
+    "where": [
+      4.8722,
+      52.3607
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-vondel-row-before.jpg",
+        "alt": "A long brown brick row with equal windows and small balconies.",
+        "caption": "Vondelstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vondel-row-after.jpg",
+        "alt": "Separate houses in brick and white plaster, with arched windows, iron balconies and hoists on their gables.",
+        "caption": "Vondelstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-vondel-porches-before.jpg",
+        "alt": "A plain red brick row with equal windows.",
+        "caption": "Vondelstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vondel-porches-after.jpg",
+        "alt": "Red brick houses with white stones over the windows, a porch under arches that stands forward, and a low iron fence.",
+        "caption": "Vondelstraat — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "30 houses on the Tweede Constantijn Huygensstraat",
+    "text": "Look for the striped brick, the pointed arches, the wooden bays and the tall front stairs. The corner houses are drawn on both their streets.",
+    "where": [
+      4.873,
+      52.3627
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-constantijn-striped-corner-before.jpg",
+        "alt": "A plain orange brick corner block.",
+        "caption": "Tweede Constantijn Huygensstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-constantijn-striped-corner-after.jpg",
+        "alt": "A dark brick corner house with yellow stripes round both its streets and white wooden bays.",
+        "caption": "Tweede Constantijn Huygensstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-constantijn-stairs-before.jpg",
+        "alt": "Brown brick houses with equal doors and windows.",
+        "caption": "Tweede Constantijn Huygensstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-constantijn-stairs-after.jpg",
+        "alt": "A house with an arched door in striped brick, beside one with a tall front stair.",
+        "caption": "Tweede Constantijn Huygensstraat — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "The Hobbemakade and its block of the 1920s",
+    "text": "27 buildings follow their street photos, among them the whole dark brick block of 130 metres with its outside stairs, arched landings and tall white stair windows.",
+    "where": [
+      4.8853,
+      52.3512
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-hobbemakade-corner-before.jpg",
+        "alt": "A dark brick corner block with wide equal windows.",
+        "caption": "Hobbemakade — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-hobbemakade-corner-after.jpg",
+        "alt": "The corner with its narrow bays, small paired windows and a tall white stair window with a pointed end.",
+        "caption": "Hobbemakade — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-hobbemakade-block-before.jpg",
+        "alt": "A dark brick block with plain doors in the wall.",
+        "caption": "Hobbemakade — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-hobbemakade-block-after.jpg",
+        "alt": "The block with outside stairs on both sides of two black doors and an arched landing above them.",
+        "caption": "Hobbemakade — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "Red balconies, and doors in their own colour",
+    "text": "Jacob van Lennepkade 4 has its red balconies, red arched window and red door. About 90 other houses drawn from street photos got their own colour of railing or front door too, where they had all shared one.",
+    "where": [
+      4.8763,
+      52.3668
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-red-balconies-before.jpg",
+        "alt": "A brown brick house with a white ground-floor window.",
+        "caption": "Jacob van Lennepkade — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-red-balconies-after.jpg",
+        "alt": "A grey stone ground floor with a red door and a red arched window, and red balconies above.",
+        "caption": "Jacob van Lennepkade — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "The loading screen is painted now",
     "text": "The canal row is built from brick, glass and wood, behind scaffolding, with its reflection in the water. The boxes are gone. The fact is lettered on the quay wall, and a boat brings the name of the neighbourhood you start in. The cyclist still shows how far along the ride is.",
     "images": [
