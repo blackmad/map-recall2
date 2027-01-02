@@ -36,8 +36,8 @@
       ]
     },
     "kitBuildings": {
-      "count": 14782,
-      "note": "Buildings drawn from a reusable building-type kit (1190 kit designs placed on their real footprints, mostly Nieuw-West).",
+      "count": 14895,
+      "note": "Buildings drawn from a reusable building-type kit (1289 kit designs placed on their real footprints, mostly Nieuw-West).",
       "sources": [
         "public/canal-drive/building-types/instances.json"
       ]
