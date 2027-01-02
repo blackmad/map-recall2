@@ -8,6 +8,7 @@ export interface FrameLike {
   readonly registry: { all(): Iterable<{ id: string; participant: { participant: { beforeRender?(ctx: unknown): boolean | void } } }> };
   frameCensus?(): { triangles: number; draws: number } | null;
   readonly scene: { overrideMaterial: unknown };
+  readonly renderer?: { info?: { render?: { triangles?: number } } };
   readonly THREE: { MeshBasicMaterial: new (o: object) => { dispose(): void } };
 }
 export interface HostLike { renderer: { getContext(): WebGL2RenderingContext } | null; _render(): void; getPixelRatio(): number; setPixelRatio(ratio: number): void }

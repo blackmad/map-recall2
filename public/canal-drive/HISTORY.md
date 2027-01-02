@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Long rides in the phone test, half minute by half minute (2027-01-02)
+
+- David's iPhone slows down within the first or second ride of 25 s: our work in a drawn frame went from 5 ms to 7-10 on the same street (six tests, 2 Jan), and a complete memory clean-up stopped the picture 150-220 ms instead of 52-104. Short rides on a rested phone do not show that.
+- `/phone-test?start=try&sides=rideS=180|rideS=180;fpsCap=30&order=00110` rides three minutes each, the first one to warm up. A ride of 90 s or more says for every half minute: our work a frame, all of our work as a part of the time, frames a second, how much of the time the picture stood still, how many squares stand there with houses, windows and far shapes, and the triangles drawn (`phoneTest/wear.ts`). In the lab a page that builds its houses falls behind and draws a barer city than one that gets them from files, so the two can't be compared without that.
+- A comparison with `finishedHouses` in its address now also says how many pieces came from files and how many were built; only the button for the houses did.
+
 ## What the workers cost on a ride (2027-01-02)
 
 - The iPhone slows down within a ride or two, so processor time counts, not only memory clean-ups. Measured per thread in Safari's engine in the cloud (four cores, no graphics card, rides of 25 s, seconds of processor time):
@@ -7,6 +13,7 @@
   - `?groundRoom=1` (three rides): 76. Two thirds fewer clean-ups of the ground worker saved no measurable time, so the switch and its `roomy-worker.bundle.js` are gone. Room for the house builder too (`gcRoom=0,128`, three rides): 76 to 78; its helpers took a third less, but it has more work waiting than a ride can hold and used what it won.
   - Ready-made houses (`?finishedHouses=all`, three rides, files that fit): 57 to 58. The workers take 6 to 8 instead of 22, compiling 10, the helpers 5, and the page drew slightly more frames. Ending the builder (`restBuilder=1`) added nothing to that.
 - The iPhone said otherwise the same day: with ready-made houses the picture stood still longer in three of three pairs.
+
 
 ## Trees as tall as they are on the street (2027-01-02)
 
