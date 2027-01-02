@@ -6,7 +6,7 @@
   - As it is (five rides): 74 to 78 for the whole page, of which the house-building worker 18, the ground worker 4, compiling 13 to 16, clean-up helpers 10.
   - `?groundRoom=1` (three rides): 76. Two thirds fewer clean-ups of the ground worker saved no measurable time, so the switch and its `roomy-worker.bundle.js` are gone. Room for the house builder too (`gcRoom=0,128`, three rides): 76 to 78; its helpers took a third less, but it has more work waiting than a ride can hold and used what it won.
   - Ready-made houses (`?finishedHouses=all`, three rides, files that fit): 57 to 58. The workers take 6 to 8 instead of 22, compiling 10, the helpers 5, and the page drew slightly more frames. Ending the builder (`restBuilder=1`) added nothing to that.
-- The iPhone said otherwise the same day: with ready-made houses the picture stood still longer in three of three pairs. The phone test now also says in a comparison from its address how many houses came from files and how many were built.
+- The iPhone said otherwise the same day: with ready-made houses the picture stood still longer in three of three pairs.
 
 ## Trees as tall as they are on the street (2027-01-02)
 
