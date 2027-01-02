@@ -2063,11 +2063,14 @@
     return null;
   }
   function findGateCrossing(bridges, previous, current2, trailStart, gateHalfWidth, maxOffAxisDeg = 90 - CROSSING_MIN_ANGLE_DEG) {
+    const minX = Math.min(previous.x, current2.x) - gateHalfWidth, maxX = Math.max(previous.x, current2.x) + gateHalfWidth;
+    const minY = Math.min(previous.y, current2.y) - gateHalfWidth, maxY = Math.max(previous.y, current2.y) + gateHalfWidth;
     for (const bridge of bridges) {
       for (const line of bridge.lines) {
         if (isClosedRing(line)) continue;
         for (let i = 1; i < line.length; i++) {
-          const a = line[i - 1], b = line[i];
+          const a = line[i - 1], b = line[i], mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+          if (mx < minX || mx > maxX || my < minY || my > maxY) continue;
           const gate = bridgeGate(a, b, gateHalfWidth);
           if (!segmentsIntersect(previous, current2, gate[0], gate[1])) continue;
           if (crossingAngleDeg(trailStart, current2, a, b) > maxOffAxisDeg) continue;

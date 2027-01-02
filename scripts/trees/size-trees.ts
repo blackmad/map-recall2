@@ -12,7 +12,7 @@
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { normalizedTreeName, setTreeShaper, treeTypology } from '../../public/canal-drive/da-costa-block/tree-typology.js';
-import { measuredWidthRatio, treeShaper } from '../../src/canalRecall/trees/treeShape.ts';
+import { heightClassRange, measuredWidthRatio, treeShaper } from '../../src/canalRecall/trees/treeShape.ts';
 import { treeSize, type SizedTree, type TreeSize } from '../../src/canalRecall/trees/treeSize.ts';
 
 const ROOT = 'public/data/extracts/amsterdam/municipal-trees', CROWNS = '.cache/tree-crowns', YEAR = 2026;
@@ -44,9 +44,14 @@ const inLeaf = (t: Tree): number => {
 };
 const medians = new Map<string, number>(), medianOf = (k: string): number => { let m = medians.get(k); if (m === undefined) medians.set(k, m = median(seen.get(k)!)); return m; };
 
+/** The middle of the heights the city's classes give a species, from 40 trees up. */
+const heights = new Map<string, number[]>();
+for (const t of all) if (heightClassRange(t.heightClass) && t.height) { const { s } = shape(t), l = heights.get(s); if (l) l.push(t.height); else heights.set(s, [t.height]); }
+const usualHeights = new Map([...heights].filter(([, l]) => l.length >= 40).map(([s, l]) => [s, median(l)]));
+
 const from: Record<TreeSize['from'], number> = { measured: 0, class: 0, age: 0, recorded: 0, unseen: 0 }, change: number[] = [];
 for (const t of all) {
-  const size = treeSize(t, crowns.get(t.id), inLeaf(t), YEAR); from[size.from]++;
+  const size = treeSize(t, crowns.get(t.id), inLeaf(t), YEAR, usualHeights.get(shape(t).s)); from[size.from]++;
   change.push(Math.abs(size.h - (t.height ?? 9)));
   t.h = size.h; if (size.w === undefined) delete t.w; else t.w = size.w;
 }

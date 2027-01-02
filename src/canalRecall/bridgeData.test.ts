@@ -13,7 +13,7 @@ import { submitAnswer } from './answerPath.ts';
 import { chooseFact, emptyRotationState, recordShown } from './facts/factRotation.ts';
 import type { Fact } from './facts/factTypes.ts';
 import { buildRouteKnowledgeIndex, originTurn, streetCardLedByStory, streetCardText, streetCardWithRotatedFact } from './game/routeKnowledge.ts';
-import { routePlaqueName } from './game/recallRules.ts';
+import { bridgeGate, crossingAngleDeg, CROSSING_MIN_ANGLE_DEG, findGateCrossing, routePlaqueName, segmentsIntersect } from './game/recallRules.ts';
 import { openingSentence } from './facts/factStore.ts';
 
 const score = { attempts: 0, correct: 0, points: 0, streak: 0, bestStreak: 0 };
@@ -239,4 +239,18 @@ test('answer feedback speaks the caller\'s language (R2-2, #303)', async () => {
   assert.equal(submitAnswer({ ...base, answer: '', passed: true, say: nl }).feedback, 'Voorbij — dat was Munttoren');
   // No `say`: English, byte-identical to the strings before #303.
   assert.equal(submitAnswer({ ...base, answer: 'munttoren', noveltyMultiplier: 1.15 }).feedback, 'Correct — Munttoren  (+99 pts · new name bonus)');
+});
+
+test('leaving out the far bridges before making their gates finds the same crossings', () => {
+  let seed = 7;
+  const r = (m: number): number => (seed = (seed * 16807) % 2147483647) / 2147483647 * m, half = 9;
+  let crossed = 0;
+  for (let n = 0; n < 4000; n++) {
+    const bridges = Array.from({ length: 6 }, (_, id) => { const x = r(60), y = r(60); return { id: String(id), lines: [[{ x, y }, { x: x + r(30) - 15, y: y + r(30) - 15 }]] }; });
+    const from = { x: r(60), y: r(60) }, to = { x: from.x + r(8) - 4, y: from.y + r(8) - 4 }, trail = { x: from.x * 2 - to.x, y: from.y * 2 - to.y };
+    const plain = bridges.find(({ lines: [[a, b]] }) => { const [p, q] = bridgeGate(a, b, half); return segmentsIntersect(from, to, p, q) && crossingAngleDeg(trail, to, a, b) <= 90 - CROSSING_MIN_ANGLE_DEG; }) ?? null;
+    assert.equal(findGateCrossing(bridges, from, to, trail, half), plain);
+    if (plain) crossed++;
+  }
+  assert.ok(crossed > 100, `${crossed} crossings tried`);
 });

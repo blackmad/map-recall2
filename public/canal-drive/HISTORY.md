@@ -3,8 +3,63 @@
 ## Long rides in the phone test, half minute by half minute (2027-01-02)
 
 - David's iPhone slows down within the first or second ride of 25 s: our work in a drawn frame went from 5 ms to 7-10 on the same street (six tests, 2 Jan), and a complete memory clean-up stopped the picture 150-220 ms instead of 52-104. Short rides on a rested phone do not show that.
-- `/phone-test?start=try&sides=rideS=180|rideS=180;fpsCap=30&order=0110` rides three minutes a side. A ride of 90 s or more says for every half minute: our work a frame, all of our work as a part of the time, frames a second, how much of the time the picture stood still (`phoneTest/wear.ts`).
+- `/phone-test?start=try&sides=rideS=180|rideS=180;fpsCap=30&order=00110` rides three minutes each, the first one to warm up. A ride of 90 s or more says for every half minute: our work a frame, all of our work as a part of the time, frames a second, how much of the time the picture stood still (`phoneTest/wear.ts`).
 - A comparison with `finishedHouses` in its address now also says how many pieces came from files and how many were built; only the button for the houses did.
+
+## Trees as tall as they are on the street (2027-01-02)
+
+- David: "are our trees too short? Should we try to scale them by age". Somewhat: with the drawn height marked on summer street photos, 20 trees were half a metre to a metre short on average, a few 3 to 4 m. (A crown's near edge reads about a metre too high on such a photo; that is taken off.)
+- **Crown tops.** The crowns grown in the browser for computers were set 1 high by their top twig, so their top tenth was 0.2 as wide as the widest part; on street photos it is 0.44. `grownTrees.ts` now stretches the crown, from its foot up, until it is full at 97 % (`fullHeight`, `raised`). The foot stays, so nothing hangs lower over a rider. The models phones use were full already.
+- **Trees the laser saw more than 3 m under their class** (32,000): a third up the class, not at its lowest height. Trees planted since the survey stay at the lowest.
+- **Trees with no class and nothing seen by the laser** (8,249): 7 m, not 4.5 m. Their species' usual height would be too much: most of the 14 read on photos were young trees of 5 to 9 m. A species that stays lower keeps its own height.
+- **Age** helps only for small trees planted since 2000: up to 1 m more for 2000 to 2009, up to 2.3 m from 2010 on, nothing from 10.5 m up. As the only source it is poor: species and age together miss the city's height class by 2.6 m on average, and only 610 of the 8,249 have a planting year.
+- 77,572 trees of 311,544 are drawn taller, 27,031 of them by more than a metre, none shorter. The city's list of today has the same class as ours for all but 13 trees.
+
+## Three city tables are number lists instead of small objects (2027-01-02)
+
+- A full memory clean-up in Safari walks every array and object the page keeps and nothing inside a number list. Outlines of buildings on the page (`world/packedGeometry.ts`), corners of street pieces (`routing/packedPoints.ts`) and the row houses' records (`houseLine/rowFront.ts`, kept as text) are number lists or text now. The old shape is made only for the house or street that is asked for, and the last few hundred are remembered. `?flatTables=0` is the old way.
+- Measured in the cloud, one page a side: these three tables hold about 500,000 fewer arrays and objects, of some 2.35 million. In Bun, which runs Safari's engine, the 45,000 outlines cost about 8 ms less of a clean-up, the records 2 and the corners of the 73,456 street pieces 3 to 4. Keeping only the 8,800 pieces within 2 km would take off 3 ms more, but some 30 places read the whole list: not done. No iPhone has ridden with it yet.
+- A packed outline answers through its class, which a message to a worker drops without an error: `plainFeatures` unpacks what goes to a worker. Each bundle has a class of its own, so a packed outline is known by its mark, not by `instanceof`.
+- "5 million small objects" in older notes counted some 2.9 million entries that are probably numbers Chromium boxes and Safari does not. 2.35 million arrays and objects is the better figure.
+
+## Fewer memory clean-ups in the workers (2027-01-02)
+
+- Why: an iPhone's stops hang together with Safari's memory clean-ups, and the workers' run on the same helper threads as the page's. Measured in Safari's engine in the cloud (WebKitGTK 2.52.6, phone emulation, rides of 24 s). Not yet on a phone, and the page's own clean-ups did not change (20 to 23 a ride).
+- The small worker that reads the ready-made houses (`?restBuilder=1`, off) keeps 64 MB of memory that nobody touches, so that its tiny heap may grow: 228 clean-ups became 39 to 47. `?gcRoom=0,0` rides without it.
+- `?groundRoom=1` (128 MB, or a number of MB; off without it) does the same for the ground worker: 116 to 139 became 41 to 49, its stopped time 600 to 720 ms became 230 to 310. The process measured the same within its spread of about 150 MB between rides. Own script `roomy-worker.bundle.js`, since the ready-made ground is keyed on the bytes of the ground worker's.
+- Looking for a bridge under the wheels no longer makes a gate for every bridge of the city on every frame.
+- What does not help: canvas settings. Safari counts the whole picture as new memory for each frame it shows (about 70 MB/s for an empty canvas of a phone's size), and ours is the cheapest set already; Apple's next branch counts only growth. Reusing throwaway arrays would save at most 5 % of the clean-ups.
+
+## The loading screen is painted, without boxes (2027-01-02)
+
+- David, 2 Jan, on the flat canal row that had just gone live: "still less web-y, please. I think it needs more textures? fewer boxes".
+- `game/loadRowPaint.ts` paints every piece once by code: bricks one by one, glass, pantiles, leaves, cobbles, water, paper grain. No file to download; the code adds 7 KB to the ride's script (compressed). `loadRow.ts` lays the pieces each frame.
+- The words became things in the scene. The fact is sign painter's lettering on the quay wall, worn along the joints; the neighbourhood is the name on a boat that sails in; the progress is the cyclist, as before. The yellow card and the blue sign are gone.
+- The joke lines ("Fishing bikes out of the canal…") are gone too. David, 15:15 UTC: "not sure if this makes sense now with the trivia". A joke right under a true fact competes with it, and the cyclist already shows the progress. `loadQuips.ts` is deleted; its texts (`ride.load.line.*`) are still in `src/i18n/messages`, unused, because removing them rebuilds 15 bundles.
+- A house no longer slides up whole. It is laid course by course behind a scaffold. The cutaway with piles in the mud gave its place to the wall, so the piles are driven in the open lot.
+- Cost, in a cloud browser: loads take as long as with the flat row (phone 18.9 s both, three pairs; computer 21.6 s both, two pairs). Painting takes 33 to 47 ms on the first frame, then about 0.5 ms a frame. The pieces hold about 6 MB on a phone and up to 11 MB on a computer, and `releaseLoadRow` gives it back when the ride starts.
+
+## Painting the walls holds one picture at a time (2027-01-02)
+
+- On a first visit after a deploy the phone paints the 190 wall bays in a worker. It kept all of them, two pictures of 520 x 310 pixels each, until the last was copied. `paintLookArrays` now frees each pair as soon as its pixels are in the texture array, and closes the worker's bitmaps.
+- On Safari's engine (WebKitGTK, one page with only this worker): highest 709 and 724 MB before, 247 and 267 after, and what stays behind when the worker has ended 425 and 433 against 147 and 142. The painted pixels are the same to the last byte. In whole first rides the loading peak was 1,937 and 2,013 MB before, 1,721 and 1,813 after: about 200 less, two rides a side.
+- Later visits read the painted pictures from the browser's own store, so they gain nothing. Nor does the ride itself.
+- Tried and set aside (branch `claude/small-ground-reader`): a 41 KB ground worker that only reads ready-made cells while the large one rests. Ending the ground worker in a ride frees 110 MB, but the small one unpacks the same cells and makes the same garbage: 1,283 against 1,284 and 1,253 against 1,302 MB, within chance.
+
+## Phones draw far houses plain (2027-01-02)
+
+- On a phone (`isPhoneScreen`: touch, short side 500 px or less) world cells of ordinary houses past 600 m come as the plain far prisms, without window pattern (`engine/phoneSimpler.ts`). David chose it from pictures. Tablets and computers are unchanged; `?simpler=0` gives a phone the old drawing. Counted, not timed on an iPhone: 93,000 triangles and 12 MB of graphics memory less at the Leidseplein, about nothing at the Westermarkt. In phone pictures no house looked different, so there is no What's New note.
+- David also chose simpler paving (`?simpler=ground`: flat kerbs, no manhole covers; about 255,000 triangles less at the Westermarkt), but it stays off: the coarse ground level of `groundCell.ts` also leaves out park lamps, benches, play pieces, bollards and fences, which the pictures he chose from did not show (the Vondelpark lost its lamps).
+- Not taken: light landmarks from 150 m (`?landmarkFarFormM=150`), which cost the Westertoren its cross.
+
+## Far houses beside and behind the rider are no longer drawn (2027-01-02)
+
+- The far city comes as one mesh a square kilometre (`farShells.ts`). The rider stands in one of them, so its bounding sphere is always in view and all of it was sent to the graphics chip: on a phone, from the saddle, 85 % of those triangles were off screen.
+- The worker that decodes a cell now puts its index in 8 x 8 blocks (`FAR_SPAN_GRID`, `writeSpans`), and the page draws only the run that holds the blocks on screen (`drawSpans`, the method the ground and houses use on a computer). One draw a cell, as before. `?farSpans=0` draws the cells whole.
+- Counted at phone size in the main pass of one frame, off to on: Leidseplein 220,000 to 79,000 far triangles, Westermarkt 85,000 to 22,000. Three phone pictures (Reesluis, Blauwbrug, Keizersgracht) are the same apart from street furniture that had not loaded in one of them. Not timed on an iPhone.
+- The same search looked at what a phone could leave out; See the entry above for what David chose: `?simpler=houses` (ordinary houses past 600 m without window pattern: Leidseplein 93,000 triangles and 12 MB of graphics memory less, hardly visible) and `?simpler=ground` (the rider's own square with flat kerbs and no manhole covers: Westermarkt 255,000 triangles less, visible underfoot).
+- `?tileDraw=spans` gives a phone the computer's way of drawing ground and houses, in few large draws: Westermarkt 408 to 159 draws, Leidseplein 286 to 181, with 10 to 20 % more triangles, all off screen. Four pictures were identical. Which of the two an iPhone prefers is being ridden; the default follows from that.
+- `?landmarkFarFormM=150` (light forms of the heavy landmarks from 150 m instead of 400) saves 74,000 triangles at the Leidseplein, nothing at the Westermarkt, and takes the cross off the Westertoren. Not before tall models are left out of it.
 
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 

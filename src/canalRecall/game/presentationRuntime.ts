@@ -42,10 +42,9 @@ import { stampCount } from '../stampAlbum';
 import { finishStory } from './finishStory';
 import { missionBrief } from './missionBrief';
 import { introFrame, introOverview, introPlan, playerZoom } from './introFlight';
-import { loadQuipAlpha, loadQuipKey, loadQuipOffset } from './loadQuips';
 import { neighborhoodAt } from './landmarkData';
 import { nextLoadFact } from './loadFacts';
-import { drawLoadRow, startLoadRow, stepLoadRow } from './loadRow';
+import { drawLoadRow, releaseLoadRow, startLoadRow, stepLoadRow } from './loadRow';
 import { introHoldCapMs, revealDissolveAlpha, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
 import { boatZoomScale, ferryZoomScale, transitZoomScale, vehicleZoomScale } from './vehicleZoomScale';
 import { drawVehicleGlyph, glyphLengthPx, glyphTransform } from './vehicleGlyph';
@@ -318,22 +317,8 @@ export class GamePresentationRuntime {
    * baked tiers at the held camera) at 10 Hz desktop / 4 Hz touch. The game never synced the world while loading, so
    * the baked cells the aim planned stayed undrawn and far prisms stood in for them until the reveal.
    */
-  /**
-   * The quip under the loading bar (loadQuips.ts): its clock starts with each load (_loadToken), so the lines change
-   * at a steady pace from the first frame instead of arriving in a rush during the start hold.
-   */
-  _loadQuipNow(): { text: string; alpha: number } | null {
-    const token = (this as unknown as { _loadToken?: unknown })._loadToken;
-    const now = performance.now();
-    if (!this._loadQuip || this._loadQuip.token !== token) this._loadQuip = { token, startedAt: now, offset: loadQuipOffset(Math.random()) };
-    const elapsed = now - this._loadQuip.startedAt;
-    const text = tr(loadQuipKey(elapsed, this._loadQuip.offset) as MessageKey);
-    this._loadingQuipText = text;
-    return { text, alpha: loadQuipAlpha(elapsed) };
-  }
-
   /** The canal row built while the game loads (loadRow.ts), with one fact for the whole load. */
-  _drawLoadingScreen(ctx: CanvasRenderingContext2D, progress: number, say: { text: string; alpha: number } | null = null): void {
+  _drawLoadingScreen(ctx: CanvasRenderingContext2D, progress: number): void {
     const now = performance.now();
     if (!this._loadRow) {
       let store: Storage | null = null;
@@ -350,7 +335,7 @@ export class GamePresentationRuntime {
     stepLoadRow(row, progress, now, here || '');
     const { safeTop = 0, safeBottom = 0 } = this.viewport ?? {};
     drawLoadRow(ctx, { width: CANVAS_W, height: CANVAS_H, safeTop, safeBottom }, row, {
-      title: tr('ride.load.didYouKnow'), credit: tr('ride.load.credit'), say, failure: this._loadFailed ? this.loadingMessage : null,
+      title: tr('ride.load.didYouKnow'), credit: tr('ride.load.credit'), failure: this._loadFailed ? this.loadingMessage : null,
     }, this._loadRowStill);
   }
 
@@ -1121,7 +1106,7 @@ export class GamePresentationRuntime {
     }
 
     // The next load builds a new row, with the next fact.
-    if (this.state !== GameState.LOADING && !this._revealDissolve) this._loadRow = null;
+    if (this._loadRow && this.state !== GameState.LOADING && !this._revealDissolve) { releaseLoadRow(this._loadRow); this._loadRow = null; }
     if (this.state === GameState.MENU) { this._renderMenu(); return; }
     if (this.state === GameState.MAP_SELECT) {
       // Paper, like the setup it sits between; it flashed black before.
@@ -1130,7 +1115,7 @@ export class GamePresentationRuntime {
       return;
     }
     if (this.state === GameState.LOADING) {
-      this._drawLoadingScreen(ctx, this.loadingProgress, this._loadQuipNow());
+      this._drawLoadingScreen(ctx, this.loadingProgress);
       this._tickHeldWorld();
       return;
     }

@@ -191,19 +191,34 @@ const serpentineOrder = (tiles: readonly CellTile[], n: number): number[] =>
  */
 export function drawAsSpans(THREE: any, owner: any, tiles: readonly CellTile[], n: number): void {
   const geometry = owner.geometry, index = geometry.index;
-  // The callbacks below live as long as the mesh: nothing in this function may capture `tiles` in a closure, or their
-  // index copies stay with it (10 MB of the city overview on a phone).
-  const order = serpentineOrder(tiles, n);
-  const out = new (index.array.constructor as any)(index.array.length);
-  const spans: { start: number; count: number; center: any; radius: number; radius0: number; beyond?: boolean }[] = [];
-  let at = 0;
-  for (const i of order) {
-    out.set(tiles[i].indices, at);
-    spans.push({ start: at, count: tiles[i].indices.length, center: new THREE.Vector3(...tiles[i].center), radius: tiles[i].radius, radius0: tiles[i].radius });
-    at += tiles[i].indices.length;
-  }
-  index.array.set(out);
+  const spans = writeSpans(tiles, n, index.array);
   index.needsUpdate = true;
+  drawSpans(THREE, owner, spans);
+}
+
+/** A run of an index, with the sphere (the mesh's own frame) round the vertices it uses. */
+export interface IndexSpan { start: number; count: number; center: [number, number, number]; radius: number }
+
+/** Rewrites `index` tile after tile in the serpentine order; what each tile became. Pure: a worker may do it (world/worldCells.ts far). */
+export function writeSpans(tiles: readonly CellTile[], n: number, index: Uint16Array | Uint32Array): IndexSpan[] {
+  const spans: IndexSpan[] = [];
+  let at = 0;
+  // The tiles hold copies of the indices (cellTiles.ts), so `index` can be written in place.
+  for (const i of serpentineOrder(tiles, n)) {
+    const t = tiles[i];
+    index.set(t.indices, at);
+    spans.push({ start: at, count: t.indices.length, center: t.center, radius: t.radius });
+    at += t.indices.length;
+  }
+  return spans;
+}
+
+/** The drawing half of `drawAsSpans`: `owner`'s index already runs span after span (writeSpans). */
+export function drawSpans(THREE: any, owner: any, listed: readonly IndexSpan[]): void {
+  const geometry = owner.geometry;
+  // The callbacks below live as long as the mesh: they capture the spans only, never the tiles' index copies (10 MB of the city overview on a phone).
+  const spans: { start: number; count: number; center: any; radius: number; radius0: number; beyond?: boolean }[] =
+    listed.map(s => ({ start: s.start, count: s.count, center: new THREE.Vector3(...s.center), radius: s.radius, radius0: s.radius }));
   const frustum = new THREE.Frustum(), sphere = new THREE.Sphere(), clip = new THREE.Matrix4();
   owner.userData.spans = spans;
   owner.onBeforeShadow = () => { geometry.drawRange.start = 0; geometry.drawRange.count = Infinity; };

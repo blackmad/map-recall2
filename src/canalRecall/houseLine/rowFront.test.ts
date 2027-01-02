@@ -3,7 +3,7 @@
 // (0363100012167816, cornice top 11.6 m against 3DBAG 8.7 m) and Haarlemmerdijk 20 (0363100012167818, neck foot 10.2 m).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { resetRowFront, rowFrontEnabled, setRowFrontRecords, withRowFront, type RowFrontRecord } from './rowFront.ts';
+import { keepRowFrontText, resetRowFront, rowFrontEnabled, rowFrontFor, setRowFrontRecords, withRowFront, type RowFrontRecord } from './rowFront.ts';
 
 const ring = (w: number, d: number) => [[[0, 0], [w / 111320 / 0.61, 0], [w / 111320 / 0.61, d / 111320], [0, d / 111320], [0, 0]].map(([x, y]) => [4.888 + x, 52.381 + y])];
 const feature = (id: string, height: number, extra: Record<string, unknown> = {}) => ({ type: 'Feature', properties: <Record<string, unknown>>{ id: `NL.IMBAG.Pand.${id}`, height, minHeight: 0, facade: 'canal', facadeStyle: 'canal', constructionYear: 1700, ...extra }, geometry: { type: 'Polygon', coordinates: ring(4, 14) } });
@@ -228,4 +228,16 @@ test('row front crowns: HD26 chimney and attic light, HD8 traced light', () => {
   const hd8 = recs.find(x => x.pandId.endsWith('176101'))!;
   assert.equal(hd8.crown.lights?.length, 1);
   assert.equal(hd8.crown.chimney, undefined);
+});
+
+// The page holds its records as text (2 Jan 2027, memory clean-ups on the iPhone): each call must get what the object said.
+test('row front records held as text read the same, and a caller cannot change the record', () => {
+  const list = JSON.parse(readFileSync(new URL('../../../public/data/front-records/row-front.json', import.meta.url), 'utf8')).records as RowFrontRecord[];
+  setRowFrontRecords(list); keepRowFrontText();
+  try {
+    for (const r of list) assert.deepEqual(rowFrontFor(r.pandId), r);
+    rowFrontFor(list[0].pandId)!.eavesM = -1;
+    assert.equal(rowFrontFor(list[0].pandId)!.eavesM, list[0].eavesM);
+    assert.equal(rowFrontFor('nobody'), null);
+  } finally { setRowFrontRecords([]); }
 });
