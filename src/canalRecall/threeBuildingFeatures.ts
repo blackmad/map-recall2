@@ -116,7 +116,7 @@ import { handReadWall } from './buurtProfiles/modernPandWalls.js';
 import { pandAreaOf, pandAtOf, wholePandId } from './splitPands.js';
 
 /** The Building look: photo for every player (look/palette.ts, #405). */
-import { bendChunk, crookedAmount, crookedHouses, type Crooked, type OldHouse } from './crooked/crooked.js';
+import { bendChunk, builtAsOne, crookedAmount, crookedHouses, type Crooked, type OldHouse } from './crooked/crooked.js';
 export type { BuildingLook };
 /**
  * The shopfront the decorator stamped (`shopKind`, or `shopQuiet` for none); undefined without the extract. Undefined
@@ -428,7 +428,7 @@ export function crookedIn(features: readonly Feature[], pool: readonly Feature[]
   const plain = (f: Feature): OldHouse[] => {
     const p = f.properties, ring = asPolygons(f.geometry)[0]?.[0];
     if (!ring) return [];
-    const straight = !!(p.modelled || p.kitWall || p.kitRoof || p.largeTier || p.frontCarrier || p.industrial || p.gardenShed || Number(p.minHeight) > 0);
+    const straight = !!(p.modelled || builtAsOne(Number(p.constructionYear), p.wallRun) || p.kitWall || p.kitRoof || p.largeTier || p.frontCarrier || p.industrial || p.gardenShed || Number(p.minHeight) > 0);
     return [{ id: String(p.id), straight, year: Number(p.constructionYear) || null, heightM: Number(p.height) || 0, ring: ring.slice(0, -1).map(([lng, lat]) => [(lng - ORIGIN.lng) * KX_ORIGIN, (lat - ORIGIN.lat) * KY_ORIGIN] as const) }];
   };
   return crookedHouses(features.flatMap(plain), pool.flatMap(plain), streets, amount, beside);

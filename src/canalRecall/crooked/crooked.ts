@@ -38,6 +38,12 @@ export function ageShare(year: number | null | undefined): number {
   return year < 1800 ? 1 : year < 1870 ? 0.7 : year < 1906 ? 0.3 : 0;
 }
 
+/**
+ * Built in one piece with its neighbours: a later house in a run of one design (`wallRun`). Those blocks are straight and
+ * level (David, 2 Jan 2027, with a photo: "Marninxstraat actually is that flat"). An older run is houses rebuilt one by one.
+ */
+export const builtAsOne = (year: number | null | undefined, run: unknown): boolean => !!run && Number(year) >= 1850;
+
 /** A number in [0, 1) that is always the same for a name. */
 export function draw(name: string): number {
   let h = 0x811c9dc5;

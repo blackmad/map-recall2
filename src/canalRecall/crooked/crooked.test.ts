@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SegmentGrid } from '../streetFronts.js';
 import { setModelled, withModelled } from './modelled.js';
-import { bendChunk, bent, crookedHouses, draw, frontOf, GROUND_M, type OldHouse, type Pt } from './crooked.js';
+import { builtAsOne, bendChunk, bent, crookedHouses, draw, frontOf, GROUND_M, type OldHouse, type Pt } from './crooked.js';
 
 // A row of houses 5 m wide and 10 deep along y = 0, the street before them at y = -6.
 const streets = new SegmentGrid([-200, -6, 200, -6]);
@@ -93,4 +93,10 @@ test('no joint across an alley, nor at a house that is wider at the back', () =>
   assert.equal(crookedHouses(alley, alley, streets, 1).get('h20')!.joints.length, 0);
   const wide = [house('wide', 0, 1650, { ring: [[0, 0], [4, 0], [4, 1.5], [5, 1.5], [5, 10], [0, 10]] as Pt[] }), house('next', 1, 1950)];
   assert.equal(crookedHouses(wide, wide, streets, 1).get('wide')!.joints.length, 0);
+});
+
+test('a block built as one stays straight: the Marnixstraat housing of 1878, not a canal row, nor a later house by itself', () => {
+  assert.equal(builtAsOne(1878, '19a54h'), true);
+  assert.equal(builtAsOne(1737, 'run'), false);
+  assert.equal(builtAsOne(1884, undefined), false);
 });
