@@ -78,9 +78,6 @@ test('a blocked frame does not make the row jump', () => {
   const row = startLoadRow('fact', 0.03, 0);
   stepLoadRow(row, 0.9, 5000);
   assert.ok(row.shown < 0.35);
-  assert.equal(row.place, '');
-  stepLoadRow(row, 0.9, 5016, 'Jordaan');
-  assert.equal(row.place, 'Jordaan');
 });
 
 test('houses go up while the streets download, and wait under half for the real progress', () => {

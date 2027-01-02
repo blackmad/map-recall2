@@ -3179,42 +3179,6 @@
     return flight && Number.isFinite(flight.playZoom) && flight.playZoom > 0 ? flight.playZoom : cameraZoom;
   }
 
-  // src/canalRecall/answerPath.ts
-  function normaliseAnswer(value) {
-    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  }
-
-  // src/canalRecall/game/recallRules.ts
-  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
-  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
-  function hudWithholdsRouteName(input2) {
-    if (input2.promptName) return true;
-    if (input2.teaches) return false;
-    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
-    if (!input2.roadName || input2.roadName === input2.currentName) return false;
-    return !input2.revealed && !input2.learned;
-  }
-  function routePlaqueName(input2) {
-    const answerHidden = hudWithholdsRouteName(input2);
-    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
-  }
-
-  // src/canalRecall/game/landmarkData.ts
-  function pointInPolygon(x, y, ring) {
-    let inside = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const a = ring[i], b = ring[j];
-      if (a.y > y !== b.y > y && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
-    }
-    return inside;
-  }
-  function neighborhoodAt(neighborhoods, x, y) {
-    return neighborhoods.find((hood) => hood.rings.some((ring) => pointInPolygon(x, y, ring))) || null;
-  }
-  function isWorthACard(landmark) {
-    return !!(landmark.detail || landmark.longDetail || landmark.imageUrl || landmark.wikipediaUrl);
-  }
-
   // src/canalRecall/game/loadFacts.ts
   var LOAD_FACTS = [
     {
@@ -4116,8 +4080,8 @@
       }
     });
   }
-  function paintBoat(name, font, textWidth, u, quality, grain) {
-    const hull2 = Math.max(190 * u, textWidth + 104 * u), deck = -31 * u;
+  function paintBoat(u, quality, grain) {
+    const hull2 = 200 * u, deck = -31 * u;
     return paint(-4 * u, -74 * u, hull2 + 22 * u, 78 * u, quality, (ctx) => {
       const rnd = seeded(61);
       const box2 = (x, y, w, h, c) => {
@@ -4174,14 +4138,7 @@
       ctx.moveTo(0, deck - 1 * u);
       ctx.quadraticCurveTo(hull2 * 0.5, deck + 6 * u, hull2 + 13 * u, deck - 9 * u);
       ctx.stroke();
-      ctx.font = font;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillStyle = "rgba(6,14,12,0.6)";
-      ctx.fillText(name, hull2 / 2 + 1.2 * u, -14.6 * u);
-      ctx.fillStyle = "#f6ecd0";
-      ctx.fillText(name, hull2 / 2, -16 * u);
-      for (const x of [26 * u, hull2 - 27 * u]) {
+      for (const x of [26 * u, hull2 / 2, hull2 - 27 * u]) {
         ctx.strokeStyle = "#15120f";
         ctx.lineWidth = 4.2 * u;
         ctx.beginPath();
@@ -4197,9 +4154,9 @@
   var CREEP_TO = 0.45;
   var CREEP_MS = 4500;
   function startLoadRow(fact, progress, now) {
-    return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, place: "", placeAt: 0, art: /* @__PURE__ */ new Map(), artKey: "" };
+    return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, art: /* @__PURE__ */ new Map(), artKey: "" };
   }
-  function stepLoadRow(state, progress, now, place = "") {
+  function stepLoadRow(state, progress, now) {
     const dt = Math.min(MAX_STEP_MS, Math.max(0, now - state.at));
     state.at = now;
     state.clock += dt;
@@ -4207,10 +4164,6 @@
     const real = state.stale || !Number.isFinite(progress) ? 0 : Math.min(1, Math.max(0, progress));
     const target = Math.max(real, CREEP_TO * (1 - Math.exp(-state.clock / CREEP_MS)));
     if (target > state.shown) state.shown += (target - state.shown) * (1 - Math.exp(-dt / EASE_MS));
-    if (place && !state.place) {
-      state.place = place;
-      state.placeAt = state.clock;
-    }
   }
   var WIDTHS = [96, 112, 88, 118, 100, 92, 124, 90, 108, 98];
   var HEIGHTS = [235, 228, 200, 250, 300, 225, 290, 210, 295, 245];
@@ -4459,23 +4412,15 @@
     ctx.scale(rs, rs);
     drawCyclist(ctx, rideX / rs / 15);
     ctx.restore();
-    if (state.place) {
-      const u = L2.boat, longest = W - 140 * u;
-      let boatFont = titleFont(Math.round(22 * u)), wide = measure(state.place.toUpperCase(), boatFont);
-      if (wide > longest) {
-        boatFont = titleFont(Math.max(11, Math.floor(22 * u * longest / wide)));
-        wide = measure(state.place.toUpperCase(), boatFont);
-      }
-      const boat = art(`boat${Math.round(wide)}`, () => paintBoat(state.place.toUpperCase(), boatFont, wide, u, quality, grain));
-      const come = still ? 1 : 1 - (1 - clamp012((state.clock - state.placeAt) / 1700)) ** 3;
-      const rest = W < 1e3 && L2.height >= 480 ? (W - boat.width) / 2 : L2.height < 480 ? 6 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
-      const x = -boat.width + (rest + boat.width) * come;
-      ctx.fillStyle = "rgba(10,20,18,0.45)";
-      ctx.beginPath();
-      ctx.ellipse(x + boat.width / 2, L2.boatY + 3, boat.width * 0.5, 7 * u, 0, 0, Math.PI * 2);
-      ctx.fill();
-      lay(ctx, boat, x, L2.boatY + bob);
-    }
+    const u = L2.boat, boat = art("boat", () => paintBoat(u, quality, grain));
+    const come = still ? 1 : 1 - (1 - clamp012(state.clock / 2400)) ** 3;
+    const rest = W < 1e3 && H >= 480 ? (W - boat.width) / 2 : H < 480 ? 6 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
+    const boatX = -boat.width + (rest + boat.width) * come;
+    ctx.fillStyle = "rgba(10,20,18,0.45)";
+    ctx.beginPath();
+    ctx.ellipse(boatX + boat.width / 2, L2.boatY + 3, boat.width * 0.5, 7 * u, 0, 0, Math.PI * 2);
+    ctx.fill();
+    lay(ctx, boat, boatX, L2.boatY + bob);
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#f0e6cc";
@@ -5117,6 +5062,42 @@
       if (polygon) footprints.set(id, polygon);
     }
     return new Set(dedupeLabelCandidates(candidates, footprints).dropped.map((d) => d.dropped.id));
+  }
+
+  // src/canalRecall/answerPath.ts
+  function normaliseAnswer(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  // src/canalRecall/game/recallRules.ts
+  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
+  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
+  function hudWithholdsRouteName(input2) {
+    if (input2.promptName) return true;
+    if (input2.teaches) return false;
+    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
+    if (!input2.roadName || input2.roadName === input2.currentName) return false;
+    return !input2.revealed && !input2.learned;
+  }
+  function routePlaqueName(input2) {
+    const answerHidden = hudWithholdsRouteName(input2);
+    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
+  }
+
+  // src/canalRecall/game/landmarkData.ts
+  function pointInPolygon(x, y, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[i], b = ring[j];
+      if (a.y > y !== b.y > y && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+    }
+    return inside;
+  }
+  function neighborhoodAt(neighborhoods, x, y) {
+    return neighborhoods.find((hood) => hood.rings.some((ring) => pointInPolygon(x, y, ring))) || null;
+  }
+  function isWorthACard(landmark) {
+    return !!(landmark.detail || landmark.longDetail || landmark.imageUrl || landmark.wikipediaUrl);
   }
 
   // src/canalRecall/game/freeRideWater.ts
@@ -11961,8 +11942,7 @@
         });
       }
       const row = this._loadRow;
-      const here = !row.place && !row.stale && progress >= HOLD_FROM && this.player ? neighborhoodAt(this.neighborhoods ?? [], this.player.x, this.player.y)?.name : "";
-      stepLoadRow(row, progress, now, here || "");
+      stepLoadRow(row, progress, now);
       const { safeTop = 0, safeBottom = 0 } = this.viewport ?? {};
       drawLoadRow(ctx, { width: CANVAS_W, height: CANVAS_H, safeTop, safeBottom }, row, {
         title: t("ride.load.didYouKnow"),

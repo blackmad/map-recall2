@@ -5,7 +5,7 @@
 - David: "I've seen the catboat one already a few times, we can do more/better", "I'd rather pull amsterdam city-wide facts that you *wouldn't* get from the game naturally", and about the wooden piles: "maybe just build the buildings".
 - Of the 15 facts, 13 were about one building or boat and are gone. The 36 in `loadFacts.ts` are about the city as a whole, each read on the page it links, and none stands on a ride card (searched in `facts.json`; the Olympic flame, the metro finds, the coffee plant and the three crosses fell out for that).
 - A device keeps the ids it has had and takes any other one, so nothing comes back until all have been up, also when the list changes.
-- The piles and their iron block are gone; a house starts at once (`houseUp`).
+- The piles and their iron block are gone; a house starts at once (`houseUp`). The neighbourhood's name is off the boat (David: "I thought we got rid of the neighborhood name"); the boat stays and sails in at the start.
 
 ## Long rides in the phone test, half minute by half minute (2027-01-02)
 

@@ -1,6 +1,6 @@
 // The loading screen (2027-01-02, David picked "Build the row" of four, then asked for texture and fewer boxes): a canal row
 // is built while the game loads. Brick houses go up behind their scaffolds, and a cyclist rides along
-// as the progress bar. The fact is lettered on the quay wall, and a boat brings the name of the neighbourhood.
+// as the progress bar. The fact is lettered on the quay wall, and a boat sails in.
 //
 // loadRowLayout and the policies are pure; loadRowPaint.ts paints the pieces once; drawLoadRow lays them each frame.
 // presentationRuntime.ts keeps one LoadRowState per load and calls releaseLoadRow when the ride starts.
@@ -18,9 +18,6 @@ export interface LoadRowState {
   /** The progress still stood at the last ride's end when this load began: wait until it drops. */
   stale: boolean;
   fact: string;
-  /** The neighbourhood the ride starts in, once known, and the clock when its sign came up. */
-  place: string;
-  placeAt: number;
   /** The painted pieces by name, and the screen and words they were painted for. */
   art: Map<string, Piece>;
   artKey: string;
@@ -34,10 +31,10 @@ const CREEP_TO = 0.45;
 const CREEP_MS = 4500;
 
 export function startLoadRow(fact: string, progress: number, now: number): LoadRowState {
-  return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, place: '', placeAt: 0, art: new Map(), artKey: '' };
+  return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, art: new Map(), artKey: '' };
 }
 
-export function stepLoadRow(state: LoadRowState, progress: number, now: number, place = ''): void {
+export function stepLoadRow(state: LoadRowState, progress: number, now: number): void {
   const dt = Math.min(MAX_STEP_MS, Math.max(0, now - state.at));
   state.at = now;
   state.clock += dt;
@@ -45,7 +42,6 @@ export function stepLoadRow(state: LoadRowState, progress: number, now: number, 
   const real = state.stale || !Number.isFinite(progress) ? 0 : Math.min(1, Math.max(0, progress));
   const target = Math.max(real, CREEP_TO * (1 - Math.exp(-state.clock / CREEP_MS)));
   if (target > state.shown) state.shown += (target - state.shown) * (1 - Math.exp(-dt / EASE_MS));
-  if (place && !state.place) { state.place = place; state.placeAt = state.clock; }
 }
 
 // ---- The row ----
@@ -277,17 +273,13 @@ export function drawLoadRow(
   for (let i = 0; i < trees; i++) lay(ctx, tree, W * (i + 0.74) / trees, streetY + (quayY - streetY) * 0.35);
   ctx.save(); ctx.translate(rideX, quayY - 2); ctx.scale(rs, rs); drawCyclist(ctx, rideX / rs / 15); ctx.restore();
 
-  if (state.place) {
-    const u = L.boat, longest = W - 140 * u;
-    let boatFont = titleFont(Math.round(22 * u)), wide = measure(state.place.toUpperCase(), boatFont);
-    if (wide > longest) { boatFont = titleFont(Math.max(11, Math.floor(22 * u * longest / wide))); wide = measure(state.place.toUpperCase(), boatFont); }
-    const boat = art(`boat${Math.round(wide)}`, () => paintBoat(state.place.toUpperCase(), boatFont, wide, u, quality, grain));
-    const come = still ? 1 : 1 - (1 - clamp01((state.clock - state.placeAt) / 1700)) ** 3;
-    const rest = W < 1000 && L.height >= 480 ? (W - boat.width) / 2 : L.height < 480 ? 6 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
-    const x = -boat.width + (rest + boat.width) * come;
-    ctx.fillStyle = 'rgba(10,20,18,0.45)'; ctx.beginPath(); ctx.ellipse(x + boat.width / 2, L.boatY + 3, boat.width * 0.5, 7 * u, 0, 0, Math.PI * 2); ctx.fill();
-    lay(ctx, boat, x, L.boatY + bob);
-  }
+  // A boat sails in and lies at the quay
+  const u = L.boat, boat = art('boat', () => paintBoat(u, quality, grain));
+  const come = still ? 1 : 1 - (1 - clamp01(state.clock / 2400)) ** 3;
+  const rest = W < 1000 && H >= 480 ? (W - boat.width) / 2 : H < 480 ? 6 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
+  const boatX = -boat.width + (rest + boat.width) * come;
+  ctx.fillStyle = 'rgba(10,20,18,0.45)'; ctx.beginPath(); ctx.ellipse(boatX + boat.width / 2, L.boatY + 3, boat.width * 0.5, 7 * u, 0, 0, Math.PI * 2); ctx.fill();
+  lay(ctx, boat, boatX, L.boatY + bob);
 
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#f0e6cc'; ctx.font = `500 12px ${enamelTheme.fontSign}`; ctx.fillText(words.credit, W / 2, L.creditY);

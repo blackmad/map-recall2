@@ -9,7 +9,7 @@
 // instance. The interface merged into the class below is what types it.
 
 import { hasWorldCamera } from '../engine/worldViewApi';
-import { HOLD_FROM, holdProgress } from './loadProgress';
+import { holdProgress } from './loadProgress';
 import { clearCanvas2d } from '../clearCanvas2d';
 import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
 import { hidesOffView } from './offView';
@@ -42,7 +42,6 @@ import { stampCount } from '../stampAlbum';
 import { finishStory } from './finishStory';
 import { missionBrief } from './missionBrief';
 import { introFrame, introOverview, introPlan, playerZoom } from './introFlight';
-import { neighborhoodAt } from './landmarkData';
 import { nextLoadFact } from './loadFacts';
 import { drawLoadRow, releaseLoadRow, startLoadRow, stepLoadRow } from './loadRow';
 import { introHoldCapMs, revealDissolveAlpha, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
@@ -330,9 +329,7 @@ export class GamePresentationRuntime {
       for (const face of ['600 20px Cabin', '500 condensed 40px Cabin', '700 condensed 20px Cabin']) void document.fonts?.load(face).catch(() => {});
     }
     const row = this._loadRow;
-    // The bike stands at the start once the race is set up (HOLD_FROM); before that `player` is the last ride's.
-    const here = !row.place && !row.stale && progress >= HOLD_FROM && this.player ? neighborhoodAt((this as unknown as LandmarkHost).neighborhoods ?? [], this.player.x, this.player.y)?.name : '';
-    stepLoadRow(row, progress, now, here || '');
+    stepLoadRow(row, progress, now);
     const { safeTop = 0, safeBottom = 0 } = this.viewport ?? {};
     drawLoadRow(ctx, { width: CANVAS_W, height: CANVAS_H, safeTop, safeBottom }, row, {
       title: tr('ride.load.didYouKnow'), credit: tr('ride.load.credit'), failure: this._loadFailed ? this.loadingMessage : null,
