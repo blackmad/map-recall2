@@ -74,6 +74,8 @@ export function bakedCoarseEnabled(touch: boolean, search: string = typeof locat
   if (v === '0' || v === 'off' || v === 'false') return false;
   if (v === '1' || v === 'on' || v === 'true') return true;
   if (v === 'desktop') return !touch;
+  // Bent old houses (crooked/crooked.ts) are not in the baked cells.
+  if (/[?&]crooked=(?!0(&|$))/.test(search)) return false;
   // Roof edges (`?roofEdge=0` restores the old lip; default bakes dark copings into world-v1, roofs/roofEdge.ts): force runtime coarse when disabled.
   try { if (new URLSearchParams(search).get('roofEdge') === '0') return false; } catch { /* no location */ }
   return touch ? BAKED_COARSE_TOUCH_DEFAULT : BAKED_COARSE_DESKTOP_DEFAULT;
