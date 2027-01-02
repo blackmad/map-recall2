@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The loading screen builds a canal row (2027-01-02)
+
+- David, 2 Jan: "make the loading screen look less web/Claude more gamey", with "did you know facts - interesting but 100% true about the city". Four moving designs were drawn (large-letter postcard, one street from night to morning, this row, Delft tiles); David picked the row.
+- `game/loadRow.ts` draws it with plain shapes: no picture, font or file to wait for, about 0.5 ms a frame. Piles go in with four blows, a house rises on each set, and the cyclist stands where the progress is. It replaces `js/loading-screen.js`.
+- The real bar stands at 5 % while the streets download, half of a slow load. The first houses go up by the clock, never past 45 %; after that the row follows the real progress, and it never goes back.
+- The sign names the neighbourhood the ride starts in, from the moment the bike stands there.
+- One fact per load (`game/loadFacts.ts`, 15, English and Dutch), up for the whole load because a phone loads in 5 to 9 s; the next load takes the next one. Each links the page it was read on. What sources disagree on stays out, such as the year the cat boat began. The words are not in `src/i18n/messages`, which 19 bundles copy.
+- The 16 joke lines stay, under the card. A load that fails says why on a white card in place of the fact. Other cities build their row without a fact.
+
 ## The even side of the Jacob van Lennepkade, 63 buildings (2027-01-02)
 
 - Numbers 76 to 428, 42 designs in `lennepkade-4.ts` and `lennepkade-5.ts`: houses of the 1910s in pale stone and brick, the long yellow block with wavy balconies, tall houses of the 1890s with half gables, and flats of the 1970s and 1980s.

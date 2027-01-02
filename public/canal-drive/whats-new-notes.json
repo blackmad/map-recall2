@@ -3,6 +3,33 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "A canal row goes up while you wait",
+    "text": "The loading screen is now a building site. Piles go into the mud, a canal house rises on each set, and a cyclist shows how far along you are. Every ride brings a fact about the city, and each one was checked on a page of the museum, palace or garden it is about, or another public source.",
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-loading-row-phone-before.jpg",
+        "alt": "A plain cream screen with one thin orange bar.",
+        "caption": "On a phone — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-phone-after.jpg",
+        "alt": "Four drawn canal houses on wooden piles, a cyclist on the quay, a blue sign that says Jordaan and a yellow card with a fact.",
+        "caption": "On a phone — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-computer-before.jpg",
+        "alt": "A plain cream screen with one thin orange bar.",
+        "caption": "On a computer — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-computer-after.jpg",
+        "alt": "A long row of drawn canal houses under a blue sky, a cyclist at its end, and a yellow card with a fact.",
+        "caption": "On a computer — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "63 more buildings on the Jacob van Lennepkade",
     "text": "The even side of this canal now follows its street photos too, from number 76 to the far western end. Look for the long yellow block with its wavy balconies, the flats with cream panels between their windows, and the tower at the western end. Six corner houses that had a blank brick wall on the side street now have their windows, doors and balconies there as well.",
     "where": [
