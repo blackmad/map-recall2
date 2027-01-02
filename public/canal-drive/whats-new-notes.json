@@ -2,6 +2,37 @@
   "note": "Visible changes to the ride, newest first. One entry per shipped fix the player can see; models themselves are listed by the feed. Fields: date (YYYY-MM-DD, the day it reached main), title, text, where [lng, lat] optional, images optional: [{src, alt, caption?}] where src is a path in github.com/blackmad/map-recall2-screenshots (whats-new/YYYY-MM-DD-slug.jpg, before/after pairs welcome) or a full https URL. Link a screenshot whenever the change can be seen; keep the pictures out of this repository.",
   "notes": [
   {
+   "date": "2027-01-02",
+   "title": "The houses on the Jacob van Lennepstraat",
+   "text": "Seven rows in Oud-West now follow their street photos, house by house: 45 of them. Look for the stone fans over the windows, the black house with its white lilies, the carved shopfronts, the green garage doors and the deep porches with steps inside.",
+   "where": [
+    4.875,
+    52.3667
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-02-lennep-stones-before.jpg",
+     "alt": "A row of plain brick houses along a street.",
+     "caption": "Jacob van Lennepstraat, the carved stones — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennep-stones-after.jpg",
+     "alt": "The same row with white stones over the windows, a black house with white marks and a tall house with stone fans.",
+     "caption": "Jacob van Lennepstraat, the carved stones — After"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennep-porches-before.jpg",
+     "alt": "A row of plain brick houses seen along the pavement.",
+     "caption": "Jacob van Lennepstraat, the deep porches — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-lennep-porches-after.jpg",
+     "alt": "The same row with steps in deep porches, a white ground storey and a shopfront with a carved cornice.",
+     "caption": "Jacob van Lennepstraat, the deep porches — After"
+    }
+   ]
+  },
+  {
    "date": "2027-01-01",
    "title": "The houses on the Ruysdaelkade",
    "text": "The long row by the bridge now follows its street photos, house by house: 21 of them. Look for the white balconies on carved brackets, the bay windows, the amber glass, the white villa behind its climbing plants and the memorial stone of 1874 on the corner.",
