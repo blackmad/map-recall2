@@ -5,8 +5,37 @@
 - David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.
 - All 287 stoops of that kind, on 112 models, were held beside two street panoramas each (2021 to 2025). Nearly all are closed by stone: 156 have a cellar door or a window in that stone, the rest are plain walls or could not be seen behind bicycles, plants or hoardings and are drawn plain.
 - `stoop-fronts.ts` draws the front (one or two panelled leaves, leaves of glass behind scrolled iron, a door between two lights, a barred light, a window of small panes), `stoop-fronts-data.ts` lists what stands under each stoop, in the order the builder draws them; the export stops when the list and the builder disagree. A new stoop that nobody described is closed with plain stone; `under` on `stoop` overrides the list.
-- Two builders had put a door of their own on the front (Herengracht 489 and 582), one a block of stone (Prinsengracht 677); those pieces went, and so did two small cellar windows that now stand in the front itself.
+- Two builders had put a door of their own on the front (Herengracht 489 and 580), one a block of stone (Prinsengracht 687); those pieces went, and so did two small cellar windows that now stand in the front itself.
 - The openings check read a dark hoist beam on Keizersgracht 435 as a window of the stone front far below it, because both stand equally far out. The beam is the house's iron colour now, which is not a window colour.
+
+## The even side of the Jacob van Lennepkade, 63 buildings (2027-01-02)
+
+- Numbers 76 to 428, 42 designs in `lennepkade-4.ts` and `lennepkade-5.ts`: houses of the 1910s in pale stone and brick, the long yellow block with wavy balconies, tall houses of the 1890s with half gables, and flats of the 1970s and 1980s.
+- Corner houses showed a blank brick wall on the side street, because a front photo never shows it. Six on this canal now have every street wall drawn from its own straight photo (`outline`): the tower at number 428 and the house beside it, the yellow flats, the cream panel flats, and two of the first round on the other side (`curly-balcony-wide-window`, `red-pointed-dormer`).
+- `higher` (`lennepkade-4.ts`) raises a part of such a wall above the roof line: a tower, or a wing that stands a storey higher.
+- Yellow brick taken from a sunny photo came out orange in the game. `LOAM`, the yellow flats and the flats with cream panels are greyer now than the photo's own colour.
+- `blue` is a brick until a design tints it blue; painted doors and frames in it showed a brick pattern on 29 designs of this canal, on both sides. `unitOf` now makes a bluish `blue` paint, unless the design's `slots` say brick.
+- `scripts/twins/corners.ts` lists the placed houses whose wall on a side street nobody drew.
+- Left out: 151346, 151264, 062705 (folded fronts, passages under the flats), 155890 and 236442.
+
+## The memory room gets a fair test: nine rides and a rule (2027-01-02)
+
+- David, 2 Jan, after six more rides: "Are we actually making any progress?" Two rides a side can't answer that: rides of one version had 6 and 16 stops, and the picture stood still longer with nearly every ride as the phone warmed up (0.5 s in the first, 1.3 s in the fourth).
+- "Compare memory room" is now one ride to warm up, then eight in turn (without, with, with, without, with, without, without, with), so warming hits both alike. About seven minutes by itself.
+- It compares how long the picture stood still in all stops of 0.05 s and more (`stoodMs`), not their number. The rule is in `roomVerdict` and was written before the rides: yes for a quarter less in all and less in three of the four pairs, anything else is no. Played through with 30 % of chance between rides, a room that does nothing gets a yes one time in ten, one that saves half nearly always.
+
+## The phone test does not ride in Low Power Mode (2027-01-02)
+
+- David, 2 Jan, about the iPhone test rides: "They should refuse in low power mode". Safari then holds every page to 30 frames a second, on purpose (https://bugs.webkit.org/show_bug.cgi?id=215745), and a page has no other way to know.
+- `/phone-test` draws nothing itself, so it times twenty of its own frames before a test and before each ride. Held to 30, it says to switch the mode off, looks again every second and goes on by itself.
+- It also looks when a ride comes back: one with a middle frame of 30 ms or more is then made again and not sent. A mode that is switched on and off within one ride is not seen; the verdict still asks about an even 30.
+- WebKit has worked on slowing pages down on a hot phone too, which would look the same here, so the text names that as well.
+
+## Houses from files wait for their neighbours before they are built (2027-01-02)
+
+- On David's iPhone 27 to 29 chunks a ride did not come from their file, against one in the cloud. A recorded ride of the live site on a Mac: 9 of 11 chunks that did not fit were asked for before the last neighbouring houses were there. The worker built them, and some 1 to 2.5 s later the file fitted after all and was loaded as well.
+- Such a chunk now waits 4 s (`MISFIT_MS`); when a neighbour comes the page asks again by itself. What still does not fit then is built as before. Only with `?finishedHouses`, off for players.
+- Three far shells were refused on that ride as well: houses had landed after the files were made. In the cloud ten were refused with files one day old and none once they were made again, so the files have to be made again after houses land.
 
 ## The Jacob van Lennepkade, 113 buildings on both sides of the canal (2027-01-02)
 
@@ -15,7 +44,7 @@
 - Ten houses have no panorama of their own. A flat photo of everything between two neighbours (the project's `twins/tools/span.mts`) showed them: the second white block with its red and yellow door, the three painted houses beside number 117, and the round-shouldered gable at number 69.
 - `second` on `House` now also takes a list, for a wall in three or more bricks beside each other (`four-bricks-block`, numbers 237 to 247). `fronts` on `Design` says how many house fronts stand in one building, where its width doesn't tell.
 - The windows of a brick dormer that stands on the wall lie 5 cm deep, not 16: the slates start at the wall's face and showed across the lower part of a deeper pane.
-- Left out: the even side from 76 to 428, the corners 090216, 167031, 157674, 163389 and 101853, and 236389, 164094, 160345, 156699, 159311 and 146021.
+- Left out: the corners 090216, 167031, 157674, 163389 and 101853, and 236389, 164094, 160345, 156699, 159311 and 146021.
 
 ## The Bilderdijkkade and the ends of the Da Costa streets, 92 houses (2027-01-02)
 
