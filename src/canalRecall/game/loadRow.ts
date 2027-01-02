@@ -1,10 +1,13 @@
-// The loading screen (2027-01-02, David picked "Build the row" of four): a canal row is built while the game loads. Piles
-// go into the mud, a house rises on each set, and a cyclist rides along as the progress bar. Drawn here with plain shapes,
-// so it stands on the first frame and adds nothing to the download. The fact is on the yellow card of the riding screen.
+// The loading screen (2027-01-02, David picked "Build the row" of four, then asked for texture and fewer boxes): a canal row
+// is built while the game loads. Piles are driven in, a brick house goes up behind its scaffold, and a cyclist rides along
+// as the progress bar. The fact is lettered on the quay wall, and a boat brings the name of the neighbourhood.
 //
-// loadRowLayout and the policies are pure; drawLoadRow paints. presentationRuntime.ts keeps one LoadRowState per load.
-import { drawEnamelSign, enamelSignLayout } from '../enamelSign';
-import { enamelTheme, plateTheme } from '../hudTheme';
+// loadRowLayout and the policies are pure; loadRowPaint.ts paints the pieces once; drawLoadRow lays them each frame.
+// presentationRuntime.ts keeps one LoadRowState per load and calls releaseLoadRow when the ride starts.
+import { enamelTheme } from '../hudTheme';
+import {
+  GABLE, GABLE_TOP, lay, paintBoat, paintCloud, paintGlints, paintGrain, paintHouse, paintQuality, paintQuay, paintSky, paintTree, paintWater, type Piece,
+} from './loadRowPaint';
 
 export interface LoadRowState {
   /** What the row shows, 0 to 1: eases after the real progress and never goes back. */
@@ -18,6 +21,9 @@ export interface LoadRowState {
   /** The neighbourhood the ride starts in, once known, and the clock when its sign came up. */
   place: string;
   placeAt: number;
+  /** The painted pieces by name, and the screen and words they were painted for. */
+  art: Map<string, Piece>;
+  artKey: string;
 }
 
 const EASE_MS = 220;
@@ -28,7 +34,7 @@ const CREEP_TO = 0.45;
 const CREEP_MS = 4500;
 
 export function startLoadRow(fact: string, progress: number, now: number): LoadRowState {
-  return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, place: '', placeAt: 0 };
+  return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, place: '', placeAt: 0, art: new Map(), artKey: '' };
 }
 
 export function stepLoadRow(state: LoadRowState, progress: number, now: number, place = ''): void {
@@ -44,19 +50,10 @@ export function stepLoadRow(state: LoadRowState, progress: number, now: number, 
 
 // ---- The row ----
 
-type Gable = 'step' | 'bell' | 'neck' | 'cornice' | 'spout';
-const GABLES: readonly Gable[] = ['step', 'bell', 'neck', 'cornice', 'spout'];
 const WIDTHS = [96, 112, 88, 118, 100, 92, 124, 90, 108, 98];
 const HEIGHTS = [235, 228, 200, 250, 300, 225, 290, 210, 295, 245];
-const WALLS: ReadonlyArray<readonly [string, string]> = [
-  ['#a8432f', '#8d3425'], ['#3c4a52', '#2c373e'], ['#d8b27a', '#bd9560'], ['#7b3a2c', '#652d21'],
-  ['#e9e0cc', '#cfc4ab'], ['#4d6b57', '#3c5645'], ['#c26a3c', '#a5562d'],
-];
-const DOORS = ['#1f5b3a', '#1d2877', '#b23a3a'];
-const TRIM = '#fffdf4';
-const GLASS = '#31506a';
 /** The tallest house with its gable, in the units above. */
-const TALLEST = 300 + 100 * 0.62 * 1.1;
+const TALLEST = 300 + 100 * GABLE * GABLE_TOP;
 
 export interface RowHouse { index: number; x: number; width: number; height: number }
 export interface LoadRowLayout {
@@ -64,12 +61,14 @@ export interface LoadRowLayout {
   /** Units to pixels for the row. */
   scale: number;
   houses: RowHouse[];
-  /** Top of the quay, top of the mud, and where the sand under the mud begins. */
-  quayY: number; mudY: number; sandY: number;
-  card: { x: number; y: number; width: number; height: number; title: number; text: number; line: number; pad: number };
+  /** Foot of the houses, top of the quay wall, and the waterline. */
+  streetY: number; quayY: number; waterY: number;
+  /** The lettering on the wall: its top and foot, widest line and sizes. */
+  fact: { y: number; bottom: number; width: number; title: number; text: number; line: number };
   lines: string[];
-  sign: { x: number; y: number; height: number; maxWidth: number };
-  sayY: number; saySize: number; creditY: number;
+  creditY: number;
+  /** The boat's size, 1 is a hull of 31 px. */
+  boat: number; boatY: number;
 }
 
 export type Measure = (text: string, font: string) => number;
@@ -104,26 +103,24 @@ export function loadRowLayout(
 ): LoadRowLayout {
   const W = size.width, H = size.height, top = size.safeTop ?? 0, bottom = size.safeBottom ?? 0;
   const narrow = W < 700, low = H < 480;
-  const text = narrow ? 20 : low ? 18 : Math.round(Math.min(36, Math.max(25, W / 64))), titleSize = Math.round(text * 0.8), line = Math.round(text * 1.26);
-  const pad = narrow || low ? 14 : 20;
-  const maxCard = Math.min(W - (narrow ? 24 : 80), text * 36);
+  const text = low ? 18 : narrow ? 21 : Math.round(Math.min(38, Math.max(26, W / 56))), titleSize = Math.round(text * (narrow ? 1.1 : 1.15)), line = Math.round(text * 1.24);
   const width = (t: string) => measure(t, factFont(text));
-  const lines = balancedLines(fact, maxCard - pad * 2, width);
-  const cardW = narrow ? maxCard : Math.ceil(Math.max(measure(title, titleFont(titleSize)), ...lines.map(width)) + pad * 2);
-  const cardH = fact ? Math.round(pad * 1.7 + titleSize * 1.3 + lines.length * line) : 0;
+  const lines = balancedLines(fact, Math.min(W - (low ? 150 : narrow ? 32 : 100), text * 30), width);
+  const widest = Math.max(title ? measure(title, titleFont(titleSize)) : 0, ...lines.map(width), 0);
 
-  const creditY = H - bottom - (low ? 7 : 12), saySize = narrow || low ? 15 : 18;
-  const sayY = creditY - (low ? 17 : 24);
-  const cardY = sayY - saySize - (low ? 8 : 14) - cardH;
-  const signH = low ? 34 : narrow ? 46 : 62;
-  const signY = top + (low ? 10 : narrow ? 16 : 28);
-
-  // The ground between the quay and the card shows the piles; the houses take what is left under the sky.
-  const pile = Math.min(130, Math.max(28, (cardY - signY) * 0.17));
-  const quay = low ? 16 : 30;
-  const quayY = Math.round(cardY - (narrow && !low ? 34 : 12) - pile - quay);
-  const skyTop = low ? top + 12 : signY + signH + 14;
-  const scale = Math.max(0.3, Math.min(1.9, (quayY - skyTop) / TALLEST));
+  // From the foot up: water with the boat and the credit, the wall with the words, the street, the houses.
+  const boat = low ? 0.85 : narrow ? 1.15 : Math.min(1.8, Math.max(1.35, H / 560));
+  const creditY = H - bottom - (low ? 6 : 12);
+  const boatY = creditY - 12 - (low ? 7 : 14);
+  const waterY = Math.round(boatY - (low ? 14 : 42) * boat);
+  // On a narrow screen the boat lies under the words, so they stand clear of its wheelhouse
+  // The words stand clear of the boat's bow, or of its wheelhouse where it lies right under them
+  const factEnd = waterY - (low ? 26 : (W < 1000 ? 42 : 31) * boat);
+  const factY = factEnd - (lines.length ? lines.length * line + (title ? titleSize * 1.2 : 0) : 0);
+  const quayY = Math.round(factY - 9 - (low ? 9 : 20));
+  const streetY = quayY - (low ? 8 : narrow ? 13 : 18);
+  const skyTop = top + (low ? 8 : narrow ? 26 : 34);
+  const scale = Math.max(0.3, Math.min(1.9, W / 390, (streetY - skyTop) / TALLEST));
   const count = Math.max(3, Math.round(W / (103 * scale)));
   const widths = Array.from({ length: count }, (_, i) => WIDTHS[i % WIDTHS.length]);
   const fit = W / widths.reduce((a, b) => a + b, 0);
@@ -134,16 +131,13 @@ export function loadRowLayout(
     return house;
   });
   return {
-    width: W, height: H, scale, houses, quayY, mudY: quayY + quay, sandY: quayY + quay + pile,
-    card: { x: Math.round((W - cardW) / 2), y: cardY, width: cardW, height: cardH, title: titleSize, text, line, pad },
-    lines, sign: { x: narrow ? 14 : 36, y: signY, height: signH, maxWidth: W - (narrow ? 28 : 72) },
-    sayY, saySize, creditY,
+    width: W, height: H, scale, houses, streetY, quayY, waterY,
+    fact: { y: factY, bottom: factEnd, width: widest, title: titleSize, text, line },
+    lines, creditY, boat, boatY,
   };
 }
 
 const clamp01 = (v: number): number => Math.min(1, Math.max(0, v));
-/** Ease out with a small bounce past the end. */
-const settle = (v: number): number => { const t = clamp01(v) - 1; return 1 + 2.7 * t ** 3 + 1.7 * t ** 2; };
 
 /** How far pile `pile` of house `house` is in (0 to 1, in four blows) and how far the house is up. */
 export function buildStage(shown: number, house: number, count: number, pile = 0): { pile: number; house: number } {
@@ -152,60 +146,16 @@ export function buildStage(shown: number, house: number, count: number, pile = 0
   return { pile: k >= 4 ? 1 : (Math.floor(k) + 1 - (1 - (k % 1)) ** 3) / 4, house: clamp01(at * 1.3 - 0.75) };
 }
 
-function gablePath(ctx: CanvasRenderingContext2D, kind: Gable, w: number, h: number): void {
-  const at = (points: ReadonlyArray<readonly [number, number]>) => points.forEach(([x, y]) => ctx.lineTo(x * w, -y * h));
-  ctx.beginPath();
-  ctx.moveTo(0, 0);
-  if (kind === 'step') at([[0, 0.28], [0.14, 0.28], [0.14, 0.52], [0.28, 0.52], [0.28, 0.78], [0.4, 0.78], [0.4, 1], [0.6, 1], [0.6, 0.78], [0.72, 0.78], [0.72, 0.52], [0.86, 0.52], [0.86, 0.28], [1, 0.28]]);
-  else if (kind === 'bell') {
-    ctx.bezierCurveTo(w * 0.02, -h * 0.35, w * 0.27, -h * 0.3, w * 0.27, -h * 0.8);
-    ctx.quadraticCurveTo(w * 0.5, -h * 1.15, w * 0.73, -h * 0.8);
-    ctx.bezierCurveTo(w * 0.73, -h * 0.3, w * 0.98, -h * 0.35, w, 0);
-  } else if (kind === 'neck') at([[0.24, 0], [0.24, 0.82], [0.2, 0.82], [0.5, 1.08], [0.8, 0.82], [0.76, 0.82], [0.76, 0]]);
-  else if (kind === 'spout') at([[0.38, 0.86], [0.38, 1], [0.62, 1], [0.62, 0.86]]);
-  ctx.lineTo(w, 0);
-  ctx.closePath();
-}
-
-function drawHouse(ctx: CanvasRenderingContext2D, house: RowHouse, s: number): void {
-  const { index: i, width: w, height: h } = house;
-  const [wall, foot] = WALLS[i % WALLS.length], gable = GABLES[i % GABLES.length], gh = w * 0.62;
-  const box = (x: number, y: number, bw: number, bh: number, colour: string) => { ctx.fillStyle = colour; ctx.fillRect(x, y, bw, bh); };
-  if (gable === 'cornice') box(-2 * s, -gh * 0.16, w + 4 * s, gh * 0.16 + 1, TRIM);
-  else {
-    gablePath(ctx, gable, w, gh);
-    ctx.fillStyle = wall; ctx.strokeStyle = TRIM; ctx.lineWidth = 5 * s; ctx.lineJoin = 'round';
-    ctx.stroke(); ctx.fill();
-  }
-  box(0, 0, w - s, h, wall);
-  box(0, h - 52 * s, w - s, 52 * s, foot);
-  if (gable !== 'cornice') {
-    box(w * 0.41 - 2 * s, -gh * 0.62 - 2 * s, w * 0.18 + 4 * s, gh * 0.34 + 4 * s, TRIM);
-    box(w * 0.41, -gh * 0.62, w * 0.18, gh * 0.34, '#2b2622');
-    box(w * 0.5 - 2 * s, -gh * 0.78, 4 * s, gh * 0.12, '#2b2622');
-  }
-  const across = w > 100 * s ? 3 : 2, floors = Math.max(2, Math.round((h / s - 60) / 66));
-  const cell = w / (across + 0.9), storey = (h - 72 * s) / floors, ww = cell * 0.66, wh = storey * 0.7;
-  for (let r = 0; r < floors; r++) for (let k = 0; k < across; k++) {
-    const x = (w - across * cell) / 2 + k * cell + cell * 0.17, y = 16 * s + r * storey;
-    box(x - 3 * s, y - 3 * s, ww + 6 * s, wh + 6 * s, TRIM);
-    box(x, y, ww, wh, (i * 7 + r * 3 + k) % 5 === 0 ? '#ffd772' : GLASS);
-    box(x + ww / 2 - 1.2 * s, y, 2.4 * s, wh, TRIM);
-    box(x, y + wh * 0.4 - 1.2 * s, ww, 2.4 * s, TRIM);
-  }
-  const door = i % 2 ? w * 0.14 : w * 0.62, shop = i % 2 ? w * 0.5 : w * 0.12;
-  box(door - 3 * s, h - 49 * s, w * 0.24 + 6 * s, 49 * s, TRIM);
-  box(door, h - 46 * s, w * 0.24, 46 * s, DOORS[i % DOORS.length]);
-  box(shop - 2 * s, h - 45 * s, w * 0.34 + 4 * s, 30 * s, TRIM);
-  box(shop, h - 43 * s, w * 0.34, 26 * s, GLASS);
-}
-
 /** The cyclist, wheels on y = 0, riding right. `turn` is the wheels' and pedals' angle. */
 function drawCyclist(ctx: CanvasRenderingContext2D, turn: number): void {
   const line = (colour: string, width: number, ...points: number[]) => {
-    ctx.strokeStyle = colour; ctx.lineWidth = width; ctx.beginPath(); ctx.moveTo(points[0], points[1]);
-    for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
-    ctx.stroke();
+    // Two strokes: the colour, and the light along its upper side
+    for (const [c, w, up] of [[colour, width, 0], ['rgba(255,226,170,0.28)', width > 8 ? width * 0.3 : 0, -width * 0.22]] as const) {
+      if (!w) continue;
+      ctx.strokeStyle = c; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(points[0], points[1] + up);
+      for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1] + up);
+      ctx.stroke();
+    }
   };
   const disc = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
   const leg = (angle: number, colour: string) => {
@@ -213,7 +163,8 @@ function drawCyclist(ctx: CanvasRenderingContext2D, turn: number): void {
     line(colour, 6.5, -8, -42, (fx - 8) / 2 + 9, (fy - 42) / 2 - 4, fx, fy, fx + 5, fy);
   };
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  leg(turn + Math.PI, '#141c55');
+  ctx.fillStyle = 'rgba(14,10,14,0.4)'; ctx.beginPath(); ctx.ellipse(-3, 0, 42, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+  leg(turn + Math.PI, '#232a3c');
   for (const x of [-21, 23]) {
     ctx.strokeStyle = '#111'; ctx.lineWidth = 3.4; disc(x, -15, 14); ctx.stroke();
     for (let k = 0; k < 3; k++) {
@@ -224,45 +175,36 @@ function drawCyclist(ctx: CanvasRenderingContext2D, turn: number): void {
   line('#111', 3.4, -21, -15, -10, -38, 14, -38, 2, -15, -21, -15);
   line('#111', 3.4, 2, -15, -10, -38);
   line('#111', 3.4, 23, -15, 12, -47, 20, -47);
-  leg(turn, '#1d2877');
-  line('#b23a3a', 10, -8, -43, -3, -64);
-  line('#b23a3a', 5.5, -2, -62, 8, -53, 18, -48);
-  ctx.fillStyle = '#f0b48a'; disc(2, -77, 8.5); ctx.fill();
+  leg(turn, '#37425c');
+  line('#a8402f', 11, -8, -43, -3, -64);
+  line('#8f3527', 5.5, -2, -62, 8, -53, 18, -48);
+  ctx.fillStyle = '#2b2018'; ctx.fillRect(13, -46, 17, 12); ctx.fillStyle = '#9b6b3c'; for (const y of [-45, -41, -37]) ctx.fillRect(13, y, 17, 2.6);
+  line('#e0b64c', 5, -4, -67, 3, -68); line('#e0b64c', 3, -4, -66, -14, -62 + Math.sin(turn) * 2);
+  ctx.fillStyle = '#d99a72'; disc(2, -77, 8.5); ctx.fill(); ctx.fillStyle = '#f0bd94'; disc(4, -76, 6.6); ctx.fill();
+  ctx.beginPath(); ctx.arc(10.3, -75.5, 1.8, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#2b1a14'; ctx.fillRect(6.2, -78, 1.5, 2.2);
   ctx.fillStyle = '#5a3320'; ctx.beginPath(); ctx.arc(1, -79, 9, Math.PI * 0.95, Math.PI * 1.95); ctx.closePath(); ctx.fill();
 }
 
-function drawCloud(ctx: CanvasRenderingContext2D, x: number, y: number, s: number): void {
-  ctx.fillStyle = '#fff'; ctx.beginPath();
-  for (const [cx, cy, r] of [[22, -18, 20], [52, -30, 30], [88, -20, 24], [112, -14, 14]]) { ctx.moveTo((x + (cx + r) * s), y + cy * s); ctx.arc(x + cx * s, y + cy * s, r * s, 0, Math.PI * 2); }
-  ctx.rect(x + 20 * s, y - 20 * s, 92 * s, 20 * s);
-  ctx.fill();
-}
-
-function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number): void {
-  ctx.beginPath(); ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
-}
-
-function drawCard(ctx: CanvasRenderingContext2D, L: LoadRowLayout, title: string, failure: boolean): void {
-  const c = L.card;
-  ctx.save();
-  ctx.shadowColor = 'rgba(31,20,8,0.35)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
-  roundedRect(ctx, c.x, c.y, c.width, c.height, 5); ctx.fillStyle = failure ? '#fff' : plateTheme.yellow; ctx.fill();
-  ctx.restore();
-  ctx.fillStyle = plateTheme.black; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  let y = c.y + c.pad * 0.8 + c.title;
-  if (title) { ctx.font = titleFont(c.title); ctx.fillText(title, c.x + c.pad, y); }
-  y += c.title * 0.3;
-  ctx.font = factFont(c.text);
-  for (const line of L.lines) { y += c.line; ctx.fillText(line, c.x + c.pad, title ? y : y - c.title * 0.65); }
+/** Wooden poles and planks in front of a house that is going up, to just over the last course. */
+function drawScaffold(ctx: CanvasRenderingContext2D, x: number, foot: number, width: number, height: number, s: number): void {
+  const bar = (bx: number, by: number, bw: number, bh: number) => {
+    ctx.fillStyle = '#4b3220'; ctx.fillRect(bx, by, bw, bh);
+    ctx.fillStyle = '#a97b4a'; if (bw > bh) ctx.fillRect(bx, by, bw, bh * 0.45); else ctx.fillRect(bx, by, bw * 0.5, bh);
+  };
+  for (let y = 46 * s; y < height + 8 * s; y += 52 * s) bar(x - 3 * s, foot - y, width + 6 * s, 4 * s);
+  for (const k of [0.03, 0.5, 0.97]) bar(x + width * k - 1.7 * s, foot - height - 24 * s, 3.4 * s, height + 24 * s);
 }
 
 export interface LoadRowWords {
   title: string; credit: string;
-  /** The joke line under the card, with its fade; or what went wrong, which takes the fact's place as well. */
-  say: { text: string; alpha: number } | null;
+  /** What went wrong; it takes the fact's place. */
   failure?: string | null;
+}
+
+/** Give the painted canvases back at once; Safari keeps a dropped canvas's memory for a while. */
+export function releaseLoadRow(state: LoadRowState | null | undefined): void {
+  for (const piece of state?.art.values() ?? []) piece.canvas.width = piece.canvas.height = 0;
+  state?.art.clear();
 }
 
 export function drawLoadRow(
@@ -272,80 +214,98 @@ export function drawLoadRow(
 ): LoadRowLayout {
   const measure: Measure = (text, font) => { ctx.font = font; return ctx.measureText(text).width; };
   ctx.save();
-  const title = words.failure || !state.fact ? '' : words.title;
-  const L = loadRowLayout(size, words.failure || state.fact, title, measure);
-  const { width: W, height: H, scale: s, quayY, mudY, sandY } = L, n = L.houses.length;
-  const fill = (x: number, y: number, w: number, h: number, colour: string) => { ctx.fillStyle = colour; ctx.fillRect(x, y, w, h); };
+  const title = words.failure || !state.fact ? '' : words.title, fact = words.failure || state.fact;
+  const L = loadRowLayout(size, fact, title, measure);
+  const { width: W, height: H, scale: s, streetY, quayY, waterY } = L, n = L.houses.length;
+  const quality = paintQuality(W, H, ctx.getTransform().a || 1);
+  // Repaint when the window turns, the words change or the lettering's font arrives (the widths change with it)
+  const key = [W, H, quality, fact, Math.round(L.fact.width), streetY].join('|');
+  if (key !== state.artKey) { releaseLoadRow(state); state.artKey = key; }
+  const art = (name: string, make: () => Piece): Piece => {
+    let piece = state.art.get(name);
+    if (!piece) state.art.set(name, piece = make());
+    return piece;
+  };
 
-  // Sky
-  fill(0, 0, W, quayY, '#6fc0ee');
-  const sunR = Math.max(16, 46 * Math.min(1, s)), skyY = L.sign.y + L.sign.height / 2;
-  ctx.fillStyle = plateTheme.yellow; ctx.beginPath(); ctx.arc(W - sunR * 2.1, skyY + sunR * 0.35, sunR, 0, Math.PI * 2); ctx.fill();
-  const drift = still ? 0 : state.clock / 90, cs = Math.max(0.5, Math.min(1.1, s));
-  drawCloud(ctx, W * (W < 700 ? 0.38 : 0.5) + drift, skyY + 22 * cs, cs);
-  drawCloud(ctx, W * 0.26 + drift * 0.7, skyY + 74 * cs, cs * 0.8);
+  const grain = art('grain', paintGrain).canvas;
+  lay(ctx, art('sky', () => paintSky(W, streetY, s, grain)));
+  const cloud = art('cloud', paintCloud), drift = still ? 0 : state.clock / 130, cs = Math.max(0.55, Math.min(1.5, s * 1.1));
+  for (const [x, y, k] of [[0.02, 0.05, 1], [0.5, 0.02, 0.7], [0.78, 0.14, 0.95]]) ctx.drawImage(cloud.canvas, W * x + drift * k, (size.safeTop ?? 0) + streetY * y, 300 * cs * k, 130 * cs * k);
 
-  // Ground: mud on sand
-  fill(0, mudY, W, sandY - mudY, '#5b4433');
-  fill(0, sandY, W, H - sandY, '#d9b36c');
-  for (let x = 0; x < W; x += 64) {
-    fill(x + 7, mudY + 9, 34, 5, '#6d5340');
-    fill(x + 30, sandY + 10, 15, 4, '#c69d55');
-  }
-
-  // Piles, then houses out of the quay
-  const pileW = Math.max(5, 12 * Math.min(1, s)), deep = sandY - mudY + 8;
-  const built = L.houses.map(house => buildStage(state.shown, house.index, n));
+  // Piles, driven into the lot by an iron block
+  const pileW = Math.max(5, 11 * s), long = 78 * s;
   for (const house of L.houses) for (let k = 0; k < 3; k++) {
     const { pile } = buildStage(state.shown, house.index, n, k);
-    if (pile <= 0) continue;
-    const y = mudY - (1 - pile) * (deep + (mudY - quayY));
-    const x = house.x + house.width * (0.2 + k * 0.3) - pileW / 2;
-    fill(x, y, pileW, deep, '#8a5a32');
-    fill(x, y, pileW * 0.3, deep, '#a06c40');
+    if (pile <= 0 || pile >= 1) continue;
+    const x = house.x + house.width * (0.2 + k * 0.3) - pileW / 2, up = (1 - pile) * long;
+    ctx.fillStyle = '#5d3d25'; ctx.fillRect(x, streetY - up, pileW, up);
+    ctx.fillStyle = '#9a6d43'; ctx.fillRect(x, streetY - up, pileW * 0.4, up);
+    const blow = (pile * 4) % 1, lift = still ? 0 : Math.max(0, blow - 0.9) * 200 * s;
+    ctx.fillStyle = '#2d2c30'; ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 13 * s);
+    ctx.fillStyle = '#6a6a70'; ctx.fillRect(x - pileW * 0.35, streetY - up - 13 * s - lift, pileW * 1.7, 2.5 * s);
   }
-  ctx.save();
-  ctx.beginPath(); ctx.rect(0, 0, W, quayY); ctx.clip();
+
+  // Houses go up course by course: the painted house, cut off along the bricks that are laid so far
+  const risen: number[] = [];
   for (const house of L.houses) {
-    const up = built[house.index].house;
+    const raw = buildStage(state.shown, house.index, n).house, up = still ? (raw >= 0.5 ? 1 : 0) : raw;
+    risen.push(up);
     if (up <= 0) continue;
-    const rise = still ? (up >= 0.5 ? 1 : 0) : settle(up);
-    ctx.save();
-    ctx.translate(house.x, quayY - house.height + (1 - rise) * (house.height + house.width * 0.8));
-    drawHouse(ctx, house, s);
-    ctx.restore();
+    const piece = art(`house${house.index}`, () => paintHouse(house.index, house.width, house.height, s, quality, grain));
+    if (up >= 1) { lay(ctx, piece, house.x, streetY); continue; }
+    const tall = up * piece.height, course = 4 * s, tooth = 19 * s;
+    ctx.save(); ctx.beginPath(); ctx.moveTo(house.x - 6 * s, streetY);
+    for (let x = -6 * s, i = 0; x < house.width + 6 * s; x += tooth, i++) {
+      const y = streetY - Math.max(0, Math.floor(tall / course) - (i * 7 + house.index * 3) % 4) * course;
+      ctx.lineTo(house.x + x, y); ctx.lineTo(house.x + Math.min(x + tooth, house.width + 6 * s), y);
+    }
+    ctx.lineTo(house.x + house.width + 6 * s, streetY); ctx.clip();
+    lay(ctx, piece, house.x, streetY); ctx.restore();
+    drawScaffold(ctx, house.x, streetY, house.width, Math.min(tall, house.height), s);
+  }
+
+  const words0 = `${title}|${L.lines.join('|')}`;
+  lay(ctx, art(`quay${words0}`, () => paintQuay(W, streetY, quayY, waterY, {
+    title, lines: L.lines, titleFont: titleFont(L.fact.title), font: factFont(L.fact.text), titleSize: L.fact.title, size: L.fact.text, line: L.fact.line, top: L.fact.y,
+  }, quality, grain)));
+
+  // Water, with the row upside down in it
+  lay(ctx, art('water', () => paintWater(W, waterY, H, quality, grain)));
+  ctx.save(); ctx.beginPath(); ctx.rect(0, waterY, W, H - waterY); ctx.clip();
+  ctx.globalAlpha *= 0.3;
+  for (const house of L.houses) {
+    const piece = state.art.get(`house${house.index}`), up = risen[house.index];
+    if (!piece || up <= 0) continue;
+    const squash = 0.62, sway = still ? 0 : Math.sin(state.clock / 900 + house.index) * 1.5;
+    ctx.save(); ctx.translate(house.x + sway, waterY); ctx.scale(1, -squash);
+    ctx.beginPath(); ctx.rect(-6, -up * piece.height, house.width + 12, up * piece.height + 2); ctx.clip();
+    lay(ctx, piece); ctx.restore();
   }
   ctx.restore();
-
-  // Quay
-  const quay = mudY - quayY;
-  fill(0, quayY, W, quay, '#a8654a');
-  for (let row = 0; row < 3; row++) {
-    const y = quayY + (quay * row) / 3;
-    fill(0, y, W, 1.5, '#8d4f38');
-    for (let x = row % 2 ? 0 : 14; x < W; x += 28) fill(x, y, 1.5, quay / 3, '#8d4f38');
+  const glints = art('glints', () => paintGlints(H - waterY)), slide = still ? 0 : state.clock / 70;
+  for (const [speed, offset] of [[1, 0], [-0.6, 190]]) {
+    for (let x = -(((offset + slide * speed) % 420) + 420) % 420 - 420; x < W; x += 420) if (x > -420) ctx.drawImage(glints.canvas, x, waterY, 420, H - waterY);
   }
-  fill(0, quayY - 3, W, 6, '#e8e0d0');
 
-  const rs = Math.max(0.55, Math.min(1.15, s * 1.05)), rideX = state.shown * (W - 76 * rs) + 32 * rs;
+  const rs = Math.max(0.55, Math.min(1.3, s * 1.05)), rideX = state.shown * (W - 76 * rs) + 32 * rs;
+  const tree = art('tree', () => paintTree(s, quality, grain)), trees = Math.max(1, Math.round(W / (430 * Math.max(0.7, s))));
+  for (let i = 0; i < trees; i++) lay(ctx, tree, W * (i + 0.74) / trees, streetY + (quayY - streetY) * 0.35);
   ctx.save(); ctx.translate(rideX, quayY - 2); ctx.scale(rs, rs); drawCyclist(ctx, rideX / rs / 15); ctx.restore();
 
   if (state.place) {
-    const drop = still ? 1 : settle((state.clock - state.placeAt) / 380);
-    const sign = enamelSignLayout(measure, { x: L.sign.x, top: L.sign.y, height: L.sign.height, maxWidth: L.sign.maxWidth, text: state.place });
-    ctx.save(); ctx.translate(0, (drop - 1) * (L.sign.y + L.sign.height + 12)); drawEnamelSign(ctx, sign); ctx.restore();
+    const u = L.boat, longest = W - 140 * u;
+    let boatFont = titleFont(Math.round(22 * u)), wide = measure(state.place.toUpperCase(), boatFont);
+    if (wide > longest) { boatFont = titleFont(Math.max(11, Math.floor(22 * u * longest / wide))); wide = measure(state.place.toUpperCase(), boatFont); }
+    const boat = art(`boat${Math.round(wide)}`, () => paintBoat(state.place.toUpperCase(), boatFont, wide, u, quality, grain));
+    const come = still ? 1 : 1 - (1 - clamp01((state.clock - state.placeAt) / 1700)) ** 3;
+    const rest = W < 1000 && L.height >= 480 ? (W - boat.width) / 2 : L.height < 480 ? 6 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
+    const x = -boat.width + (rest + boat.width) * come;
+    ctx.fillStyle = 'rgba(10,20,18,0.45)'; ctx.beginPath(); ctx.ellipse(x + boat.width / 2, L.boatY + 3, boat.width * 0.5, 7 * u, 0, 0, Math.PI * 2); ctx.fill();
+    lay(ctx, boat, x, L.boatY + bob);
   }
 
-  // The fact
-  const c = L.card;
-  if (c.height) drawCard(ctx, L, title, !!words.failure);
-
-  ctx.textAlign = 'center'; ctx.fillStyle = '#33210f';
-  if (words.say && !words.failure) {
-    ctx.globalAlpha = clamp01(words.say.alpha);
-    ctx.font = factFont(L.saySize); ctx.fillText(words.say.text, W / 2, L.sayY); ctx.globalAlpha = 1;
-  }
-  ctx.font = `500 12px ${enamelTheme.fontSign}`; ctx.fillText(words.credit, W / 2, L.creditY);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#f0e6cc'; ctx.font = `500 12px ${enamelTheme.fontSign}`; ctx.fillText(words.credit, W / 2, L.creditY);
   ctx.restore();
   return L;
 }

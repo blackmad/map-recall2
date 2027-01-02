@@ -1169,4 +1169,6 @@ export {
   ROAD_WORLD_CACHE_VERSION, roadSegmentsFingerprint, packRoadWorld, unpackRoadWorld, packedRoadWorldBytes,
   roadWorldCacheKey, readRoadWorld, writeRoadWorld, clearRoadWorlds, lastRoadWorldRefusal,
 } from './roadWorldCache.ts';
+export { packStreetPoints } from './packedPoints.ts';
+export { flatTablesOn } from '../engine/flatTables.ts';
 export { buildRoadWorldInWorker } from './roadWorldClient.ts';

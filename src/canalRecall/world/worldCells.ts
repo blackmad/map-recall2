@@ -26,6 +26,8 @@ import { cellBounds, parseCellKey } from './cellGrid.js';
 import { poolWorkerUrl, sharedWorkerPool, type WorkerPool } from '../engine/workerPool.js';
 import { isTouchPointer } from '../engine/startSettle.js';
 import type { LngLat } from '../streamingLookAhead.js';
+import { flatTablesOn } from '../engine/flatTables.js';
+import { packOutlines, type PackedOutlines, unpackOutlines } from './packedGeometry.js';
 
 /** The cell rank under view priority (engine/viewPriority.ts), or null: rank from the rider. */
 function viewCellRank(): ((key: string) => number) | null {
@@ -229,7 +231,7 @@ export class WorldCellReader {
 // The main thread asks a worker for one cell's share of one tile (`tile` set), or to read a cell ahead of need
 // (`tile` null: prefetch, the streamer's queue), or to drop cells (`world-evict`). A tile spread over several
 // cells is read by several workers at once and merged here by ordinal.
-type CellRequest = { kind: 'world-cell'; id: number; baseUrl: string; cell: string; tile: string | null; cache: number };
+type CellRequest = { kind: 'world-cell'; id: number; baseUrl: string; cell: string; tile: string | null; cache: number; /** Outlines as plain numbers (packedGeometry.ts). */ packed?: boolean };
 type AbortRequest = { kind: 'world-abort'; id: number };
 type EvictRequest = { kind: 'world-evict'; cells: string[] };
 /** A far cell (lane R2-B #229): fetched, decoded and extruded in the worker, its buffers transferred. */
@@ -241,7 +243,7 @@ type FarRequest = { kind: 'world-far'; id: number; baseUrl: string; cell: string
 type ShellRequest = { kind: 'world-shell'; id: number; baseUrl: string; shellBase: string; cell: string; exact?: boolean; compact?: boolean; records?: boolean };
 export type WorldRequest = CellRequest | AbortRequest | EvictRequest | FarRequest | ShellRequest;
 /** A batch of one cell's share of a tile. Runtime cells: `styled[i]` null (the feature is its own styled copy). */
-type Batch = { kind: 'world-batch'; id: number; ordinals: number[]; raw: WorldFeature[]; styled: (Props | null)[] };
+type Batch = { kind: 'world-batch'; id: number; ordinals: number[]; raw: WorldFeature[]; styled: (Props | null)[]; /** The outlines of `raw`, whose own are then null. */ outlines?: PackedOutlines };
 type Done = { kind: 'world-done'; id: number; count: number; decodeMs: Record<string, number>; inflateMs: Record<string, number> };
 type Failed = { kind: 'world-error'; id: number; message: string };
 type FarDone = { kind: 'world-far'; id: number; far: FarCell };
@@ -308,7 +310,7 @@ export class WorldCellWorkerHost {
       if (!controller.signal.aborted) this.post({ kind: 'world-error', id, message: error instanceof Error ? error.message : String(error) });
     } finally { this.aborts.delete(id); }
   }
-  private async answer({ id, baseUrl, cell, tile, cache }: CellRequest): Promise<void> {
+  private async answer({ id, baseUrl, cell, tile, cache, packed }: CellRequest): Promise<void> {
     const controller = new AbortController();
     this.aborts.set(id, controller);
     try {
@@ -319,7 +321,12 @@ export class WorldCellWorkerHost {
         const share = await this.reader.cellTile(cell, tile, controller.signal);
         if (controller.signal.aborted) return;
         count = share.raw.length;
-        for (let i = 0; i < count; i += WORLD_BATCH) this.post({ kind: 'world-batch', id, ordinals: share.ordinals.slice(i, i + WORLD_BATCH), raw: share.raw.slice(i, i + WORLD_BATCH), styled: share.styled.slice(i, i + WORLD_BATCH) });
+        for (let i = 0; i < count; i += WORLD_BATCH) {
+          const raw = share.raw.slice(i, i + WORLD_BATCH), outlines = packed ? packOutlines(raw.map(f => f.geometry)) : null;
+          const batch: Batch = { kind: 'world-batch', id, ordinals: share.ordinals.slice(i, i + WORLD_BATCH), raw, styled: share.styled.slice(i, i + WORLD_BATCH) };
+          if (!outlines) this.post(batch);
+          else this.post({ ...batch, raw: raw.map(f => ({ ...f, geometry: null as unknown as Geometry })), outlines }, [outlines.numbers.buffer, outlines.shape.buffer, outlines.at.buffer] as ArrayBuffer[]);
+        }
       }
       if (controller.signal.aborted) return;
       const d = this.reader.decodeMs.get(cell), f = this.reader.inflateMs.get(cell);
@@ -449,6 +456,7 @@ export class WorldCellClient {
     if (!job) return;
     if (reply.kind === 'world-batch') {
       job.share.ordinals.push(...reply.ordinals);
+      if (reply.outlines) unpackOutlines(reply.outlines).forEach((g, i) => { reply.raw[i].geometry = g!; });
       // Structured clone gave every string value its own copy; the worker's decoded cells shared one per
       // string-table entry. Intern them again (#130).
       for (const f of reply.raw) { internStrings(f.properties, this.interned); job.share.raw.push(f); }
@@ -495,7 +503,7 @@ export class WorldCellClient {
         pool.post(w, { kind: 'world-abort', id } satisfies WorldRequest);
         reject(new DOMException('aborted', 'AbortError'));
       }, { once: true });
-      pool.post(w, { kind: 'world-cell', id, baseUrl: this.absoluteBase(), cell, tile, cache: worldCellCachePerWorker(pool.size, this.residentBudget) } satisfies WorldRequest);
+      pool.post(w, { kind: 'world-cell', id, baseUrl: this.absoluteBase(), cell, tile, cache: worldCellCachePerWorker(pool.size, this.residentBudget), ...(flatTablesOn() ? { packed: true } : {}) } satisfies WorldRequest);
     });
   }
 

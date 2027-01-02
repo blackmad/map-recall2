@@ -125,8 +125,8 @@ export function censusGrid(width: number, height: number, [cols, rows]: readonly
 /**
  * The loading title for a hold that has run this long (message keys in src/i18n/messages): the hold's base line, then
  * "Building the city…" past START_HOLD_MESSAGE_AFTER_MS. The SimCity-style lines ("Dredging the canals…") used to
- * rotate here, only once a hold had run 1.5 s, so they bunched up at the end of the load; they now run under the bar
- * on their own clock from the start of the load (src/canalRecall/game/loadQuips.ts, 2026-12-17).
+ * rotate here, only once a hold had run 1.5 s, so they bunched up at the end of the load; they got
+ * a clock of their own on 2026-12-17 and left the loading screen on 2027-01-02, when a true fact took their place.
  */
 export function startHoldMessageKey(
   elapsedMs: number,
