@@ -3179,46 +3179,6 @@
     return flight && Number.isFinite(flight.playZoom) && flight.playZoom > 0 ? flight.playZoom : cameraZoom;
   }
 
-  // src/canalRecall/game/loadQuips.ts
-  var LOAD_QUIP_KEYS = [
-    "ride.load.line.dredging",
-    "ride.load.line.damming",
-    "ride.load.line.polders",
-    "ride.load.line.canalRing",
-    "ride.load.line.narrowing",
-    "ride.load.line.dikes",
-    "ride.load.line.piles",
-    "ride.load.line.reclaiming",
-    "ride.load.line.gables",
-    "ride.load.line.foundations",
-    "ride.load.line.pumping",
-    "ride.load.line.sluices",
-    "ride.load.line.bridges",
-    "ride.load.line.windmills",
-    "ride.load.line.fishing",
-    "ride.load.line.houseboats"
-  ];
-  var LOAD_QUIP_MS = 2e3;
-  var LOAD_QUIP_FADE_MS = 180;
-  function loadQuipKey(elapsedMs, offset = 0) {
-    const n = LOAD_QUIP_KEYS.length;
-    const t2 = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
-    const step = Math.floor(t2 / LOAD_QUIP_MS);
-    const o = Number.isFinite(offset) ? Math.floor(offset) : 0;
-    return LOAD_QUIP_KEYS[((o + step) % n + n) % n];
-  }
-  function loadQuipAlpha(elapsedMs) {
-    const t2 = Number.isFinite(elapsedMs) && elapsedMs > 0 ? elapsedMs : 0;
-    const inSlot = t2 % LOAD_QUIP_MS;
-    const fadeIn = t2 < LOAD_QUIP_MS ? 1 : Math.min(1, inSlot / LOAD_QUIP_FADE_MS);
-    const fadeOut = Math.min(1, (LOAD_QUIP_MS - inSlot) / LOAD_QUIP_FADE_MS);
-    return Math.max(0, Math.min(fadeIn, fadeOut));
-  }
-  function loadQuipOffset(random) {
-    const r = Number.isFinite(random) ? Math.min(Math.max(random, 0), 0.999999) : 0;
-    return Math.floor(r * LOAD_QUIP_KEYS.length);
-  }
-
   // src/canalRecall/answerPath.ts
   function normaliseAnswer(value) {
     return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -4155,16 +4115,15 @@
     const narrow = W < 700, low = H < 480;
     const text = low ? 18 : narrow ? 21 : Math.round(Math.min(38, Math.max(26, W / 56))), titleSize = Math.round(text * (narrow ? 1.1 : 1.15)), line2 = Math.round(text * 1.24);
     const width = (t2) => measure(t2, factFont(text));
-    const lines = balancedLines(fact, Math.min(W - (narrow ? 32 : 100), text * 30), width);
+    const lines = balancedLines(fact, Math.min(W - (low ? 150 : narrow ? 32 : 100), text * 30), width);
     const widest = Math.max(title ? measure(title, titleFont(titleSize)) : 0, ...lines.map(width), 0);
     const boat = low ? 0.85 : narrow ? 1.15 : Math.min(1.8, Math.max(1.35, H / 560));
-    const creditY = H - bottom - (low ? 6 : 12), saySize = low ? 14 : narrow ? 16 : Math.round(text * 0.68);
+    const creditY = H - bottom - (low ? 6 : 12);
     const boatY = creditY - 12 - (low ? 7 : 14);
     const waterY = Math.round(boatY - (low ? 14 : 42) * boat);
-    const sayY = waterY - (low ? 11 : W < 1e3 ? 34 * boat : 20);
-    const factEnd = sayY - saySize - (low ? 7 : 14);
+    const factEnd = waterY - (low ? 26 : (W < 1e3 ? 42 : 31) * boat);
     const factY = factEnd - (lines.length ? lines.length * line2 + (title ? titleSize * 1.2 : 0) : 0);
-    const quayY = Math.round(factY - 9 - (low ? 7 : 16));
+    const quayY = Math.round(factY - 9 - (low ? 9 : 20));
     const streetY = quayY - (low ? 8 : narrow ? 13 : 18);
     const skyTop = top2 + (low ? 8 : narrow ? 26 : 34);
     const scale = Math.max(0.3, Math.min(1.9, W / 390, (streetY - skyTop) / TALLEST));
@@ -4187,8 +4146,6 @@
       waterY,
       fact: { y: factY, bottom: factEnd, width: widest, title: titleSize, text, line: line2 },
       lines,
-      sayY,
-      saySize,
       creditY,
       boat,
       boatY
@@ -4397,7 +4354,7 @@
       }
       const boat = art(`boat${Math.round(wide)}`, () => paintBoat(state.place.toUpperCase(), boatFont, wide, u, quality, grain));
       const come = still ? 1 : 1 - (1 - clamp012((state.clock - state.placeAt) / 1700)) ** 3;
-      const rest = W < 1e3 && L2.height >= 480 ? (W - boat.width) / 2 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
+      const rest = W < 1e3 && L2.height >= 480 ? (W - boat.width) / 2 : L2.height < 480 ? 6 : W * 0.07, bob = still ? 0 : Math.sin(state.clock / 620) * 1.3;
       const x = -boat.width + (rest + boat.width) * come;
       ctx.fillStyle = "rgba(10,20,18,0.45)";
       ctx.beginPath();
@@ -4407,14 +4364,6 @@
     }
     ctx.textAlign = "center";
     ctx.textBaseline = "alphabetic";
-    ctx.fillStyle = "#ecd9b4";
-    const alpha = ctx.globalAlpha;
-    if (words2.say && !words2.failure) {
-      ctx.globalAlpha = alpha * clamp012(words2.say.alpha) * 0.9;
-      ctx.font = factFont(L2.saySize);
-      ctx.fillText(words2.say.text, W / 2, L2.sayY);
-      ctx.globalAlpha = alpha;
-    }
     ctx.fillStyle = "#f0e6cc";
     ctx.font = `500 12px ${enamelTheme.fontSign}`;
     ctx.fillText(words2.credit, W / 2, L2.creditY);
@@ -11883,21 +11832,8 @@
      * baked tiers at the held camera) at 10 Hz desktop / 4 Hz touch. The game never synced the world while loading, so
      * the baked cells the aim planned stayed undrawn and far prisms stood in for them until the reveal.
      */
-    /**
-     * The quip under the loading bar (loadQuips.ts): its clock starts with each load (_loadToken), so the lines change
-     * at a steady pace from the first frame instead of arriving in a rush during the start hold.
-     */
-    _loadQuipNow() {
-      const token = this._loadToken;
-      const now = performance.now();
-      if (!this._loadQuip || this._loadQuip.token !== token) this._loadQuip = { token, startedAt: now, offset: loadQuipOffset(Math.random()) };
-      const elapsed = now - this._loadQuip.startedAt;
-      const text = t(loadQuipKey(elapsed, this._loadQuip.offset));
-      this._loadingQuipText = text;
-      return { text, alpha: loadQuipAlpha(elapsed) };
-    }
     /** The canal row built while the game loads (loadRow.ts), with one fact for the whole load. */
-    _drawLoadingScreen(ctx, progress, say = null) {
+    _drawLoadingScreen(ctx, progress) {
       const now = performance.now();
       if (!this._loadRow) {
         let store = null;
@@ -11917,7 +11853,6 @@
       drawLoadRow(ctx, { width: CANVAS_W, height: CANVAS_H, safeTop, safeBottom }, row, {
         title: t("ride.load.didYouKnow"),
         credit: t("ride.load.credit"),
-        say,
         failure: this._loadFailed ? this.loadingMessage : null
       }, this._loadRowStill);
     }
@@ -12631,7 +12566,7 @@
         return;
       }
       if (this.state === GameState.LOADING) {
-        this._drawLoadingScreen(ctx, this.loadingProgress, this._loadQuipNow());
+        this._drawLoadingScreen(ctx, this.loadingProgress);
         this._tickHeldWorld();
         return;
       }
