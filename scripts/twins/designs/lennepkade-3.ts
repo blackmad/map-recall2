@@ -53,7 +53,6 @@ const rows = [
   row('brick-dormer-white-piers', '161646', 6.0, '#6a5449', [{c: mid(6.0), low: 'garage', flip: true, piers: true}], {one: true}),
   row('brick-dormer-one-window-rails', '157148', 6.0, RED, [{c: mid(6.0), low: 'garage'}], {one: true, rail: true}),
   row('brick-dormer-pointed', '164443', 6.0, RED, [{c: mid(6.0), low: 'garage', piers: true, leaf: 'copper'}], {peak: true}),
-  row('brick-dormer-panes-double', '236541', 12.5, '#785a4c', [{c: 4.1, low: 'garage', flip: true}, {c: 9.5, low: 'garage'}], {dark: true, panes: true, stones: false, up: 0.25, pitch: 1.75}),
   row('brick-dormer-panes-four', '236789', 23.7, '#74584c', [{c: 3.7, low: 'garage', flip: true}, {c: 9.45, low: 'garage', piers: true}, {c: 15.25, low: 'garage', flip: true, piers: true}, {c: 21.0, low: 'garage'}], {dark: true, panes: true, stones: false, up: 0.25, pitch: 1.77}),
 ];
 

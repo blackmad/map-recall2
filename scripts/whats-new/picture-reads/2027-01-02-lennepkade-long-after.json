@@ -1,0 +1,74 @@
+{
+ "pic": "2027-01-02-lennepkade-long-after",
+ "sha": "151fe5814bba8e85",
+ "at": "52.36150,4.85795,107",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "balcony-house (29-38 % from the left)",
+   "what": "plain black board with nothing written above the ground-floor opening",
+   "answer": "known: the black boards are the beams over the workshop doors; the names on them are left out of the game on purpose, they are not in the shop list"
+  },
+  {
+   "kind": "detail",
+   "where": "stel-house (38-45 % from the left)",
+   "what": "plain black board with nothing written above the ground-floor opening",
+   "answer": "known: the black boards are the beams over the workshop doors; the names on them are left out of the game on purpose, they are not in the shop list"
+  },
+  {
+   "kind": "off centre",
+   "where": "muncho-house (45-56 % from the left)",
+   "what": "3 % of the front is wall left of the windows, 23 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; its windows stand as in its own photo"
+  },
+  {
+   "kind": "detail",
+   "where": "muncho-house (45-56 % from the left)",
+   "what": "doors are plain flat black shapes level with the wall",
+   "answer": "not a fault: the doors stand back in the photo and in the model, seen at a slant"
+  },
+  {
+   "kind": "detail",
+   "where": "muncho-house (45-56 % from the left)",
+   "what": "plain black board with nothing written above the ground-floor opening",
+   "answer": "known: as the first one"
+  },
+  {
+   "kind": "off centre",
+   "where": "meubel-fabriek (56-72 % from the left)",
+   "what": "1 % of the front is wall left of the windows, 31 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant"
+  },
+  {
+   "kind": "detail",
+   "where": "meubel-fabriek (56-72 % from the left)",
+   "what": "plain black board with nothing written above the ground-floor opening",
+   "answer": "known: as the first one"
+  },
+  {
+   "kind": "detail",
+   "where": "meubel-fabriek (56-72 % from the left)",
+   "what": "thin pale vertical seam line up the wall at the right joint; photo has a drainpipe there",
+   "answer": "fixed: that house is no longer replaced"
+  },
+  {
+   "kind": "wrong use",
+   "where": "yoga-garage (72-100 % from the left)",
+   "what": "game: none; photo: yoga studio (\"YOGA GARAGE\")",
+   "answer": "fixed: the yoga studio keeps its live front; designs.test.ts now keeps every open shop out of the rows"
+  },
+  {
+   "kind": "detail",
+   "where": "yoga-garage (72-100 % from the left)",
+   "what": "plain black board with nothing written above the ground-floor opening; photo has a lettered sign",
+   "answer": "fixed: as the one before"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "ivy clump hanging on the wall above the doors with no stem to the ground, x 43 y 35",
+   "answer": "known: the free plants are placed by the plant rules, not by this change; the same clump hangs there in the before picture, and the photo has a climber on that spot"
+  }
+ ]
+}

@@ -20,6 +20,14 @@ test('every house of a row is placed once, with a model that exists', () => {
   for (const i of placed) assert.ok(Math.abs(i.scale[0] - 1) <= 0.12, `${i.pand} is stretched ${i.scale[0]}`);
 });
 
+test('no house with an open shop is drawn as a building type', () => {
+  // a building type has no live shop front, so its shop would vanish from the street; practices, offices and guest houses have no shop window to lose
+  const shops = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8')) as {templates: string[]; buildings: Record<string, [number, number, number, ...unknown[]]>};
+  const quiet = new Set(['hotel', 'dentalClinic', 'practice', 'veterinary', 'office', 'famHealth', 'famServices', 'vacant', 'daycare']);
+  const lost = rows.flatMap(r => r.twins).flatMap(t => { const shop = shops.buildings[`NL.IMBAG.Pand.${t.pand}`], trade = shop && shops.templates[shop[0]]; return trade && !quiet.has(trade) ? [`${t.pand} ${trade} ${String(shop[3] ?? '')}`] : []; });
+  assert.deepEqual(lost, [], 'take these out of rows.ts');
+});
+
 test('half a porch always stands beside the house with its other half', () => {
   const unit = new Map(made.flatMap(d => d.grounds.flatMap(g => [false, true].map(m => [`twin__${d.id}__${g}${m ? '__mirror' : ''}`, {W: d.W, half: d.unit(g, m).half}] as const))));
   const halves = placed.map(i => ({i, u: unit.get(i.unit)})).filter(q => q.u?.half);

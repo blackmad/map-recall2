@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-02-lennepkade-white-after",
+ "sha": "32550a3656e653d0",
+ "at": "52.36347,4.86609,108",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "dark-brick-113 (54-80 % from the left)",
+   "what": "two doors are plain flat black shapes level with the wall, without depth (photo does not show it)",
+   "answer": "not a fault: number 113 has two flat dark green doors beside each other, in the wall's face, in the street photo too"
+  },
+  {
+   "kind": "detail",
+   "where": "dark-brick-113 (54-80 % from the left)",
+   "what": "white bands and blocks stop at the change to brown brick at the right joint (photo does not show it)",
+   "answer": "not a fault: the white stones belong to the black house; the brown house next door has its own, at its own height"
+  },
+  {
+   "kind": "strip",
+   "where": "brown-brick-right (80-100 % from the left)",
+   "what": "wide cream surround and lintel panel around the door and beside the window, with a pale panel below the window (photo does not show it)",
+   "answer": "not a fault: the porch of the brown house is cream stone in its own photo; this street photo ends before it"
+  },
+  {
+   "kind": "detail",
+   "where": "brown-brick-right (80-100 % from the left)",
+   "what": "white bands and courses of the dark front stop partway at the colour joint (photo does not show it)",
+   "answer": "not a fault: as the second one, two houses with stones at different heights"
+  }
+ ]
+}

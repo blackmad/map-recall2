@@ -838,5 +838,4 @@ export const rows: Row[] = [
   sisters('twins-lennepkade-14', 'lkade-brick-dormer-white-piers', 'home', '161646'),
   sisters('twins-lennepkade-14', 'lkade-brick-dormer-one-window-rails', 'home', '157148'),
   sisters('twins-lennepkade-14', 'lkade-brick-dormer-panes-four', 'home', '236789'),
-  sisters('twins-lennepkade-14', 'lkade-brick-dormer-panes-double', 'home', '236541'),
 ];
