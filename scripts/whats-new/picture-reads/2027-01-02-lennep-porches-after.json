@@ -1,0 +1,56 @@
+{
+ "pic": "2027-01-02-lennep-porches-after",
+ "sha": "bf16b6b1fcbb6a56",
+ "at": "52.36672,4.87482,99",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "far_end_pink (17-21 % from the left)",
+   "what": "large plain black rectangle on the front of the pink building at the end of the street (photo does not show it)",
+   "answer": "known: a model of its own at the end of the street, not part of this round"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "far_tall_corner (24-28 % from the left)",
+   "what": "the slanted side face shows grey striped bands where windows belong (photo does not show it)",
+   "answer": "known: a corner house that is not drawn yet, far away"
+  },
+  {
+   "kind": "off centre",
+   "where": "row_house_4 (33-37 % from the left)",
+   "what": "40 % of the front is wall left of the windows, 0 % right",
+   "answer": "not a fault: a front seen at a slant"
+  },
+  {
+   "kind": "detail",
+   "where": "row_house_4 (33-37 % from the left)",
+   "what": "porch arch has a pale blank back, no door visible (photo does not show it)",
+   "answer": "not a fault: the photo shows the same pale back wall in the porch"
+  },
+  {
+   "kind": "detail",
+   "where": "row_house_3 (37-44 % from the left)",
+   "what": "porch arches have a pale blank back, no door visible (photo does not show it)",
+   "answer": "not a fault: the photo shows the same pale back wall in the porch"
+  },
+  {
+   "kind": "off centre",
+   "where": "row_house_2 (44-54 % from the left)",
+   "what": "0 % of the front is wall left of the windows, 27 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant"
+  },
+  {
+   "kind": "detail",
+   "where": "row_house_2 (44-54 % from the left)",
+   "what": "porch arch has a pale blank back, no door visible (photo does not show it)",
+   "answer": "not a fault: the photo shows the same pale back wall in the porch"
+  },
+  {
+   "kind": "detail",
+   "where": "row_house_1 (54-74 % from the left)",
+   "what": "porch arch above the steps has a pale blank back, no door visible (photo does not show it)",
+   "answer": "not a fault: the photo shows the same pale back wall in the porch"
+  }
+ ]
+}
