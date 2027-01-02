@@ -751,7 +751,7 @@ export const rows: Row[] = [
   sisters('twins-bilderdijk-5', 'bilderdijk-carved-keys-black', 'home', '160598m'),
   sisters('twins-bilderdijk-5', 'bilderdijk-white-stones', 'home', '166670 154116m'),
   sisters('twins-bilderdijk-5', 'bilderdijk-white-stones-wide-window', 'home', '153432'),
-  sisters('twins-lennepkade-1', 'lkade-white-storey', 'home', '080345'),
+  sisters('twins-lennepkade-1', 'lkade-white-storey', 'home', '080345 164400m'),
   sisters('twins-lennepkade-1', 'lkade-round-porch-balcony', 'home', '152842'),
   sisters('twins-lennepkade-1', 'lkade-stone-storey', 'home', '153816'),
   sisters('twins-lennepkade-1', 'lkade-white-bay-stepped-gable', 'home', '157308'),
