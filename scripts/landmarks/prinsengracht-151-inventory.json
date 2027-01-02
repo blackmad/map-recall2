@@ -1,0 +1,168 @@
+{
+ "schemaVersion": 1,
+ "id": "prinsengracht-151",
+ "pand": "0363100012167720",
+ "brief": "scripts/landmarks/prinsengracht-151-brief.md",
+ "signature": [
+  "diamonds",
+  "arch",
+  "balustrade",
+  "gateway",
+  "hanging-arches"
+ ],
+ "walls": [
+  {
+   "tag": "w01-30",
+   "bearing": 30,
+   "lengthM": 42.7,
+   "centre": [
+    4.8871685,
+    52.3783325
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "party walls and backs, no street photo shows them"
+  },
+  {
+   "tag": "w02-301",
+   "bearing": 301,
+   "lengthM": 18.2,
+   "centre": [
+    4.8872765,
+    52.3781395
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "party walls and backs, no street photo shows them"
+  },
+  {
+   "tag": "w03-210",
+   "bearing": 210,
+   "lengthM": 12.7,
+   "centre": [
+    4.8872635,
+    52.3782385
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "party walls and backs, no street photo shows them"
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 10.8,
+   "centre": [
+    4.8868555,
+    52.378384
+   ],
+   "evidence": "photo",
+   "panoId": "TMX7316010203-002985_pano_0023_000100",
+   "capturedAt": "2023-02-27",
+   "checked": true,
+   "items": [
+    {
+     "id": "diamonds",
+     "kind": "window-shape",
+     "where": "four groups of three windows, the middle one higher upstairs, leaded in white diamonds",
+     "approxSizeM": [
+      2.95,
+      3.8
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0022_000048"
+    },
+    {
+     "id": "arch",
+     "kind": "window-shape",
+     "where": "open round arch on the first floor in a white frame, looking into the yard",
+     "approxSizeM": [
+      1.9,
+      3.1
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0022_000048"
+    },
+    {
+     "id": "balustrade",
+     "kind": "other",
+     "where": "stone balustrade with nine big-bellied balusters along the roof",
+     "approxSizeM": [
+      10.8,
+      1.9
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0022_000048"
+    },
+    {
+     "id": "gateway",
+     "kind": "other",
+     "where": "white piers and beam round the open gateway",
+     "approxSizeM": [
+      3.2,
+      6.2
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0023_000100"
+    },
+    {
+     "id": "hanging-arches",
+     "kind": "relief",
+     "where": "row of small hanging arches under the white frieze",
+     "approxSizeM": [
+      9.4,
+      0.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-001979_pano_0001_000338"
+    },
+    {
+     "id": "eyes",
+     "kind": "window-shape",
+     "where": "five round eyes in plaster rings between the floors",
+     "approxSizeM": [
+      0.55,
+      0.55
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0023_000100"
+    }
+   ]
+  },
+  {
+   "tag": "w05-120",
+   "bearing": 120,
+   "lengthM": 6.9,
+   "centre": [
+    4.887273,
+    52.378083
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "party walls and backs, no street photo shows them"
+  },
+  {
+   "tag": "w06-120",
+   "bearing": 120,
+   "lengthM": 5.1,
+   "centre": [
+    4.8871645,
+    52.378247
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "party walls and backs, no street photo shows them"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

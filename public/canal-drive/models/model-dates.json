@@ -20631,6 +20631,21 @@
       "version": "ec8cd488ab54ab42",
       "dateSource": "asset-update"
     },
+    "prinsengracht-151": {
+      "updatedAt": "2027-01-02T12:13:01.890Z",
+      "version": "091c2b93edbcf60e",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-151.lod1": {
+      "updatedAt": "2027-01-02T12:13:11.766Z",
+      "version": "24081f0cc2347542",
+      "dateSource": "asset-update"
+    },
+    "prinsengracht-151.lod2": {
+      "updatedAt": "2027-01-02T11:42:31.978Z",
+      "version": "b723a93957443ccd",
+      "dateSource": "asset-update"
+    },
     "prinsengracht-164-168": {
       "updatedAt": "2027-01-02T09:19:30.311Z",
       "version": "4930e5d77586ab85",
@@ -25849,6 +25864,21 @@
     "van-bleiswijkstraat-10.lod2": {
       "updatedAt": "2026-12-23T06:04:39.307Z",
       "version": "7f23604a356d037e",
+      "dateSource": "asset-update"
+    },
+    "van-brienenhofje": {
+      "updatedAt": "2027-01-02T12:37:27.282Z",
+      "version": "b87fc9a6f389d8f5",
+      "dateSource": "asset-update"
+    },
+    "van-brienenhofje.lod1": {
+      "updatedAt": "2027-01-02T12:13:07.486Z",
+      "version": "db9b58db650f5f30",
+      "dateSource": "asset-update"
+    },
+    "van-brienenhofje.lod2": {
+      "updatedAt": "2027-01-02T12:13:11.122Z",
+      "version": "becc0a5ef6a9e379",
       "dateSource": "asset-update"
     },
     "van-gendt-hallen": {

@@ -16351,6 +16351,34 @@
       "photo": "recording_2025-09-29_08-09-56_01634",
       "what": "plain wall",
       "width": 8
+    },
+    {
+      "at": [
+        4.887161,
+        52.378716
+      ],
+      "bearing": 299,
+      "bottom": 0,
+      "date": "2023-02-27",
+      "height": 7.8,
+      "id": "van-brienenhofje",
+      "photo": "TMX7316010203-002985_pano_0023_000106",
+      "what": "blind brick end of the north row, one string course across it",
+      "width": 5.8
+    },
+    {
+      "at": [
+        4.886997,
+        52.378535
+      ],
+      "bearing": 299,
+      "bottom": 0,
+      "date": "2023-02-27",
+      "height": 7.8,
+      "id": "van-brienenhofje",
+      "photo": "TMX7316010203-002985_pano_0023_000106",
+      "what": "blind brick end of the south row, one string course across it",
+      "width": 5.8
     }
   ]
 }

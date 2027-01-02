@@ -1,0 +1,179 @@
+{
+ "schemaVersion": 1,
+ "id": "van-brienenhofje",
+ "pand": "0363100012167722",
+ "brief": "scripts/landmarks/van-brienenhofje-brief.md",
+ "signature": [
+  "clock",
+  "turret",
+  "gateway",
+  "year",
+  "steps"
+ ],
+ "walls": [
+  {
+   "tag": "w01-209",
+   "bearing": 209,
+   "lengthM": 42.9,
+   "centre": [
+    4.8872545,
+    52.3784215
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "walls to the court and the backs; upper windows near the canal seen over the low wall, the others repeat them"
+  },
+  {
+   "tag": "w02-29",
+   "bearing": 29,
+   "lengthM": 42.8,
+   "centre": [
+    4.887295,
+    52.3784665
+   ],
+   "evidence": "inferred",
+   "checked": true,
+   "items": [],
+   "note": "walls to the court and the backs; upper windows near the canal seen over the low wall, the others repeat them"
+  },
+  {
+   "tag": "w03-300",
+   "bearing": 300,
+   "lengthM": 5.7,
+   "centre": [
+    4.8869985,
+    52.3785365
+   ],
+   "evidence": "photo",
+   "panoId": "recording_2025-06-16_03-46-32_02012",
+   "capturedAt": "2025-06-16",
+   "checked": true,
+   "items": []
+  },
+  {
+   "tag": "w04-300",
+   "bearing": 300,
+   "lengthM": 11.3,
+   "centre": [
+    4.887079,
+    52.378626
+   ],
+   "evidence": "photo",
+   "checked": true,
+   "items": [
+    {
+     "id": "clock",
+     "kind": "clock",
+     "where": "white gable on the roof edge: dark dial with gold Roman numerals between two consoles, under a round top",
+     "approxSizeM": [
+      2.9,
+      3.3
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0017_000114"
+    },
+    {
+     "id": "turret",
+     "kind": "tower",
+     "where": "open square bell turret on the ridge, four posts, bell, domed lead cap, platform with an iron rail",
+     "approxSizeM": [
+      1.9,
+      2.7
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002961_pano_0017_000114"
+    },
+    {
+     "id": "vane",
+     "kind": "other",
+     "where": "iron cage and gilded banner vane on the turret",
+     "approxSizeM": [
+      1.1,
+      2.4
+     ],
+     "plan": "modelled",
+     "seenIn": "David's photo, 2 January 2027"
+    },
+    {
+     "id": "gateway",
+     "kind": "other",
+     "where": "sandstone gateway: pilasters, round arch, dark stone cornice",
+     "approxSizeM": [
+      4.3,
+      5.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0023_000106"
+    },
+    {
+     "id": "relief",
+     "kind": "relief",
+     "where": "two children holding a wreath round a cross, in the arch over the door",
+     "approxSizeM": [
+      1.7,
+      0.85
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002961_pano_0016_000143",
+     "how": "figures of rounded blobs, wreath as a ring, cross cut out"
+    },
+    {
+     "id": "tablet",
+     "kind": "lettering",
+     "where": "founders' tablet over the arch, seven lines",
+     "approxSizeM": [
+      2.3,
+      0.6
+     ],
+     "plan": "simplified",
+     "seenIn": "TMX7316010203-002961_pano_0016_000143",
+     "how": "the lines as thin strips; letters are 4 cm high"
+    },
+    {
+     "id": "year",
+     "kind": "lettering",
+     "where": "MDCCCIV on the foot of the clock gable",
+     "approxSizeM": [
+      1.7,
+      0.26
+     ],
+     "plan": "modelled",
+     "seenIn": "David's photo, 2 January 2027"
+    },
+    {
+     "id": "steps",
+     "kind": "balcony-ironwork",
+     "where": "landing with steps down both sides and an iron railing",
+     "approxSizeM": [
+      7.4,
+      2.5
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0023_000106"
+    },
+    {
+     "id": "lamp",
+     "kind": "lamp",
+     "where": "iron wall lamp beside the door of the south wall",
+     "approxSizeM": [
+      0.5,
+      1.0
+     ],
+     "plan": "modelled",
+     "seenIn": "TMX7316010203-002985_pano_0023_000106"
+    }
+   ],
+   "note": "front of the gate building, pand 0363100012167722 (not in the building tiles under its own id)",
+   "panoId": "TMX7316010203-002961_pano_0017_000114",
+   "capturedAt": "2023-02-06"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Gemeente Amsterdam panoramas",
+   "url": "https://api.data.amsterdam.nl/panorama/",
+   "licence": "CC BY 4.0"
+  }
+ ]
+}

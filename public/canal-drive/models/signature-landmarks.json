@@ -654920,6 +654920,533 @@
         "bytes": 12708,
         "triangles": 315
       }
+    },
+    "van-brienenhofje": {
+      "id": "van-brienenhofje",
+      "name": "Van Brienenhofje",
+      "modelUrl": "./models/van-brienenhofje.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167722",
+        "NL.IMBAG.Pand.0363100012177254",
+        "NL.IMBAG.Pand.0363100012167733",
+        "NL.IMBAG.Pand.0363100012177325",
+        "NL.IMBAG.Pand.0363100012177323",
+        "passage:NL.IMBAG.Pand.0363100012167722:0",
+        "passage:NL.IMBAG.Pand.0363100012167722:1"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88714736,
+          52.37860299
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 45.6,
+        "widthMetres": 51.4
+      },
+      "surveyed": {
+        "anchor": [
+          4.88714736,
+          52.37860299
+        ],
+        "northOffsetDegrees": -0.4,
+        "source": "Vertex average of the BAG 0363100012167722 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the street, 0.6 m NAP (scripts/landmarks/van-brienenhofje-footprints.json). Street, eaves and ridges from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/van-brienenhofje-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 17.5,
+      "galleryView": {
+        "yawDeg": -60,
+        "pitchDeg": 10
+      },
+      "bagYear": 1804,
+      "materialOverrides": {
+        "brick": "#5f534d",
+        "greyBrick": "#67635c",
+        "stone": "#e6e0d0",
+        "bronze": "#b3a68c",
+        "concrete": "#8f9494",
+        "slate": "#3c3e42",
+        "copper": "#686e73",
+        "green": "#1d2424",
+        "red": "#1c2826",
+        "gold": "#c8a24f",
+        "pink": "#d6d0bf",
+        "frame": "#e9e4d6",
+        "blue": "#20262c",
+        "ochre": "#c9779a",
+        "sandstone": "#33483f",
+        "iron": "#7d6a55",
+        "paintBlack": "#47603a",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Van Brienenhofje (De Star), Prinsengracht 85-133 (1804-1806)",
+        "author": "Map Recall",
+        "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4268",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the closed brick front with its stone gateway, clock gable and open bell turret, and the rows of homes round the court, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                4.8871166,
+                52.3786682
+              ],
+              [
+                4.8871012,
+                52.3786514
+              ],
+              [
+                4.8870899,
+                52.3786389
+              ],
+              [
+                4.8870635,
+                52.3786097
+              ],
+              [
+                4.887053,
+                52.378598
+              ],
+              [
+                4.8870361,
+                52.3785792
+              ],
+              [
+                4.8871236,
+                52.3785497
+              ],
+              [
+                4.8871438,
+                52.378572
+              ],
+              [
+                4.8871789,
+                52.3785601
+              ],
+              [
+                4.8871871,
+                52.3785693
+              ],
+              [
+                4.88719,
+                52.3785683
+              ],
+              [
+                4.8872135,
+                52.3785944
+              ],
+              [
+                4.8872107,
+                52.3785954
+              ],
+              [
+                4.8872189,
+                52.3786045
+              ],
+              [
+                4.8871838,
+                52.3786164
+              ],
+              [
+                4.887204,
+                52.3786387
+              ],
+              [
+                4.8871166,
+                52.3786682
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8875102,
+                52.3786235
+              ],
+              [
+                4.8873294,
+                52.3786842
+              ],
+              [
+                4.8871786,
+                52.3787348
+              ],
+              [
+                4.8871774,
+                52.3787352
+              ],
+              [
+                4.8871366,
+                52.3786903
+              ],
+              [
+                4.8876691,
+                52.3785117
+              ],
+              [
+                4.8876895,
+                52.3785048
+              ],
+              [
+                4.8877301,
+                52.3785498
+              ],
+              [
+                4.8875767,
+                52.3786012
+              ],
+              [
+                4.8875102,
+                52.3786235
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.887016,
+                52.3785573
+              ],
+              [
+                4.8869766,
+                52.3785136
+              ],
+              [
+                4.8869751,
+                52.3785119
+              ],
+              [
+                4.88712,
+                52.3784632
+              ],
+              [
+                4.8871206,
+                52.3784639
+              ],
+              [
+                4.8872442,
+                52.3784223
+              ],
+              [
+                4.8873991,
+                52.3783702
+              ],
+              [
+                4.8875284,
+                52.3783268
+              ],
+              [
+                4.8875657,
+                52.378368
+              ],
+              [
+                4.8875688,
+                52.3783714
+              ],
+              [
+                4.8875486,
+                52.3783782
+              ],
+              [
+                4.887016,
+                52.3785573
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8876716,
+                52.3784851
+              ],
+              [
+                4.8876514,
+                52.3784919
+              ],
+              [
+                4.887599,
+                52.3785097
+              ],
+              [
+                4.8875483,
+                52.3784539
+              ],
+              [
+                4.8876211,
+                52.3784292
+              ],
+              [
+                4.887647,
+                52.3784579
+              ],
+              [
+                4.8876716,
+                52.3784851
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                4.8876211,
+                52.3784292
+              ],
+              [
+                4.8875483,
+                52.3784539
+              ],
+              [
+                4.8875141,
+                52.3784161
+              ],
+              [
+                4.8875667,
+                52.3783983
+              ],
+              [
+                4.8875869,
+                52.3783915
+              ],
+              [
+                4.8876049,
+                52.3784114
+              ],
+              [
+                4.8876211,
+                52.3784292
+              ]
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -12.876693725585938,
+          -0.30000001192092896,
+          -15.63679313659668
+        ],
+        "max": [
+          40.19290542602539,
+          17.200000762939453,
+          30.880971908569336
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88714736,
+          52.37860299
+        ],
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 89.60000000000002,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 53.06959915161133,
+        "heightMetres": 17.500000774860382,
+        "depthMetres": 46.517765045166016,
+        "depthCoverage": 0.9050148841471988
+      },
+      "triangles": 18652,
+      "bytes": 288676,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "b87fc9a6f389d8f5",
+        "buildVersion": 2,
+        "bytes": 100724,
+        "triangles": 4688
+      },
+      "lod2": {
+        "sourceHash": "b87fc9a6f389d8f5",
+        "buildVersion": 6,
+        "bytes": 32768,
+        "triangles": 1422
+      }
+    },
+    "prinsengracht-151": {
+      "id": "prinsengracht-151",
+      "name": "Prinsengracht 151",
+      "modelUrl": "./models/prinsengracht-151.glb",
+      "suppressOsmIds": [
+        "NL.IMBAG.Pand.0363100012167720"
+      ],
+      "spatialSuppression": false,
+      "footprint": {
+        "centre": [
+          4.88722291,
+          52.37820167
+        ],
+        "headingDegrees": 0,
+        "lengthMetres": 41.3,
+        "widthMetres": 42.6
+      },
+      "surveyed": {
+        "anchor": [
+          4.88722291,
+          52.37820167
+        ],
+        "northOffsetDegrees": -0.4,
+        "source": "Vertex average of the BAG 0363100012167720 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the street, 0.6 m NAP (scripts/landmarks/prinsengracht-151-footprints.json). Street, eaves and ridges from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/prinsengracht-151-inventory.json."
+      },
+      "groundAltitudeMetres": 0,
+      "facingOffsetDegrees": 0,
+      "heightMetres": 14.9,
+      "galleryView": {
+        "yawDeg": -60,
+        "pitchDeg": 10
+      },
+      "bagYear": 1980,
+      "materialOverrides": {
+        "brick": "#e2bcb3",
+        "stone": "#e9e6dd",
+        "frame": "#efede6",
+        "greyBrick": "#5f4f47",
+        "ochre": "#d2a544",
+        "slate": "#77797a",
+        "concrete": "#a5a59e",
+        "copper": "#44494b",
+        "bronze": "#3d4143",
+        "pink": "#c9c3ba",
+        "glass": "#5d6f7a"
+      },
+      "attribution": {
+        "title": "Prinsengracht 151, front of the former Louise nursery school",
+        "author": "Map Recall",
+        "sourceUrl": "https://data.amsterdam.nl/",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the pink plaster front with its diamond-leaded windows, open arch and gateway, and the stone balustrade, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+      },
+      "buildingFootprint": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              4.8872589,
+              52.3781257
+            ],
+            [
+              4.887206,
+              52.3780672
+            ],
+            [
+              4.8872218,
+              52.3780619
+            ],
+            [
+              4.8872454,
+              52.3780539
+            ],
+            [
+              4.8872949,
+              52.378108
+            ],
+            [
+              4.8873158,
+              52.3781009
+            ],
+            [
+              4.8873975,
+              52.3781901
+            ],
+            [
+              4.887406,
+              52.3781995
+            ],
+            [
+              4.8874397,
+              52.3782364
+            ],
+            [
+              4.8872539,
+              52.3783001
+            ],
+            [
+              4.8870692,
+              52.3783633
+            ],
+            [
+              4.8868923,
+              52.378424
+            ],
+            [
+              4.8868132,
+              52.3783401
+            ],
+            [
+              4.8871436,
+              52.3782249
+            ],
+            [
+              4.8871804,
+              52.3782644
+            ],
+            [
+              4.8873417,
+              52.3782081
+            ],
+            [
+              4.8872634,
+              52.3781241
+            ],
+            [
+              4.8872589,
+              52.3781257
+            ]
+          ]
+        ]
+      },
+      "buildingCategory": "landmark",
+      "bounds": {
+        "min": [
+          -28.037307739257812,
+          -0.30000001192092896,
+          -25.375930786132812
+        ],
+        "max": [
+          14.975000381469727,
+          14.920000076293945,
+          16.22100067138672
+        ]
+      },
+      "placement": {
+        "anchor": [
+          4.88722291,
+          52.37820167
+        ],
+        "altitudeMetres": -0.30000001192092896,
+        "modelRotationDegrees": 89.60000000000002,
+        "facadeBearingDegrees": 0,
+        "scale": 1
+      },
+      "extent": {
+        "widthMetres": 43.01230812072754,
+        "heightMetres": 15.220000088214874,
+        "depthMetres": 41.59693145751953,
+        "depthCoverage": 0.9764537900826181
+      },
+      "triangles": 7430,
+      "bytes": 83412,
+      "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
+      "lod1": {
+        "sourceHash": "091c2b93edbcf60e",
+        "buildVersion": 2,
+        "bytes": 36424,
+        "triangles": 1273
+      },
+      "lod2": {
+        "sourceHash": "091c2b93edbcf60e",
+        "buildVersion": 6,
+        "bytes": 10728,
+        "triangles": 280
+      }
     }
   }
 }

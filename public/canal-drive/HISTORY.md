@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
+
+- David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.
+- `van-brienenhofje`: the almshouses De Star (Abraham van der Hart, 1804-1806, rijksmonument 4268), five panden in one model: gate building with its clock, bell turret and sandstone gateway, two rows with blind ends, the two low walls with the doors in daily use, and the houses at the back of the court. The rail and the yews in barrels on the pavement are in the model too.
+- `prinsengracht-151`: the pink front of the former Louise school. The gateway and the arch over it are really open, with the yard behind them, since the front stands loose before the flats of about 1980.
+- The gate building is cut in two by a passage in the map data, so its parts are hidden by their own ids (`extraSuppressOsmIds`: `passage:NL.IMBAG.Pand.0363100012167722:0` and `:1`).
+- The yews had been read from the street photos as ivy on the blank walls. `LOW_EAVES` takes `top: -1` now, for a stretch of wall that gets no leaves at all.
+- `zeroAt` of the clock building lies 1.7 m out, just past its raised pavement: at 3.2 m out the game's pavement covered the blue stone.
+- `plan-solids.ts` holds small helpers for a model made of several footprints: a grown ring, a flat sheet with holes, a hipped roof.
+- Left: Prinsengracht 135 and 145 between the two are still houses made by rule.
+
 ## The steps of the canal houses stand on closed stone fronts (2027-01-02)
 
 - David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.
