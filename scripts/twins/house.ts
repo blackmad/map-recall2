@@ -35,7 +35,7 @@ export interface Design {
    *  other street walls by edge number (the front is 0), each drawn from its own left end at 0 with the heights of the front; an edge without one is plain */ outline?: {ring: Pt[]; draw: Record<number, (h: House) => void>};
 }
 /** One house that takes a design. */
-export interface Twin {/** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** pieces the tiles cut from this pand (`tower:` ids, in full) that the model stands in for too: check:osm-under-models names them */ hides?: string[]; /** another wall colour on this house */ tint?: string}
+export interface Twin {/** a corner house whose front is another wall than the one picked: its length in the register */ front?: number; /** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** pieces the tiles cut from this pand (`tower:` ids, in full) that the model stands in for too: check:osm-under-models names them */ hides?: string[]; /** another wall colour on this house */ tint?: string}
 
 export class House {
   readonly p: Pen;
