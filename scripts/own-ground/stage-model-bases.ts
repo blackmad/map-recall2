@@ -42,6 +42,8 @@ const SET: Record<string, { lift: number; gx: number; gy: number; foot?: number 
   'wtc-amsterdam': { lift: 0, gx: 0, gy: 0, foot: 8.1 },
   // the anchor lies on the car park over the shops, 3.9 m above the Mosveld its fronts stand on
   'volewijkshof': { lift: -3.75, gx: 0, gy: 0 },
+  // three old houses whose floor lies 1.2 m under the Marnixstraat, in a yard behind a railing: their builder's zero is 0.145 m NAP
+  'marnixstraat-291-295': { lift: -0.56, gx: 0, gy: 0 },
   // its street front stands right; the ground falls 0.6 m to the yard behind it, where the back walls hung 0.1 m over it
   'herengracht-304-318': { lift: -0.06, gx: 0.0055, gy: 0 },
   // De Clercqstraat climbs 0.7 m from Bilderdijkstraat to the Da Costakade bridge: level, the row hung 0.3 m over the pavement at one end

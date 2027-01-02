@@ -197,6 +197,9 @@ export function drapeFoot(x: number, y: number, base: number, height: HeightFn):
  * the foot's v moves by the drop times it. Each triangle keeps one affine map (before, the two triangles of a quad whose
  * feet dropped unequally took two, and the painted cell bent on the diagonal), and no vertex is added. A foot with no
  * such partner keeps its v.
+ *
+ * A quad a storey high whose top is no more than LOW_FLOOR_RISE_M over the base is a lower floor (look/lowFloor.ts), not a foot: it moves with
+ * the house.
  */
 export function drapeRange(positions: Float32Array | Int16Array, start: number, count: number, prev: number, next: number, height: HeightFn | null, unit = 1, offset: readonly [number, number] = [0, 0], uvs: Float32Array | Int16Array | null = null): number {
   const grid = unit !== 1;
@@ -205,6 +208,10 @@ export function drapeRange(positions: Float32Array | Int16Array, start: number, 
   let draped = 0;
   for (let v = start; v < start + count; v++) {
     const k = v * 3 + 2, z = positions[k];
+    if (height && z <= footZ + tol && v + 4 <= start + count && lowFloorQuad(positions, v, footZ + tol, LOW_FLOOR_RISE_M / unit, LOW_FLOOR_MIN_M / unit)) {
+      for (let j = v; j < v + 4; j++) positions[j * 3 + 2] += shift;
+      v += 3; continue;
+    }
     // A foot was at the base (or draped below it): z <= base + tol. Anything above is the building itself.
     const moved = z + shift;
     if (height && z <= footZ + tol) {
@@ -219,6 +226,17 @@ export function drapeRange(positions: Float32Array | Int16Array, start: number, 
     positions[k] = moved;
   }
   return draped;
+}
+
+/** The lowest storey a quad under the base can be (m): taller than any plinth or step drawn there. */
+const LOW_FLOOR_MIN_M = 1.5;
+/** How far its top may stand over the base (m). */
+const LOW_FLOOR_RISE_M = 0.46;
+/** Whether the four vertices from `v` (foot, foot, top, top) are a wall quad that starts a storey under its top and ends at the base. */
+function lowFloorQuad(positions: Float32Array | Int16Array, v: number, foot: number, rise: number, minRise: number): boolean {
+  const at = (i: number, c: number) => positions[(v + i) * 3 + c];
+  return at(2, 2) <= foot + rise && at(0, 2) === at(1, 2) && at(2, 2) === at(3, 2) && at(2, 2) - at(0, 2) >= minRise
+    && at(0, 0) === at(3, 0) && at(0, 1) === at(3, 1) && at(1, 0) === at(2, 0) && at(1, 1) === at(2, 1);
 }
 
 /** Move foot `v`'s uv v by `dz` (model units, below its rigid move) times the v per unit of the vertex over it. */

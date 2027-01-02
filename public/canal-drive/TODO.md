@@ -15,6 +15,13 @@ here. Their design notes stay in `BUILDING_*.md`, `FACADE_*.md`, `LOD.md`, and
 
 ---
 
+## Houses seen from behind: what is left (P2, 2027-01-02) — HISTORY "Old houses right from behind"
+
+- **Cracks beside cut windows in older models**: 138 of the 294 other models with windows cut in from `*-wall-windows.json` have an edge that opens more than 5 cm at their foot. Rebuilding them (`build-manual-landmarks.ts --only=…`, then the lods) closes it; look at the worst first: `zwembad-bijlmer`, `meervaart`, `vorkink-burenstraat`, `sloterparkbad`, `mar-107-119`.
+- **The backs on the two dikes are by rule.** The water side of the Nieuwendammerdijk really has white timber, balconies, glass extensions and gardens down to the water; the models show plain brick with windows. Needs the boat panoramas, house by house.
+- Neighbours of Marnixstraat 291, seen beside the 2025 street photo: the cream house to the north has six windows a floor for the photo's four, and misses a small high window in its side wall; the brick corner house to the south misses the arch over its two doors and their steps.
+- `nieuwendammerdijk-midden` has no lower floor: any cut there fails the openings gate on a gable window at its roof.
+
 ## Smooth rides, no pop-in, room for the whole city (P1, 2026-12-31) — HISTORY "House detail on a phone arrives earlier"
 
 The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Left, in order:

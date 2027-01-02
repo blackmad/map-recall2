@@ -1,0 +1,9 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9558425,52.3864158],"bearing":8.2,"width":6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012162523, placed by rule under the windows above","rows":[{"sill":0.85,"h":1.2,"w":1,"n":1,"at":[-0.1]}]},
+  {"at":[4.9561335,52.3863914],"bearing":7.5,"width":5.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012162491, placed by rule under the windows above","rows":[{"sill":0.98,"h":1.2,"w":1,"n":1,"at":[0.3]}]},
+  {"at":[4.9559331,52.386408],"bearing":7.5,"width":5.8,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012164415, placed by rule under the windows above","rows":[{"sill":1.16,"h":1.2,"w":1,"n":1,"at":[0.4]}]},
+  {"at":[4.9560448,52.386399],"bearing":7.6,"width":5.8,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012158818, placed by rule under the windows above","rows":[{"sill":0.68,"h":1.2,"w":1,"n":1,"at":[-0.3]}]},
+  {"at":[4.9563367,52.3864081],"bearing":8,"width":5.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012158165, placed by rule under the windows above","rows":[{"sill":0.45,"h":1.2,"w":1,"n":1,"at":[0.1]}]},
+  {"at":[4.956256,52.386415],"bearing":6.9,"width":5.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012159435, placed by rule under the windows above","rows":[{"sill":0.4,"h":1.2,"w":1,"n":1,"at":[-0.3]}]},
+  {"at":[4.9557301,52.386435],"bearing":8.6,"width":5,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012159655, placed by rule under the windows above","rows":[{"sill":0.79,"h":1.2,"w":1,"n":1,"at":[-1.1]}]}
+]}

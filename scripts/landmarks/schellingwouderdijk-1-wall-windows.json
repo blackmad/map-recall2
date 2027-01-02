@@ -1,0 +1,10 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9542246,52.3865088],"bearing":0,"width":4.8,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012083833, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":1,"at":[-1.2]}]},
+  {"at":[4.9544134,52.3864904],"bearing":1.1,"width":5.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012163442, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":2,"at":[-1.2,1.4]}]},
+  {"at":[4.9546077,52.3864759],"bearing":2.3,"width":5.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012152820, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":2,"at":[-1.2,1.4]}]},
+  {"at":[4.9547974,52.3864711],"bearing":1.1,"width":5.2,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012155987, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":2,"at":[-1.2,1.3]}]},
+  {"at":[4.9547179,52.386473],"bearing":1.2,"width":5.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012153005, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":2,"at":[-1.1,1.5]}]},
+  {"at":[4.9545268,52.3864785],"bearing":2.3,"width":5.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012165863, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":2,"at":[-1.1,1.4]}]},
+  {"at":[4.9543339,52.3864916],"bearing":1.2,"width":5.2,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012159680, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":2,"at":[-1.1,1.5]}]},
+  {"at":[4.9541554,52.3865132],"bearing":0,"width":4.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012111503, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":1,"at":[-0.8]}]}
+]}

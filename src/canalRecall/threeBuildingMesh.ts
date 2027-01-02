@@ -43,6 +43,7 @@ import { streetOnRun, type ReadStreet, type StreetParts } from './postwarKit/rea
 import { READ_FRONT_EXTRAS, postwarFrontIds, type PostwarFront } from './postwarKit/fronts.js';
 import { postwarColumns, postwarStoreys, type PostwarGrid } from './look/postwarWindows.js';
 import { BAY_ENTRIES, BAY_LAYER_COUNT, bayLookFor, bayVariant } from './bayLook.js';
+import { LOW_FLOOR, lowFloorsOn, lowPieces, lowSidesOf } from './look/lowFloor.js';
 import { CROWN_STYLES, eavesBandM, extendTopQuads, resolveEavesBandM } from './eavesClearance.js';
 /** A plain piece's foot at most this high takes the whole-repeat v lift (the drape's foot tolerance, 2 mm). */
 const PLAIN_FOOT_Z_M = 0.002;
@@ -1661,14 +1662,6 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   // air (U1 with ?thinFade=0 showed it; with it, not), so it owns the roof class and no thin size. The 0.25 m lip stays
   // trim: drawn solid it doubled swap-zfight's still alias (s1 383 -> 732, s3 5750 -> 9656) and its excess.
   const flatSurfaceTris = new WeakSet<object>();
-  type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number;
-    /** `?wallOpenings=doors`: the painted door's rectangle (edge metres from e's start, heights): drawn as a recess. */
-    doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread';
-    /** A window or door at its own place, read off a photo: the cell stands on it alone, so cut by a neighbour it goes whole. Its full
-     *  size, for the cut-window check: its texture is cropped to the glass, so where that starts says nothing about a cut. */
-    placed?: CellRect;
-    /** Stated 3D warehouse bay openings cut directly into `warehousePlain` brick walls. */
-    warehouseOpenings?: WarehouseOpening[] };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
   type WallShadeSource = { rects: ShadeRect[]; foot: number | null };
   const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; under?: LidMesh; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
@@ -2886,6 +2879,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
     // holds its bottom row below its foot (look/cityLook.ts CITY_CELL_FLOOR), but plain brick carries on down. Its v is
     // raised by whole repeats so the drape never takes it under 0 (no visible change: the layer repeats every 1 in v).
     if (mode === 'walls' && !recordMode && b.plainLayer !== undefined) for (const q of visibleQuads) if (q.layer === b.plainLayer && q.z0 <= PLAIN_FOOT_Z_M) liftPlainV(q);
+    // A house on a dike has a lower floor on the side where the ground is a storey down (look/lowFloor.ts).
+    if (mode === 'walls' && !recordMode && base < 0.05 && !b.bare && !b.industrial && lowFloorsOn()) visibleQuads.push(...lowFloorQuads(b, visibleQuads, cellLayer(b.style, 'upper', variant), cellLayer(b.style, 'door', variant)));
     if (b.noRooms) for (const q of visibleQuads) q.accent = markNoHome(q.accent);
     else if (b.grandRooms) for (const q of visibleQuads) q.accent = markGrand(q.accent);
     quadsByBuilding.push({ b, quads: visibleQuads, walls, roof, lid, ...(under ? { under } : {}), sign, extraTris, ...(recInput ? { recInput } : {}), ...(shadeOn && mode === 'walls' ? { shade: { rects: shadeRects, foot: base < 0.5 ? base : null } } : {}) });
@@ -3003,7 +2998,8 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   }
   // Contact shade: each wall piece's crown line, grid or decals (quadContact); null where nothing touches it.
   if (doorProbe.sink && mode === 'walls') for (const { b, quads } of quadsByBuilding) for (const q of quads) if (q.kind === 'door' && q.z0 <= b.minHeightM + 1.6 && Math.abs(q.along1 - q.along0) * q.e.len >= 0.8) probeDoor(b.id, q.e, q.along0, q.along1, 1);
-  const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
+  // A lower floor stays one quad: drapeRange knows it by its four corners (look/lowFloor.ts).
+  const contacts: Array<Array<QuadContact | null>> | null = shadeOn && mode === 'walls' ? quadsByBuilding.map(({ quads, shade }) => quads.map(q => shade && q.kind !== 'low-floor' && q.kind !== 'low-door' ? quadContact(q, shade.rects, shadeK, shadeUnder) : null)) : null;
   // `?wallOpenings=doors`: each door piece's recess (doorRecess); its grid replaces the piece's quad.
   const recesses: Array<Array<DoorRecess | null>> | null = doorsOn ? quadsByBuilding.map(({ quads }) => quads.map(q => doorRecess(q))) : null;
   // Stated warehouse fronts (`warehousePlain`): real 0.20–0.26 m recessed brick openings cut directly into the wall.
@@ -3430,6 +3426,47 @@ export function paintedDoorRect(a0: number, a1: number, u0: number, u1: number, 
   const [da0, da1] = [at(best[0]), at(best[1])].sort((x, y) => x - y);
   const r = { a0: da0, a1: da1, z0: z0 + (z1 - z0) * door.bottom, z1: z0 + (z1 - z0) * door.top };
   return r.a1 - r.a0 >= DOOR_RECESS.minWidthM && r.a0 >= a0 - 1e-6 && r.a1 <= a1 + 1e-6 && r.z1 > r.z0 + 0.5 && r.z1 <= z1 + 1e-6 ? r : null;
+}
+
+/** A flat piece of a house's wall: a stretch of brick, a window cell, a door. */
+type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number;
+  /** `?wallOpenings=doors`: the painted door's rectangle (edge metres from e's start, heights): drawn as a recess. */
+  doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread';
+  /** A window or door at its own place, read off a photo: the cell stands on it alone, so cut by a neighbour it goes whole. Its full
+   *  size, for the cut-window check: its texture is cropped to the glass, so where that starts says nothing about a cut. */
+  placed?: CellRect;
+  /** Stated 3D warehouse bay openings cut directly into `warehousePlain` brick walls. */
+  warehouseOpenings?: WarehouseOpening[] };
+
+/** The quads of a house's lower floor (look/lowFloor.ts): on each wall over low ground, along the part of its foot that shows. */
+function lowFloorQuads(b: MeshBuilding, quads: readonly Quad[], upper: number, door: number): Quad[] {
+  const sides = lowSidesOf(b.id), out: Quad[] = [];
+  if (!sides.length) return out;
+  const walls = new Map<Edge, { a0: number; a1: number; q: Quad }[]>();
+  for (const q of quads) {
+    if (q.z0 > 0.01 || q.z1 < 1 || q.along1 - q.along0 < 1e-6 || q.e.hole) continue;
+    const l = walls.get(q.e) ?? []; l.push({ a0: q.along0 * q.e.len, a1: q.along1 * q.e.len, q }); walls.set(q.e, l);
+  }
+  let doorOn: Edge | null = null, widest = 0;
+  const spans: { e: Edge; a0: number; a1: number; dropM: number; q: Quad }[] = [];
+  for (const [e, parts] of walls) {
+    const drop = Math.min(...sides.filter(s => s.nx * e.nx + s.ny * e.ny >= LOW_FLOOR.sideCos).map(s => s.dropM));
+    if (!Number.isFinite(drop)) continue;
+    parts.sort((x, y) => x.a0 - y.a0);
+    let cur = { ...parts[0] };
+    const close = () => { if (cur.a1 - cur.a0 > widest) { widest = cur.a1 - cur.a0; doorOn = e; } spans.push({ e, a0: cur.a0, a1: cur.a1, dropM: drop, q: cur.q }); };
+    for (const p of parts.slice(1)) if (p.a0 <= cur.a1 + 0.02) cur.a1 = Math.max(cur.a1, p.a1); else { close(); cur = { ...p }; }
+    close();
+  }
+  const dims = STYLE_DIMS[b.style], accent = quads[0].accent;
+  for (const s of spans) {
+    const { e } = s, d = LOW_FLOOR.outM;
+    // The wall's own brick, not a shop's paint: the upper storey's tint where the wall has one.
+    const tint = (quads.find(q => q.e === e && q.kind === 'upper') ?? s.q).tint;
+    const proud = { ...e, x0: e.x0 + e.nx * d, y0: e.y0 + e.ny * d, x1: e.x1 + e.nx * d, y1: e.y1 + e.ny * d };
+    for (const p of lowPieces(s.a0, s.a1, s.dropM, dims.bay, e === doorOn, !quads.some(q => q.e === e && q.kind === 'door'))) out.push({ kind: p.door ? 'low-door' : 'low-floor', e: proud, u0: 0, u1: p.cells, v0: 0, v1: p.rows, layer: p.door ? b.layers?.door ?? door : b.layers?.upper ?? upper, accent: s.q.accent ?? accent, z0: p.z0, z1: p.z1, tint, along0: p.a0 / e.len, along1: p.a1 / e.len });
+  }
+  return out;
 }
 
 /** The door as painted in its cell (cell u, ground-storey v): an axis-unit plan's door is in unit terms, half a cell

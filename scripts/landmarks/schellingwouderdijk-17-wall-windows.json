@@ -1,0 +1,3 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9658455,52.3822366],"bearing":31.9,"width":10.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012138246, placed by rule under the windows above","rows":[{"sill":0.79,"h":1.2,"w":1,"n":2,"at":[-2.4,2.5]}]}
+]}

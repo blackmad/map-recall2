@@ -455,6 +455,8 @@ export const DRESSED_DOORS: Readonly<Record<string, Dress>> = {
   'singel-374-388': {slim: true, tone: 'dark', doors: 'panels', basements: 'panels', as: [{at: [13.67, -17.95], look: 'leave'}, {at: [13.58, -17.32], look: 'leave'}, {at: [14.01, -20.14], look: 'leave'}, {at: [13.86, -19.16], look: 'leave'}, {at: [14.43, -24.21], look: 'leave'}]},
   'singel-390-408': {slim: true, tone: 'dark', doors: 'panels', basements: 'panels'},
   'singel-413-419': {slim: true, tone: 'dark', doors: 'panels', basements: 'panels', as: [{at: [-1.03, 6.78], look: 'leave'}, {at: [2.17, 10.52], look: 'bars'}]},
+  // 293's garden door with its glass, 291's two leaves under the street and 295's door on the quay: one dark panelled leaf each (street 2019-2020, water 2023)
+  'marnixstraat-291-295': {slim: true, tone: 'dark', doors: 'panels', basements: 'panels'},
   'singel-420-424': {slim: true, tone: 'dark', doors: 'panels', basements: 'leave'},
   'singel-421': {slim: true, tone: 'dark', doors: 'panels', basements: 'leave'},
   'singel-426-428': {slim: true, tone: 'dark', doors: 'leave', basements: 'leave'},

@@ -5,6 +5,10 @@
 //       --rings ndsm-oost-buiksloterham-kop-works [--grow 20] [--blend 12] [--out artifacts/own-ground/staging/<x>-spliced]
 //   # review, then copy <out>/tiles/<tile>.bin into public/data/extracts/amsterdam/ground-height-v1/tiles/
 //
+// A `sharp` ring (a retaining wall) needs no rebuild: its samples are set in the published tile and nothing else moves.
+//
+//   npx tsx scripts/own-ground/splice-ground-tile.ts --sharp --tiles 120_487 --rings marnixstraat-291-pavement,marnixstraat-291-yard --out artifacts/own-ground/staging/<x>
+//
 // A fresh `--tiles` rebuild also picks up every unrelated drift since the tile was published (newer water polygons,
 // re-served AHN squares): on 121_489 (2026-10-28) a third of the cells outside the NDSM ring moved 5-50 cm, a few by
 // up to 2.9 m. A ring fix should move only the ground it is about, so the spliced tile takes the staged heights within
@@ -13,7 +17,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { decodeTile, encodeTile, type GroundIndex } from '../../src/canalRecall/ownGround/heightField.ts';
-import { STALE_RELIEF } from '../../src/canalRecall/ownGround/staleRelief.ts';
+import { applySharpRelief, STALE_RELIEF } from '../../src/canalRecall/ownGround/staleRelief.ts';
 
 const args = process.argv.slice(2);
 const opt = (k: string, d = '') => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : d; };
@@ -21,7 +25,8 @@ const PUBLISHED = opt('published', 'public/data/extracts/amsterdam/ground-height
 const STAGED = opt('staged');
 const OUT = opt('out', `${STAGED}-spliced`);
 const GROW = Number(opt('grow', '20')), BLEND = Number(opt('blend', '12'));
-if (!STAGED || !opt('tiles') || !opt('rings')) throw new Error('--staged, --tiles and --rings are required');
+const SHARP = args.includes('--sharp');
+if ((!STAGED && !SHARP) || !opt('tiles') || !opt('rings')) throw new Error('--staged, --tiles and --rings are required');
 const rings = opt('rings').split(',').map(id => {
   const r = STALE_RELIEF.find(s => s.id === id);
   if (!r) throw new Error(`no staleRelief ring ${id}`);
@@ -55,6 +60,12 @@ for (const key of opt('tiles').split(',')) {
   const entry = index.tiles.find(t => t[0] === tx && t[1] === ty);
   if (!entry || (entry[3] ?? step) !== step) throw new Error(`${key}: not a published ${step} m tile`);
   const read = (dir: string) => decodeTile(new Uint8Array(gunzipSync(readFileSync(join(dir, 'tiles', `${key}.bin`)))), n, index.predictor ?? 'dx');
+  if (SHARP) {
+    const out = Float32Array.from(read(PUBLISHED)), set = applySharpRelief(out, n, n, [tx * size, ty * size], step, STALE_RELIEF.filter(r => opt('rings').split(',').includes(r.id)));
+    writeFileSync(join(OUT, 'tiles', `${key}.bin`), gzipSync(encodeTile(out, n, index.predictor ?? 'dx'), { level: 9 }));
+    console.log(JSON.stringify({ tile: key, sharpCells: set }));
+    continue;
+  }
   const pub = read(PUBLISHED), stg = read(STAGED), out = new Float32Array(n * n);
   let staged = 0, blended = 0, maxMove = 0;
   for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {

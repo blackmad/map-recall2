@@ -1,0 +1,44 @@
+{
+  "pic": "2027-01-02-marnixstraat-old-houses-after",
+  "sha": "0bbd4c680fa7527c",
+  "at": "52.374241,4.876450,54",
+  "photo": "2025, 3 m away",
+  "faults": [
+    {
+      "kind": "window count",
+      "where": "cream-pilaster-front (29-37 % from the left)",
+      "what": "6 windows side by side, the photo has 4",
+      "answer": "known: not part of this change; the neighbour north of the yard, listed in TODO.md \"Houses seen from behind\""
+    },
+    {
+      "kind": "broken or missing",
+      "where": "cream-pilaster-front (29-37 % from the left)",
+      "what": "upper floors have windows where the photo has blank or very narrow niches between the pairs of windows",
+      "answer": "known: not part of this change; the neighbour north of the yard, listed in TODO.md \"Houses seen from behind\""
+    },
+    {
+      "kind": "broken or missing",
+      "where": "cream-pilaster-front (29-37 % from the left)",
+      "what": "ground floor has square-headed windows and a pointed door surround where the photo shows arched openings (mostly hidden by truck and shelter)",
+      "answer": "known: not part of this change; the neighbour north of the yard, listed in TODO.md \"Houses seen from behind\""
+    },
+    {
+      "kind": "blank wall",
+      "where": "cream-side-wall (37-50 % from the left)",
+      "what": "no window or door; photo: unreadable",
+      "answer": "known: not part of this change; its one small high window is listed in TODO.md \"Houses seen from behind\""
+    },
+    {
+      "kind": "off centre",
+      "where": "brown-neck-gable (50-61 % from the left)",
+      "what": "7 % of the front is wall left of the windows, 24 % right; the photo has them centred",
+      "answer": "not a fault: the reader took the side wall for the front; square on, the windows stand 19 and 22 pixels from the edges"
+    },
+    {
+      "kind": "detail",
+      "where": "right-brick-corner (74-100 % from the left)",
+      "what": "both front doors sit almost level with the wall, flat dark shapes with a narrow slit window and no depth",
+      "answer": "known: not part of this change; the corner house's porch is listed in TODO.md \"Houses seen from behind\""
+    }
+  ]
+}

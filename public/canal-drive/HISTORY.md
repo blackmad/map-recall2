@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+<<<<<<< HEAD
+## Old houses right from behind (2027-01-02)
+
+- David, 2 Jan, with a photo of Marnixstraat 291: "Do we model the elevation in the city well enough that this house displays correctly from Behind". The heights were right and the houses were not: the register says 1970, so they came out as dark modern boxes, and the drop from the pavement was a soft bank.
+- Marnixstraat 291, 293 and 295 are a model now (`marnixstraat-291-295`): the small plastered house, the clock-gabled house beside it and the one behind, drawn from street photos of both sides. 291 and 293 stand in their sunken yard, 1.3 and 1.0 m under the pavement, behind the real wall and railing.
+- `staleRelief.ts` rings can be `sharp`: they set the 2 m height samples themselves after the smoothing, so a wall between two levels is a step and not a bank 5 m wide. Two rings use it, both here.
+- Houses on a dike or a raised street had blank brick where their wall runs down to the lower ground behind. `look/lowFloor.ts` gives each such wall windows and a garden door of its own, and two storeys on a deep drop. The list has 2,449 houses and 3,510 walls, of which 520 houses are in models and not drawn by it, from `audit-building-fronts.ts --low-sides`. Under 1.25 m of drop it stays a plinth. `?lowFloors=0` is the old look.
+- The hand-built rows on the Nieuwendammerdijk and Schellingwouderdijk needed it in the models: `scripts/landmarks/low-floor-rows.ts` puts openings under the lowest windows of 226 houses, where the wall is plain and nothing stands before it. They are the rule's windows, not read off a photo, and each says so in `<id>-wall-windows.json`; a photo reading should replace them.
+- Cutting a window into such a model left corners halfway along the edges of the triangles beside it, and those edges opened when the game runs the model's foot down into the ground: grey cracks up to half a metre wide. `closeAtFoot` (`wall-windows.ts`) gives both sides of an edge the same corners. Splitting the wall level instead looked simpler and lost the dark brick foot, which took the strip for a plinth.
+=======
 ## The steps of the canal houses stand on closed stone fronts (2027-01-02)
 
 - David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.
@@ -24,6 +34,7 @@
 - The sign names the neighbourhood the ride starts in, from the moment the bike stands there.
 - One fact per load (`game/loadFacts.ts`, 15, English and Dutch), up for the whole load because a phone loads in 5 to 9 s; the next load takes the next one. Each links the page it was read on. What sources disagree on stays out, such as the year the cat boat began. The words are not in `src/i18n/messages`, which 19 bundles copy.
 - The 16 joke lines stay, under the card. A load that fails says why on a white card in place of the fact. Other cities build their row without a fact.
+>>>>>>> origin/main
 
 ## The even side of the Jacob van Lennepkade, 63 buildings (2027-01-02)
 

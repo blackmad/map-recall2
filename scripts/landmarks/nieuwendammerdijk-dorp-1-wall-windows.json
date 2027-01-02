@@ -1,0 +1,5 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9451879,52.3886163],"bearing":51.1,"width":8,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012157304, placed by rule under the windows above","rows":[{"sill":1.05,"h":1.2,"w":1,"n":1,"at":[1.2]}]},
+  {"at":[4.9453417,52.3885958],"bearing":50.5,"width":7.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012120166, placed by rule under the windows above","rows":[{"sill":0.49,"h":1.2,"w":1,"n":1,"at":[-2.1]},{"sill":-0.09,"h":2.02,"w":0.92,"n":1,"kind":"door","fill":"glass","at":[1.5]}]},
+  {"at":[4.9449888,52.3888043],"bearing":52.1,"width":5.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012159401, placed by rule under the windows above","rows":[{"sill":0.74,"h":1.2,"w":1,"n":2,"at":[-1.6,1]}]}
+]}

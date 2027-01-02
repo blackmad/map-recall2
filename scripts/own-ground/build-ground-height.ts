@@ -24,7 +24,7 @@ import { cellBounds, elevationIndex, gameCells } from './game-cells.ts';
 import { lngLatToRd } from '../../src/canalRecall/facade/rdNew.ts';
 import { cellKey, localToLngLat, type ElevationIndex, type WaterCell } from '../../src/canalRecall/elevation/elevationData.ts';
 import { OWN_GROUND_BOXES, areaById } from '../../src/canalRecall/ownGround/boxes.ts';
-import { STALE_RELIEF } from '../../src/canalRecall/ownGround/staleRelief.ts';
+import { applySharpRelief, STALE_RELIEF } from '../../src/canalRecall/ownGround/staleRelief.ts';
 import { RAIL_VIADUCTS, capViaductFloor, capRecordFloors, type GridFloorCap, type GridCapResult } from '../../src/canalRecall/ownGround/railViaducts.ts';
 import { CROSSINGS, floorCaps } from '../../src/canalRecall/ownGround/crossings.ts';
 
@@ -231,6 +231,7 @@ async function main(): Promise<void> {
         // A ring with `levelNAP` is set to today's measured street level instead (a site beside water: a hole there
         // would fill from the water side). Pixels the survey left out (water, buildings) stay blank, unless the ring is `covered`.
         for (const s of STALE_RELIEF) {
+          if (s.sharp) continue;
           const stale = ringRaster([s.rd], sx, sy + SRC, r.width, r.height, PX), level = s.levelNAP ?? NaN;
           for (let k = 0; k < stale.length; k++) if (stale[k] && (s.covered || r.data[k] === r.data[k])) { r.data[k] = level; staleBlanked++; }
         }
@@ -255,6 +256,8 @@ async function main(): Promise<void> {
     // A large hole stays at the street level most of its rim stands on (not the viaduct's track bed).
     holesCapped += capLargeHoles(grid, holes, STEP, LARGE_HOLE_M2);
     smooth3(grid);
+    // A retaining wall's two sides, after the smoothing so the drop stays within one sample (staleRelief.ts `sharp`).
+    staleBlanked += applySharpRelief(grid.data, gw, gh, [x0, y0], STEP);
     // Rail viaducts over streets (railViaducts.ts, issue #57): the passage under the deck and a strip behind each
     // abutment at the street level of its open sides, after the smoothing so the step stays within one sample.
     for (const v of RAIL_VIADUCTS) {

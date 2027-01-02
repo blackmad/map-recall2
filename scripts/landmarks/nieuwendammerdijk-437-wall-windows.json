@@ -1,0 +1,4 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9447938,52.3892382],"bearing":322,"width":4.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012208081, placed by rule under the windows above","rows":[{"sill":0.18,"h":0.7,"w":1,"n":2,"at":[-1,1]}]},
+  {"at":[4.9448411,52.3892345],"bearing":51.6,"width":4.2,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012208081, placed by rule under the windows above","rows":[{"sill":0.26,"h":1.2,"w":1,"n":1,"at":[0]}]}
+]}

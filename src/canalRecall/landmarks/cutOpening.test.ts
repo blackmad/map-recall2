@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {cutOpening, subtractOutline, type CutFace, type P3} from './cutOpening.ts';
+import {cutOpening, splitAtPoints, subtractOutline, type CutFace, type P3} from './cutOpening.ts';
 
 const quad = (id: number, a: P3, b: P3, c: P3, d: P3, opening = false): CutFace[] => [{id, tri: [a, b, c], opening}, {id: id + 1, tri: [a, c, d], opening}];
 const wall = (x0: number, x1: number, y0: number, y1: number, z = 0, id = 0) => quad(id, [x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]);
@@ -73,4 +73,13 @@ test('an outline whose sides are no whole millimetres is lined all round too', (
   assert.ok(typeof r !== 'string');
   const run = r.reveal.reduce((s, [a, b]) => s + Math.hypot(b[0] - a[0], b[1] - a[1]), 0);
   assert.ok(Math.abs(run - 2 * (2 * w + 2.5799999)) < 1e-6, String(run));
+});
+
+test('a triangle takes the corners its neighbour has on their common edge, and no others', () => {
+  const tri = [[0, 0, 0], [4, 4, 0], [0, 4, 0]], on: P3[] = [[1, 1, 0], [3, 3, 0], [2, 2, 0.1], [0, 2, 0], [0, 0, 0]];
+  const pieces = splitAtPoints(tri, 0, on, (a, b) => Math.min(a[1], b[1]) < 0.5 && Math.max(a[1], b[1]) > 0.5);
+  assert.ok(Math.abs(pieces.reduce((s, p) => s + area(p), 0) - 8) < 1e-9);
+  const corners = new Set(pieces.flat().map(p => p.join()));
+  assert.ok(corners.has('1,1,0') && corners.has('0,2,0') && !corners.has('2,2,0.1'));
+  assert.deepEqual(splitAtPoints(tri, 0, on, () => false), [tri]);
 });
