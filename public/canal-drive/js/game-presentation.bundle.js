@@ -9849,6 +9849,9 @@
     }
   }
 
+  // src/canalRecall/routing/packedPoints.ts
+  var NUMBER = Symbol("number in the packed network");
+
   // src/canalRecall/routing/roadGraph.ts
   var CELL_LIMIT2 = 2 ** 25;
 

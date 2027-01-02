@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Three city tables are number lists instead of small objects (2027-01-02)
+
+- A full memory clean-up in Safari walks every array and object the page keeps and nothing inside a number list. Outlines of buildings on the page (`world/packedGeometry.ts`), corners of street pieces (`routing/packedPoints.ts`) and the row houses' records (`houseLine/rowFront.ts`, kept as text) are number lists or text now. The old shape is made only for the house or street that is asked for, and the last few hundred are remembered. `?flatTables=0` is the old way.
+- Measured in the cloud, one page a side: these three tables hold about 500,000 fewer arrays and objects, of some 2.35 million. In Bun, which runs Safari's engine, the 45,000 outlines cost about 8 ms less of a clean-up, the records 2 and the street corners 2. No iPhone has ridden with it yet.
+- A packed outline answers through its class, which a message to a worker drops without an error: `plainFeatures` unpacks what goes to a worker. Each bundle has a class of its own, so a packed outline is known by its mark, not by `instanceof`.
+- "5 million small objects" in older notes counted some 2.9 million entries that are probably numbers Chromium boxes and Safari does not. 2.35 million arrays and objects is the better figure.
+
 ## The phone test can add a million small objects (2027-01-02)
 
 - The page keeps some 2.35 million arrays and objects for the whole ride, and a full memory clean-up in Safari's engine walks each: about 25 ms a million in Bun in the cloud, stops of 50 to 70 ms at 2.4 million, which is what David's iPhone shows. Before the city's tables are rewritten as flat number arrays, the phone should say what a million costs there: `sides=|ballast=1|ballastFlat=1` rides with a million more objects, and with the same memory in one flat array (`phoneTest/ballast.ts`). Only the test's ride reads the switches.

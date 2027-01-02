@@ -173,6 +173,7 @@ export interface SubFrontRecord { a0: number; a1: number; wallHex?: string; eave
 export { ROW_FRONT_DEFAULT, rowFrontEnabled } from './rowFrontFlag.js';
 import { rowFrontEnabled } from './rowFrontFlag.js';
 import { offerStatedHouses } from './statedHouses.js';
+import { flatTablesOn } from '../engine/flatTables.js';
 /**
  * Step e, subtract before adding: the only wall extras a front record's house draws unless a register or spec states
  * more. Gone: flower boxes, iron and Juliet balconies, corner pilasters and pale masonry quoins, cornice vases (the roof
@@ -315,7 +316,11 @@ export function rowFrontsFromFile(json: { records?: unknown[] }, interim: readon
   return list.length && typeof list[0].streetGroundNAP === 'number' ? rowFrontsFromTable(json as FrontRecordTable, interim) : list as unknown as RowFrontRecord[];
 }
 
-const records = new Map<string, RowFrontRecord>();
+/**
+ * A record, or its JSON (`keepRowFrontText`). The page holds 8,000 of them all ride and reads few: the compiled cells carry what
+ * they say. As objects they were 200,000 of the 2.35 million that a full memory clean-up walks (2 Jan 2027), as text 8,000.
+ */
+const records = new Map<string, RowFrontRecord | string>();
 const key = (id: string) => String(id).replace(/^NL\.IMBAG\.Pand\./, '').slice(-16);
 offerStatedHouses(id => rowFrontOn() && records.has(key(id)));
 /** Install the block's records (Node: scripts/world/pipeline.ts from ROW_FRONT_RECORDS; tests directly). */
@@ -325,7 +330,13 @@ export function addRowFrontRecords(list: readonly RowFrontRecord[]): number { le
 /** Pands whose record came in through addRowFrontRecords (the centrum look): their features carry `centrumLook: true`
  *  (the coarse mesher draws their gables as outlines, threeBuildingFeatures). Empty unless the look is on. */
 const added = new Set<string>();
-export function rowFrontFor(id: unknown): RowFrontRecord | null { return typeof id === 'string' || typeof id === 'number' ? records.get(key(String(id))) ?? null : null; }
+/** A record held as text is read anew for each call, so what a caller does to it stays with that caller. */
+export function rowFrontFor(id: unknown): RowFrontRecord | null {
+  const found = typeof id === 'string' || typeof id === 'number' ? records.get(key(String(id))) : undefined;
+  return typeof found === 'string' ? JSON.parse(found) as RowFrontRecord : found ?? null;
+}
+/** From here on the installed records are held as text (the page, where they came out of a JSON file and say the same). */
+export function keepRowFrontText(): void { for (const [k, r] of records) if (typeof r !== 'string') records.set(k, JSON.stringify(r)); }
 
 /** The browser's records, under the site root (scripts/house-line/row-front/publish-browser.ts writes them). */
 export const ROW_FRONT_BROWSER_PATH = 'data/front-records/row-front.json';
@@ -346,6 +357,7 @@ export function loadRowFrontRecords(base = '', fetchFn: typeof fetch | undefined
       const look = await fetchFn(`${base}${CENTRUM_LOOK_BROWSER_PATH}`).then(r => r.ok ? r.json() : null).catch(() => null);
       if (look) addRowFrontRecords(rowFrontsFromFile(look));
     }
+    if (flatTablesOn()) keepRowFrontText();
     return records.size > 0;
   }).catch(() => false);
 }
