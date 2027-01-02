@@ -1,0 +1,20 @@
+{
+ "pic": "2027-01-02-dacosta-long-row-after",
+ "sha": "9a124e2425dc6c4b",
+ "at": "52.37037,4.87163,297",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "yellow-far (81-91 % from the left)",
+   "what": "-1 % of the front is wall left of the windows, 16 % right",
+   "answer": "not a fault: the front runs on behind the edge of the picture and the ivy; its windows stand as in its own photo"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "ivy clump in front of the ground-floor windows under the first balcony hangs in mid-air, with no stem or link to the ground (x 57, y 32)",
+   "answer": "known: the free plants are placed by the plant rules, not by this change; the same clump hangs there in the before picture, and the photo has a climber on that spot"
+  }
+ ]
+}

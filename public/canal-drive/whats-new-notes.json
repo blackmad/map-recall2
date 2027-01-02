@@ -3,6 +3,37 @@
   "notes": [
   {
    "date": "2027-01-02",
+   "title": "The houses on the Bilderdijkkade and more of the Da Costakade",
+   "text": "92 more houses in Oud-West now follow their street photos. Look on the Da Costakade for the long row of about 1905, with a yellow house under deep white eaves, red arches over the windows and little brick towers, and on the Bilderdijkkade for the porches with doors side by side under a round arch.",
+   "where": [
+    4.8697,
+    52.3706
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-02-dacosta-long-row-before.jpg",
+     "alt": "Plain brick houses, each much like the next.",
+     "caption": "Da Costakade — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-dacosta-long-row-after.jpg",
+     "alt": "The same houses in yellow and dark brick with balconies, arched doors, a black garage door and ivy.",
+     "caption": "Da Costakade — After"
+    },
+    {
+     "src": "whats-new/2027-01-02-bilderdijkkade-before.jpg",
+     "alt": "Plain brick houses, each much like the next.",
+     "caption": "Bilderdijkkade — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-bilderdijkkade-after.jpg",
+     "alt": "The same houses with iron balconies, small panes over the windows and black doors under round arches.",
+     "caption": "Bilderdijkkade — After"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
    "title": "The houses on the Da Costastraat and the Da Costakade",
    "text": "40 more houses in Oud-West now follow their street photos. Look for the two stepped gables and the friezes of tiles on the street, and on the quay for the balconies, the pointed and bell-shaped gables and the big black garage doors.",
    "where": [

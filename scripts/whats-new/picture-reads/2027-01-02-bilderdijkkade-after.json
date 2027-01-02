@@ -1,0 +1,20 @@
+{
+ "pic": "2027-01-02-bilderdijkkade-after",
+ "sha": "e51cb1b9946909ba",
+ "at": "52.37147,4.86734,218",
+ "photo": "2024, 5 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "far-gable-block (0-8 % from the left)",
+   "what": "two arches with no door or window in them, back filled with plain brick (about x 2-4)",
+   "answer": "not a fault: two open stair porches, 1 m deep with the stairs inside; from this side only their brick cheeks show"
+  },
+  {
+   "kind": "detail",
+   "where": "right-white-band-house (84-100 % from the left)",
+   "what": "at the joint with the long block the stone plinth stops and two white bands begin, neither carrying across (x 84) (photo does not show it)",
+   "answer": "not a fault: the house on the right is not drawn yet and keeps its general front"
+  }
+ ]
+}

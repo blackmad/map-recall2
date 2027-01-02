@@ -1,5 +1,16 @@
 # Canal Recall — what is built
 
+## The Bilderdijkkade and the ends of the Da Costa streets, 92 houses (2027-01-02)
+
+- 58 houses on the Da Costastraat and the Da Costakade (`dacosta-ends.ts`, `dacosta-neighbours.ts`, `dacosta-row.ts`) and 34 on the Bilderdijkkade (mostly `bilderdijk.ts`), 61 designs, each held beside its street photo.
+- The work list only holds houses with a twin. Asking for every building that shares a wall with one of ours and has no model, and then looking along each row in the game, gave half of this round: most of the long row of 1905 on the Da Costakade was not on any list.
+- New pieces to reuse: `tower` (a brick hoist tower beside a gutter), `pierced` (a parapet with openings), `corbels`, `arches` (a frieze of round arches), `shelf` (a gutter on white brackets), `small` (a dormer on the slates), `paned` (small panes over a window), `hood` (brick filling the arch over a window), `boarded` (a balcony of dark boards on white struts), `overhang` (a deep white eave), `slits` (the round-headed lights over a stair porch).
+- 153432 is a corner with three street walls, the cut corner with its old shop door among them: `outline` takes any number of walls, each drawn from its own photo.
+- The pointed bay on the Bilderdijkkade has its corner in the middle, with a stone post on it: `bay` draws canted bays only, so this one is drawn by hand in its design.
+- 236332 on the Da Costakade is three fronts in one building, the third in yellow brick: `second` on `House` gives the right-hand part of a wall its own brick, and `grow` in rows.ts lets the model cover the whole front (the front the register gave was two fronts long, which left a gap in the row that only the game picture showed).
+- A white foot with its belt must be told where the windows are as well as the doors, or the belt runs over the glass (`foot` in `bilderdijk.ts`; the front check caught it). A gable that stands on the wall must start at the wall's own top: where both cover the same strip, the edge of the lower wall showed as a line across the windows.
+- Left out: 162285, 165169, 155731, 157674, 157434 and 123006 (no usable photo), the corners 090601, 117447 and 163422, and the shops.
+
 ## The Da Costastraat and the Da Costakade, 40 houses in five rows (2027-01-02)
 
 - 21 new designs in `dacosta.ts`, each from its street photo. On the street: brown brick under friezes of tiles, two stepped gables that mirror each other, a red and white pair under one gable, four white timber fronts. On the quay: pointed, stepped and bell-shaped gables with balconies, and five houses with pointed and round heads over the windows in turn.
