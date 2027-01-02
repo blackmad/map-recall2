@@ -27,6 +27,16 @@ The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Lef
 - **Ordinary hand-made houses in the same squares**, then a stress scene at the density of a finished city.
 - Computers rebuild some near squares twice while the city streams in (7 of 31 jobs in one ride, 16 of 91 s of worker time): find out why.
 
+## Old houses that lean and sag (P3, 2027-01-02) — a trial, off, `?crooked=1`
+
+`src/canalRecall/crooked/crooked.ts` bends a finished old house as a whole (front out to the street, floors sunk to one side, shared walls out of plumb); `?crooked=2` bends twice as far. Shown to David on Westerstraat 172-182. About 0.7 % more triangles there, no extra draws; not ridden on a phone. `scripts/crooked/measure.ts` counts and looks for slits at the seams. David decides whether it goes on. Left before it could go citywide:
+
+- Houses with a hand-made model stay straight, and the worker does not know which ones have one: the house next door must count them as straight (`covers.json` does know).
+- Slits: 0.55 % of the sight lines at seams near the Westerstraat pass between two houses (0.05 % by chance on straight ones), mostly at odd outlines.
+- The ready-made cells and house files hold straight houses; the flag switches them off. They need the bend built in.
+- The lean is made up from the building year. The city lists its laser scans as open data, but the file server did not answer.
+- All windows of a house tilt together: they are painted on one wall.
+
 ## Where the building models are kept (P2, 2026-12-31) — HISTORY "Building models leave the site"
 
 - Before a second models project (at 18,000 files, about 38,000 covered buildings): the models are 776 MB in git and the whole city would be near 10 GB; decide where they are kept.

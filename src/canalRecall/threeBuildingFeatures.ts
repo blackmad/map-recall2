@@ -116,6 +116,7 @@ import { handReadWall } from './buurtProfiles/modernPandWalls.js';
 import { pandAreaOf, pandAtOf, wholePandId } from './splitPands.js';
 
 /** The Building look: photo for every player (look/palette.ts, #405). */
+import { bendChunk, crookedAmount, crookedHouses, type Crooked, type OldHouse } from './crooked/crooked.js';
 export type { BuildingLook };
 /**
  * The shopfront the decorator stamped (`shopKind`, or `shopQuiet` for none); undefined without the extract. Undefined
@@ -419,6 +420,18 @@ export function builtAgainst(a: number[], b: number[], others: readonly number[]
 export function wallSeesStreet(a: number[], b: number[], streets: SegmentGrid): boolean {
   const [[x0, y0], [x1, y1]] = [a, b].map(([lng, lat]) => [(lng - ORIGIN.lng) * KX_ORIGIN, (lat - ORIGIN.lat) * KY_ORIGIN]), len = Math.hypot(x1 - x0, y1 - y0);
   return len > 0 && streetDistance({ x0, y0, x1, y1, nx: (y1 - y0) / len, ny: (x0 - x1) / len, len }, streets, null, -1, STEPS_STREET_M) < Infinity;
+}
+/** The houses among `features` that are bent, and how (crooked/crooked.ts). None without the flag. */
+export function crookedIn(features: readonly Feature[], pool: readonly Feature[], streets: SegmentGrid | null, beside?: Set<string>): Map<string, Crooked> {
+  const amount = crookedAmount();
+  if (!amount || !streets) return new Map();
+  const plain = (f: Feature): OldHouse[] => {
+    const p = f.properties, ring = asPolygons(f.geometry)[0]?.[0];
+    if (!ring) return [];
+    const straight = !!(p.kitWall || p.kitRoof || p.largeTier || p.frontCarrier || p.industrial || p.gardenShed || Number(p.minHeight) > 0);
+    return [{ id: String(p.id), straight, year: Number(p.constructionYear) || null, heightM: Number(p.height) || 0, ring: ring.slice(0, -1).map(([lng, lat]) => [(lng - ORIGIN.lng) * KX_ORIGIN, (lat - ORIGIN.lat) * KY_ORIGIN] as const) }];
+  };
+  return crookedHouses(features.flatMap(plain), pool.flatMap(plain), streets, amount, beside);
 }
 /** Built before the brick styles that really step a house front (joggedFronts.ts). An unknown year is not old. */
 export const isOldHouse = (p: { constructionYear?: unknown }): boolean => Number(p.constructionYear) > 0 && Number(p.constructionYear) < STEP_BUILT_BEFORE;
@@ -1220,8 +1233,12 @@ export function buildFeatureChunk(features: readonly Feature[], look: BuildingLo
   const builtLevel = builtWalls.some(b => b.postwarFront) ? levelRunBands<MeshBuilding>(builtWalls, b => { const run = featureById.get(b.id)?.properties.wallRun; return typeof run === 'string' && run ? run : null; }, b => postwarStoreys(b.heightM - b.minHeightM)) : builtWalls;
   // `shopHost` (groundFloor/unitClear.ts): a unit naming the business a pand nearby draws as its own row is that pand's.
   const built = shopHostOn() && !hostPuiOn() && builtLevel.some(b => (b.retailFront?.units?.length ?? 0) > 1) ? withoutRowedUnits(builtLevel, [...marked, ...contextFeatures]) : builtLevel;
+  // Old houses out of true (crooked/crooked.ts, `?crooked=1`): the mesher draws their party walls, and they are bent when built.
+  const beside = new Set<string>(), crooked = crookedIn(outlinePool, outlinePool, shedStreets, beside);
+  if (crooked.size) for (const b of built) { const c = crooked.get(b.id); if (c || beside.has(b.id)) b.sides = c?.front ?? true; }
   const layoutOnly = new Set(mode === 'rooms' || mode === 'cellRooms' ? features.filter(f => f.properties[ROOM_LAYOUT_ONLY] === true).map(f => String(f.properties.id)) : []);
   const chunk = buildChunk(built.flatMap(b => { const f = featureById.get(b.id); return f ? withLowJuts(withoutPieceSteps(withRoofParts(b, f.properties), f, outlinePool, shedStreets), f.properties, asPolygons(f.geometry)) : [b]; }).flatMap(b => b.setbackCrown ? withSetbackCrown(b, look) : [b]).map(b => farFront(b, mode)), ORIGIN, mode === 'coarse' ? 'walls' : mode, streets, contextFeatures.flatMap(f=>{const roofed=(mode==='coarse'||mode==='shell')&&!!chunkOptions.shellRoofs&&!f.properties.gardenShed&&!f.properties.kitRoof;const b=meshBuildingFor(f,look,(mode==='coarse'||mode==='shell')&&!roofed);if(b){const binding=surveyedEnvelopes.get(b.id),g=f.geometry as {type?:string;coordinates?:number[][][]};if(binding&&typeof f.properties.rowSeries!=='string'&&binding.nativeParentId===b.id&&g.type==='Polygon'&&binding.installedFootprintFingerprint===envelopeFootprintFingerprint(g as {type:'Polygon';coordinates:number[][][]})&&binding.nativeMetadata.aggregateHeightM===Number(f.properties.height)&&binding.nativeMetadata.constructionYear===Number(f.properties.constructionYear)&&binding.meshOrigin.lng===ORIGIN.lng&&binding.meshOrigin.lat===ORIGIN.lat)b.surveyedEnvelope=binding;}if(b&&(mode==='coarse'||mode==='shell')&&!(roofed&&b.roof&&shellRoofed(b.roof.plan))){b.heightM=f.properties.kitRoof?wallTopHeightM(f.properties):Number(f.properties.height)||b.heightM;b.roof=undefined;}return b?withLowJuts(withRoofParts(b,f.properties),f.properties,asPolygons(f.geometry)):[];}), hostOpenings, chunkOptions.facadeRecord ? { facadeRecord: true, ...(chunkOptions.specFor ? { specFor: chunkOptions.specFor } : {}) } : chunkOptions.cellTile || layoutOnly.size ? { ...(chunkOptions.cellTile ? { cellTile: chunkOptions.cellTile } : {}), ...(layoutOnly.size ? { layoutOnly } : {}) } : {});
+  bendChunk(chunk, crooked);
   // F1 record mode: allotment houses are appended in the legacy layout only (no record arrays for them yet).
   if (!garden.length || mode === 'extras' || mode === 'rooms' || mode === 'cellRooms' || chunk.record) return chunk;
   const flatLayer = (BAY_LAYER_COUNT) + 3;
