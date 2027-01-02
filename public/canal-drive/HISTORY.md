@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## Houses from files wait for their neighbours before they are built (2027-01-02)
+
+- On David's iPhone 27 to 29 chunks a ride did not come from their file, against one in the cloud. A recorded ride of the live site on a Mac: 9 of 11 chunks that did not fit were asked for before the last neighbouring houses were there. The worker built them, and some 1 to 2.5 s later the file fitted after all and was loaded as well.
+- Such a chunk now waits 4 s (`MISFIT_MS`); when a neighbour comes the page asks again by itself. What still does not fit then is built as before. Only with `?finishedHouses`, off for players.
+- Three far shells were refused on that ride as well: houses had landed after the files were made. In the cloud ten were refused with files one day old and none once they were made again, so the files have to be made again after houses land.
+
 ## The Jacob van Lennepkade, 113 buildings on both sides of the canal (2027-01-02)
 
 - Numbers 2 to 73, 105 to 237 and 249 to 309, 86 designs in `lennepkade.ts`, `lennepkade-2.ts` and `lennepkade-3.ts`, each held beside its street photo. The quay was picked from a list of every building on a street with who draws it, which showed about 190 plain houses here where the work list named 40.
