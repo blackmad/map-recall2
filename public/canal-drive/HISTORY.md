@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The memory room gets a fair test: nine rides and a rule (2027-01-02)
+
+- David, 2 Jan, after six more rides: "Are we actually making any progress?" Two rides a side can't answer that: rides of one version had 6 and 16 stops, and the picture stood still longer with nearly every ride as the phone warmed up (0.5 s in the first, 1.3 s in the fourth).
+- "Compare memory room" is now one ride to warm up, then eight in turn (without, with, with, without, with, without, without, with), so warming hits both alike. About seven minutes by itself.
+- It compares how long the picture stood still in all stops of 0.05 s and more (`stoodMs`), not their number. The rule is in `roomVerdict` and was written before the rides: yes for a quarter less in all and less in three of the four pairs, anything else is no. Played through with 30 % of chance between rides, a room that does nothing gets a yes one time in ten, one that saves half nearly always.
+
 ## The phone test does not ride in Low Power Mode (2027-01-02)
 
 - David, 2 Jan, about the iPhone test rides: "They should refuse in low power mode". Safari then holds every page to 30 frames a second, on purpose (https://bugs.webkit.org/show_bug.cgi?id=215745), and a page has no other way to know.

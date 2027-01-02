@@ -92,7 +92,7 @@ export const EDGES: readonly Variant[] = [
   { id: 'edges-old', name: 'Edges smoothed by the browser, as before', flags: { cam: 'fps', ownSmoothing: '0' }, rideS: ABOVE_S },
   { id: 'edges-new', name: 'Edges smoothed by the game, as now', flags: { cam: 'fps', ownSmoothing: '1' }, rideS: ABOVE_S },
 ];
-/** Room between two memory clean-ups (engine/gcRoom.ts, 1 Jan 2027): the same picture, fewer stops expected. Each twice, as now first and last. */
+/** Room between two memory clean-ups (engine/gcRoom.ts, 1 Jan 2027): the same picture, fewer stops expected. */
 export const ROOM: readonly Variant[] = [
   { id: 'room-without', name: 'As phones get the game now', flags: { cam: 'fps', gcRoom: '0' }, rideS: ABOVE_S },
   { id: 'room-with', name: 'With more room between memory clean-ups', flags: { cam: 'fps', gcRoom: '1' }, rideS: ABOVE_S },
@@ -133,7 +133,7 @@ export function planRides(kind: TestKind, engineText: string): string[] {
   if (kind === 'views') return [...VIEWS.map(v => v.id), VIEWS[0].id];
   if (kind === 'houses') return ['houses-built', 'houses-ready', 'houses-ready', 'houses-built'];
   if (kind === 'edges') return ['edges-old', 'edges-new', 'edges-new', 'edges-old'];
-  if (kind === 'room') return ['room-without', 'room-with', 'room-with', 'room-without'];
+  if (kind === 'room') return ['room-without', ...'ABBABAAB'.split('').map(c => c === 'A' ? 'room-without' : 'room-with')]; // the first is not counted (roomVerdict)
   if (kind === 'hitches') return ['hitches', 'hitches'];
   if (kind === 'quick') return ['now'];
   const there = VARIANTS.filter(v => !v.needs || engineText.includes(v.needs)).map(v => v.id);
@@ -172,6 +172,8 @@ export interface Figures {
   pauses: number;
   /** Frames of HITCH_MS or more, the pauses included: what a rider sees as a hitch. Missing in results from before 1 Jan 2027. */
   hitches?: number;
+  /** How long the picture stood still in all hitches together, ms: a length tells more than a count when one stop is three times another. Since 2 Jan 2027. */
+  stoodMs?: number;
   /** Frames that came at least one refresh of the screen late, the hitches included. */
   late?: number;
   longestMs: number;
@@ -236,6 +238,26 @@ export function settleUnfinished(s: TestState): TestState {
   return { ...s, beat: undefined, left: undefined, retries: (s.retries ?? 0) + 1 };
 }
 
+/**
+ * Whether the memory room helps, by a rule written down before the rides (2 Jan 2027). Two rides of one version differ by
+ * three times and a warming phone stands still longer with every ride, so: one ride to warm up, not counted, then four
+ * pairs, each with and without, turned about so that warming hits both alike. Yes: with the room the picture stands still
+ * at least a quarter less in all, and less in at least three of the four pairs. Anything else is a no. Played through with
+ * rides that differ by 30 % by chance and a warming phone, a room that does nothing gets a yes one time in ten, one that
+ * saves half nearly always.
+ */
+export function roomVerdict(s: TestState): string {
+  const stood = s.results.map(r => r.kind === 'done' ? r.figures.stoodMs : undefined), pairs: [without: number, room: number][] = [];
+  for (let i = 1; i + 1 < s.plan.length; i += 2) {
+    const a = stood[i], b = stood[i + 1];
+    if (a !== undefined && b !== undefined) pairs.push(s.plan[i] === 'room-without' ? [a, b] : [b, a]);
+  }
+  if (pairs.length < 4) return `No answer: only ${pairs.length} of the 4 pairs of rides were measured.`;
+  const without = pairs.reduce((n, p) => n + p[0], 0), room = pairs.reduce((n, p) => n + p[1], 0), better = pairs.filter(p => p[1] < p[0]).length, sec = (ms: number) => `${(ms / 1000).toFixed(1)} s`;
+  const yes = without > 0 && room <= 0.75 * without && better >= 3;
+  return `${yes ? 'Yes, the memory room helps' : 'No, the memory room does not help enough'}: the picture stood still for ${sec(room)} with it and ${sec(without)} without, less in ${better} of 4 pairs.`;
+}
+
 /** What a finished search says. */
 export function searchVerdict(s: TestState): string {
   const last = s.results.at(-1), name = last && (variantOf(last.variant)?.name ?? last.variant);
@@ -263,14 +285,14 @@ export const PAUSE_MS = 100;
 /** A little less than two refreshes of a 60 Hz screen: one was missed. */
 export const LATE_MS = 30;
 
-export function frameFigures(intervals: readonly number[]): Pick<Figures, 'rodeS' | 'fps' | 'medianMs' | 'p95Ms' | 'pauses' | 'hitches' | 'late' | 'longestMs'> {
-  if (!intervals.length) return { rodeS: 0, fps: 0, medianMs: 0, p95Ms: 0, pauses: 0, hitches: 0, late: 0, longestMs: 0 };
+export function frameFigures(intervals: readonly number[]): Pick<Figures, 'rodeS' | 'fps' | 'medianMs' | 'p95Ms' | 'pauses' | 'hitches' | 'stoodMs' | 'late' | 'longestMs'> {
+  if (!intervals.length) return { rodeS: 0, fps: 0, medianMs: 0, p95Ms: 0, pauses: 0, hitches: 0, stoodMs: 0, late: 0, longestMs: 0 };
   const sorted = [...intervals].sort((a, b) => a - b);
   const at = (q: number) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
   const total = intervals.reduce((a, b) => a + b, 0), r1 = (v: number) => Math.round(v * 10) / 10;
   return {
     rodeS: r1(total / 1000), fps: r1(intervals.length / total * 1000), medianMs: r1(at(0.5)), p95Ms: r1(at(0.95)),
-    pauses: intervals.filter(ms => ms >= PAUSE_MS).length, hitches: intervals.filter(ms => ms >= HITCH_MS).length, late: intervals.filter(ms => ms >= LATE_MS).length, longestMs: Math.round(sorted[sorted.length - 1]),
+    pauses: intervals.filter(ms => ms >= PAUSE_MS).length, hitches: intervals.filter(ms => ms >= HITCH_MS).length, stoodMs: Math.round(intervals.reduce((a, ms) => a + (ms >= HITCH_MS ? ms : 0), 0)), late: intervals.filter(ms => ms >= LATE_MS).length, longestMs: Math.round(sorted[sorted.length - 1]),
   };
 }
 

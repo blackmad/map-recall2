@@ -6,7 +6,7 @@ import { type Hitch, type HitchSummary, type RafRow, classifyHitches, evidenceOf
 import { HR_FLAG, hitchRecorder, snapshotDecoded } from '../engine/hitchRecorder.ts';
 
 /** A ride's result is sent as at most 600 characters (firestore.rules); its figures take about 170. */
-export const WHY_MAX = 380;
+export const WHY_MAX = 360;
 const of = (sorted: readonly number[], q: number) => (sorted.length ? Math.round(sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))]) : 0);
 
 /** An upload in or just before a slow frame counts from this size, kB. */

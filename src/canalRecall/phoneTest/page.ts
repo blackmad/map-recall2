@@ -1,5 +1,5 @@
 /** phone-test.html: starts the phone test, sends the browser from ride to ride and shows the figures (model.ts, ride.ts). */
-import { type Outcome, STATE_KEY, heldTo30, withoutHeldRide, type TestState, newTest, nextRide, parseState, startAsked, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
+import { type Outcome, STATE_KEY, heldTo30, roomVerdict, withoutHeldRide, type TestState, newTest, nextRide, parseState, startAsked, planRides, rideQuery, searchVerdict, settleUnfinished, variantOf, verdict } from './model.ts';
 import { deviceLabel, sendResults, sends } from './send.ts';
 
 const $ = (id: string) => document.getElementById(id)!;
@@ -54,9 +54,9 @@ async function start(kind: TestState['kind']): Promise<void> {
 
 function el(tag: string, cls: string, text = ''): HTMLElement { const e = document.createElement(tag); if (cls) e.className = cls; e.textContent = text; return e; }
 
-function card(o: Outcome, n: number, again: boolean): HTMLElement {
+function card(o: Outcome, n: number, again: boolean, kind: TestState['kind']): HTMLElement {
   const box = el('section', 'ride');
-  box.append(el('h2', '', `${n}. ${nameOf(o.variant)}${again ? ', once more' : ''}`));
+  box.append(el('h2', '', `${n}. ${nameOf(o.variant)}${kind === 'room' && n === 1 ? ', to warm up: not counted' : again ? ', once more' : ''}`));
   if (o.kind === 'done') {
     const f = o.figures, dl = el('dl', '');
     box.append(el('p', 'verdict', verdict(f)));
@@ -64,6 +64,7 @@ function card(o: Outcome, n: number, again: boolean): HTMLElement {
     row('Frames a second', String(Math.round(f.fps)));
     row('Slowest 5 %', `${Math.round(f.p95Ms)} ms`);
     if (f.hitches !== undefined) row('Hitches over 0.05 s', String(f.hitches));
+    if (f.stoodMs !== undefined) row('Stood still', `${(f.stoodMs / 1000).toFixed(1)} s`);
     row('Pauses over 0.1 s', String(f.pauses));
     if (f.late !== undefined) row('Late frames', String(f.late));
     row('Longest pause', `${(f.longestMs / 1000).toFixed(1)} s`);
@@ -95,7 +96,7 @@ async function show(s: TestState): Promise<void> {
   // Before anything is sent: a ride that Low Power Mode held back is made again.
   if (await slowed()) write(s = withoutHeldRide(s));
   const next = nextRide(s), sending = send(s);
-  $('results').replaceChildren(...s.results.map((o, i) => card(o, i + 1, s.results.findIndex(x => x.variant === o.variant) < i)));
+  $('results').replaceChildren(...s.results.map((o, i) => card(o, i + 1, s.results.findIndex(x => x.variant === o.variant) < i, s.kind)));
   if (next) {
     const crashed = s.results.at(-1)?.kind === 'crashed', go = () => { void fullSpeed().then(() => { location.href = rideUrl(next); }); };
     // By the clock: a page behind another app counts no seconds, and came back standing still ("Stuck here", 1 Jan 2027).
@@ -113,7 +114,7 @@ async function show(s: TestState): Promise<void> {
     tick();
     return;
   }
-  const done = s.kind === 'search' ? searchVerdict(s) : 'Done.';
+  const done = s.kind === 'search' ? searchVerdict(s) : s.kind === 'room' ? roomVerdict(s) : 'Done.';
   $('status').textContent = done;
   $('again').hidden = false;
   const about = [device()], v = await version();
