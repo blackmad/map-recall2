@@ -1,0 +1,44 @@
+{
+ "pic": "2027-01-02-theo-thijssen-old-after",
+ "sha": "aa53f2c602de7e9a",
+ "at": "52.377355,4.881412,250",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "left-school (0-43 % from the left)",
+   "what": "a white crumpled sheet-like shape sits slantwise in the first tall window",
+   "answer": "not a fault: a curtain, which the game draws behind the glass of every model"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-middle-houses (56-67 % from the left)",
+   "what": "no large white projecting roof cornice; the photo has one along the top of this house",
+   "answer": "known: an ordinary house across the street, not part of this change; it still waits for the plain-house lanes"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-middle-houses (56-67 % from the left)",
+   "what": "no white-painted ground floor block with its own cornice as in the photo",
+   "answer": "known: an ordinary house across the street, not part of this change; it still waits for the plain-house lanes"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-blue-door-houses (67-87 % from the left)",
+   "what": "the photo's doors have arched tops with brick arches; the game has square-topped doors",
+   "answer": "known: an ordinary house across the street, not part of this change; it still waits for the plain-house lanes"
+  },
+  {
+   "kind": "detail",
+   "where": "right-blue-door-houses (67-87 % from the left)",
+   "what": "tall blank cream board above each of the two near blue doors",
+   "answer": "known: an ordinary house across the street, not part of this change; it still waits for the plain-house lanes"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "right-near-big-window (87-100 % from the left)",
+   "what": "very large ground-floor picture window where the photo shows plain brick wall with a downpipe beside the arched door",
+   "answer": "known: an ordinary house across the street, not part of this change; it still waits for the plain-house lanes"
+  }
+ ]
+}

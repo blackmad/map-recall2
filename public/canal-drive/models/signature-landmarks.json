@@ -654961,11 +654961,11 @@
         "iron": "#25282a",
         "ochre": "#6f7173",
         "sandstone": "#e3e7e6",
-        "stone": "#bfaa8c",
-        "pink": "#6a6156",
+        "stone": "#a69e8f",
+        "pink": "#5d5750",
         "bronze": "#7c858b",
         "green": "#2f4038",
-        "copper": "#94836a",
+        "copper": "#817a6d",
         "glass": "#5f737d"
       },
       "attribution": {
@@ -655084,13 +655084,13 @@
       "bytes": 210720,
       "generatedBy": "scripts/landmarks/build-manual-landmarks.ts",
       "lod1": {
-        "sourceHash": "dcb96bdd7d582bcf",
+        "sourceHash": "ba6d25057f24c24f",
         "buildVersion": 2,
         "bytes": 65476,
         "triangles": 2908
       },
       "lod2": {
-        "sourceHash": "dcb96bdd7d582bcf",
+        "sourceHash": "ba6d25057f24c24f",
         "buildVersion": 6,
         "bytes": 11724,
         "triangles": 361
