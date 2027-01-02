@@ -1495,6 +1495,8 @@ import {buildWibautstraat80} from './wibautstraat-80-builder';
 import {buildMercatorplein10} from './mercatorplein-10-builder';
 import {buildElandsgracht13} from './elandsgracht-13-builder';
 import {buildFerdinandBolstraat93} from './ferdinand-bolstraat-93-builder';
+import {buildVanBrienenhofje} from './van-brienenhofje-builder';
+import {buildPrinsengracht151} from './prinsengracht-151-builder';
 import {buildGuntersMeuser} from './gunters-meuser-builder';
 import {buildAnjeliersstraat155} from './anjeliersstraat-155-builder';
 import {buildTheoThijssenSchool} from './theo-thijssen-school-builder';
@@ -3421,6 +3423,8 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     else if(id==='mercatorplein-10')buildMercatorplein10(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='elandsgracht-13')buildElandsgracht13(helpers,(g,hex)=>addDecal(g,hex,false));
     else if(id==='ferdinand-bolstraat-93')buildFerdinandBolstraat93(helpers,(g,hex)=>addDecal(g,hex,false));
+    else if(id==='van-brienenhofje')buildVanBrienenhofje(helpers);
+    else if(id==='prinsengracht-151')buildPrinsengracht151(helpers);
     else if(id==='gunters-meuser')buildGuntersMeuser(helpers);
     else if(id==='anjeliersstraat-155')buildAnjeliersstraat155(helpers);
     else if(id==='theo-thijssen-school')buildTheoThijssenSchool(helpers);

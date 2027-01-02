@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-02-prinsengracht-pink-after",
+ "sha": "6cc18291c71cfa35",
+ "at": "52.378370,4.886695,62",
+ "photo": "2025, 4 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "church-bell-turret (29-39 % from the left)",
+   "what": "broad brick side parts have no windows at all, only the central doorway (photo does not show it)",
+   "answer": "not a fault: the almshouses have blind walls on the canal, with the doorway between them"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "pink-house (52-100 % from the left)",
+   "what": "central bay under the diamond transom is a blank white panel over a brick recess; photo shows glazing, a door and a canopy there",
+   "answer": "known: the yard is open as on the photo, but its glazed porch is left out and its side wall is plain"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "pink-house (52-100 % from the left)",
+   "what": "small grey smudges or stubs stick out at the right edge of the white panel in the central bay",
+   "answer": "not a fault: the ends of the two balconies in the yard, seen from the side"
+  },
+  {
+   "kind": "detail",
+   "where": "pink-house (52-100 % from the left)",
+   "what": "back of the central opening is a pale blank wall in its upper half",
+   "answer": "known: the yard is open as on the photo, but its glazed porch is left out and its side wall is plain"
+  }
+ ]
+}

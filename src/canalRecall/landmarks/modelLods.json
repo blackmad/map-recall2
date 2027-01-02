@@ -26407,5 +26407,29 @@
    "triangles": 527,
    "cap": 550
   }
+ },
+ "van-brienenhofje": {
+  "sourceHash": "b87fc9a6f389d8f5",
+  "buildVersion": 2,
+  "bytes": 100724,
+  "triangles": 4688,
+  "lod2": {
+   "sourceHash": "b87fc9a6f389d8f5",
+   "buildVersion": 6,
+   "bytes": 32768,
+   "triangles": 1422
+  }
+ },
+ "prinsengracht-151": {
+  "sourceHash": "091c2b93edbcf60e",
+  "buildVersion": 2,
+  "bytes": 36424,
+  "triangles": 1273,
+  "lod2": {
+   "sourceHash": "091c2b93edbcf60e",
+   "buildVersion": 6,
+   "bytes": 10728,
+   "triangles": 280
+  }
  }
 }

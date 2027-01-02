@@ -5,11 +5,13 @@
  */
 import { toLocal } from '../terraces/extract.js';
 
-/** From `a` to `b` along the wall (lng, lat); no leaf's middle above `top` metres within 1.5 m of it. */
+/** From `a` to `b` along the wall (lng, lat); no leaf's middle above `top` metres within 1.5 m of it; -1: no leaf at all. */
 interface LowEave { a: readonly [number, number]; b: readonly [number, number]; top: number; what: string }
 export const LOW_EAVES: readonly LowEave[] = [
   { a: [4.947571, 52.389792], b: [4.947677, 52.38976], top: 1.2, what: 'Purmerweg 116, the roof down to the ground floor' },
   { a: [4.947677, 52.38976], b: [4.948062, 52.389646], top: 4.5, what: 'Purmerweg 116, under the white band of windows' },
+  { a: [4.887181, 52.378737], b: [4.886978, 52.378514], top: -1, what: 'Prinsengracht 85-133, blind walls: the yews in their barrels are in the model' },
+  { a: [4.886871, 52.3784], b: [4.88684, 52.378368], top: -1, what: 'Prinsengracht 151, the gateway and the doors beside it' },
 ];
 const NEAR_M = 1.5;
 

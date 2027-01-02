@@ -3,6 +3,37 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "The clock almshouses and the pink house on the Prinsengracht",
+    "text": "Two buildings on the Prinsengracht are themselves now. The Van Brienenhofje, numbers 85 to 133, has its clock from 1804, the bell on its roof, the sandstone gateway with steps on both sides, and the court behind. A few doors on, number 151 is pink again, with diamond-shaped panes in its tall windows and an open gateway to the yard behind.",
+    "where": [
+      4.887,
+      52.3786
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-clock-before.jpg",
+        "alt": "Plain brick houses with rows of white windows along the canal.",
+        "caption": "Van Brienenhofje — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-clock-after.jpg",
+        "alt": "A low brown brick building with a clock over its cream cornice, a sandstone gateway with steps, and yews in barrels behind an iron rail.",
+        "caption": "Van Brienenhofje — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-pink-before.jpg",
+        "alt": "Brown brick houses beside the canal.",
+        "caption": "Prinsengracht 151 — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-prinsengracht-pink-after.jpg",
+        "alt": "A pale pink front with white piers, tall windows with diamond-shaped panes and yellow doors, and the bell turret further along the canal.",
+        "caption": "Prinsengracht 151 — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "The Theo Thijssen school in the Anjeliersstraat",
     "text": "This Jordaan school now looks like itself. The kindergarten of 1924 has its yellow brick wall with the round gate, the stone relief, the iron letters and the big window that runs round the corner. The old school of 1874 beside it has its arched windows, yellow brick bands and the house with the pointed gable. Before, both were drawn as plain brick blocks.",
     "where": [

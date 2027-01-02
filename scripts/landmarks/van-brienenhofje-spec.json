@@ -1,0 +1,58 @@
+{
+ "id": "van-brienenhofje",
+ "name": "Van Brienenhofje",
+ "heightMetres": 17.5,
+ "galleryView": {
+  "yawDeg": -60,
+  "pitchDeg": 10
+ },
+ "bagYear": 1804,
+ "northOffsetDegrees": -0.4,
+ "surveyedSource": "Vertex average of the BAG 0363100012167722 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the street, 0.6 m NAP (scripts/landmarks/van-brienenhofje-footprints.json). Street, eaves and ridges from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/van-brienenhofje-inventory.json.",
+ "identity": {
+  "addresses": "Prinsengracht 85-133",
+  "architect": "Abraham van der Hart, 1804-1806 (rijksmonument 4268)",
+  "bouwjaar": 1804
+ },
+ "streetNAP": 0.6,
+ "partyWallBearings": [
+  28,
+  208
+ ],
+ "materialOverrides": {
+  "brick": "#5f534d",
+  "greyBrick": "#67635c",
+  "stone": "#e6e0d0",
+  "bronze": "#b3a68c",
+  "concrete": "#8f9494",
+  "slate": "#3c3e42",
+  "copper": "#686e73",
+  "green": "#1d2424",
+  "red": "#1c2826",
+  "gold": "#c8a24f",
+  "pink": "#d6d0bf",
+  "frame": "#e9e4d6",
+  "blue": "#20262c",
+  "ochre": "#c9779a",
+  "sandstone": "#33483f",
+  "iron": "#7d6a55",
+  "paintBlack": "#47603a",
+  "glass": "#5d6f7a"
+ },
+ "attribution": {
+  "title": "Van Brienenhofje (De Star), Prinsengracht 85-133 (1804-1806)",
+  "author": "Map Recall",
+  "sourceUrl": "https://monumentenregister.cultureelerfgoed.nl/monumenten/4268",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the closed brick front with its stone gateway, clock gable and open bell turret, and the rows of homes round the court, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ },
+ "extraSuppressOsmIds": [
+  "passage:NL.IMBAG.Pand.0363100012167722:0",
+  "passage:NL.IMBAG.Pand.0363100012167722:1"
+ ],
+ "zeroAt": [
+  4.887057,
+  52.378633
+ ]
+}
