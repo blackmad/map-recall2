@@ -1,4 +1,5 @@
 /** Blasiusstraat 4 to 66 (1882-1893): eight designs that were each built several times. Measured on the straightened panoramas. */
+import {FLUSH} from '../flush.ts';
 import {ARCH, archPoints, FRAME, IRON, LEAF, PLINTH, PUI, rect, SASH, SILL, SLATE, WALL, WHITE, type Design, type House, type Pt} from '../house.ts';
 
 const plinth = (h: House, y0: number, y1: number, gaps: Pt[]) => { let a = h.l; for (const [l, r] of [...gaps, [h.r, h.r] as Pt]) { if (l - a > 0.05) h.box(a, l, y0, y1, 0.05, PLINTH); a = r; } };
@@ -96,7 +97,7 @@ const ironed: Design = {
   id: 'iron-middle', from: 'Blasiusstraat 6', W: 6.1, base: 0.55, e: 13.75, deep: 15, tints: {brick: '#62524b', greyBrick: '#554542', gold: '#75564b'},
   draw: h => {
     for (const [sill, head, rise] of [[5.95, 8.05, 0.34], [9.55, 11.65, 0]]) { h.win([T6[0], T6[2]], 1.08, sill, head, {rise, bare: !rise, gap: 0.1, th: 0.2, fill: 'gold', dark: true}); h.win([T6[1]], 1.08, sill - 0.5, head, {rise, bare: !rise, gap: 0.1, th: 0.2, fill: 'gold', dark: true, post: true}); h.juliet(3.06, 1.2, sill - 0.45); }
-    for (const t of T6) for (const s of [-1, 0, 1]) h.p.slab([[t + s * 0.5 - 0.09, 11.72], [t + s * 0.5 + 0.09, 11.72], [t + s * 0.6 + 0.12, 12.2], [t + s * 0.6 - 0.12, 12.2]], 0, 0.05, WHITE);
+    for (const t of T6) for (const s of [-1, 0, 1]) h.p.slab([[t + s * 0.5 - 0.09, 11.72], [t + s * 0.5 + 0.09, 11.72], [t + s * 0.6 + 0.12, 12.2], [t + s * 0.6 - 0.12, 12.2]], 0, s ? FLUSH : 0.05, WHITE);
     h.stripes(T6, 1.16, [5.85, 7.2, 8.05, 9.45, 10.85, 11.6]); h.course(12.28, 0.14, 0.1);
     h.cornice(12.75, {every: 0.62, out: 0.55}); h.dormer(3.06, 1.35, 14.95); h.pipe(5.98);
   },

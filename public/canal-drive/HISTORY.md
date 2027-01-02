@@ -1,5 +1,30 @@
 # Canal Recall — what is built
 
+## The steps of the canal houses stand on closed stone fronts (2027-01-02)
+
+- David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.
+- All 287 stoops of that kind, on 112 models, were held beside two street panoramas each (2021 to 2025). Nearly all are closed by stone: 156 have a cellar door or a window in that stone, the rest are plain walls or could not be seen behind bicycles, plants or hoardings and are drawn plain.
+- `stoop-fronts.ts` draws the front (one or two panelled leaves, leaves of glass behind scrolled iron, a door between two lights, a barred light, a window of small panes), `stoop-fronts-data.ts` lists what stands under each stoop, in the order the builder draws them; the export stops when the list and the builder disagree. A new stoop that nobody described is closed with plain stone; `under` on `stoop` overrides the list.
+- Two builders had put a door of their own on the front (Herengracht 489 and 580), one a block of stone (Prinsengracht 687); those pieces went, and so did two small cellar windows that now stand in the front itself.
+- The openings check read a dark hoist beam on Keizersgracht 435 as a window of the stone front far below it, because both stand equally far out. The beam is the house's iron colour now, which is not a window colour.
+
+## The Johannes Vermeerstraat and its corners, 43 houses, and arch stones level with the brick (2027-01-02)
+
+- 29 designs in `vermeer.ts` to `vermeer-4.ts`, each held beside its street photo: the villa with round dormers, the brick house with a curved slate roof, the office block with a stair tower, the big corner house with a stone arcade (number 15) and the corner villa under a black mansard (number 63).
+- David's note on the Plantage Muidergracht ("the white bricks here should not be so raised"): the end stones of a brick arch stood 4 to 8 cm proud of the wall in about 90 designs. They lie 2 cm out now (`FLUSH` in `scripts/twins/flush.ts`), and only a carved middle stone stands further out. `frontFaults.ts` names a design with more than three raised slanted stones and `test:building-types` fails on it.
+- A corner house may turn its longest wall to the side street, so the placer took the wrong wall for its front. `front: metres` in `rows.ts` says how wide the front is.
+- Corner houses here draw the side street's wall in the same outline (`outline`), with `higher` for towers and wings above the low gutter, and bays that run round the corner.
+- Left out: 150353 (behind trees), 116517 (no sharp photo), 123938 (a large villa of many parts), 236293 and 232429 (new metal front, garage), and the houses with an open shop, which building types cannot hold yet.
+
+## The loading screen builds a canal row (2027-01-02)
+
+- David, 2 Jan: "make the loading screen look less web/Claude more gamey", with "did you know facts - interesting but 100% true about the city". Four moving designs were drawn (large-letter postcard, one street from night to morning, this row, Delft tiles); David picked the row.
+- `game/loadRow.ts` draws it with plain shapes: no picture, font or file to wait for, about 0.5 ms a frame. Piles go in with four blows, a house rises on each set, and the cyclist stands where the progress is. It replaces `js/loading-screen.js`.
+- The real bar stands at 5 % while the streets download, half of a slow load. The first houses go up by the clock, never past 45 %; after that the row follows the real progress, and it never goes back.
+- The sign names the neighbourhood the ride starts in, from the moment the bike stands there.
+- One fact per load (`game/loadFacts.ts`, 15, English and Dutch), up for the whole load because a phone loads in 5 to 9 s; the next load takes the next one. Each links the page it was read on. What sources disagree on stays out, such as the year the cat boat began. The words are not in `src/i18n/messages`, which 19 bundles copy.
+- The 16 joke lines stay, under the card. A load that fails says why on a white card in place of the fact. Other cities build their row without a fact.
+
 ## The even side of the Jacob van Lennepkade, 63 buildings (2027-01-02)
 
 - Numbers 76 to 428, 42 designs in `lennepkade-4.ts` and `lennepkade-5.ts`: houses of the 1910s in pale stone and brick, the long yellow block with wavy balconies, tall houses of the 1890s with half gables, and flats of the 1970s and 1980s.

@@ -66,12 +66,14 @@ test('a corner house has windows in every street wall of its outline', () => {
   for (const d of corners) {
     const {ring, draw} = d.outline!, l = d.left ?? 0;
     assert.deepEqual(ring.slice(0, 2), [[l, 0], [Math.round((l + d.W) * 100) / 100, 0]], `${d.id}: the outline starts with the front`);
+    let all = 0;
     for (const k of Object.keys(draw)) {
       const a = ring[+k], b = ring[(+k + 1) % ring.length], wall = new House({add: () => {}} as unknown as ConstructorParameters<typeof House>[0], 0, Math.hypot(b[0] - a[0], b[1] - a[1]), d.e);
-      assert.ok(+k > 0, `${d.id}: wall 0 is the front`); draw[+k](wall);
-      // a cut corner may be plain
-      assert.ok(wall.r < 1.8 || wall.holes.length >= 3, `${d.id}: wall ${k} has ${wall.holes.length} openings`);
+      assert.ok(+k > 0, `${d.id}: wall 0 is the front`); draw[+k](wall); all += wall.holes.length;
+      // a cut corner may be plain, and a low wing may have one window
+      assert.ok(wall.r < 1.8 || wall.holes.length, `${d.id}: wall ${k} is blank`);
       for (const h of wall.holes) for (const [x] of h) assert.ok(x > 0.1 && x < wall.r - 0.1, `${d.id}: an opening runs off wall ${k}`);
     }
+    assert.ok(all >= 3, `${d.id}: ${all} openings in its side walls`);
   }
 });
