@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The Da Costastraat and the Da Costakade, 40 houses in five rows (2027-01-02)
+
+- 21 new designs in `dacosta.ts`, each from its street photo. On the street: brown brick under friezes of tiles, two stepped gables that mirror each other, a red and white pair under one gable, four white timber fronts. On the quay: pointed, stepped and bell-shaped gables with balconies, and five houses with pointed and round heads over the windows in turn.
+- `front` of `lennepstraat.ts` did most of it again. New pieces to reuse: `light` (a window under a brick arch with brick or tiles in it), `tiles` (a frieze), `balcony` (on brick steps or iron brackets), `gableOn` with `steps` (any gable with a roof behind), `lintel` and `ears` (pale stones), `deepDoors` (front doors at the back of a porch under a low arch; the first version had them flat in the wall, which the picture reader caught).
+- 236235 is two houses in one building: `mirrored` draws two whole fronts on one wall, each turned round.
+- `striped-two-wide` got two pavement storeys more, `studio` and `black`, for the sisters of that row on this street.
+- Left out: the corner shops, the modern blocks 143296 and 088841, and the houses at both ends of the two streets.
+
 ## The Jacob van Lennepstraat, 45 houses in seven rows (2027-01-02)
 
 - Three blocks on both sides of the street, each house from its own street photo. 43 designs in `lennepstraat.ts`.

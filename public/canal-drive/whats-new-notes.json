@@ -3,6 +3,37 @@
   "notes": [
   {
    "date": "2027-01-02",
+   "title": "The houses on the Da Costastraat and the Da Costakade",
+   "text": "40 more houses in Oud-West now follow their street photos. Look for the two stepped gables and the friezes of tiles on the street, and on the quay for the balconies, the pointed and bell-shaped gables and the big black garage doors.",
+   "where": [
+    4.873,
+    52.3688
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-02-dacosta-street-before.jpg",
+     "alt": "A row of plain brown brick houses.",
+     "caption": "Da Costastraat — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-dacosta-street-after.jpg",
+     "alt": "The same row with green double doors, arched windows, a red and white striped front and hoist beams along the roofs.",
+     "caption": "Da Costastraat — After"
+    },
+    {
+     "src": "whats-new/2027-01-02-dacosta-quay-before.jpg",
+     "alt": "A row of plain brick houses along a canal.",
+     "caption": "Da Costakade — Before"
+    },
+    {
+     "src": "whats-new/2027-01-02-dacosta-quay-after.jpg",
+     "alt": "The same row with iron balconies, pale stones in the brick and pointed and stepped gables.",
+     "caption": "Da Costakade — After"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-02",
    "title": "The houses on the Jacob van Lennepstraat",
    "text": "Seven rows in Oud-West now follow their street photos, house by house: 45 of them. Look for the stone fans over the windows, the black house with its white lilies, the carved shopfronts, the green garage doors and the deep porches with steps inside.",
    "where": [
