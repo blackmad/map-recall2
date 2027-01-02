@@ -26396,14 +26396,14 @@
   }
  },
  "anjeliersstraat-155": {
-  "sourceHash": "594be66dae2b245c",
+  "sourceHash": "4ec6f7807268329f",
   "buildVersion": 2,
-  "bytes": 65460,
-  "triangles": 2640,
+  "bytes": 68088,
+  "triangles": 2788,
   "lod2": {
-   "sourceHash": "594be66dae2b245c",
+   "sourceHash": "4ec6f7807268329f",
    "buildVersion": 6,
-   "bytes": 15392,
+   "bytes": 15408,
    "triangles": 527,
    "cap": 550
   }

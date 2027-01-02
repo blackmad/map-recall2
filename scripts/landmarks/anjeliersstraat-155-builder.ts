@@ -50,6 +50,20 @@ function arch(f: Front, h: Hole, w: number, out = 0.04) {
   f.keystone(h, YELLOW, 0.2, 0.01, w + 0.07, out + 0.03);
 }
 
+/** One leaf of a door: stiles and rails round its panels, each with boards or glass, and a pale weather bar at its foot. */
+type Panel = [y0: number, y1: number, kind: 'boards' | 'glass'];
+function leaf(f: Front, p: number, q: number, y0: number, y1: number, o: number, panels: Panel[], stile = 0.13) {
+  const a = p + stile, e = q - stile, face = o + 0.055, rails = [y0, ...panels.flatMap(([u, v]) => [u, v]), y1];
+  f.patch(p, q, y0, y1, o, DOOR);
+  for (const [t0, t1] of [[p, a], [e, q]]) f.box(t0, t1, y0, y1, o + 0.001, face, DOOR);
+  for (let k = 0; k < rails.length; k += 2) f.box(a, e, rails[k], rails[k + 1], o + 0.001, face - 0.004, DOOR);
+  for (const [u, v, kind] of panels) {
+    if (kind === 'glass') f.box(a + 0.03, e - 0.03, u + 0.04, v - 0.03, o + 0.001, o + 0.03, 'glass');
+    else { const n = Math.round((e - a) / 0.1), w = (e - a) / n; for (let k = 0; k < n; k++) f.box(a + k * w + 0.012, a + (k + 1) * w - 0.012, u, v, o + 0.001, o + 0.022, DOOR); }
+    f.box(a, e, u - 0.03, u + 0.015, face - 0.004, face + 0.018, PIPE);
+  }
+}
+
 const SCHOOL = [2.83, 5.95, 9, 12.15, 15.45], BUTTRESS = [0.72, 7.42, 10.8, 17.78];
 
 function school(b: BuildingTools, f: Front) {
@@ -70,8 +84,8 @@ function school(b: BuildingTools, f: Front) {
 function entrance(f: Front) {
   const h = opening(8.02, 9.98, 0.3, 3.18), up = arched(9, 1.96, 3.3, 5.2, 0.34);
   solid(f, 8.02, 9.98, 3.16, 3.32, -0.24, -0.06, WHITE); schoolWindow(f, up, 4.2, [3.78]); arch(f, arched(9, 2, 0.32, 5.2, 0.34), 0.44);
-  f.patch(h.t - h.w / 2, h.t + h.w / 2, h.y0, h.y1, -0.24, DOOR);
-  for (const [p, q] of [[8.06, 8.98], [9.02, 9.94]]) { f.box(p, q, 0.4, 3.12, -0.24, -0.19, DOOR); for (let k = 1; k < 6; k++) f.patch(p + (q - p) * k / 6 - 0.01, p + (q - p) * k / 6 + 0.01, 0.55, 3.0, -0.186, BAR); f.box(p + 0.25, q - 0.25, 1.64, 1.72, -0.19, -0.17, PIPE); }
+  for (const [p, q] of [[7.99, 8.99], [9.01, 10.01]]) leaf(f, p, q, 0.3, 3.16, -0.24, [[0.5, 1.68, 'boards'], [1.84, 3.02, 'boards']], 0.15);
+  f.box(8.95, 9.05, 0.3, 3.16, -0.185, -0.155, DOOR); solid(f, 8.91, 8.95, 1.42, 1.72, -0.19, -0.165, PIPE); solid(f, 8.8, 8.95, 1.58, 1.61, -0.17, -0.12, PIPE); solid(f, 9.42, 9.62, 2.1, 2.15, -0.225, -0.2, PLASTER);
   solid(f, 7.95, 10.05, FOOT, 0.3, -0.24, 0.12, DARKSTONE);
   // tablet in a stone frame
   f.patch(7.92, 10.32, 6.56, 6.78, 0.035, STONE); for (const [y0, y1] of [[6.5, 6.56], [6.78, 6.84]]) solid(f, 7.86, 10.38, y0, y1, 0, 0.09, CORNICE); for (const t of [7.86, 10.32]) solid(f, t, t + 0.06, 6.56, 6.78, 0, 0.09, CORNICE);
@@ -122,12 +136,17 @@ function house(b: BuildingTools, f: Front) {
     f.patch(h.t - 0.05, h.t + 0.05, h.y0 + 0.09, mid - 0.06, -0.13, DARKSTONE); f.hood(h, ARCH, 0.32, 0.03);
     solid(f, h.t - 0.74, h.t + 0.74, h.y0 - 0.12, h.y0 + 0.02, -0.1, 0.09, DARKSTONE); f.dentils(h.t - 0.7, h.t + 0.7, h.y0 - 0.22, h.y0 - 0.12, 0.16, 0.5, 0.055, ARCH);
   }
-  f.glaze(window, {frame: BAR, depth: 0.2, bar: 0.08, lights: 1, transoms: [2.05, 3.02], rail: true}); solid(f, 21, 22.4, 1.2, 1.34, -0.1, 0.09, STONE);
+  f.glaze(window, {frame: BAR, depth: 0.2, bar: 0.08, lights: 2, transoms: [3.02], rail: true}); solid(f, 21.1, 22.3, 1.98, 2.07, -0.19, -0.1, WHITE); for (const t of [21.13, 22.27]) solid(f, t - 0.03, t + 0.03, 1.32, 3.92, -0.19, -0.08, WHITE);
+  solid(f, 21.57, 21.91, 0.62, 0.88, 0, 0.04, PLASTER); solid(f, 21.61, 21.87, 0.66, 0.84, 0, 0.055, BAR); solid(f, 21, 22.4, 1.2, 1.34, -0.1, 0.09, STONE);
   solid(f, 20.98, 22.62, 4.66, 4.84, 0, 0.2, DARKSTONE);
   for (const [i, h] of doors.entries()) {
     const a = h.t - h.w / 2, e = h.t + h.w / 2, fan = {...h, y0: 3.08}; f.glaze(fan, {frame: WHITE, depth: 0.2, bar: 0.07, lights: 1, rail: true}); solid(f, a, e, 2.98, 3.1, -0.2, -0.06, WHITE);
-    const y = 3.5, r = 0.2, d: P2[] = [[h.t - r, y], [h.t, y - r], [h.t + r, y], [h.t, y + r]]; d.forEach((p, n) => stick(f, p, d[(n + 1) % 4], 0.03, -0.14, BAR));
-    f.patch(a, e, 0.42, 3, -0.2, DOOR); for (const s of [0, 1]) { const p = a + 0.07 + s * (h.w / 2 - 0.06); f.box(p, p + h.w / 2 - 0.08, 0.5, 2.94, -0.2, -0.15, DOOR); if (i) f.box(p + 0.1, p + h.w / 2 - 0.18, 1.7, 2.75, -0.2, -0.135, 'glass'); else f.box(p + 0.1, p + h.w / 2 - 0.18, 0.75, 1.5, -0.15, -0.13, DOOR); }
+    const y = 3.56, k = 0.22, d: P2[] = [[h.t - k, y], [h.t, y - k], [h.t + k, y], [h.t, y + k]]; d.forEach((p, n) => stick(f, p, d[(n + 1) % 4], 0.035, -0.13, BAR));
+    for (const [p, q] of [[[a + 0.07, y], d[0]], [d[2], [e - 0.07, y]], [[h.t, 3.15], d[1]], [d[3], [h.t, h.y1 - 0.08]]] as [P2, P2][]) stick(f, p, q, 0.035, -0.126, BAR);
+    for (const [p, q] of [[a + 0.06, h.t - 0.008], [h.t + 0.008, e - 0.06]]) leaf(f, p, q, 0.44, 2.98, -0.2, [[0.62, 1.66, 'boards'], [1.8, 2.86, i ? 'glass' : 'boards']], 0.09);
+    f.box(h.t - 0.025, h.t + 0.025, 0.44, 2.98, -0.199, -0.13, DOOR);
+    for (const [t, v] of i ? [[h.t - 0.3, 1.72]] : [[h.t - 0.14, 1.7], [h.t + 0.32, 1.59]]) solid(f, t - 0.1, t + 0.1, v - 0.025, v + 0.025, -0.15, -0.12, PIPE);
+    solid(f, h.t + (i ? -0.79 : 0.66), h.t + (i ? -0.63 : 0.82), 2.22, 2.35, 0, 0.045, PLASTER); // house number
     for (const t of [a + 0.03, e - 0.03]) solid(f, t - 0.03, t + 0.03, 0.42, 3, -0.2, -0.1, WHITE);
     f.hood(h, ARCH, 0.34, 0.03);
     for (const [n, y1] of [0.42, 0.28, 0.14].entries()) solid(f, a - 0.16 - n * 0.14, e + 0.16 + n * 0.14, FOOT, y1, -0.05, 0.42 + n * 0.28, STONE);
