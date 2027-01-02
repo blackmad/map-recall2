@@ -11,6 +11,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { PARTS } from '../check-canal/steps.ts';
+import { failedBuild, type BuildRun } from './houseFiles.ts';
 import { judge, newest, readRecords, recordsDir, type Failure } from './record.ts';
 
 const argument = (name: string) => process.argv.find(value => value.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -23,9 +24,9 @@ const pr = argument('pr');
 if (process.argv.includes('--merge') && !pr) throw new Error('--merge needs --pr=<number>');
 git('fetch', '--quiet', 'origin', 'main');
 const main = git('rev-parse', 'FETCH_HEAD');
-let commit: string, slug = '';
+let commit: string;
+const slug = git('remote', 'get-url', 'origin').replace(/\.git$/, '').split(/[/:]/).slice(-2).join('/');
 if (pr) {
-  slug = git('remote', 'get-url', 'origin').replace(/\.git$/, '').split(/[/:]/).slice(-2).join('/');
   const found = JSON.parse(run('gh', 'api', `repos/${slug}/pulls/${pr}`)) as { state: string; draft: boolean; head: { sha: string }; base: { ref: string } };
   if (found.state !== 'open' || found.draft || found.base.ref !== 'main') no(`PR ${pr} is ${found.draft ? 'a draft' : found.state}, into ${found.base.ref}`);
   commit = found.head.sha;
@@ -39,6 +40,12 @@ const mine = readRecords(dir, tree), mains = readRecords(dir, treeOf(main));
 const verdict = judge(PARTS, mine, mains);
 const show = (failure: Failure) => `  ${failure.unit}${failure.skipped ? ' (not run)' : ''}${failure.lines.slice(0, 5).map(line => `\n      ${line}`).join('')}`;
 
+for (const [what, workflow] of [['ready-made houses', 'finished-houses'], ['ready-made ground', 'finished-ground']]) {
+  try {
+    const text = failedBuild(what, (JSON.parse(run('gh', 'api', `repos/${slug}/actions/workflows/${workflow}.yml/runs?branch=main&per_page=10`)) as { workflow_runs: BuildRun[] }).workflow_runs);
+    if (text) say(text);
+  } catch { say(`(could not ask GitHub about the last build of the ${what})`); }
+}
 for (const [part, record] of newest(mine)) say(`${part.padEnd(7)}${record.failures.length ? `${record.failures.length} failed` : 'passed'}, ${record.units} units, ${record.at}`);
 if (verdict.inherited.length) say(`main fails these too:\n${verdict.inherited.map(show).join('\n')}`);
 if (!mains.length) say('main itself has no record, so no failure is allowed');

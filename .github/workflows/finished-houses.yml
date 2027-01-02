@@ -1,17 +1,18 @@
 name: Finished houses
 
 # Builds the city's houses, rooms, boats and far shells beforehand, for phones (`?finishedHouses=all`, a trial: nothing on the
-# live site asks for them otherwise; src/canalRecall/finishedHouses/finishedHouses.ts). After a change of the building code the live files are
-# refused and phones build their own, until this has run. A change of the data alone refuses only the houses it touches;
-# run this by hand to bring those up to date. The files have a Cloudflare Pages project of their own.
+# live site asks for them otherwise; src/canalRecall/finishedHouses/finishedHouses.ts). After every push to main it compares
+# the houses' code and data with what the live files were built from: equal, nothing happens; else all are built and
+# published. Until then the site goes on with the files there are, and builds itself only the houses whose data changed; files
+# of another format it refuses (scripts/houses/housesSource.ts). If a build fails, the last good files stay up, and
+# `npm run gate:land` says so at the next landing. The files have a Cloudflare Pages project of their own.
 on:
   push:
     branches: [main]
-    paths:
-      - public/canal-drive/js/three-buildings-worker.bundle.js
-      - src/canalRecall/finishedHouses/**
-      - scripts/houses/**
-      - .github/workflows/finished-houses.yml
+    paths-ignore:
+      - 'docs/**'
+      - '**/*.md'
+      - 'artifacts/**'
   workflow_dispatch:
     inputs:
       force:
