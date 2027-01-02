@@ -23,7 +23,7 @@ const dike = (id: string, from: string, top: boolean): Design => ({
 });
 /** Nieuwendammerdijk 1939: red-brown brick, a round-headed door and a white shelf under the window above. */
 const arched = (id: string, from: string, top: boolean): Design => ({
-  id, from, W: 5.65, left: 0.92, base: 0.8, e: 6.15, deep: 8, roof: [2.3, 3.2], slots: TILE, tints: {brick: '#6f574d', greyBrick: '#584540', slate: '#6b4d42', bronze: '#7a4a27', concrete: '#5e4b44'},
+  id, from, W: 5.65, left: 0.92, base: 0.8, e: 6.15, deep: 8, roof: [2.3, 3.2], slots: TILE, tints: {brick: '#6f574d', greyBrick: '#584540', slate: '#6b4d42', bronze: '#a8743c', concrete: '#5e4b44'},
   draw: h => { h.casement(1.25, 2.15, 4.45, 5.62, {bar: 5.2}); h.casement(3.2, 5.65, 4.22, 5.62, {posts: [3.92, 4.95]}); h.box(2.98, 5.95, 3.95, 4.15, 0.42, FRAME); for (const t of [3.2, 4.46, 5.72]) h.box(t - 0.05, t + 0.05, 3.82, 3.95, 0.34, FRAME);
     eave(h, 5.8, 6.15, 0.55); chimney(h, 5.0, 7.2, 8.8); h.pipe(0.95); if (top) dormer(h, 3.3, 5.45, 6.2, 7.25, 3, 0.5); },
   grounds: {home: h => { h.casement(2.92, 5.92, 1.33, 2.9, {posts: [3.6, 5.18]}); h.door(1.33, 2.08, 0.82, 2.85, {arch: true}); h.p.slab([[1.23, 0.82], [1.33, 0.82], ...archPoints(1.705, 0.75, 2.53, 2.85), [2.08, 0.82], [2.18, 0.82], ...archPoints(1.705, 0.95, 2.53, 2.95).reverse()], 0, 0.04, FRAME); }},
@@ -79,7 +79,7 @@ const canted = (id: string, from: string, bay: boolean): Design => ({
 });
 /** Adelaarsweg 1927: two storeys of grey-brown brick, two green doors, a broad window over a broad window. */
 const green: Design = {
-  id: 'adelaars-green-doors', from: '0363100012067838', W: 6.45, left: 0.5, base: 1.15, e: 8.05, deep: 8.5, roof: [1.9, 2.6], slots: TILE, tints: {brick: '#6c5d55', greyBrick: '#4f3a35', slate: '#634a42', bronze: '#23474a', concrete: '#5d514b'},
+  id: 'adelaars-green-doors', from: '0363100012067838', W: 6.45, left: 0.5, base: 1.15, e: 8.05, deep: 8.5, roof: [1.9, 2.6], slots: TILE, tints: {brick: '#6c5d55', greyBrick: '#4f3a35', slate: '#634a42', bronze: '#2a4636', concrete: '#5d514b'},
   draw: h => { h.casement(1.66, 2.52, 4.88, 6.92, {bar: 6.12}); h.casement(3.96, 6.6, 4.88, 6.92, {posts: [4.85, 5.72], bar: 6.12}); for (const [y, o] of [[7.25, 0.04], [7.45, 0.08], [7.65, 0.12]]) h.course(y, 0.2, o, DARK); h.course(7.85, 0.2, 0.25, FRAME); dormer(h, 3.95, 6.2, 8.05, 9.0, 3, 0.4); chimney(h, 2.4, 8.8, 10.2); },
   grounds: {home: h => { h.casement(3.96, 6.6, 1.75, 3.82, {posts: [4.85, 5.72], bar: 3.02}); doors(h, [[1.18, 2.02], [2.16, 3.0]], 1.2, 3.82, 0.45); h.box(1.1, 3.08, 3.82, 3.9, 0.04, FRAME); }},
 };

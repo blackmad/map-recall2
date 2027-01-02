@@ -1,0 +1,38 @@
+{
+ "pic": "2027-01-02-hobbemakade-block-after",
+ "sha": "b4c44f15790ecf92",
+ "at": "52.350976,4.885543,302",
+ "photo": "2025, 3 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "centre-arched-porch-entrance (28-56 % from the left)",
+   "what": "side stairs run into the wall and do not lead up to the arched upper porch",
+   "answer": ""
+  },
+  {
+   "kind": "broken or missing",
+   "where": "centre-arched-porch-entrance (28-56 % from the left)",
+   "what": "two front doors at ground level where the photo shows one",
+   "answer": ""
+  },
+  {
+   "kind": "off centre",
+   "where": "middle-right-section (56-84 % from the left)",
+   "what": "40 % of the front is wall left of the windows, 16 % right; the photo has them centred",
+   "answer": ""
+  },
+  {
+   "kind": "broken or missing",
+   "where": "far-right-towers (84-100 % from the left)",
+   "what": "upper entrance arch is blank brick with no door",
+   "answer": ""
+  },
+  {
+   "kind": "detail",
+   "where": "far-right-towers (84-100 % from the left)",
+   "what": "pale slanted blank panel above the far entrance, nothing on it, at x 84, y 38 (photo does not show it)",
+   "answer": ""
+  }
+ ]
+}

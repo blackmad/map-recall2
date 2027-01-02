@@ -25,7 +25,7 @@ const yellow = (id: string, from: string, corner: boolean): Design => ({
 
 /** 1925: dark brick with a groove over and under every row of windows; white frames nearly square, light blue doors. */
 const grooved: Design = {
-  id: 'grooved-square', from: '0363100012093645', W: 6.0, left: 0.1, base: 0.35, e: 15.95, deep: 11.4, roof: [0.1, 0.5], tints: {brick: '#6b5755', greyBrick: '#4c3e3e', bronze: '#79a9b6'},
+  id: 'grooved-square', from: '0363100012093645', W: 6.0, left: 0.1, base: 0.35, e: 15.95, deep: 11.4, roof: [0.1, 0.5], tints: {brick: '#6b5755', greyBrick: '#4c3e3e', bronze: '#1f6a70'},
   draw: h => {
     for (const [a, z] of [[4.4, 6.1], [7.5, 9.22], [10.6, 12.32]]) { for (const t of [1.08, 3.08, 5.08]) h.casement(t - 0.67, t + 0.67, a, z, {bar: z - 0.42, f: 0.14, sill: FRAME}); h.course(a - 0.28, 0.07, 0.035, 'greyBrick'); h.course(z + 0.03, 0.07, 0.035, 'greyBrick'); }
     for (const t of [2.07, 4.07]) h.casement(t - 0.38, t + 0.38, 13.72, 14.45, {f: 0.13, sill: FRAME});

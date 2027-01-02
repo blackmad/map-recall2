@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-02-vondel-row-after",
+ "sha": "c236da44c6906e94",
+ "at": "52.360866,4.872175,285",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "pediment-brick-house (33-42 % from the left)",
+   "what": "8 % of the front is wall left of the windows, 22 % right; the photo has them centred",
+   "answer": ""
+  },
+  {
+   "kind": "detail",
+   "where": "pediment-brick-house (33-42 % from the left)",
+   "what": "porch arch on the white ground floor has a pale blank back (photo does not show it)",
+   "answer": ""
+  },
+  {
+   "kind": "off centre",
+   "where": "white-base-black-balcony (42-58 % from the left)",
+   "what": "6 % of the front is wall left of the windows, 18 % right; the photo has them centred",
+   "answer": ""
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "small leaf clump floats in the porch arch with nothing under it at x 55, y 33",
+   "answer": ""
+  }
+ ]
+}

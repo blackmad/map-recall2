@@ -62,6 +62,12 @@ Measured (`frontFaults.ts`, `gutters.ts`), on every design:
 
 To look at yourself, because no number says it:
 
+- Railings and front doors in one standard colour (David, 2 January 2027, on the red balconies of Jacob van Lennepkade 4). Each house has its
+  own: read both off the straight photo and give them in `rows.ts` (`iron`, `leaf`, or `#…` and `/…` in a list). `rails.mts` with `railsheet.py`
+  and `doors.mts` with `doorsheet.py` (project files, `twins/tools`) print a crop of every railing and door beside the colour we give it, a
+  hundred or more houses on one sheet: look at it before the pictures. Above all a saturated colour must not be missed.
+- A house left out for its bad photo: look whether the back wall was photographed (`front: <metres>` names the street wall). Number 4 was missing
+  for that.
 - A ground storey that is all black, or boarded up: look at the older years too. No. 161511 was drawn with the builders' hoarding of 2024 as
   its front; the photos of 2016 to 2023 show a cream shop window. `altc.mts` prints every year side by side.
 - Two bricks in one front: hold the game's frame beside a photo in shade and one in sun. The game makes red redder; the step between the

@@ -1,5 +1,20 @@
 # Canal Recall — what is built
 
+## The Vondelstraat 108 to 186, and houses that sank into the pavement (2027-01-02)
+
+- Vondelstraat, even side, 37 houses on both sides of the Vondelkerk (`vondel-row.ts`, `-2`, `-3`, pieces in `vondel-kit.ts` and `vondel-bands.ts`): porches under brick arches that stand 1.5 m forward in pairs, pilasters with long balconies, a house of black brick with white stone, white window frames, wooden gables.
+- Found in the game pictures: numbers 166 to 186 stood 0.7 m too deep when the ride came from the east, and right when it began beside them. The loader moves a model down by its lowest point and `placementFor` only gave that back when the point lay below zero. A group of houses that loads from afar has only far meshes, which have no foot, so its lowest point was the lowest house's height over the group's ground, and the whole group came down by it.
+- This was no fault of this street: in 167 groups with 849 houses the lowest house stands more than 20 cm over the group's ground, and on the Nieuwendammerdijk more than 2 m. `ownHeights` in `signaturePlacement.ts` says that a scene carries its own heights; `ownHeights.test.ts` holds a group at one height whichever level came first.
+- Every picture so far had been taken beside the houses, and so never showed it. Take one picture after riding in from 200 m away.
+- Left out: 102 and 110 (no photo), 104 and 106 (large corner buildings), and the odd side, which is villas one by one.
+## Red balconies, colours per house, the Tweede Constantijn Huygensstraat and the Hobbemakade (2027-01-02)
+
+- David, beside a street photo of the Jacob van Lennepkade: "red balconies". Number 4 was missing, not black: the photo tool had taken its back wall, and the house was left out as not to be read. `front: 2.24` in `rows.ts` names the street wall; the house has its red balconies, red arched window and red doors now.
+- The same fault in a smaller form stood on many drawn houses: every railing and front door had the one colour of its design. `iron` and `leaf` in `rows.ts` give a house its own. All railings and doors of the houses drawn from street photos were held beside the photo on contact sheets: about 30 houses got another railing or door on the newest streets, about 50 in the older rows (the list `painted`), and five designs had one wrong colour for a whole row (17 houses in the Frederik Hendrikbuurt with doors in orange-red instead of wine red). The row kits paint a door like the sashes, so `unitOfLine` finds the door by its place.
+- Tweede Constantijn Huygensstraat, 30 houses (`tweede-constantijn.ts`, `-2`, `-3`): pointed arches, striped brick, a frieze of lilies, mahogany bays, loggias beside towers that stand 2 m forward, and the corners 42, 43 and 44 with both their streets.
+- Hobbemakade, 27 buildings (`hobbemakade.ts`, `-2`, `-3`): brick gables with a hoist and balconies on white arches, and the whole block 94 to 119 of the 1920s, 130 m long, with arched landings between outside stairs, six-sided attic windows, bays and white stair windows with pointed ends. Its set-back parts are not in the register's outline, which draws the terraces of the pavement storey; they were read from the photo taken across the water.
+- A wall on a side street that is blank in the photo too is named in `outline.plain`, so that the test on blank street walls keeps its teeth.
+
 ## Trees as tall as they are on the street (2027-01-02)
 
 - David: "are our trees too short? Should we try to scale them by age". Somewhat: with the drawn height marked on summer street photos, 20 trees were half a metre to a metre short on average, a few 3 to 4 m. (A crown's near edge reads about a metre too high on such a photo; that is taken off.)

@@ -12,7 +12,7 @@ import {archPoints, balcony, blockBody, rect, type Col, type Pt} from '../landma
 import type {P2} from '../landmarks/hand-block-kit';
 import type {Nominal} from '../../src/canalRecall/buildingTypes/runtime.ts';
 import type {Roof} from '../landmarks/java-builder';
-import type {Box} from './house.ts';
+import type {Box, Paint} from './house.ts';
 import {MeshBuilder, type Slot, type V3} from '../../src/canalRecall/buildingTypes/mesh.ts';
 
 export interface LineHouse {/** the built house it starts from */ from?: Line; fromW?: number; /** that house with only its sizes changed */ sized?: Line; id: string; pand: string; W: number; /** the pavement and the house's left edge on the photo */ base: number; left?: number; deep?: number; /** how deep its white cornice is */ frieze?: number; line: Line; /** the wall along a side street, at the viewer's left (-1) or right (1) */ side?: {end: -1 | 1; line: Line}; tints?: Partial<Record<Col, string>>}
@@ -43,13 +43,15 @@ export const inset = (t: number, w: number, y0: number, y1: number, draw: Piece,
   const a = o.rise ? archPoints(t, w, top, y1) : []; for (let i = 0; i + 1 < a.length; i++) { const [u, v] = a[i][0] < a[i + 1][0] ? [a[i], a[i + 1]] : [a[i + 1], a[i]]; p.quad([u[0], u[1], B], [v[0], v[1], B], [v[0], v[1], 0], [u[0], u[1], 0], c); }
   draw({box: (a: number, z: number, l: number, h: number, u: number, v: number, m: Col) => p.box(a, z, l, h, u + B, v + B, m), face: (r: Pt[], hs: Pt[][], u: number, m: Col) => p.face(r, hs, u + B, m), slab: (r: Pt[], u: number, v: number, m: Col, hs: Pt[][] = []) => p.slab(r, u + B, v + B, m, hs)} as unknown as Parameters<Piece>[0], W); }) as Piece, {opens: [{t, w, sill: y0, spring: y1 - (o.rise ?? 0) - 0.0002, crown: y1}]});
 
-export function unitOfLine(d: LineHouse, mirror = false, brick?: string) {
+export function unitOfLine(d: LineHouse, mirror = false, {tint: brick, iron, leaf}: Paint = {}) {
   const mesh = new MeshBuilder(), D = d.deep ?? 11.5, v = new T.Vector3(), s = mirror ? -1 : 1;
+  // the row kits paint a front door like the sashes or the ironwork, so a door colour goes by place: what lies inside a front door, but for the posts
+  const inDoor: Box[] = leaf ? unitOfLine(d, mirror).entrances : [], isLeaf = (q: V3[]) => inDoor.some(([a, z, y0, y1]) => q.every(v => v[0] > a - 0.02 && v[0] < z + 0.02 && v[1] > y0 - 0.05 && v[1] < y1 + 0.05)) && Math.max(...q.map(v => v[0])) - Math.min(...q.map(v => v[0])) > 0.25;
   const add = (g0: T.BufferGeometry, c: Col) => {
-    const g = g0.index ? g0.toNonIndexed() : g0, at = g.getAttribute('position'), slot = SLOTS[c], tint = brick && c === 'brick' ? brick : brick && c === 'greyBrick' ? shade(brick, 0.86) : d.tints?.[c] ?? TINTS[c];
+    const g = g0.index ? g0.toNonIndexed() : g0, at = g.getAttribute('position'), slot = SLOTS[c], tint = brick && c === 'brick' ? brick : brick && c === 'greyBrick' ? shade(brick, 0.86) : (c === 'dark' && iron) || (c === 'bronze' && leaf) || (d.tints?.[c] ?? TINTS[c]);
     if (!slot || !tint) throw new Error(`${d.id}: no material for ${c}`);
     const pt = (i: number): V3 => { v.fromBufferAttribute(at, i); return [s * (v.x - d.W / 2), v.y, v.z + D / 2]; };
-    for (let i = 0; i < at.count; i += 3) { const [a, b, q] = [pt(i), pt(i + 1), pt(i + 2)]; const look = {slot, tint, measured: true};
+    for (let i = 0; i < at.count; i += 3) { const [a, b, q] = [pt(i), pt(i + 1), pt(i + 2)]; const look = {slot, tint: leaf && (c === 'dark' || c === 'green' || c === 'red') && isLeaf([a, b, q]) ? leaf : tint, measured: true};
       if (mirror) mesh.tri(look, a, q, b); else mesh.tri(look, a, b, q);
       // building types draw one side of a triangle, the row kits count on both: the cheeks of the openings get their back
       const cheek = (n: 0 | 2, face: number) => [a, b, q].every(r => { const o = face - Math.abs(r[n]); return o > -0.01 && o < 0.5; }) && Math.max(a[n], b[n], q[n]) - Math.min(a[n], b[n], q[n]) > 0.03;
@@ -84,8 +86,8 @@ export function unitOfLine(d: LineHouse, mirror = false, brick?: string) {
 }
 
 /** Two houses that share one entry in the register, side by side as one model: the viewer's left one first. */
-export function pairOfLines(left: LineHouse, right: LineHouse, mirror = false, brick?: string): ReturnType<typeof unitOfLine> {
-  const W = left.W + right.W, s = mirror ? -1 : 1, mesh = new MeshBuilder(), far: NonNullable<Nominal['far']> = [], made = [left, right].map(d => unitOfLine(d, mirror, brick));
+export function pairOfLines(left: LineHouse, right: LineHouse, mirror = false, paint: Paint = {}): ReturnType<typeof unitOfLine> {
+  const W = left.W + right.W, s = mirror ? -1 : 1, mesh = new MeshBuilder(), far: NonNullable<Nominal['far']> = [], made = [left, right].map(d => unitOfLine(d, mirror, paint));
   made.forEach(({mesh: one, nominal}, i) => { const d = s * (i ? left.W / 2 : -right.W / 2);
     for (const [id, b] of one.mapped(([x, y, z]) => [x + d, y, z], n => n).buckets) { const to = mesh.buckets.get(id); if (!to) mesh.buckets.set(id, b); else for (const k of ['positions', 'normals', 'uvs'] as const) for (const v of b[k]) to[k].push(v); }
     for (const [wall, kind, at, ...rest] of nominal.far ?? []) far.push([wall, kind, +(at + d).toFixed(2), ...rest]); });

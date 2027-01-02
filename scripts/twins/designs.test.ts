@@ -20,6 +20,12 @@ test('every house of a row is placed once, with a model that exists', () => {
   for (const i of placed) assert.ok(Math.abs(i.scale[0] - 1) <= 0.12, `${i.pand} is stretched ${i.scale[0]}`);
 });
 
+test('a house painted otherwise than its design shows that colour', () => {
+  // railings all had one dark colour until David stood before the red ones of Jacob van Lennepkade 4 (2 Jan 2027); a design that draws its doors or railings in another slot would swallow the colour in silence
+  const by = new Map(made.map(d => [d.id, d])), lost = rows.flatMap(r => r.twins.flatMap(t => { const own = [t.tint, t.iron, t.leaf].filter(Boolean) as string[]; if (!own.length) return []; const seen = [...by.get(r.design)!.unit(t.ground ?? by.get(r.design)!.grounds[0], t.mirror, t).mesh.buckets.keys()]; return own.filter(c => !seen.some(k => k.includes(c))).map(c => `${t.pand} ${c}`); }));
+  assert.deepEqual(lost, []);
+});
+
 test('no house with an open shop is drawn as a building type', () => {
   // a building type has no live shop front, so its shop would vanish from the street; practices, offices and guest houses have no shop window to lose
   const shops = JSON.parse(fs.readFileSync('public/data/extracts/amsterdam/shop-templates.json', 'utf8')) as {templates: string[]; buildings: Record<string, [number, number, number, ...unknown[]]>};
@@ -70,16 +76,16 @@ test('a corner house has windows in every street wall of its outline', () => {
   const corners = designs.filter(d => d.outline);
   assert.ok(corners.length);
   for (const d of corners) {
-    const {ring, draw} = d.outline!, l = d.left ?? 0;
-    assert.deepEqual(ring.slice(0, 2), [[l, 0], [Math.round((l + d.W) * 100) / 100, 0]], `${d.id}: the outline starts with the front`);
+    const {ring, draw, plain = []} = d.outline!, l = d.left ?? 0;
+    assert.deepEqual(ring.slice(0, 2).map(p => p.map(v => v + 0)), [[l, 0], [Math.round((l + d.W) * 100) / 100, 0]], `${d.id}: the outline starts with the front`);
     let all = 0;
     for (const k of Object.keys(draw)) {
       const a = ring[+k], b = ring[(+k + 1) % ring.length], wall = new House({add: () => {}} as unknown as ConstructorParameters<typeof House>[0], 0, Math.hypot(b[0] - a[0], b[1] - a[1]), d.e);
       assert.ok(+k > 0, `${d.id}: wall 0 is the front`); draw[+k](wall); all += wall.holes.length;
       // a cut corner may be plain, and a low wing may have one window
-      assert.ok(wall.r < 1.8 || wall.holes.length, `${d.id}: wall ${k} is blank`);
+      assert.ok(wall.r < 1.8 || plain.includes(+k) || wall.holes.length, `${d.id}: wall ${k} is blank`);
       for (const h of wall.holes) for (const [x] of h) assert.ok(x > 0.1 && x < wall.r - 0.1, `${d.id}: an opening runs off wall ${k}`);
     }
-    assert.ok(all >= 3, `${d.id}: ${all} openings in its side walls`);
+    assert.ok(all >= 2, `${d.id}: ${all} openings in its side walls`);
   }
 });

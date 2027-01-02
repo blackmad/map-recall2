@@ -13,9 +13,9 @@ import {designs, lines, made} from './designs/index.ts';
 
 const [out, dir, ...asked] = process.argv.slice(2), PX = 40, tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lines-')), tiles: {input: Buffer; w: number; h: number}[] = [];
 for (const q of asked) {
-  const [id, as] = q.split(':'), d = made.find(x => x.id === id), own = lines.find(x => x.id === id), drawn = designs.find(x => x.id === id);
+  const [id, house] = q.split(':'), [as, iron] = (house ?? '').split('#'), d = made.find(x => x.id === id), own = lines.find(x => x.id === id), drawn = designs.find(x => x.id === id);
   if (!d) throw new Error(`no design ${id}`);
-  const pand = as ? `0363100012${as.replace('m', '')}` : own?.pand ?? drawn?.from ?? '', base = own?.base ?? drawn?.base ?? 0, file = path.join(tmp, 'x.glb'), {mesh, nominal} = d.unit(d.grounds[0], as?.endsWith('m'));
+  const pand = as ? `0363100012${as.replace('m', '')}` : own?.pand ?? drawn?.from ?? '', base = own?.base ?? drawn?.base ?? 0, file = path.join(tmp, 'x.glb'), {mesh, nominal} = d.unit(d.grounds[0], as.endsWith('m'), {iron: iron && `#${iron}`});
   const shot = [path.join(dir, `${pand}.jpg`), path.join(dir, `NL.IMBAG.Pand.${pand}.jpg`)].find(p => fs.existsSync(p));
   if (!shot) throw new Error(`no photo of ${pand}`);
   fs.writeFileSync(file, (await writeTypeGlb(id, mesh, {nominal}, {compress: 'none'})).bytes);

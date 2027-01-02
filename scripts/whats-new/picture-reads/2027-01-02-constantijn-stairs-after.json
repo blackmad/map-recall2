@@ -1,0 +1,14 @@
+{
+ "pic": "2027-01-02-constantijn-stairs-after",
+ "sha": "9c56ff5cbad3acc1",
+ "at": "52.361891,4.873893,78",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "three leaf clumps hang on/in front of the upper windows with no trunk or stem, at x 40, y 4; x 50, y 10; x 63, y 3",
+   "answer": ""
+  }
+ ]
+}

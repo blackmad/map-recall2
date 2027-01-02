@@ -32,10 +32,12 @@ export interface Design {
   /** the pavement storey, by name; a house picks one */
   grounds: Record<string, (h: House) => void>;
   /** a house on a corner, by its outline: [x, z] from the front's left end, to its right end, and round the back (z below 0). `draw` holds the
-   *  other street walls by edge number (the front is 0), each drawn from its own left end at 0 with the heights of the front; an edge without one is plain */ outline?: {ring: Pt[]; draw: Record<number, (h: House) => void>};
+   *  other street walls by edge number (the front is 0), each drawn from its own left end at 0 with the heights of the front; an edge without one is plain */ outline?: {ring: Pt[]; draw: Record<number, (h: House) => void>; /** walls of `draw` that are blank in the photo too */ plain?: number[]};
 }
+/** What one house paints otherwise than its design: wall, ironwork, front doors. */
+export type Paint = Pick<Twin, 'tint' | 'iron' | 'leaf'>;
 /** One house that takes a design. */
-export interface Twin {/** a corner house whose front is another wall than the one picked: its length in the register */ front?: number; /** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** pieces the tiles cut from this pand (`tower:` ids, in full) that the model stands in for too: check:osm-under-models names them */ hides?: string[]; /** another wall colour on this house */ tint?: string}
+export interface Twin {/** a corner house whose front is another wall than the one picked: its length in the register */ front?: number; /** the wall goes on past the one the register gives, by so many metres at the viewer's left and right */ grow?: [number, number]; pand: string; no?: string; ground?: string; mirror?: boolean; /** pieces the tiles cut from this pand (`tower:` ids, in full) that the model stands in for too: check:osm-under-models names them */ hides?: string[]; /** another wall colour on this house */ tint?: string; /** the colour its balcony rails and other ironwork are painted */ iron?: string; /** the colour of its front doors */ leaf?: string}
 
 export class House {
   readonly p: Pen;
@@ -210,9 +212,9 @@ export {archedLight, archPoints, dormer, stripes, cornice, course, rect};
 const bluish = (hex: string) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return b > r * 1.12 && b >= g; };
 
 /** The design as one mesh: the front at +z, its middle at x 0, the pavement at y 0. */
-export function unitOf(d: Design, ground: string, mirror = false, tint?: string): {mesh: MeshBuilder; nominal: {L0: number; W0: number; E0: number}; /** the side where its porch runs on into the house next door: 1 is right, seen from the street */ half?: 1 | -1; /** for frontFaults.ts: every opening and every front door as [from, to, foot, top], from its middle and the pavement */ openings: Box[]; entrances: Box[]} {
+export function unitOf(d: Design, ground: string, mirror = false, {tint, iron, leaf}: Paint = {}): {mesh: MeshBuilder; nominal: {L0: number; W0: number; E0: number}; /** the side where its porch runs on into the house next door: 1 is right, seen from the street */ half?: 1 | -1; /** for frontFaults.ts: every opening and every front door as [from, to, foot, top], from its middle and the pavement */ openings: Box[]; entrances: Box[]} {
   const D = d.deep ?? 11, l = d.left ?? 0, r = l + d.W, base = d.base ?? 0, mesh = new MeshBuilder(), v = new T.Vector3(), s = mirror ? -1 : 1;
-  const colour = (c: Col) => (c === WALL && tint) || d.tints?.[c] || TINTS[c];
+  const colour = (c: Col) => (c === WALL && tint) || (c === IRON && iron) || (c === LEAF && leaf) || d.tints?.[c] || TINTS[c];
   const add = (g0: T.BufferGeometry, c: Col) => {
     const g = g0.index ? g0.toNonIndexed() : g0, at = g.getAttribute('position'), hex = colour(c), slot = d.slots?.[c] ?? (c === 'blue' && hex && bluish(hex) ? 'paint' : SLOTS[c]);
     if (!slot || !hex) throw new Error(`${d.id}: no material for ${c}`);
