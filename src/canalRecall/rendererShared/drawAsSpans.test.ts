@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import * as THREE from 'three';
-import { cutMesh, growTileSpheres, setTileReach, setTilesDrawn } from './tiledGeometry';
+import { splitIntoTiles } from '../ownGround/cellTiles';
+import { cutMesh, drawSpans, growTileSpheres, setTileReach, setTilesDrawn, writeSpans } from './tiledGeometry';
 import { overviewTileGrid, OVERVIEW_TILES, OVERVIEW_TILES_BEFORE } from '../engine/overviewLayer';
 
 /** A flat grid of `cells`² unit quads, `size` m wide, at z = 0 (an overview-like layer). */
@@ -125,4 +126,21 @@ test('setTileReach: spans and tiles beyond the reach are not drawn, with hystere
   assert.equal(t.visible, false, 'the whole/tiles switch keeps a tile beyond the reach hidden');
   setTileReach(tilesMesh, null);
   assert.equal(shown(), tiles.length, 'cleared: every tile');
+});
+
+test('writeSpans + drawSpans (the far cells: cut in the worker, drawn on the page): every triangle once, same draw as drawAsSpans', () => {
+  const n = 8, whole = new THREE.Mesh(quadGrid(64, 1000)), cut = new THREE.Mesh(quadGrid(64, 1000));
+  const index = cut.geometry.index!.array as Uint16Array, before = [...index];
+  const spans = writeSpans(splitIntoTiles(cut.geometry.attributes.position.array as Float32Array, index, n)!, n, index);
+  const triangles = (ix: ArrayLike<number>) => { const t: string[] = []; for (let k = 0; k < ix.length; k += 3) t.push(`${ix[k]},${ix[k + 1]},${ix[k + 2]}`); return t.sort(); };
+  assert.deepEqual(triangles(index), triangles(before));
+  let at = 0;
+  for (const s of spans) { assert.equal(s.start, at); at += s.count; }
+  assert.equal(at, index.length);
+  drawSpans(THREE, cut, spans);
+  assert.ok(cutMesh(THREE, whole, n, 0, { draw: 'spans' }));
+  const camera = chaseCamera(), seen: number[][] = [];
+  for (const m of [whole, cut]) { m.updateMatrixWorld(true); (m.onBeforeRender as any)(null, null, camera); seen.push([m.geometry.drawRange.start, m.geometry.drawRange.count]); }
+  assert.deepEqual(seen[1], seen[0]);
+  assert.ok(seen[1][1] > 0 && seen[1][1] < index.length);
 });
