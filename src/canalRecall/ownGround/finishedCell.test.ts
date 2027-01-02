@@ -3,13 +3,13 @@ import test from 'node:test';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { compareCells } from './finishedCheck.js';
 import { packFinishedCell, readFinishedCell } from './finishedCell.js';
-import { planName, connectionFits, FinishedGround, finishedGroundFlag, finishedName, groundSign } from './finishedGround.js';
+import { planName, connectionFits, FinishedGround, finishedGroundFlag, finishedName, groundSign, keepGroundFlag } from './finishedGround.js';
 import { GroundStore } from './groundStore.js';
 import { packPlan, type CellPlan } from './cellPlan.js';
 import type { DeckProfile } from '../elevation/bridgeDeck.js';
 import type { Cut } from './tunnels.js';
 import type { BuiltCell } from './groundCell.js';
-import type { CompactMesh } from './compactMesh.js';
+import { cellGpuTransferables, type CompactMesh } from './compactMesh.js';
 
 const RECT: BuiltCell['rect'] = [-1000, 2000, 0, 3000];
 /** A bumpy n×n sheet; flat: every triangle its own vertices and normal, else shared upright-ish ones. */
@@ -103,6 +103,33 @@ test('a file for other settings, a broken file and a missing one are refused', a
   assert.equal(older.ask(name), false);
   assert.throws(() => readFinishedCell(file, 'x', MeshoptDecoder), /other data or settings/);
   assert.throws(() => readFinishedCell(file.slice(20), sign, MeshoptDecoder), /not a finished cell/);
+});
+
+test('?keepGround=1: a square asked for again with other pieces is not read again, and comes the same', async () => {
+  await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready]);
+  const names = ['a', 'b', 'c'].map(k => finishedName(k, 0, 'touch')), file = packFinishedCell(cell(), 's', MeshoptEncoder, MeshoptDecoder);
+  const open = async (keep: boolean) => {
+    const asked: string[] = [], g = new FinishedGround(async path => { asked.push(path); return path === 'index.json' ? new TextEncoder().encode(JSON.stringify({ version: 2, source: '', sign: 's', cells: Object.fromEntries(names.map(n => [n, n])) })) : file; }, 's');
+    g.keepUnpacked = keep; await g.init(); asked.length = 0;
+    return { g, asked };
+  };
+  const kept = await open(true), plain = await open(false), south = '1'.repeat(32) + '0'.repeat(32), all = '1'.repeat(64);
+  for (const pieces of [south, all, south]) {
+    const a = await kept.g.take(names[0], MeshoptDecoder, pieces), b = await plain.g.take(names[0], MeshoptDecoder, pieces);
+    assert.deepEqual(a, b);
+    // The worker hands the arrays of what it posts to the page.
+    structuredClone(a, { transfer: cellGpuTransferables(a) });
+  }
+  assert.deepEqual([kept.asked.length, plain.asked.length], [1, 3]);
+  // Two are kept, and none of a square that is no longer near.
+  for (const n of [names[1], names[2], names[1]]) await kept.g.take(n, MeshoptDecoder, all);
+  assert.equal(kept.asked.length, 3);
+  await kept.g.take(names[0], MeshoptDecoder, all);
+  assert.equal(kept.asked.length, 4);
+  kept.g.forget(new Set(['b']));
+  await kept.g.take(names[0], MeshoptDecoder, all);
+  assert.equal(kept.asked.length, 5);
+  assert.deepEqual([keepGroundFlag(''), keepGroundFlag('?keepGround=1'), keepGroundFlag('?a=1&keepGround=0')], [false, true, false]);
 });
 
 test('finished cells are standard on the live site, and nowhere else unasked', () => {

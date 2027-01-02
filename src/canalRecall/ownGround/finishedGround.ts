@@ -9,6 +9,7 @@
  */
 import type { BuiltCell, CellDetail } from './groundCell.js';
 import { readFinishedCell, type FinishedDecoder } from './finishedCell.js';
+import { cutCell, type Pieces } from './cellPieces.js';
 import { maybeGunzip } from './groundStore.js';
 import { readPlan, type CellPlan } from './cellPlan.js';
 
@@ -33,13 +34,21 @@ export function finishedGroundFlag(): FinishedFrom | null {
   return site ? 'site' : null;
 }
 
+/**
+ * `?keepGround=1` (a trial, off): the worker keeps the squares it unpacked last. A rider's squares are asked for again every
+ * 60 m with other pieces (cellPieces.ts), and each time the whole file was unpacked for it. Kept, they take 18 MB each.
+ */
+export const keepGroundFlag = (search = (globalThis as { location?: { search?: string } }).location?.search ?? ''): boolean => /[?&]keepGround=(1|on|true)\b/.test(search);
+/** How many: a rider near an edge goes back and forth between two. */
+const KEPT_CELLS = 2;
+
 /** The part of the Network Information API read here; browsers without it say nothing. */
 interface Connection { saveData?: boolean; effectiveType?: string }
 /** On a slow or counted connection a near square (2.6 MB) takes longer to fetch than to build. */
 export const connectionFits = (c: Connection | undefined): boolean => !c || !c.saveData && (c.effectiveType === undefined || c.effectiveType === '4g');
 
 /** The fields of a worker's init that cannot change a cell's surface: where and how it runs, the far ring, the tiles. */
-const NOT_THE_GROUND = new Set(['type', 'root', 'index', 'pageOrigin', 'sharePort', 'finishedGround', 'light', 'groundLook', 'farRails', 'farRailDrape', 'parallelInit', 'planShare', 'railRetry', 'railManifest', 'railManifestFollows', 'compact', 'detail', 'tiles', 'nearTiles', 'tileMin']);
+const NOT_THE_GROUND = new Set(['type', 'root', 'index', 'pageOrigin', 'sharePort', 'finishedGround', 'light', 'groundLook', 'farRails', 'farRailDrape', 'parallelInit', 'planShare', 'railRetry', 'railManifest', 'railManifestFollows', 'compact', 'detail', 'tiles', 'nearTiles', 'tileMin', 'keepUnpacked']);
 /** The settings a cell is built with, as text: equal text, equal ground (of the same data). An unknown new field counts. */
 export function groundSign(init: object): string {
   return JSON.stringify(Object.entries(init).filter(([k, v]) => !NOT_THE_GROUND.has(k) && v !== undefined).sort(([a], [b]) => a < b ? -1 : 1));
@@ -74,6 +83,9 @@ export class FinishedGround {
   /** Why no cell is taken from a file; null when they are. */
   off: string | null = 'index not read';
   private readonly asked = new Map<string, Promise<Uint8Array>>();
+  /** Set: cells taken in pieces stay unpacked, the newest `KEPT_CELLS` (keepGroundFlag). */
+  keepUnpacked = false;
+  private readonly unpacked = new Map<string, BuiltCell>();
   /** `read` fetches a file of the store by name; `source` reads what this site was deployed with, null: not compared. */
   constructor(private readonly read: (path: string) => Promise<Uint8Array>, private readonly sign: string, private readonly source: (() => Promise<Uint8Array>) | null = null) {}
 
@@ -95,12 +107,13 @@ export class FinishedGround {
   ask(name: string): boolean {
     const path = this.files.get(name);
     if (path === undefined) return false;
+    if (this.unpacked.has(name)) return true;
     if (!this.asked.has(name)) { const file = this.read(path); file.catch(() => { /* told by take */ }); this.asked.set(name, file); }
     return true;
   }
 
   /** Drops the files asked for cells no longer near (a dropped job never takes its file). */
-  forget(keep: ReadonlySet<string>): void { for (const name of this.asked.keys()) if (!keep.has(name.split('.')[0])) this.asked.delete(name); }
+  forget(keep: ReadonlySet<string>): void { for (const name of this.asked.keys()) if (!keep.has(name.split('.')[0])) this.asked.delete(name); for (const name of this.unpacked.keys()) if (!keep.has(name.split('.')[0])) this.unpacked.delete(name); }
 
   /** What was planned for `key`; null when it is not in the store, and must be planned here. */
   async plan(key: string): Promise<CellPlan | null> {
@@ -109,11 +122,27 @@ export class FinishedGround {
     try { return readPlan(await within(this.read(path), FILE_MS)); } catch { return null; }
   }
 
-  /** The cell from its file; throws when the file is missing or does not read. */
-  async take(name: string, decoder: FinishedDecoder): Promise<BuiltCell> {
+  /** The cell from its file, only `pieces` of it when given; throws when the file is missing or does not read. */
+  async take(name: string, decoder: FinishedDecoder, pieces?: Pieces): Promise<BuiltCell> {
+    const kept = this.unpacked.get(name);
+    if (kept && pieces) { this.keep(name, kept); return cutOf(kept, pieces); }
+    this.unpacked.delete(name);
     if (!this.ask(name)) throw new Error('no file');
     const file = this.asked.get(name)!;
     this.asked.delete(name);
-    return readFinishedCell(await within(file, FILE_MS), this.sign, decoder);
+    const cell = readFinishedCell(await within(file, FILE_MS), this.sign, decoder);
+    if (!pieces) return cell;
+    if (!this.keepUnpacked) return cutCell(cell, pieces);
+    this.keep(name, cell);
+    return cutOf(cell, pieces);
+  }
+
+  private keep(name: string, cell: BuiltCell): void {
+    this.unpacked.delete(name);
+    this.unpacked.set(name, cell);
+    for (const oldest of this.unpacked.keys()) { if (this.unpacked.size <= KEPT_CELLS) break; this.unpacked.delete(oldest); }
   }
 }
+
+/** `cutCell` of a cell that stays here: its water mask is copied too, because the worker hands what it posts away. */
+const cutOf = (cell: BuiltCell, pieces: Pieces): BuiltCell => { const cut = cutCell(cell, pieces); return cut.mask ? { ...cut, mask: { ...cut.mask, texels: cut.mask.texels.slice() } } : cut; };

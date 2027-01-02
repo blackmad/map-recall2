@@ -1,5 +1,11 @@
 # Canal Recall — what is built
 
+## The ground worker can keep the squares it unpacked last: a trial, off (2027-01-02)
+
+- On a phone a ground square comes in pieces, and a rider's squares are asked for again about every 60 m. Each time the worker unpacked the whole file (about 0.2 s and 24 MB thrown away in Node). `?keepGround=1` keeps the last two unpacked (`finishedGround.ts`, `take` with pieces): about 18 MB each. Same triangles; the test compares both ways.
+- One 20 s phone ride each way in the cloud: ground worker 6.6 -> 4.2 s of processor time, a square sent again 0.3 -> 0.06 s. Off, because it holds about 36 MB more on a phone that is close to its memory line; the iPhone decides. Turning it on for good changes only the page's script, not the worker.
+- Why it matters: David's iPhone slows its fast cores within the first ride or two, so processor time over a whole ride counts, workers included.
+
 ## Simpler paving on phones, with lamps, benches and bollards kept (2027-01-02)
 
 - Phones (`isPhoneScreen`) draw the rider's own square at the coarse ground level too: flat kerbs, no manhole covers. David said yes to the pictures. Seen in them as well: a faint line along the Jacob van Lennepstraat, and the grey strip in the paving of the Reesluis lies elsewhere. Counted, not timed on an iPhone: about 255,000 triangles less at the Westermarkt, before the objects below were put back. `?simpler=houses` gives a phone the old paving.
