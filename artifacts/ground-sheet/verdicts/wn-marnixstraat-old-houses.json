@@ -1,0 +1,18 @@
+{
+ "pair": "wn-marnixstraat-old-houses",
+ "sheet": "wn-marnixstraat",
+ "n": 1,
+ "outcome": "win",
+ "why": "after closer",
+ "reason": "2 has the small gabled house, the tall gabled brick house with white-framed windows and the black railing as in the photo; 1 shows a wide modern-looking banded block there",
+ "valid": true,
+ "after": 2,
+ "pairs": [
+  {
+   "row": "desktop",
+   "before": "67d1e27495c9566953ee43e57d140e05d0b9029f",
+   "after": "00a4a204fba24b6756cf60ac83af5f2b4853e107"
+  }
+ ],
+ "answer": "wn-marnixstraat/answer.txt"
+}
