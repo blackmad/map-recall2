@@ -144,6 +144,11 @@ export function fullHeight(at: { count: number; getX(i: number): number; getY(i:
   for (let r = H - 1; r > 0; r--) if (rows[r] >= need) return (r + 1) / H;
   return 1;
 }
+/** Where all but the lowest fiftieth of the leaf triangles begin. */
+function footOf(at: { getY(i: number): number }, index: { count: number; getX(i: number): number }): number {
+  const low = Float32Array.from({ length: index.count / 3 }, (_, j) => Math.min(at.getY(index.getX(3 * j)), at.getY(index.getX(3 * j + 1)), at.getY(index.getX(3 * j + 2)))).sort();
+  return low[Math.floor(low.length / 50)];
+}
 /** Stretches the crown, which begins at `low`, so that `full` comes at FULL_AT; the twigs above it get what is left. The trunk stays. */
 export const raised = (z: number, low: number, full: number): number => full >= FULL_AT || z <= low ? z
   : z <= full ? low + (z - low) * (FULL_AT - low) / (full - low) : FULL_AT + (z - full) * (1 - FULL_AT) / (1 - full);
@@ -154,6 +159,8 @@ function meshOf(tree: Tree, kind: string, lod: Lod): PlantMesh {
   let top = 0, low = Infinity; for (let i = 0; i < at.count; i++) { top = Math.max(top, at.getY(i)); low = Math.min(low, at.getY(i)); }
   const full = fullHeight(at, leaves.index!, top);
   low /= top;
+  // From the crown's foot as crownClearance.ts takes it, so the leaves over a rider's head stay where they were.
+  const foot = footOf(at, leaves.index!) / top;
   // As wide as our own; the trunk is squeezed or widened with the crown.
   const side = k.wide[lod === 'near' ? 0 : 1] / ninth(at.count, i => Math.hypot(at.getX(i), at.getZ(i)));
   const corners = branches.index!.count + leaves.index!.count;
@@ -164,7 +171,7 @@ function meshOf(tree: Tree, kind: string, lod: Lod): PlantMesh {
     const p = g.attributes.position, n = g.attributes.normal, uv = g.attributes.uv, index = g.index!;
     for (let j = 0; j < index.count; j++, c++) {
       // y is up there, z is up here.
-      const i = index.getX(j), x = p.getX(i) * side, y = -p.getZ(i) * side, z = raised(p.getY(i) / top, low, full), l = Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) || 1;
+      const i = index.getX(j), x = p.getX(i) * side, y = -p.getZ(i) * side, z = raised(p.getY(i) / top, foot, full), l = Math.hypot(n.getX(i), n.getY(i), n.getZ(i)) || 1;
       P[3 * c] = x; P[3 * c + 1] = y; P[3 * c + 2] = Math.max(0, z);
       N[3 * c] = n.getX(i) / l; N[3 * c + 1] = -n.getZ(i) / l; N[3 * c + 2] = n.getY(i) / l;
       if (g === branches) {
