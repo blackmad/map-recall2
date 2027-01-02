@@ -84,7 +84,7 @@
  {
   "slug": "da-costabuurt",
   "buildings": 45,
-  "kits": 56,
+  "kits": 113,
   "facts": 23,
   "origins": 22,
   "bridges": 2,
@@ -334,7 +334,7 @@
  {
   "slug": "kinkerbuurt",
   "buildings": 43,
-  "kits": 20,
+  "kits": 41,
   "facts": 25,
   "origins": 30,
   "bridges": 1,
@@ -822,7 +822,7 @@
  {
   "slug": "van-lennepbuurt",
   "buildings": 23,
-  "kits": 67,
+  "kits": 81,
   "facts": 30,
   "origins": 32,
   "bridges": 2,

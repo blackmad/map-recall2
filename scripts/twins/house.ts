@@ -43,6 +43,8 @@ export class House {
   readonly entrances: [number, number, number, number][] = [];
   /** the wall from the pavement up, in strips of one material: [top, colour] */
   zones: [number, Col][] = [];
+  /** a wall in two bricks beside each other: from here to the right edge it is this colour */
+  second?: [number, Col];
   /** where a porch runs on into the house next door */
   shared: {x: number; y0: number; y1: number; depth: number}[] = [];
   constructor(b: BuildingTools, readonly l: number, readonly r: number, readonly e: number) { this.p = new Pen(b, {a: [0, 0], b: [1, 0]}); }
@@ -184,12 +186,16 @@ export class House {
   /** The wall itself, last of all: its strips, each with its own openings. */
   wall() {
     let y = -1;
-    for (const [top, c] of [...this.zones, [this.e, WALL] as [number, Col]]) {
+    const parts: [number, number, Col][] = this.second ? [[this.l, this.second[0], WALL], [this.second[0], this.r, this.second[1]]] : [[this.l, this.r, WALL]];
+    for (const [top, zone] of [...this.zones, [this.e, WALL] as [number, Col]]) {
       if (top - y < 0.01) continue;
-      // an opening may run through two strips (a porch from the pavement up): each strip gets its own part of it
-      const mine = this.holes.filter(h => Math.max(...h.map(q => q[1])) > y + 0.01 && Math.min(...h.map(q => q[1])) < top - 0.01).map(h => h.map(([t, v]): Pt => [t, Math.max(y + 0.0004, Math.min(top - 0.0004, v))]));
-      this.p.face(rect(this.l, this.r, y, top), mine, 0, c);
-      for (const h of mine) this.cheeks(h, 0, 0.24, c, [y + 0.0004, top - 0.0004]);
+      for (const [l, r, own] of parts) {
+        const c = zone === WALL ? own : zone;
+        // an opening may run through two strips (a porch from the pavement up): each strip gets its own part of it
+        const mine = this.holes.filter(h => Math.max(...h.map(q => q[1])) > y + 0.01 && Math.min(...h.map(q => q[1])) < top - 0.01 && (parts.length < 2 || (h[0][0] > l && h[0][0] < r))).map(h => h.map(([t, v]): Pt => [t, Math.max(y + 0.0004, Math.min(top - 0.0004, v))]));
+        this.p.face(rect(l, r, y, top), mine, 0, c);
+        for (const h of mine) this.cheeks(h, 0, 0.24, c, [y + 0.0004, top - 0.0004]);
+      }
       y = top;
     }
   }
