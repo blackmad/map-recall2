@@ -1,5 +1,14 @@
 # Canal Recall — what is built
 
+## The Jacob van Lennepkade, 113 buildings on both sides of the canal (2027-01-02)
+
+- Numbers 2 to 73, 105 to 237 and 249 to 309, 86 designs in `lennepkade.ts`, `lennepkade-2.ts` and `lennepkade-3.ts`, each held beside its street photo. The quay was picked from a list of every building on a street with who draws it, which showed about 190 plain houses here where the work list named 40.
+- Long rows of sisters carry most of it: gilt brackets over round brick heads (numbers 133 to 155), stair porches under two small round openings (159 to 169), three balconies over brick teeth (191 to 235), and the row with a brick dormer that breaks the gutter (265 to 311), drawn by one builder (`row` in `lennepkade-3.ts`) that takes the ground floor, the frames and the dormer of each house.
+- Ten houses have no panorama of their own. A flat photo of everything between two neighbours (the project's `twins/tools/span.mts`) showed them: the second white block with its red and yellow door, the three painted houses beside number 117, and the round-shouldered gable at number 69.
+- `second` on `House` now also takes a list, for a wall in three or more bricks beside each other (`four-bricks-block`, numbers 237 to 247). `fronts` on `Design` says how many house fronts stand in one building, where its width doesn't tell.
+- The windows of a brick dormer that stands on the wall lie 5 cm deep, not 16: the slates start at the wall's face and showed across the lower part of a deeper pane.
+- Left out: the even side from 76 to 428, the corners 090216, 167031, 157674, 163389 and 101853, and 236389, 164094, 160345, 156699, 159311 and 146021.
+
 ## The Bilderdijkkade and the ends of the Da Costa streets, 92 houses (2027-01-02)
 
 - 58 houses on the Da Costastraat and the Da Costakade (`dacosta-ends.ts`, `dacosta-neighbours.ts`, `dacosta-row.ts`) and 34 on the Bilderdijkkade (mostly `bilderdijk.ts`), 61 designs, each held beside its street photo.

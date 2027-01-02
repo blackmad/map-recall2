@@ -25,6 +25,7 @@ export interface Design {
   id: string; /** where it was first drawn from */ from: string;
   /** width of the house, and its left edge and the pavement on the photo */
   W: number; left?: number; base?: number; /** the roof edge on the photo */ e: number; /** how far the house runs back */ deep?: number; /** roof: how much it rises and leans */ roof?: Pt;
+  /** house fronts side by side in one building, where its width doesn't tell */ fronts?: number;
   tints?: Partial<Record<Col, string>>; /** another material behind a colour, such as tiles for `slate` */ slots?: Partial<Record<Col, Slot>>;
   draw: (h: House) => void;
   /** the pavement storey, by name; a house picks one */
@@ -43,8 +44,8 @@ export class House {
   readonly entrances: [number, number, number, number][] = [];
   /** the wall from the pavement up, in strips of one material: [top, colour] */
   zones: [number, Col][] = [];
-  /** a wall in two bricks beside each other: from here to the right edge it is this colour */
-  second?: [number, Col];
+  /** a wall in two bricks beside each other: from here to the right edge it is this colour (a list for more than two, from left to right) */
+  second?: [number, Col] | [number, Col][];
   /** where a porch runs on into the house next door */
   shared: {x: number; y0: number; y1: number; depth: number}[] = [];
   constructor(b: BuildingTools, readonly l: number, readonly r: number, readonly e: number) { this.p = new Pen(b, {a: [0, 0], b: [1, 0]}); }
@@ -186,7 +187,8 @@ export class House {
   /** The wall itself, last of all: its strips, each with its own openings. */
   wall() {
     let y = -1;
-    const parts: [number, number, Col][] = this.second ? [[this.l, this.second[0], WALL], [this.second[0], this.r, this.second[1]]] : [[this.l, this.r, WALL]];
+    const more = (!this.second ? [] : typeof this.second[0] === 'number' ? [this.second] : this.second) as [number, Col][];
+    const parts = [[this.l, WALL] as [number, Col], ...more].map(([l, c], i): [number, number, Col] => [l, more[i]?.[0] ?? this.r, c]);
     for (const [top, zone] of [...this.zones, [this.e, WALL] as [number, Col]]) {
       if (top - y < 0.01) continue;
       for (const [l, r, own] of parts) {
