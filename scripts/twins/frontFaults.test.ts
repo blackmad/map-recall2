@@ -24,6 +24,10 @@ test('the faults are found', () => {
   assert.match(faults(h => h.recess(rect(2, 3.4, 4, 5.6), 0.9, 'white')), /the open landing .* has a pale back/, 'Cornelis Anthoniszstraat, beside the crossing');
 });
 
+test('the end stones of an arch lie level with the brick', () => {
+  const ends = (out: number) => faults(h => { for (const t of [1.5, 4.5]) { h.win([t], 1, 1, 3, {rise: 0}); for (const s of [-1, 1]) { const x = t + s * 0.55, q: [number, number][] = [[x - s * 0.06, 2.95], [x + s * 0.12, 2.95], [x + s * 0.24, 3.35], [x + s * 0.06, 3.35]]; h.p.slab(s > 0 ? q : q.reverse(), 0, out, 'ochre'); } } });
+  assert.match(ends(0.06), /4 end stones/); assert.equal(ends(0.02), '');
+});
 const row = (grounds: number[], e: number[] = []): Standing[] => grounds.map((ground, i) => ({id: String(i), a: [i * 5, 0], b: [i * 5 + 5, 0], ground, e: e[i] ?? 6}));
 const eaves = (all: Standing[]) => { const l = levels(all); return all.map(s => +(l.get(s.id)! + s.e).toFixed(3)); };
 test('joined houses of one height share a gutter', () => {

@@ -1,0 +1,26 @@
+{
+ "pic": "2027-01-02-vermeer-arched-doors-after",
+ "sha": "241d99d9065f3662",
+ "at": "52.35481,4.88430,102",
+ "photo": "2025, 1 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "left-projecting-bay (0-9 % from the left)",
+   "what": "wall and plinth step out at the joint with house 77",
+   "answer": "not a fault: that house has a canted bay from the ground up in its own photo"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "house-77 (9-53 % from the left)",
+   "what": "carved figure stones over the porch arch are missing",
+   "answer": "known: the carved stones over the porch are a few centimetres of relief, left out"
+  },
+  {
+   "kind": "off centre",
+   "where": "house-79 (53-73 % from the left)",
+   "what": "18 % of the front is wall left of the windows, 5 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant; windows measured on its straight photo"
+  }
+ ]
+}

@@ -2,6 +2,7 @@
  * Cornelis Anthoniszstraat, De Pijp: 24 houses of 1895 to 1900, each read off its straight photo of December 2024 (Gemeente Amsterdam,
  * CC BY 4.0). Most stand under a hoist dormer; below are homes, a few shop fronts and a coach house.
  */
+import {FLUSH} from '../flush.ts';
 import {cornice, course, type Piece} from '../../landmarks/amsterdam-1870-row';
 import {top} from '../../landmarks/amsterdam-1890-row';
 import {TRIM} from '../../landmarks/amsterdam-1910-row';
@@ -20,7 +21,7 @@ export const lowArch = (ts: number[], y: number, w: number): Piece => p => { for
 /** White courses from window to window. */
 export const courses = (ts: number[], ys: number[], w: number): Piece => (p, W) => { for (const y of ys) { let a = 0.02; for (const t of [...ts, W + w / 2 + 0.05]) { const z = t - w / 2 - 0.03; if (z - a > 0.05) p.box(a, Math.min(z, W - 0.02), y, y + 0.16, 0, 0.035, TRIM); a = t + w / 2 + 0.03; } } };
 /** Pale stones in the arch over a window. */
-export const stones = (ts: number[], heads: number[], w: number, n = 2): Piece => p => { for (const y of heads) for (const t of ts) for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, q = t + u * w * 0.5; p.slab([[q - 0.08, y + 0.03], [q + 0.08, y + 0.03], [q + 0.1 + u * 0.08, y + 0.36], [q - 0.1 + u * 0.08, y + 0.36]], 0, 0.05, 'gold'); } };
+export const stones = (ts: number[], heads: number[], w: number, n = 2): Piece => p => { for (const y of heads) for (const t of ts) for (let i = 0; i < n; i++) { const u = (i / (n - 1)) * 2 - 1, q = t + u * w * 0.5; p.slab([[q - 0.08, y + 0.03], [q + 0.08, y + 0.03], [q + 0.1 + u * 0.08, y + 0.36], [q - 0.1 + u * 0.08, y + 0.36]], 0, u ? FLUSH : 0.05, 'gold'); } };
 /** The hoist beam, out over the street. */
 export const arm = (m: number, y: number, c: Col = TRIM): Piece => p => p.box(m - 0.07, m + 0.07, y, y + 0.16, -0.3, 1.25, c);
 /** The hoist dormer of this street: a white box with two leaves, a broad flat cap on a moulding, and its beam. */
@@ -89,7 +90,7 @@ const trapeze: LineHouse = porched('red-sloping-gable', '165238', '#a8553f', {at
     for (const t of [0.28, 5.09]) { p.box(t - 0.27, t + 0.27, y(13.0), y(13.95), -0.4, 0.16, 'stone'); p.box(t - 0.33, t + 0.33, y(13.95), y(14.1), -0.45, 0.22, 'stone'); } }) as Piece, arches([x(2.49), x(3.61)], [y(14.66)], 0.78, false)]});
 
 /** White stones at both ends of a level arch. */
-export const whites = (ts: number[], heads: number[], w: number): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 1]) { const q = t + s * (w / 2 + 0.06); p.slab([[q - 0.1, y + 0.03], [q + 0.1, y + 0.03], [q + 0.1 + s * 0.06, y + 0.36], [q - 0.1 + s * 0.06, y + 0.36]], 0, 0.04, TRIM); } };
+export const whites = (ts: number[], heads: number[], w: number): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 1]) { const q = t + s * (w / 2 + 0.06); p.slab([[q - 0.1, y + 0.03], [q + 0.1, y + 0.03], [q + 0.1 + s * 0.06, y + 0.36], [q - 0.1 + s * 0.06, y + 0.36]], 0, FLUSH, TRIM); } };
 /** A square block of brick over the middle with the hoist door behind an arch. */
 const arched: LineHouse = porched('arched-hoist', '164567', '#8a7263', {at: [0.5, 0.25], W: 5.6, t: [1.63, 3.3, 5.0], s: [[4.35, 6.3], [7.3, 9.15], [10.15, 12.05]], e: 13.45, h: undefined, fr: false, heads: AAF, keys: [0, 1, 2], foot: 3.95, bal: [[0, 3.95], [2, 9.8]], doors: [[1.12, 1, 1.0]], doorTop: 3.45, g: [[3.28, 1.1, 1.15, 3.45], [4.95, 1.1, 1.15, 3.45]],
   hoist: top([[1.4, -0.1], [1.4, 1.1], [1.14, 1.1], [1.14, 2.6], [0.02, 2.6]], [0.3, 1.1], {w: 1.05, round: true, hoist: false}),

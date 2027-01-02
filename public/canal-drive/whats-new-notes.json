@@ -3,6 +3,47 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "43 houses on the Johannes Vermeerstraat",
+    "text": "This street in the museum quarter now follows its street photos, corners included. Look for the brown and white house fronts with stone balconies, the double doors under stone arches, the round window and stone arcade at number 15, and the corner villa with its oval windows and black roof. Elsewhere in the city, the white stones at both ends of a brick arch no longer stick out of the wall, as on the row with the stoops on the Plantage Muidergracht.",
+    "where": [
+      4.8841,
+      52.3562
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-vermeer-stone-balconies-before.jpg",
+        "alt": "Plain brick houses, each much like the next.",
+        "caption": "Johannes Vermeerstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-stone-balconies-after.jpg",
+        "alt": "A long front of brick with pale stone bands and diamonds, stone balconies and tall glazed doors.",
+        "caption": "Johannes Vermeerstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-arched-doors-before.jpg",
+        "alt": "Plain brick houses with single doors.",
+        "caption": "Johannes Vermeerstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-arched-doors-after.jpg",
+        "alt": "Brown brick houses with pairs of wooden doors under stone arches and black balconies.",
+        "caption": "Johannes Vermeerstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-corner-villa-before.jpg",
+        "alt": "A plain brick corner block.",
+        "caption": "Johannes Vermeerstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-corner-villa-after.jpg",
+        "alt": "A brown brick villa with two oval windows, a round window in the garden wall and a dark garage door.",
+        "caption": "Johannes Vermeerstraat — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "63 more buildings on the Jacob van Lennepkade",
     "text": "The even side of this canal now follows its street photos too, from number 76 to the far western end. Look for the long yellow block with its wavy balconies, the flats with cream panels between their windows, and the tower at the western end. Six corner houses that had a blank brick wall on the side street now have their windows, doors and balconies there as well.",
     "where": [

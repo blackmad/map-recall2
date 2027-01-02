@@ -8,6 +8,14 @@
 - Two builders had put a door of their own on the front (Herengracht 489 and 580), one a block of stone (Prinsengracht 687); those pieces went, and so did two small cellar windows that now stand in the front itself.
 - The openings check read a dark hoist beam on Keizersgracht 435 as a window of the stone front far below it, because both stand equally far out. The beam is the house's iron colour now, which is not a window colour.
 
+## The Johannes Vermeerstraat and its corners, 43 houses, and arch stones level with the brick (2027-01-02)
+
+- 29 designs in `vermeer.ts` to `vermeer-4.ts`, each held beside its street photo: the villa with round dormers, the brick house with a curved slate roof, the office block with a stair tower, the big corner house with a stone arcade (number 15) and the corner villa under a black mansard (number 63).
+- David's note on the Plantage Muidergracht ("the white bricks here should not be so raised"): the end stones of a brick arch stood 4 to 8 cm proud of the wall in about 90 designs. They lie 2 cm out now (`FLUSH` in `scripts/twins/flush.ts`), and only a carved middle stone stands further out. `frontFaults.ts` names a design with more than three raised slanted stones and `test:building-types` fails on it.
+- A corner house may turn its longest wall to the side street, so the placer took the wrong wall for its front. `front: metres` in `rows.ts` says how wide the front is.
+- Corner houses here draw the side street's wall in the same outline (`outline`), with `higher` for towers and wings above the low gutter, and bays that run round the corner.
+- Left out: 150353 (behind trees), 116517 (no sharp photo), 123938 (a large villa of many parts), 236293 and 232429 (new metal front, garage), and the houses with an open shop, which building types cannot hold yet.
+
 ## The even side of the Jacob van Lennepkade, 63 buildings (2027-01-02)
 
 - Numbers 76 to 428, 42 designs in `lennepkade-4.ts` and `lennepkade-5.ts`: houses of the 1910s in pale stone and brick, the long yellow block with wavy balconies, tall houses of the 1890s with half gables, and flats of the 1970s and 1980s.
