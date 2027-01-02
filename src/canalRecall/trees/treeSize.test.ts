@@ -10,7 +10,17 @@ test('a tree planted since the survey has no height on record: sized by its age,
   const t = treeSize({ height: null, heightClass: null, planted: 2023 }, [16, 9], 1.4, 2026);
   assert.equal(t.from, 'age'); assert.ok(t.h > 4 && t.h < 5.5);
 });
-test('an old tree without a class takes the survey; one it did not see is small', () => {
+test('an old tree without a class takes the survey; one it did not see is mostly a young one', () => {
   assert.equal(treeSize({ height: null, planted: 1975 }, [13.3, null], 1.4, 2026).h, 15.5);
-  assert.equal(treeSize({ height: null }, null, 1.4, 2026).h, 4.5);
+  assert.equal(treeSize({ height: null }, null, 1.4, 2026).h, 7);
+  assert.equal(treeSize({ height: null }, null, 1.4, 2026, 4.5).h, 4.5);
+});
+test('a small tree planted since 2000 grew more since the survey than an old one', () => {
+  const h = (planted: number) => treeSize({ height: null, planted }, [5, null], 1.4, 2026).h;
+  assert.ok(h(1970) < h(2004) && h(2004) < h(2014)); assert.ok(h(2014) < 9);
+  assert.equal(treeSize({ height: null, planted: 2014 }, [15, null], 1.4, 2026).h, treeSize({ height: null, planted: 1970 }, [15, null], 1.4, 2026).h);
+});
+test('a top far under the class puts the tree a third up the class, unless it was planted since', () => {
+  assert.equal(treeSize(C, [4, 3], 1.4, 2026).h, 10);
+  assert.equal(treeSize({ ...C, planted: 2021 }, [4, 3], 1.4, 2026).h, 9);
 });
