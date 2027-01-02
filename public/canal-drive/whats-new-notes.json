@@ -3,6 +3,58 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "Three old houses in the yard below the Marnixstraat",
+    "text": "Marnixstraat 291, 293 and 295 are the small old houses behind the tram stop, older than the streets around them. They now look like themselves, from the street and from the Lijnbaansgracht: the little plastered house, the tall clock gable beside it and the one behind. They stand in their sunken yard, more than a metre under the pavement, behind a wall with a railing.",
+    "where": [
+      4.87682,
+      52.37434
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-marnixstraat-old-houses-before.jpg",
+        "alt": "Two plain dark brick houses with wide modern windows on a sloping pavement.",
+        "caption": "Marnixstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-marnixstraat-old-houses-after.jpg",
+        "alt": "A small grey gabled house and a tall brown clock gable with small panes, standing lower than the street behind a black railing.",
+        "caption": "Marnixstraat — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "Houses on a dike have a floor downstairs at the back",
+    "text": "Many houses in Noord and along old dikes stand with their front on a high street and their back a whole floor lower. That back used to be a strip of blank brick. More than 2,000 of them now have windows down there, and often a door to the garden.",
+    "where": [
+      4.89822,
+      52.41594
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-dike-backs-before.jpg",
+        "alt": "Backs of brick houses with an empty strip of wall above the ground.",
+        "caption": "Landsmeerderdijk — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-dike-backs-after.jpg",
+        "alt": "The same backs with a row of lower windows and a garden door at ground level.",
+        "caption": "Landsmeerderdijk — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-nieuwendammerdijk-water-before.jpg",
+        "alt": "Brick house backs on the water with blank walls under the windows.",
+        "caption": "Nieuwendammerdijk from the water — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-nieuwendammerdijk-water-after.jpg",
+        "alt": "The same houses with windows on the floor at the quay.",
+        "caption": "Nieuwendammerdijk from the water — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "A canal row goes up while you wait",
     "text": "The loading screen is now a building site. Piles go into the mud, a canal house rises on each set, and a cyclist shows how far along you are. Every ride brings a fact about the city, and each one was checked on a page of the museum, palace or garden it is about, or another public source.",
     "images": [

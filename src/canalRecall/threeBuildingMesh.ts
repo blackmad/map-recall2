@@ -1662,14 +1662,6 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
   // air (U1 with ?thinFade=0 showed it; with it, not), so it owns the roof class and no thin size. The 0.25 m lip stays
   // trim: drawn solid it doubled swap-zfight's still alias (s1 383 -> 732, s3 5750 -> 9656) and its excess.
   const flatSurfaceTris = new WeakSet<object>();
-  type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number;
-    /** `?wallOpenings=doors`: the painted door's rectangle (edge metres from e's start, heights): drawn as a recess. */
-    doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread';
-    /** A window or door at its own place, read off a photo: the cell stands on it alone, so cut by a neighbour it goes whole. Its full
-     *  size, for the cut-window check: its texture is cropped to the glass, so where that starts says nothing about a cut. */
-    placed?: CellRect;
-    /** Stated 3D warehouse bay openings cut directly into `warehousePlain` brick walls. */
-    warehouseOpenings?: WarehouseOpening[] };
   /** Contact shade: a building's parts that shade its walls (registered extras and the mesh's own cornice, ShadeRect) and its foot. */
   type WallShadeSource = { rects: ShadeRect[]; foot: number | null };
   const quadsByBuilding: Array<{ b: MeshBuilding; quads: Quad[]; walls: number; roof: StreetCrownTri[]; lid: LidMesh | null; under?: LidMesh; sign: SignTri[]; extraTris: number; recInput?: FacadeRecordInput; shade?: WallShadeSource }> = [];
@@ -3435,6 +3427,16 @@ export function paintedDoorRect(a0: number, a1: number, u0: number, u1: number, 
   const r = { a0: da0, a1: da1, z0: z0 + (z1 - z0) * door.bottom, z1: z0 + (z1 - z0) * door.top };
   return r.a1 - r.a0 >= DOOR_RECESS.minWidthM && r.a0 >= a0 - 1e-6 && r.a1 <= a1 + 1e-6 && r.z1 > r.z0 + 0.5 && r.z1 <= z1 + 1e-6 ? r : null;
 }
+
+/** A flat piece of a house's wall: a stretch of brick, a window cell, a door. */
+type Quad = { /** F1 record mode: wall kind and the run's length (m). */ wk?: number; runLen?: number; kind: string; accent: [number, number, number]; e: Edge; u0: number; u1: number; v1: number; v0?: number; z1Left?:number;z1Right?:number;v1Left?:number;v1Right?:number;layer: number; z0: number; z1: number; tint: [number, number, number, number]; along0: number; along1: number;
+  /** `?wallOpenings=doors`: the painted door's rectangle (edge metres from e's start, heights): drawn as a recess. */
+  doorRect?: PieceRect; /** A door the recess pass leaves flat, and why (counted in `kinds`). */ doorFlat?: 'traced' | 'unread';
+  /** A window or door at its own place, read off a photo: the cell stands on it alone, so cut by a neighbour it goes whole. Its full
+   *  size, for the cut-window check: its texture is cropped to the glass, so where that starts says nothing about a cut. */
+  placed?: CellRect;
+  /** Stated 3D warehouse bay openings cut directly into `warehousePlain` brick walls. */
+  warehouseOpenings?: WarehouseOpening[] };
 
 /** The quads of a house's lower floor (look/lowFloor.ts): on each wall over low ground, along the part of its foot that shows. */
 function lowFloorQuads(b: MeshBuilding, quads: readonly Quad[], upper: number, door: number): Quad[] {

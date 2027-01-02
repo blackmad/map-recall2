@@ -9,7 +9,7 @@ export interface Seen { nx: number; ny: number; cellM: number; at: (i: number, j
 
 export const LOW_ROW = {
   /** clear wall wanted over the ground (m) */ clearM: 1.35, windowW: 1, windowMaxH: 1.2, windowMinH: 0.7, gapM: 0.45, /** the lowest sill over the model's zero */ sillM: 0.18,
-  /** a garden door and the clear wall it needs */ doorH: 2.02, doorW: 0.92, edgeM: 0.35,
+  /** a glazed garden door and the clear wall it needs */ doorH: 2.02, doorW: 0.92, edgeM: 0.35,
   /** one opening to so much wall where the floor above shows none */ pitchM: 2.7,
 } as const;
 
@@ -39,6 +39,6 @@ export function lowFloorRows(seen: Seen, widthM: number, groundM: number, withDo
   const r2 = (v: number) => Math.round(v * 100) / 100, rows: WallRow[] = [];
   const door = withDoor && clear >= LOW_ROW.doorH + 0.1 ? good.length > 1 && plain(good.at(-1)!, LOW_ROW.doorW + 0.2, 0.3, LOW_ROW.doorH + 0.2) ? good.at(-1)! : null : null, panes = good.filter(m => m !== door);
   if (panes.length) rows.push({ sill: r2(groundM + sill), h: r2(h), w: LOW_ROW.windowW, n: panes.length, at: panes.map(r2) });
-  if (door !== null) rows.push({ sill: r2(groundM + 0.12), h: LOW_ROW.doorH, w: LOW_ROW.doorW, n: 1, kind: 'door', at: [r2(door)] });
+  if (door !== null) rows.push({ sill: r2(groundM + 0.12), h: LOW_ROW.doorH, w: LOW_ROW.doorW, n: 1, kind: 'door', fill: 'glass', at: [r2(door)] });
   return rows;
 }
