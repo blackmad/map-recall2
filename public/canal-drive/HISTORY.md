@@ -27,6 +27,10 @@
 - Brick read from the straight photos came out too red again. The tints here are a third closer to grey than the photo; the 2025 street photo of the same spot decided.
 - Left out: 164845, 156785, 236479, 153783, 156643 and 136985 (blurred, or behind trees).
 
+## The phone test can add a million small objects (2027-01-02)
+
+- The page keeps some 2.35 million arrays and objects for the whole ride, and a full memory clean-up in Safari's engine walks each: about 25 ms a million in Bun in the cloud, stops of 50 to 70 ms at 2.4 million, which is what David's iPhone shows. Before the city's tables are rewritten as flat number arrays, the phone should say what a million costs there: `sides=|ballast=1|ballastFlat=1` rides with a million more objects, and with the same memory in one flat array (`phoneTest/ballast.ts`). Only the test's ride reads the switches.
+
 ## The phone test takes a comparison from its address (2027-01-02)
 
 - David lets a computer drive the phone over a cable. `/phone-test?start=try&sides=|trees=0|treesReach=200` rides any switches of the game against each other without putting the site live again: each side between the bars is a list of switches, the first empty one is the game as it is. One ride to warm up, then in turn; `order=0110` sets the turns. At the end it says per side how long the picture stood still and the frames a second. There is no button for it.
