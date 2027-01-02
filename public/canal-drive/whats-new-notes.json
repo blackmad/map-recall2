@@ -3,6 +3,47 @@
   "notes": [
   {
    "date": "2027-01-01",
+   "title": "The houses on the Ruysdaelkade",
+   "text": "The long row by the bridge now follows its street photos, house by house: 21 of them. Look for the white balconies on carved brackets, the bay windows, the amber glass, the white villa behind its climbing plants and the memorial stone of 1874 on the corner.",
+   "where": [
+    4.88721,
+    52.3584
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-01-ruysdael-quay-corner-before.jpg",
+     "alt": "A plain white corner block with brown brick houses behind it.",
+     "caption": "Ruysdaelkade, the corner by the bridge — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-ruysdael-quay-corner-after.jpg",
+     "alt": "The same corner in brick over a white ground storey, with iron balconies, white strips up the front and a memorial stone.",
+     "caption": "Ruysdaelkade, the corner by the bridge — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-ruysdael-quay-bays-before.jpg",
+     "alt": "A row of plain dark brick houses along a quay.",
+     "caption": "Ruysdaelkade, the bay windows — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-ruysdael-quay-bays-after.jpg",
+     "alt": "The same row with white stone bands, white bay windows, black balconies and doors deep in their porches.",
+     "caption": "Ruysdaelkade, the bay windows — After"
+    },
+    {
+     "src": "whats-new/2027-01-01-ruysdael-quay-villa-before.jpg",
+     "alt": "Plain brick houses, one of them low and overgrown.",
+     "caption": "Ruysdaelkade, the white villa — Before"
+    },
+    {
+     "src": "whats-new/2027-01-01-ruysdael-quay-villa-after.jpg",
+     "alt": "The low house is a white villa with a gate beside it; its neighbours have striped awnings, stoops and white ground storeys.",
+     "caption": "Ruysdaelkade, the white villa — After"
+    }
+   ]
+  },
+  {
+   "date": "2027-01-01",
    "title": "The rest of the Plantage",
    "text": "Thirty-seven more houses in the Plantage now follow their street photos. Look for the long cream row on the Plantage Westermanlaan, the black brick front with white balconies on the Plantage Parklaan, the yellow stripes on the Plantage Kerklaan and the round arches near the Plantage Middenlaan.",
    "where": [

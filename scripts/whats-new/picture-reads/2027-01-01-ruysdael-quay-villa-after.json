@@ -1,0 +1,14 @@
+{
+ "pic": "2027-01-01-ruysdael-quay-villa-after",
+ "sha": "cec7ca6184b33179",
+ "at": "52.35826,4.88692,125",
+ "photo": "2024, 4 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "brick house with balconies and front steps (76-84 % from the left)",
+   "what": "door at the top of the steps is a plain dark shape (photo does not show it)",
+   "answer": "not a fault: two black doors with small panes, as in the straight photo; this far off they read as one dark shape"
+  }
+ ]
+}

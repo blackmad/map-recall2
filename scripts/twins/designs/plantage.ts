@@ -13,7 +13,7 @@ const LINE: Col = 'pink', GOLD: Col = 'gold';
 /** How a window is finished: teeth of brick over the arch, a keystone, plain, or yellow stripes in the arch. */
 type Head = 'teeth' | 'key' | 'plain' | 'striped' | 'flat';
 interface Balcony {/** the storey whose middle window opens on it */ row: number; a: number; z: number; y: number; kind: 'white' | 'iron' | 'hoop' | 'posts' | 'balusters'; /** brackets under it */ at?: number[]; D?: number; /** the sill of its door */ sill?: number}
-interface Brick {
+export interface Brick {
   id: string; from: string; W: number; left: number; base: number; brick: string; arch?: string; tints?: Design['tints'];
   ts: number[]; w: number; /** the storeys over the pavement one, from below */ rows: S[]; rise?: number[]; head: Head; /** these windows only have a key */ keys?: number[]; dark?: boolean; post?: boolean;
   frieze: number; e: number; out?: number; blocks?: number[]; dentils?: number;
@@ -21,7 +21,7 @@ interface Brick {
   /** the hoist dormer: middle, width, height, and its top */ top?: [number, number, number, {point?: number; over?: number; dark?: boolean; round?: boolean}?];
   /** the pavement storey */ wins: number[]; ww?: number; g: S; door: Pt; foot: number; top0: number; stone?: number; single?: boolean; /** a plastered pavement storey has no brick arches */ plastered?: boolean; more?: (h: House) => void; ground?: (h: House) => void; /** the pavement storey is its own drawing */ own?: boolean}
 
-const teeth = (h: House, t: number, w: number, y: number) => { const a = t - w / 2 - 0.02, z = t + w / 2 + 0.02, n = 9; h.box(a, z, y + 0.1, y + 0.17, 0.05, ARCH); for (let i = 0; i < n; i++) { const x = a + (z - a) * (i + 0.25) / n; h.p.face(rect(x, x + (z - a) * 0.5 / n, y, y + 0.1), [], 0.035, ARCH); } };
+export const teeth = (h: House, t: number, w: number, y: number) => { const a = t - w / 2 - 0.02, z = t + w / 2 + 0.02, n = 9; h.box(a, z, y + 0.1, y + 0.17, 0.05, ARCH); for (let i = 0; i < n; i++) { const x = a + (z - a) * (i + 0.25) / n; h.p.face(rect(x, x + (z - a) * 0.5 / n, y, y + 0.1), [], 0.035, ARCH); } };
 const strokes = (h: House, t: number, w: number, y: number) => { for (let i = 0; i < 6; i++) { const u = (i - 2.5) / 2.5, x = t + u * w * 0.5, d = u * 0.06; h.p.face([[x - 0.022, y], [x + 0.022, y], [x + d + 0.022, y + 0.3], [x + d - 0.022, y + 0.3]], [], 0.02, GOLD); } };
 /** A hooped iron basket before a tall window. */
 const hoop = (h: House, a: number, z: number, y: number) => { const p = h.p; p.box(a, z, y - 0.1, y, 0, 0.42, SILL); for (const v of [0.1, 0.8]) p.box(a, z, y + v, y + v + 0.04, v < 0.5 ? 0.38 : 0.28, v < 0.5 ? 0.42 : 0.32, IRON);
@@ -31,14 +31,14 @@ const posts = (h: House, b: Balcony) => { const p = h.p, {a, z, y} = b, D = b.D 
   const n = Math.round((z - a) / 0.2), c: Col = b.kind === 'posts' ? IRON : WHITE, r = b.kind === 'posts' ? 0.014 : 0.05; for (let i = 1; i < n; i++) { const x = a + 0.1 + (z - a - 0.2) * i / n; p.box(x - r, x + r, y, y + H - 0.1, D - 0.16 - r, D - 0.16 + r, c); } if (c === IRON) p.box(a + 0.2, z - 0.2, y + 0.3, y + 0.34, D - 0.17, D - 0.14, IRON); for (let d = 0.12; d < D - 0.3; d += 0.22) for (const x of [a + 0.13, z - 0.13]) p.box(x - r, x + r, y, y + H - 0.1, d, d + r * 2, c); for (const x of b.at ?? []) bracket(h, x, y - 0.28, D - 0.2, 0.8); };
 const balcony = (h: House, b: Balcony) => { if (b.kind === 'hoop') return hoop(h, b.a, b.z, b.y); if (b.kind === 'posts' || b.kind === 'balusters') return posts(h, b); if (b.kind === 'white') return white(h, b.a, b.z, b.y, 0.95, b.at ?? []); iron(h, b.a, b.z, b.y, b.D ?? 0.9); for (const x of b.at ?? []) bracket(h, x, b.y - 0.26, 0.6, 0.75); };
 /** A balcony stands nearer to the camera than the wall, so on the straight photo it lies higher than it is: the camera was at 2.5 m. */
-const level = (b: Balcony): Balcony => b.sill !== undefined && b.kind === 'hoop' ? b : {...b, y: 2.5 + (b.y - 2.5) * (b.kind === 'hoop' ? 0.965 : 0.93)};
+export const level = (b: Balcony): Balcony => b.sill !== undefined && b.kind === 'hoop' ? b : {...b, y: 2.5 + (b.y - 2.5) * (b.kind === 'hoop' ? 0.965 : 0.93)};
 /** Windows of a storey with their arches. */
 const storey = (h: House, o: Brick, ts: number[], w: number, [y0, y1]: S, rise: number, doorAt?: number, doorSill?: number, bare?: boolean) => { for (const t of ts) { const key = o.keys ? o.keys.includes(t) : o.head === 'key', s = t === doorAt && doorSill !== undefined ? doorSill : y0;
   h.win([t], w, s, y1, {rise, gap: 0.01, th: 0.28, fill: rise > 0.3 ? GOLD : WHITE, key, dark: o.dark, post: o.post || s !== y0, flat: o.head === 'flat', bare}); if (s !== y0) h.p.box(t - 0.06, t + 0.06, s + 0.1, y1 - (y1 - s) * 0.315, -0.2, -0.13, o.dark ? SASH : FRAME); const top = y1 + rise + 0.01;
   if (o.head === 'teeth') teeth(h, t, w + 0.14, top + 0.3); if (o.head === 'striped') strokes(h, t, w, top + 0.02); if (s === y0) h.box(t - w / 2 - 0.08, t + w / 2 + 0.08, y0 - 0.1, y0, 0.11, SILL); } };
 const TINTS: Design['tints'] = {ochre: '#dcd7c9', white: '#d8d3c5', stone: '#bdb9ae', concrete: '#77777a', bronze: '#22262a', frame: '#dedace', dark: '#25282a', green: '#2b3530', slate: '#505153', gold: '#b0985e', pink: '#a9a596'};
 const shade = (hex: string, f: number) => `#${[1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('')}`;
-const brick = (o: Brick): Design => { const mid = o.ts[1], low = (o.balconies ?? []).map(level), doorRow = (i: number) => low.find(b => b.row === i);
+export const brick = (o: Brick): Design => { const mid = o.ts[1], low = (o.balconies ?? []).map(level), doorRow = (i: number) => low.find(b => b.row === i);
   return {id: `plantage-${o.id}`, from: `0363100012${o.from}`, W: o.W, left: o.left, base: o.base, e: o.e, deep: 11, roof: [0.3, 1.1], slots: {white: 'paint', gold: 'stone'}, tints: {...TINTS, brick: o.brick, greyBrick: o.arch ?? shade(o.brick, 0.84), ...o.tints},
     draw: h => { o.rows.forEach((r, i) => { const b = doorRow(i); storey(h, o, o.ts, o.w, r, o.rise?.[i] ?? 0.1, b && mid, b && (b.sill ?? b.y + 0.06)); }); for (const b of low) balcony(h, b); if (o.ties) ties(h, ...o.ties); o.more?.(h);
       h.cornice(o.frieze, {blocks: o.blocks ?? [], out: o.out ?? 0.55, dentils: o.dentils}); if (o.top) { const [t, w, H, q = {}] = o.top; if (q.round) { h.dormer(t, w, o.e + H, {round: true}); beam(h, t, o.e + H + 0.3); } else dormer(h, t, w, o.e, o.e + H, q); } },
@@ -46,7 +46,7 @@ const brick = (o: Brick): Design => { const mid = o.ts[1], low = (o.balconies ??
       if (o.foot - o.base > 0.3) for (let i = 0; i * 0.19 < o.foot - o.base - 0.16; i++) h.box(a - 0.04, z + 0.04, -0.3, o.foot - 0.16 - i * 0.19, 0.3 + i * 0.26, SILL);
       storey(h, o, o.wins, o.ww ?? o.w, o.g, !!o.plastered ? 0 : 0.08, undefined, undefined, !!o.plastered); const d = (a + z) / 2; if (o.head === 'teeth') teeth(h, d, z - a, o.top0 + 0.28); if (o.head === 'striped') strokes(h, d, z - a, o.top0 + 0.06); h.box(h.l, a - 0.04, -0.5, k, 0.05, PLINTH); h.box(z + 0.04, h.r, -0.5, k, 0.05, PLINTH); h.box(a - 0.06, z + 0.06, -0.5, o.foot - 0.14, 0.28, SILL); o.ground?.(h); }}}; };
 /** The plastered pavement storey: white up to its belt, with grooves between the openings. */
-const pale = (o: {belt: number; cuts: Pt[]; from: number}) => (h: House) => { h.zones.push([o.belt, 'white']); h.box(h.l, h.r, o.belt - 0.14, o.belt - 0.04, 0.09, WHITE); h.box(h.l, h.r, o.belt - 0.04, o.belt + 0.09, 0.2, WHITE); for (let y = o.from; y < o.belt - 0.5; y += 0.42) { let a = h.l; for (const [q, r] of [...[...o.cuts].sort((u, v) => u[0] - v[0]), [h.r, h.r] as Pt]) { if (q - 0.16 - a > 0.08) h.p.face(rect(a, q - 0.16, y, y + 0.035), [], 0.01, LINE); a = r + 0.16; } } };
+export const pale = (o: {belt: number; cuts: Pt[]; from: number}) => (h: House) => { h.zones.push([o.belt, 'white']); h.box(h.l, h.r, o.belt - 0.14, o.belt - 0.04, 0.09, WHITE); h.box(h.l, h.r, o.belt - 0.04, o.belt + 0.09, 0.2, WHITE); for (let y = o.from; y < o.belt - 0.5; y += 0.42) { let a = h.l; for (const [q, r] of [...[...o.cuts].sort((u, v) => u[0] - v[0]), [h.r, h.r] as Pt]) { if (q - 0.16 - a > 0.08) h.p.face(rect(a, q - 0.16, y, y + 0.035), [], 0.01, LINE); a = r + 0.16; } } };
 
 /* ---- the back street behind the Badlaan: red-brown brick, teeth over the windows ---- */
 const B = {W: 5.62, w: 1.12, ww: 1.1} as const;
@@ -64,7 +64,7 @@ const red = brick({id: 'red-stoop', from: '171257', W: 7.07, left: 0.85, base: 0
     for (const t of [4.36, 6.42]) h.casement(t - 0.56, t + 0.56, 0.72, 1.98, {posts: [t], f: 0.09}); h.zones.push([R, 'white']); for (const [a, z] of [[h.l, 1.46], [2.99, h.r]]) { h.box(a, z, R - 0.1, R, 0.09, WHITE); } for (const [a, z] of [[h.l, 1.46], [2.99, 3.75], [4.98, 5.8], [7.04, h.r]]) h.box(a, z, -0.5, 0.95, 0.05, PLINTH); }});
 
 /* ---- the Badlaan: brick between white strips of blocks ---- */
-const blocked = (a: number, z: number, y0: number, y1: number) => (h: House) => { h.box(a, z, y0, y1, 0.09, WHITE); for (let y = y0 + 0.42; y < y1 - 0.1; y += 0.44) h.p.face(rect(a, z, y, y + 0.035), [], 0.1, LINE); };
+export const blocked = (a: number, z: number, y0: number, y1: number) => (h: House) => { h.box(a, z, y0, y1, 0.09, WHITE); for (let y = y0 + 0.42; y < y1 - 0.1; y += 0.44) h.p.face(rect(a, z, y, y + 0.035), [], 0.1, LINE); };
 interface Bad {id: string; from: string; W: number; left: number; base: number; brick: string; leaf?: string; iron?: string; ts: number[]; rows: S[]; belt: number; string: S; frieze: number; e: number; wins: number[]; g: S; door: Pt; foot: number; top0: number; single?: boolean; balconies: Balcony[]; top: Brick['top']; strips: [Pt, Pt]}
 const bad = (o: Bad) => brick({...o, plastered: true, id: `bad-${o.id}`, w: 1.25, ww: 1.2, rise: [0.1, 0.1, 0], head: 'plain', post: true, out: 0.5, tints: {bronze: o.leaf ?? '#22262a', ...(o.iron ? {dark: o.iron} : {})},
   more: h => { const [, , [top]] = o.rows, [s0, s1] = o.string, mid = o.ts[1]; for (const [a, z] of o.strips) blocked(a, z, o.belt + 0.1, o.frieze)(h); const [a, z] = [o.strips[0][1], o.strips[1][0]];
