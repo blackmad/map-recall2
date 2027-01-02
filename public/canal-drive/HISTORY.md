@@ -1,6 +1,5 @@
 # Canal Recall — what is built
 
-
 ## Long rides in the phone test, half minute by half minute (2027-01-02)
 
 - David's iPhone slows down within the first or second ride of 25 s: our work in a drawn frame went from 5 ms to 7-10 on the same street (six tests, 2 Jan), and a complete memory clean-up stopped the picture 150-220 ms instead of 52-104. Short rides on a rested phone do not show that.
@@ -61,13 +60,6 @@
 - The same search looked at what a phone could leave out; See the entry above for what David chose: `?simpler=houses` (ordinary houses past 600 m without window pattern: Leidseplein 93,000 triangles and 12 MB of graphics memory less, hardly visible) and `?simpler=ground` (the rider's own square with flat kerbs and no manhole covers: Westermarkt 255,000 triangles less, visible underfoot).
 - `?tileDraw=spans` gives a phone the computer's way of drawing ground and houses, in few large draws: Westermarkt 408 to 159 draws, Leidseplein 286 to 181, with 10 to 20 % more triangles, all off screen. Four pictures were identical. Which of the two an iPhone prefers is being ridden; the default follows from that.
 - `?landmarkFarFormM=150` (light forms of the heavy landmarks from 150 m instead of 400) saves 74,000 triangles at the Leidseplein, nothing at the Westermarkt, and takes the cross off the Westertoren. Not before tall models are left out of it.
-
-## Long rides in the phone test, half minute by half minute (2027-01-02)
-
-- David's iPhone slows down within the first or second ride of 25 s: our work in a drawn frame went from 5 ms to 7-10 on the same street (six tests, 2 Jan), and a complete memory clean-up stopped the picture 150-220 ms instead of 52-104. Short rides on a rested phone do not show that.
-- `/phone-test?start=try&sides=rideS=180|rideS=180;fpsCap=30&order=0110` rides three minutes a side. A ride of 90 s or more says for every half minute: our work a frame, all of our work as a part of the time, frames a second, how much of the time the picture stood still (`phoneTest/wear.ts`).
-- A comparison with `finishedHouses` in its address now also says how many pieces came from files and how many were built; only the button for the houses did.
-
 
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 
