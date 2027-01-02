@@ -149,6 +149,7 @@ import type { FurnitureItem } from './roofs/roofSlots.js';
 import type { FacadeRecordInput, FacadeSpecInput } from './look/facadeRecord.js';
 import { WIDE_WINDOW_FACET, stripsBesideParty, bentFrontFacet, curvedFacets, curvedFrontsOn, facetSpan, facetU, mergeSteppedRuns, narrowFacetFit, narrowFacetWindowsOn, flatRecessOn, flattenRecesses, steppedFrontsOn, windowlessFacet, windowsOn, type FacetSpan, type NarrowFacetFit, shellCurveCells, straightPieces } from './bentFrontFacets.js';
 import { narrowerUpperCells } from './narrowFacetCells.js';
+import type { Joint } from './crooked/crooked.js';
 import { SeamIndex, partyShare, sliverSeams, sliverSeamsOn } from './sliverSeams.js';
 import { entranceBay, entranceRun, officeEntranceOn } from './officeEntrance.js';
 import { computeWarehouseOpenings, type WarehouseOpening } from './warehouseBayLayout.js';
@@ -162,6 +163,8 @@ const STOOP_ROAD_SLACK_M = 4;
 export type MeshBuilding = {
   /** Beside or itself a house that is bent once it is built (crooked/crooked.ts, `?crooked=1`): its party walls are drawn, of a bent one those that run back from this front. Absent: as before. */
   sides?: { nx: number; ny: number } | true;
+  /** The dark walls behind its seams (crooked/crooked.ts Joint). */
+  joints?: readonly Joint[];
   /** Diagnostic-only, already validated exact native parent/envelope binding. */
   surveyedEnvelope?: SurveyedMeshBinding;
   streetAppearance?: StreetFacadeContext;
@@ -2659,6 +2662,13 @@ export function buildChunk(buildings: readonly MeshBuilding[], origin: Origin, m
         const shade = wallShade(e.nx, e.ny) * 255, tint: [number, number, number, number] = [...wallRGB.map(v => Math.min(255, v * jitter)) as [number, number, number], shade];
         visibleQuads.push({ kind: 'wall-plain', e, u0: c.a0 * e.len / 5, u1: c.a1 * e.len / 5, v0: z0 / 3, v1: z1 / 3, layer: b.plainLayer, accent: wallAccent, z0, z1, tint, along0: c.a0, along1: c.a1 });
       }
+    }
+    for (const j of b.joints ?? []) {
+      const next = prepared.find(p => p.b.id === j.other)?.b ?? contextPrepared.find(p => p.b.id === j.other)?.b;
+      if (!next || b.plainLayer === undefined) continue;
+      const z1 = Math.min(buildingTop, next.lid ? next.heightM : facadeTopM(next.heightM)) - j.drop, e = { ...edges[0], x0: j.x0, y0: j.y0, x1: j.x1, y1: j.y1, nx: j.nx, ny: j.ny, len: j.len };
+      if (z1 - j.z0 < 0.5) continue;
+      visibleQuads.push({ kind: 'wall-plain', e, u0: 0, u1: j.len / 5, v0: j.z0 / 3, v1: z1 / 3, layer: b.plainLayer, accent: wallAccent, z0: j.z0, z1, tint: [46, 40, 37, wallShade(j.nx, j.ny) * 255], along0: 0, along1: 1 });
     }
     let roof: StreetCrownTri[] = cornice;
     if(b.surveyedEnvelope){

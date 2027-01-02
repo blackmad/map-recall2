@@ -6,6 +6,7 @@
  *
  *   node --import tsx scripts/crooked/measure.ts --tiles 8414/5383 [--near lat,lng,metres] [--amount 1]
  */
+import fs from 'node:fs';
 import '../world/useBrowserMath.ts';
 import { PreviewSession } from '../house-preview/preview.ts';
 import { shellStreets, shellProfiles } from '../world/shellBake.ts';
@@ -14,6 +15,7 @@ import { buildFeatureChunk, crookedIn } from '../../src/canalRecall/threeBuildin
 import { BuildingContextIndex } from '../../src/canalRecall/buildingContextIndex.ts';
 import { boxOf, coveredPands } from '../look/open-seam-census.ts';
 import { SegmentGrid } from '../../src/canalRecall/streetFronts.ts';
+import { setModelled, withModelled } from '../../src/canalRecall/crooked/modelled.ts';
 import { bent, type Crooked } from '../../src/canalRecall/crooked/crooked.ts';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
@@ -51,11 +53,27 @@ function caster({ positions: p, indices }: Arrays): (o: readonly number[], d: re
   };
 }
 
+/** Everything a ray passes, back faces too, in the front's own frame: along it, out of it, up. */
+function why(o: number[], d: number[], c: Crooked, at: object, { positions: p, indices, ranges }: Arrays & { ranges: { id: string; start: number; count: number }[] }): void {
+  const met: [number, string][] = [], f = c.front;
+  for (const r of ranges) for (let t = 0; t < indices.length; t += 3) {
+    if (indices[t] < r.start || indices[t] >= r.start + r.count) continue;
+    const [A, B, C] = [0, 1, 2].map(i => [0, 1, 2].map(k => p[indices[t + i] * 3 + k])), sub = (u: number[], v: number[]) => u.map((x, i) => x - v[i]), cross = (u: number[], v: number[]) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], dot = (u: number[], v: number[]) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
+    const e1 = sub(B, A), e2 = sub(C, A), h = cross(d, e2), det = dot(e1, h); if (Math.abs(det) < 1e-9) continue;
+    const q = sub(o, A), u = dot(q, h) / det, k = cross(q, e1), v = dot(d, k) / det, w = dot(e2, k) / det;
+    if (u < 0 || v < 0 || u + v > 1 || w < 0 || w > 30) continue;
+    const x = o[0] + d[0] * w - f.x, y = o[1] + d[1] * w - f.y;
+    met.push([w, `${r.id.slice(-6)} ${det > 0 ? 'front' : 'back'} (${(x * f.ux + y * f.uy).toFixed(2)}, ${(x * f.nx + y * f.ny).toFixed(2)}, ${(o[2] + d[2] * w).toFixed(2)})`]);
+  }
+  console.log(JSON.stringify(at), met.sort((a, b) => a[0] - b[0]).slice(0, 5).map(m => m[1]).join(' | ') || 'nothing');
+}
+
 const hit = (cast: ReturnType<typeof caster>, [o, d]: [number[], number[]]): number => cast(o, d, 16);
+setModelled(JSON.parse(fs.readFileSync(`${ROOT}public/canal-drive/models/covers.json`, 'utf8')));
 const session = new PreviewSession(), covered = coveredPands(), amount = Number(opt('--amount') ?? 1);
 const set = (v: number): void => { (globalThis as { __canalRecallCrooked?: number }).__canalRecallCrooked = v; };
 for (const tile of (opt('--tiles') ?? '8414/5383').split(',')) {
-  const all = (await session.rows(tile)).map(r => r.styled as Feature).filter(f => f?.geometry);
+  const all = (await session.rows(tile)).map(r => r.styled && withModelled(r.styled as Feature & { properties: Record<string, unknown> }) as Feature).filter(f => f?.geometry);
   const near = opt('--near')?.split(',').map(Number), within = (f: Feature) => { const [x0, y0, x1, y1] = boxOf(f); return !near || Math.hypot(((x0 + x1) / 2 - near[1]) * 67_960, ((y0 + y1) / 2 - near[0]) * 111_320) < (near[2] ?? 200); };
   const styled = all.filter(f => within(f) && !covered.has(String(f.properties.id).replace(/^.*\./, '')));
   const context = new BuildingContextIndex(all, boxOf).neighbors(styled, () => false), streets = shellStreets(ROOT, all as never), profiles = shellProfiles(ROOT);
@@ -65,7 +83,7 @@ for (const tile of (opt('--tiles') ?? '8414/5383').split(',')) {
   set(amount);
   const houses = [...crookedIn(styled as never, [...styled, ...context] as never, new SegmentGrid(streets))] as [string, Crooked][];
   const over = (what: (c: Crooked) => number, m: number) => houses.filter(([, c]) => what(c) >= m).length;
-  console.log(`${tile}: ${styled.length} houses drawn by rule (${all.length - styled.length} have a hand-made model), ${houses.length} bent`);
+  console.log(`${tile}: ${styled.length} houses drawn by rule (${all.filter(f => within(f) && covered.has(String(f.properties.id).replace(/^.*\./, ''))).length} more have a hand-made model), ${houses.length} bent`);
   console.log(`  top out over the street 10 cm or more: ${over(c => c.forward * c.heightM, 0.1)}, 30 cm: ${over(c => c.forward * c.heightM, 0.3)}; a floor 3 cm or more off level: ${over(c => c.slope * c.front.w, 0.03)}, 8 cm: ${over(c => c.slope * c.front.w, 0.08)}`);
   const n = (c: { indices: Uint32Array }) => c.indices.length / 3, added = n(crook.chunk) - n(straight.chunk);
   console.log(`  triangles ${n(straight.chunk)} -> ${n(crook.chunk)} (+${(added / n(straight.chunk) * 100).toFixed(1)} %), vertices ${straight.chunk.vertexCount} -> ${crook.chunk.vertexCount}; build ${Math.min(straight.ms, again[0]).toFixed(0)} -> ${Math.min(crook.ms, again[1]).toFixed(0)} ms`);
@@ -87,7 +105,9 @@ for (const tile of (opt('--tiles') ?? '8414/5383').split(',')) {
     const [o1, d1] = ray([at[0], at[1], z + 0.02]);
     if (before(o1, d1, 16) === Infinity) chance++;
     const [o2, d2] = ray(bent(c, at[0], at[1], z));
-    if (after(o2, d2, 16) === Infinity && process.argv.includes('--why') && id.endsWith(opt('--why')!)) console.log(JSON.stringify({ end, z, side, off, straightHit: a, control: before(o1, d1, 16), c: { ...c, front: { w: c.front.w } } }));
+    // With no wall a hand to either side it is the sky over a roof that sank, not a slit.
+    if (after(o2, d2, 16) === Infinity && [-0.3, 0.3].some(by => after(...ray(bent(c, at[0] + f.ux * by, at[1] + f.uy * by, z)), 16) === Infinity)) continue;
+    if (after(o2, d2, 16) === Infinity && process.argv.includes('--why') && id.endsWith(opt('--why')!)) why(o2, d2, c, { end: +end.toFixed(2), z, side, off, d: +a.toFixed(2) }, crook.chunk as never);
     if (after(o2, d2, 16) === Infinity) holes.push(`${id.replace(/^.*\./, '')} ${end ? 'end' : 'start'} ${z.toFixed(1)} m`);
   }
   const by = new Map<string, number>(); for (const h of holes) { const k = h.replace(/ \S+ m$/, ''); by.set(k, (by.get(k) ?? 0) + 1); }

@@ -29,12 +29,12 @@ The plan and its targets: https://claude.ai/artifact/Ng4R1pVg5mTuTPu9kyisbn. Lef
 
 ## Old houses that lean and sag (P3, 2027-01-02) — a trial, off, `?crooked=1`
 
-`src/canalRecall/crooked/crooked.ts` bends a finished old house as a whole (front out to the street, floors sunk to one side, shared walls out of plumb); `?crooked=2` bends twice as far. Shown to David on Westerstraat 172-182. About 0.7 % more triangles there, no extra draws; not ridden on a phone. `scripts/crooked/measure.ts` counts and looks for slits at the seams. David decides whether it goes on. Left before it could go citywide:
+`src/canalRecall/crooked/crooked.ts` bends a finished old house as a whole (front out to the street, floors sunk to one side, shared walls out of plumb), with a dark joint behind each seam. David picked the strength on 2 Jan 2027 ("Twice as strong"), which is now `1`. About 0.9 % more triangles near the Westerstraat, no extra draws; not ridden on a phone. `scripts/crooked/measure.ts` counts and looks for slits at the seams. Houses with a hand-made model stay straight and their neighbours know it (`crooked/modelled.ts`). Left before it could go citywide:
 
-- Houses with a hand-made model stay straight, and the worker does not know which ones have one: the house next door must count them as straight (`covers.json` does know).
-- Slits: 0.55 % of the sight lines at seams near the Westerstraat pass between two houses (0.05 % by chance on straight ones), mostly at odd outlines.
+- Slits: 177 of 45,183 sight lines at seams near the Westerstraat (24 by chance on straight houses); two houses with odd outlines make 67 of them (pands ...168812, ...173431).
 - The ready-made cells and house files hold straight houses; the flag switches them off. They need the bend built in.
-- The lean is made up from the building year. The city lists its laser scans as open data, but the file server did not answer.
+- A ride on David's iPhone.
+- The lean is made up from the building year; no measured lean is open to us.
 - All windows of a house tilt together: they are painted on one wall.
 
 ## Where the building models are kept (P2, 2026-12-31) — HISTORY "Building models leave the site"

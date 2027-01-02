@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { SegmentGrid } from '../streetFronts.js';
+import { setModelled, withModelled } from './modelled.js';
 import { bendChunk, bent, crookedHouses, draw, frontOf, GROUND_M, type OldHouse, type Pt } from './crooked.js';
 
 // A row of houses 5 m wide and 10 deep along y = 0, the street before them at y = -6.
@@ -31,12 +32,12 @@ test('a house is bent the same whichever neighbours are on the page with it, and
 test('fronts lean to the street, never back, and nothing rises', () => {
   for (const c of crookedHouses(row, row, streets, 1).values()) for (const s of [0, 2.5, 5]) {
     const x = c.front.x + c.front.ux * s, [, y, z] = bent(c, x, 0, 12);
-    assert.ok(y <= 0 && y > -0.5, `top ${y}`); assert.ok(z <= 12 && z > 11.8 - 0.05, `height ${z}`);
+    assert.ok(y <= 0 && y > -0.7, `top ${y}`); assert.ok(z <= 12 && z > 11.6 - 0.05, `height ${z}`);
   }
 });
 
 test('most houses a little, some clearly', () => {
-  const tops = [...crookedHouses(row, row, streets, 1).values()].map(c => c.forward * 12), clear = tops.filter(t => t > 0.3).length;
+  const tops = [...crookedHouses(row, row, streets, 1).values()].map(c => c.forward * 12), clear = tops.filter(t => t > 0.53).length;
   assert.ok(clear >= 2 && clear <= 14, `${clear} of ${tops.length}`);
 });
 
@@ -44,7 +45,7 @@ test('the wall between two old neighbours is one wall: both lap over it, at ever
   const all = crookedHouses(row, row, streets, 1);
   for (let i = 1; i < row.length; i++) for (const z of [1, GROUND_M, 7, 12]) {
     const x = (i - 20) * 5, left = bent(all.get(`h${i - 1}`)!, x, 0, z), right = bent(all.get(`h${i}`)!, x, 0, z), lap = left[0] - right[0];
-    assert.ok(lap > 0 && lap < 0.03, `house ${i} at ${z} m: ${lap}`);
+    assert.ok(lap > 0 && lap < 0.06, `house ${i} at ${z} m: ${lap}`);
   }
 });
 
@@ -65,4 +66,31 @@ test('a chunk: the house and its parts and panes move, the front of a hand-made 
 test('draw is spread evenly', () => {
   const n = Array.from({ length: 2000 }, (_, i) => draw(`036310001216${i}/forward`)), low = n.filter(v => v < 0.17).length / n.length;
   assert.ok(Math.abs(low - 0.17) < 0.03, `${low}`);
+});
+
+test('behind each seam stands one dark wall, behind both fronts, held by the neighbour that leans least', () => {
+  const all = crookedHouses(row, row, streets, 1);
+  for (let i = 1; i < row.length; i++) {
+    const a = all.get(`h${i - 1}`)!, b = all.get(`h${i}`)!, x = (i - 20) * 5, held = [a, b].filter(c => c.joints.some(j => j.x0 < x - 0.1 && j.x1 > x + 0.1 || j.x1 < x - 0.1 && j.x0 > x + 0.1));
+    assert.equal(held.length, 1, `seam ${i}`);
+    assert.ok(held[0].forward <= Math.min(a.forward, b.forward));
+    assert.ok(held[0].joints.every(j => j.out < -0.1 && j.y0 > 0.1));
+  }
+});
+
+test('beside a house with a hand-made model the joint stays upright', () => {
+  setModelled({ models: { church: { p: ['2'] } } });
+  const f = withModelled({ properties: { id: 'NL.IMBAG.Pand.2' } });
+  setModelled(null);
+  assert.equal((f.properties as { modelled?: boolean }).modelled, true);
+  const c = crookedHouses([row[20]], [row[20], house('model', 1, 1650, { straight: true })], streets, 1).get('h20')!, j = c.joints[0];
+  assert.equal(c.joints.length, 1);
+  assert.deepEqual(bent(c, j.x0, j.y0, 9), [j.x0, j.y0, 9]);
+});
+
+test('no joint across an alley, nor at a house that is wider at the back', () => {
+  const alley = [row[20], house('over', 1, 1650, { ring: [[5.9, 0], [10, 0], [10, 10], [5.9, 10]] as Pt[] })];
+  assert.equal(crookedHouses(alley, alley, streets, 1).get('h20')!.joints.length, 0);
+  const wide = [house('wide', 0, 1650, { ring: [[0, 0], [4, 0], [4, 1.5], [5, 1.5], [5, 10], [0, 10]] as Pt[] }), house('next', 1, 1950)];
+  assert.equal(crookedHouses(wide, wide, streets, 1).get('wide')!.joints.length, 0);
 });
