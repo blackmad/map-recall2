@@ -44,10 +44,10 @@ for c in K:
   else: k=0
   bright=np.array(c['rim']); h=near(bright,HULLS and HL); f=near(core,FL)
   if k==2: f=near(hi,FL)
-  # The photo sees the rim, not the hull's side: a white or grey rim keeps its colour on half the boats, the rest get a
+  # The photo sees the rim, not the hull's side: a white or grey rim keeps its colour on seven boats in ten, the rest get a
   # usual hull colour; a colourless well likewise gets sand, teak or navy cushions on six in ten. Fixed per place.
   roll=zlib.crc32(f"{c['x']:.1f},{c['y']:.1f}".encode())
-  if h in(0,1,2) and roll%100>=50: h=[4,4,5,3,6,9,4,5][roll//100%8]
+  if h in(0,1,2) and roll%100>=70: h=[4,3,5,3,6,9,3,7][roll//100%8]
   if k in(0,3) and f<=2 and roll//1000%10>=4: f=[8,8,9,5][roll//10000%4]
   d=np.array(c['dir'])*(1 if c['taper']>0 else -1); g=(np.degrees(np.arctan2(d[0],d[1])))%360
   # RD grid north to true north, about a degree at most in Amsterdam

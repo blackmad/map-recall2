@@ -10,9 +10,9 @@ if __name__=='__main__':
     if not buf: return
     p=m.predict_proba(np.array([vec(c) for c in buf]))[:,1]
     for c,q in zip(buf,p):
-      if q>=.4: c['p']=float(q); K.append(c)
+      if q>=.3: c['p']=float(q); K.append(c)
     buf=[]
-  with Pool(3) as P:
+  with Pool(4) as P:
     for r in P.imap_unordered(job,J,chunksize=16):
       buf+=r; tot+=len(r)
       if len(buf)>3000: flush()
