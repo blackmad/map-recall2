@@ -1,7 +1,7 @@
 /**
  * The street network's corners as plain numbers once a ride's network stands (`?flatTables=0` keeps the objects).
  *
- * The page holds some 18,000 street pieces all ride and looks at the few around the rider. Their corners were 180,000 `{x, y}`
+ * The page holds 73,000 street pieces all ride and looks at the few around the rider. Their corners were some 250,000 `{x, y}`
  * objects, and a full memory clean-up in Safari walks every one (HISTORY.md, 2027-01-02). Afterwards all corners lie in one list
  * of numbers and a piece's `points` are made when somebody reads them, the last few hundred pieces kept as they were made.
  *
