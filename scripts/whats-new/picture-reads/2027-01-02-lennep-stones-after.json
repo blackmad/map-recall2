@@ -1,0 +1,44 @@
+{
+ "pic": "2027-01-02-lennep-stones-after",
+ "sha": "9510091177a2343e",
+ "at": "52.36630,4.87333,95",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "off centre",
+   "where": "far_corner_shop (26-33 % from the left)",
+   "what": "11 % of the front is wall left of the windows, 25 % right",
+   "answer": "not a fault: a front seen at a slant, the far side of each window is hidden"
+  },
+  {
+   "kind": "off centre",
+   "where": "right_brick_redbase (33-35 % from the left)",
+   "what": "11 % of the front is wall left of the windows, 21 % right",
+   "answer": "not a fault: a front seen at a slant"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "ornate_brick (35-41 % from the left)",
+   "what": "middle entrance is a blank brick recess with no door above the steps; the photo shows tall doors there",
+   "answer": "not a fault: the photo shows the same brick side of a deep porch, the door stands further in"
+  },
+  {
+   "kind": "detail",
+   "where": "ornate_brick (35-41 % from the left)",
+   "what": "central recessed opening without window or door, plain blank back",
+   "answer": "not a fault: as above, the brick side of the porch"
+  },
+  {
+   "kind": "off centre",
+   "where": "brick_keystone_six_bays (46-68 % from the left)",
+   "what": "3 % of the front is wall left of the windows, 13 % right; the photo has them centred",
+   "answer": "not a fault: a front seen at a slant"
+  },
+  {
+   "kind": "detail",
+   "where": "brick_keystone_six_bays (46-68 % from the left)",
+   "what": "light stone blocks in the brick stop at the joint with the next front (photo does not show it)",
+   "answer": "not a fault: the stones belong to one house only, and stop at the joint in the photo too"
+  }
+ ]
+}

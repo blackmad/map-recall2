@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The Jacob van Lennepstraat, 45 houses in seven rows (2027-01-02)
+
+- Three blocks on both sides of the street, each house from its own street photo. 43 designs in `lennepstraat.ts`.
+- `front({...})` is the three-window house as a table: storeys, what stands over a window (`stones`, `keyed`, `chequer`, `hooded`), the gutter and the hoist dormer. `timber` is the white wooden front of a former shop with a home behind it, `stoop` a porch with its steps going in to doors at the back, `plaster` the white foot with cellar windows. Use these for the next streets of 1880 to 1895.
+- `eaves` draws the whole gutter: board, brackets, garlands or diamonds, and the lid. A gutter stands 60 cm nearer to the camera than the wall, so on a straight photo its top lies half a metre too high: `near()` takes 5 % off. Designs drawn before this have the gutter as the photo showed it.
+- The first look in the game showed that 16 houses between the drawn ones were missing from the work list, which only holds houses with a twin. They were drawn too, the two fan gables among them: a street is finished when its rows run on, not when the list is empty.
+- Left out: shops (161092, 165807, 166180 and the corners), 162635 and 162115 (no photo), and the black corner house 237141, which needs its side street.
+
 ## The city's house files are built even when a square stalls (2027-01-01)
 
 - The first build with the light far city published nothing: 15 of 1,475 squares did not finish on GitHub's machines (ten far squares and one near one never said their houses were loaded, four dense ones ran over two minutes), and more than ten missing stops the publishing. `build-houses.ts` now takes such a square once more at the end, on a fresh page and with three times as long. A far square that stalled there loads here in 4.5 s.
