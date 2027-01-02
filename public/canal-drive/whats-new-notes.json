@@ -3,6 +3,57 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "30 houses on the Roemer Visscherstraat",
+    "text": "The houses around the seven country houses now follow their street photos. Look for the wooden chalet gables, the long iron balconies, the striped brick, and the corner villa with its white veranda and turret, which is drawn on both its streets. Seven older houses on the Cornelis Anthoniszstraat, the Da Costastraat and in the Frederik Hendrikbuurt were drawn twice in the same place; they are now drawn once.",
+    "where": [
+      4.8772,
+      52.3614
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-visscher-corner-turret-before.jpg",
+        "alt": "A plain red corner block with equal windows.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-corner-turret-after.jpg",
+        "alt": "A brown brick villa with a white wooden veranda on two floors and a turret over the corner, and a house with a scrolled gable across the street.",
+        "caption": "Roemer Visscherstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-orange-corner-before.jpg",
+        "alt": "A plain yellow brick corner block.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-orange-corner-after.jpg",
+        "alt": "An orange brick corner house with stone bands, arched windows and a small slate roof over its door.",
+        "caption": "Roemer Visscherstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-balcony-row-before.jpg",
+        "alt": "Plain brick houses, each much like the next.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-balcony-row-after.jpg",
+        "alt": "Brown brick houses with white corner stones, a white hood over the door and a long iron balcony on stone brackets.",
+        "caption": "Roemer Visscherstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-stone-porches-before.jpg",
+        "alt": "A plain brick wall with single doors.",
+        "caption": "Roemer Visscherstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-visscher-stone-porches-after.jpg",
+        "alt": "Brown brick houses with white stone porches, stone balconies and white bands.",
+        "caption": "Roemer Visscherstraat — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "A canal row goes up while you wait",
     "text": "The loading screen is now a building site. Piles go into the mud, a canal house rises on each set, and a cyclist shows how far along you are. Every ride brings a fact about the city, and each one was checked on a page of the museum, palace or garden it is about, or another public source.",
     "images": [

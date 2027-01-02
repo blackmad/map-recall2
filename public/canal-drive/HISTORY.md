@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The Roemer Visscherstraat, 30 houses, and no house drawn twice (2027-01-02)
+
+- 26 designs in `visscher-4.ts` to `visscher-7.ts` on the pieces of `visscher.ts` and `visscher-kit.ts`, each held beside its street photo and then beside the street photo in the game: wooden chalet gables, striped brick, scrolled and stepped gables, arches of toothed brick, and three corner houses with both their streets (41 with the white bay, 42 with the veranda and the corner turret, 44 in orange brick).
+- The seven country houses (20 to 30A) already are the landmark `zevenlandenhuizen`. They were drawn a second time by mistake and that showed only in the game picture: two models in one place. Counting the whole city then gave seven older houses with the same fault: five on the Cornelis Anthoniszstraat (`chunk-face-anthonisz-40-72-r1`), Da Costastraat 20 (`eldering-dacostaplein-zuidwest`) and 159954 in the Frederik Hendrikbuurt. The building type is gone from all of them.
+- `place.ts` now refuses a house that `models/covers.json` gives to a hand-made model or a street face, and `designs.test.ts` fails on one in `rows.ts`.
+- Brick read from the straight photos came out too red again. The tints here are a third closer to grey than the photo; the 2025 street photo of the same spot decided.
+- Left out: 164845, 156785, 236479, 153783, 156643 and 136985 (blurred, or behind trees).
+
 ## The steps of the canal houses stand on closed stone fronts (2027-01-02)
 
 - David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.
