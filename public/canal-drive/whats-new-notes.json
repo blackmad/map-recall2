@@ -3,6 +3,33 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "A canal row goes up while you wait",
+    "text": "The loading screen is now a building site. Piles go into the mud, a canal house rises on each set, and a cyclist shows how far along you are. Every ride brings a fact about the city, and each one was checked on a page of the museum, palace or garden it is about, or another public source.",
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-loading-row-phone-before.jpg",
+        "alt": "A plain cream screen with one thin orange bar.",
+        "caption": "On a phone — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-phone-after.jpg",
+        "alt": "Four drawn canal houses on wooden piles, a cyclist on the quay, a blue sign that says Jordaan and a yellow card with a fact.",
+        "caption": "On a phone — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-computer-before.jpg",
+        "alt": "A plain cream screen with one thin orange bar.",
+        "caption": "On a computer — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-computer-after.jpg",
+        "alt": "A long row of drawn canal houses under a blue sky, a cyclist at its end, and a yellow card with a fact.",
+        "caption": "On a computer — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "43 houses on the Johannes Vermeerstraat",
     "text": "This street in the museum quarter now follows its street photos, corners included. Look for the brown and white house fronts with stone balconies, the double doors under stone arches, the round window and stone arcade at number 15, and the corner villa with its oval windows and black roof. Elsewhere in the city, the white stones at both ends of a brick arch no longer stick out of the wall, as on the row with the stoops on the Plantage Muidergracht.",
     "where": [

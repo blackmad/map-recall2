@@ -324,6 +324,8 @@ export const nl: Record<MessageKey, string> = {
   'ride.load.line.sluices': 'De sluizen openen…',
   'ride.load.line.windmills': 'Molens bouwen…',
   'ride.load.ready': 'Klaar!',
+  'ride.load.didYouKnow': 'Wist je dat?',
+  'ride.load.credit': 'Kaartgegevens © OpenStreetMap-bijdragers',
   'ride.load.findingWay': 'Je route wordt gezocht…',
   'ride.error.noStartPoint': 'Er is geen bereikbaar startpunt voor deze bestemming.',
   'ride.error.transitAnchors': 'De halten voor de OV-route in {city} zijn niet geladen.',

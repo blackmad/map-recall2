@@ -103,7 +103,6 @@ class Game {
 
     // OSM components
     this.osmLoader = new OSMLoader();
-    this.loadingScreen = new LoadingScreen();
     // The world view: the three.js-owned engine (src/canalRecall/engine/ownWorldView.ts), the
     // only one since MapLibre was deleted (2026-11-27). The name `vectorMap` is kept for the
     // game modules and specs that read it.

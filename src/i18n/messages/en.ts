@@ -322,6 +322,8 @@ export const en = {
   'ride.load.line.sluices': 'Opening the sluices…',
   'ride.load.line.windmills': 'Building windmills…',
   'ride.load.ready': 'Ready!',
+  'ride.load.didYouKnow': 'Did you know?',
+  'ride.load.credit': 'Map data © OpenStreetMap contributors',
   'ride.load.findingWay': 'Finding your way…',
   'ride.error.noStartPoint': 'No reachable starting point is available for this destination.',
   'ride.error.transitAnchors': 'Transit stop anchors failed to load for {city}.',
