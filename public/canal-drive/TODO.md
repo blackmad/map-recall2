@@ -1404,6 +1404,7 @@ Pinned poses: `brederode-25-wsw`, `brederode-67-wsw` (`scripts/perf/framePoses.t
   - `?stoneAccents=1` (built, off): goes to the owner's decision page.
   - Dice extras on described houses (rows rule): fix on branch `lane/windows-accents-20261212` (a2d26f8a3c), not
     merged; 4,003 of 4,015 described houses would lose parts. Owner's decision.
+  - Custom canal houses whose steps run straight out to the street in the photo while the model has them sideways along the front (found 2 January 2027 while closing the stoops; model and place in its list in `stoop-fronts-data.ts`): prinsengracht-336-350 (2nd, 3rd), keizersgracht-160-172 (1st, 3rd), herengracht-357-361 (1st), prinsengracht-164-168, prinsengracht-558-562, prinsengracht-1049-1053, prinsengracht-672-686 (1st), singel-512-514. `stoopFront` draws that kind. Several landings are also lower than in the photo (keizersgracht-557-565, singel-20-34, herengracht-623-627).
   - Canal stoops behind `?stoops=1`: branch `lane/canal-stoops-20261212` (b3a7262202). Evidence covers about 6.5 % of
     belt pands; the AHN raised-block test (P 0.67, R 0.57) is a ranking aid only. The branch also fixes the geotiff
     reader: Node decoded every row of a multi-row predictor-1 block as its first row, so AHN5 reads in Node were

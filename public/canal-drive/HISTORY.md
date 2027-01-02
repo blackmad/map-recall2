@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## The steps of the canal houses stand on closed stone fronts (2027-01-02)
+
+- David, on the What's New picture of Herengracht 458: "gap here looks weird, is it right?" It was not. `stoop` in `canal-front-kit.ts` stood every landing on two cheeks and left the space between them open on purpose, so that the cellar door in the wall behind would stay in view. From the street that read as a hole, with the ground of the yard, green in places, running in under it.
+- All 287 stoops of that kind, on 112 models, were held beside two street panoramas each (2021 to 2025). Nearly all are closed by stone: 156 have a cellar door or a window in that stone, the rest are plain walls or could not be seen behind bicycles, plants or hoardings and are drawn plain.
+- `stoop-fronts.ts` draws the front (one or two panelled leaves, leaves of glass behind scrolled iron, a door between two lights, a barred light, a window of small panes), `stoop-fronts-data.ts` lists what stands under each stoop, in the order the builder draws them; the export stops when the list and the builder disagree. A new stoop that nobody described is closed with plain stone; `under` on `stoop` overrides the list.
+- Two builders had put a door of their own on the front (Herengracht 489 and 580), one a block of stone (Prinsengracht 687); those pieces went, and so did two small cellar windows that now stand in the front itself.
+- The openings check read a dark hoist beam on Keizersgracht 435 as a window of the stone front far below it, because both stand equally far out. The beam is the house's iron colour now, which is not a window colour.
+
 ## The even side of the Jacob van Lennepkade, 63 buildings (2027-01-02)
 
 - Numbers 76 to 428, 42 designs in `lennepkade-4.ts` and `lennepkade-5.ts`: houses of the 1910s in pale stone and brick, the long yellow block with wavy balconies, tall houses of the 1890s with half gables, and flats of the 1970s and 1980s.
