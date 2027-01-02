@@ -1,0 +1,5 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9366695,52.3912364],"bearing":191.5,"width":7.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012075181, placed by rule under the windows above","rows":[{"sill":0.36,"h":1.2,"w":1,"n":2,"at":[-2,1.6]}]},
+  {"at":[4.9364993,52.3912785],"bearing":190.2,"width":6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012160176, placed by rule under the windows above","rows":[{"sill":0.35,"h":1.2,"w":1,"n":2,"at":[-2,1.2]}]},
+  {"at":[4.9364178,52.3912723],"bearing":176.7,"width":2.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012158318, placed by rule under the windows above","rows":[{"sill":0.34,"h":1.2,"w":1,"n":1,"at":[-0.3]}]}
+]}

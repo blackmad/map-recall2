@@ -1,0 +1,10 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9442908,52.389436],"bearing":53.3,"width":6.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012138158, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":1,"at":[-1.5]},{"sill":-0.58,"h":2.02,"w":0.92,"n":1,"kind":"door","at":[1.5]}]},
+  {"at":[4.944448,52.3892662],"bearing":52.5,"width":6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012160645, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.13,"w":1,"n":2,"at":[-0.5,1.7]}]},
+  {"at":[4.944588,52.3891726],"bearing":51.5,"width":5.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012082454, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.19,"w":1,"n":1,"at":[-0.3]}]},
+  {"at":[4.9443978,52.3893243],"bearing":49.7,"width":5.2,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012156900, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.11,"w":1,"n":2,"at":[-1.3,1.2]}]},
+  {"at":[4.9443825,52.3893962],"bearing":52.1,"width":4.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012152644, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":2,"at":[-1,1.4]}]},
+  {"at":[4.9445856,52.3892274],"bearing":52.5,"width":4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012082454, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":1,"at":[0]}]},
+  {"at":[4.9443797,52.3893665],"bearing":142.2,"width":3.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012152644, placed by rule under the windows above","rows":[{"sill":0.24,"h":1.2,"w":1,"n":1,"at":[0]}]},
+  {"at":[4.9445931,52.3891975],"bearing":142.6,"width":2.8,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012082454, placed by rule under the windows above","rows":[{"sill":0.18,"h":1.2,"w":1,"n":1,"at":[0]}]}
+]}

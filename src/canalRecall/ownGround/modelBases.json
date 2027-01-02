@@ -381,6 +381,7 @@
 "marnixstraat-1996-noord":{"lift":0.3,"gx":-0.0183,"gy":0.017},
 "marnixstraat-1998-hoek":{"lift":0.52,"gx":0,"gy":0,"foot":1.1},
 "marnixstraat-1998-zuid":{"lift":0.19,"gx":-0.0234,"gy":0.0089},
+"marnixstraat-291-295":{"lift":-0.56,"gx":0,"gy":0},
 "mauritskade-61":{"lift":0,"gx":0,"gy":0,"foot":2.5},
 "meeuwenlaan-128":{"lift":-0.05,"gx":0,"gy":0},
 "metis-montessori-mauritskade":{"lift":-0.09,"gx":0,"gy":0},

@@ -35,6 +35,8 @@ self.onmessage = (event: MessageEvent<Job>) => {
   if ((job as { pavilions?: boolean }).pavilions === false) (globalThis as { __canalRecallPavilions?: boolean }).__canalRecallPavilions = false;
   // `?alignedShellRows=0` (threeBuildingMesh.ts alignedShellRowsOn), likewise.
   if ((job as { alignedShellRows?: boolean }).alignedShellRows === false) (globalThis as { __canalRecallAlignedShellRows?: boolean }).__canalRecallAlignedShellRows = false;
+  // `?lowFloors=0` (look/lowFloor.ts), likewise.
+  if ((job as { lowFloors?: boolean }).lowFloors === false) (globalThis as { __canalRecallLowFloors?: boolean }).__canalRecallLowFloors = false;
   if (job.facadeRecord && !job.special) {
     // The resolved specs first (fetched once per tile and kept); a failed read packs priors, as for an unspec'd pand.
     const t0 = performance.now(), base = job.facadeRecord.specBase;

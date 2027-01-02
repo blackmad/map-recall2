@@ -13,7 +13,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as T from 'three';
 import {rowPitch, seatOpenings, type WallRow, type WindowWall} from '../../src/canalRecall/landmarks/wallOpenings';
-import {cutOpening, type CutFace, type P3} from '../../src/canalRecall/landmarks/cutOpening';
+import {cutOpening, splitAtPoints, type CutFace, type P3} from '../../src/canalRecall/landmarks/cutOpening';
+import {FOOT} from '../../src/canalRecall/landmarks/modelFoot';
 import {placementFor, type SignatureModelSpec} from '../../src/canalRecall/landmarks/signaturePlacement';
 
 export type WallWindowsFile = {
@@ -95,6 +96,10 @@ export function addWallWindows<C extends string>(root: string, spec: SignatureMo
   const {tris, colours, toLocal, anchor, k, c} = modelFrame(spec, parts);
   const {seats, skipped} = seatOpenings(walls, tris, colours, {toLocal, anchor, k, c});
   const onWall: Record<string, number> = {}, stands: typeof seats = [];
+  // The game runs such a model's floor-level vertices down into the ground (modelFoot.ts). A hole leaves corners halfway along the edges of triangles
+  // beside it, and an edge with one end going down opens there: those triangles take the same corners.
+  let lowest = Infinity; for (let i = 1; i < tris.length; i += 3) if (tris[i] < lowest) lowest = tris[i];
+  const sinks = cut && lowest >= -FOOT.ownFootM && lowest <= FOOT.floorM;
   for (const s of seats) {
     const wall = walls[s.wall], row = wall.rows[s.row], pitch = rowPitch(row, wall.width), why = row.kind === 'board' ? 'board' : !cut ? 'far stand-in' : row.proud ? 'stated proud' : cutInto(parts, s.matrix, s.flip, row, pitch, wall.base), inWall = why === '';
     if (setInOnly && !inWall && !['board', 'far stand-in', 'stated proud'].includes(why)) { skipped[why] = (skipped[why] ?? 0) + 1; continue; }
@@ -108,7 +113,37 @@ export function addWallWindows<C extends string>(root: string, spec: SignatureMo
       parts.push({g: p.g, c: p.c});
     }
   }
+  if (sinks && stands.length) closeAtFoot(parts.filter(p => !p.label));
   return {placed: stands.length, onWall, skipped, at: stands.map(({wall, row, nth, centre}) => ({wall, row, nth, centre}))};
+}
+
+/** Gives every triangle that stands in the foot the corners other triangles have along its edges, so no edge opens when its lower end goes down. */
+function closeAtFoot<C extends string>(parts: Part<C>[]): void {
+  const sinking = (y: number) => y <= FOOT.floorM, seen = new Map<string, P3>();
+  for (const part of parts) {
+    if (part.g.index) part.g = part.g.toNonIndexed();
+    const a = part.g.getAttribute('position').array as ArrayLike<number>;
+    for (let i = 0; i < a.length; i += 3) if (a[i + 1] < 12) seen.set(`${Math.round(a[i] * 1e3)},${Math.round(a[i + 1] * 1e3)},${Math.round(a[i + 2] * 1e3)}`, [a[i], a[i + 1], a[i + 2]]);
+  }
+  const points = [...seen.values()];
+  for (const part of parts) {
+    const names = Object.keys(part.g.attributes), sizes = names.map(n => part.g.getAttribute(n).itemSize), at = sizes.slice(0, names.indexOf('position')).reduce((x, y) => x + y, 0), count = part.g.getAttribute('position').count;
+    const corner = (i: number) => names.flatMap((n, k) => Array.from({length: sizes[k]}, (_, j) => part.g.getAttribute(n).array[i * sizes[k] + j])), out: number[][] = [];
+    let hit = false;
+    for (let i = 0; i < count; i += 3) {
+      const tri = [corner(i), corner(i + 1), corner(i + 2)], ys = tri.map(c => c[at + 1]);
+      if (!ys.some(sinking) || ys.every(sinking)) { out.push(...tri); continue; }
+      const lo = [0, 1, 2].map(k => Math.min(...tri.map(c => c[at + k])) - 0.01), hi = [0, 1, 2].map(k => Math.max(...tri.map(c => c[at + k])) + 0.01);
+      const pieces = splitAtPoints(tri, at, points.filter(p => p.every((v, k) => v > lo[k] && v < hi[k])), (a, b) => sinking(a[at + 1]) !== sinking(b[at + 1]));
+      if (pieces.length > 1) hit = true;
+      out.push(...pieces.flat());
+    }
+    if (!hit) continue;
+    const g = new T.BufferGeometry();
+    let from = 0;
+    names.forEach((n, k) => { const f = from; from += sizes[k]; g.setAttribute(n, new T.Float32BufferAttribute(out.flatMap(c => c.slice(f, f + sizes[k])), sizes[k])); });
+    part.g = g;
+  }
 }
 
 const flipWinding = (g: T.BufferGeometry) => { const a = g.getAttribute('position').array as Float32Array; for (let i = 0; i < a.length; i += 9) for (let j = 0; j < 3; j++) { const t = a[i + 3 + j]; a[i + 3 + j] = a[i + 6 + j]; a[i + 6 + j] = t; } };

@@ -15468,58 +15468,62 @@
   }
  },
  "nieuwendammerdijk-1939": {
-  "sourceHash": "f5ed4df09f43aa72",
+  "sourceHash": "71c35ad30936f6b1",
   "buildVersion": 2,
-  "bytes": 34792,
-  "triangles": 1457,
+  "bytes": 38156,
+  "triangles": 1605,
+  "lod1SourceHash": "67c5394116aff678",
   "lod2": {
-   "sourceHash": "f5ed4df09f43aa72",
+   "sourceHash": "71c35ad30936f6b1",
    "buildVersion": 6,
    "bytes": 14416,
    "triangles": 500,
+   "lod1SourceHash": "67c5394116aff678",
    "cap": 500
   }
  },
  "nieuwendammerdijk-topgevels": {
-  "sourceHash": "a38061eced537fba",
+  "sourceHash": "b7966729078a47e3",
   "buildVersion": 2,
-  "bytes": 37720,
-  "triangles": 1435,
-  "lod1SourceHash": "091293b8ba042ff8",
+  "bytes": 40612,
+  "triangles": 1551,
+  "lod1SourceHash": "2f72e74dadcb7fc7",
   "lod2": {
-   "sourceHash": "a38061eced537fba",
+   "sourceHash": "b7966729078a47e3",
    "buildVersion": 6,
    "bytes": 14724,
    "triangles": 500,
-   "lod1SourceHash": "091293b8ba042ff8",
+   "lod1SourceHash": "2f72e74dadcb7fc7",
    "cap": 500
   }
  },
  "nieuwendammerdijk-houtrij": {
-  "sourceHash": "87402e110c9721bb",
+  "sourceHash": "32669d6cd7fac59c",
   "buildVersion": 2,
-  "bytes": 33592,
-  "triangles": 1229,
+  "bytes": 38680,
+  "triangles": 1407,
+  "lod1SourceHash": "6547febeaa737e71",
   "lod2": {
-   "sourceHash": "87402e110c9721bb",
+   "sourceHash": "32669d6cd7fac59c",
    "buildVersion": 6,
-   "bytes": 15184,
-   "triangles": 499,
+   "bytes": 15196,
+   "triangles": 500,
+   "lod1SourceHash": "6547febeaa737e71",
    "cap": 500
   }
  },
  "nieuwendammerdijk-west": {
-  "sourceHash": "6c8a2707b02140ed",
+  "sourceHash": "7b07080169ea21c4",
   "buildVersion": 2,
-  "bytes": 46964,
-  "triangles": 2234,
-  "lod1SourceHash": "4af0277b5ac64413",
+  "bytes": 49376,
+  "triangles": 2313,
+  "lod1SourceHash": "ac4c5a792a978e31",
   "lod2": {
-   "sourceHash": "6c8a2707b02140ed",
+   "sourceHash": "7b07080169ea21c4",
    "buildVersion": 6,
-   "bytes": 18648,
+   "bytes": 18688,
    "triangles": 699,
-   "lod1SourceHash": "4af0277b5ac64413",
+   "lod1SourceHash": "ac4c5a792a978e31",
    "cap": 700
   }
  },
@@ -15550,229 +15554,272 @@
   }
  },
  "nieuwendammerdijk-oost-1": {
-  "sourceHash": "8df35092bd6bf88f",
+  "sourceHash": "0743da3e4fac96f3",
   "buildVersion": 2,
-  "bytes": 35880,
-  "triangles": 1291,
+  "bytes": 40308,
+  "triangles": 1419,
+  "lod1SourceHash": "ff69f05a4fb1a54d",
   "lod2": {
-   "sourceHash": "8df35092bd6bf88f",
+   "sourceHash": "0743da3e4fac96f3",
    "buildVersion": 6,
    "bytes": 15684,
    "triangles": 499,
+   "lod1SourceHash": "ff69f05a4fb1a54d",
    "cap": 500
   }
  },
  "nieuwendammerdijk-oost-2": {
-  "sourceHash": "8a89eeb8862ca489",
+  "sourceHash": "09e4a89819ab5618",
   "buildVersion": 2,
-  "bytes": 42276,
-  "triangles": 1647,
+  "bytes": 46748,
+  "triangles": 1775,
+  "lod1SourceHash": "7fca2bbcf9af8fd9",
   "lod2": {
-   "sourceHash": "8a89eeb8862ca489",
+   "sourceHash": "09e4a89819ab5618",
    "buildVersion": 6,
-   "bytes": 15740,
+   "bytes": 15720,
    "triangles": 499,
+   "lod1SourceHash": "7fca2bbcf9af8fd9",
    "cap": 500
   }
  },
  "nieuwendammerdijk-oost-3": {
-  "sourceHash": "007895529615e598",
+  "sourceHash": "ce3ee0b3846a20f3",
   "buildVersion": 2,
-  "bytes": 38188,
-  "triangles": 1465,
+  "bytes": 42136,
+  "triangles": 1645,
+  "lod1SourceHash": "987642b7ceb349c9",
   "lod2": {
-   "sourceHash": "007895529615e598",
+   "sourceHash": "ce3ee0b3846a20f3",
    "buildVersion": 6,
    "bytes": 15532,
    "triangles": 499,
+   "lod1SourceHash": "987642b7ceb349c9",
    "cap": 500
   }
  },
  "nieuwendammerdijk-dorp-1": {
-  "sourceHash": "a2b286d8f05b3e58",
+  "sourceHash": "692a4bc36ce5a078",
   "buildVersion": 2,
-  "bytes": 31872,
-  "triangles": 1238,
+  "bytes": 35532,
+  "triangles": 1318,
+  "lod1SourceHash": "aeff9c3cd5196a14",
   "lod2": {
-   "sourceHash": "a2b286d8f05b3e58",
+   "sourceHash": "692a4bc36ce5a078",
    "buildVersion": 6,
    "bytes": 14644,
    "triangles": 499,
+   "lod1SourceHash": "aeff9c3cd5196a14",
    "cap": 500
   }
  },
  "nieuwendammerdijk-dorp-2": {
-  "sourceHash": "48ace2a3105fdb5e",
+  "sourceHash": "c5ea6740bfc14fdd",
   "buildVersion": 2,
-  "bytes": 36784,
-  "triangles": 1459,
+  "bytes": 42292,
+  "triangles": 1661,
+  "lod1SourceHash": "4c3a82960437734a",
   "lod2": {
-   "sourceHash": "48ace2a3105fdb5e",
+   "sourceHash": "c5ea6740bfc14fdd",
    "buildVersion": 6,
    "bytes": 16048,
    "triangles": 549,
+   "lod1SourceHash": "4c3a82960437734a",
    "cap": 550
   }
  },
  "nieuwendammerdijk-dorp-3": {
-  "sourceHash": "26c4845be43dfa1d",
+  "sourceHash": "1963c1032670f392",
   "buildVersion": 2,
-  "bytes": 34340,
-  "triangles": 1251,
+  "bytes": 38732,
+  "triangles": 1381,
+  "lod1SourceHash": "002acece0e82332d",
   "lod2": {
-   "sourceHash": "26c4845be43dfa1d",
+   "sourceHash": "1963c1032670f392",
    "buildVersion": 6,
-   "bytes": 15488,
-   "triangles": 500,
+   "bytes": 15472,
+   "triangles": 499,
+   "lod1SourceHash": "002acece0e82332d",
    "cap": 500
   }
  },
  "nieuwendammerdijk-dorp-4": {
   "lod2": {
-   "sourceHash": "cdf198cc3dcff5a9",
+   "sourceHash": "0da06cd49ac13985",
    "buildVersion": 6,
-   "bytes": 12172,
-   "triangles": 437,
+   "bytes": 12328,
+   "triangles": 443,
+   "lod1SourceHash": "d4dda0ea4395adc2",
    "cap": 450
   }
  },
  "nieuwendammerdijk-dijkeind-1": {
   "lod2": {
-   "sourceHash": "75860c38e9048723",
+   "sourceHash": "fc1b2a274401adc0",
    "buildVersion": 6,
    "bytes": 13800,
    "triangles": 449,
+   "lod1SourceHash": "7c09bf9aea8e808e",
    "cap": 450
   }
  },
  "nieuwendammerdijk-dijkeind-3": {
   "lod2": {
-   "sourceHash": "02baf4c7c265e150",
+   "sourceHash": "0c6fe41a7e487bcf",
    "buildVersion": 6,
    "bytes": 14140,
    "triangles": 450,
+   "lod1SourceHash": "0c7fdd0c2f50c5b9",
    "cap": 450
   }
  },
  "nieuwendammerdijk-erkers-1": {
-  "sourceHash": "9b7a85e6ccf4f00e",
+  "sourceHash": "fa25fb0de99540be",
   "buildVersion": 2,
-  "bytes": 32168,
-  "triangles": 1291,
+  "bytes": 36836,
+  "triangles": 1435,
+  "lod1SourceHash": "ffad829303320148",
   "lod2": {
-   "sourceHash": "9b7a85e6ccf4f00e",
+   "sourceHash": "fa25fb0de99540be",
    "buildVersion": 6,
-   "bytes": 13368,
+   "bytes": 13376,
    "triangles": 450,
+   "lod1SourceHash": "ffad829303320148",
    "cap": 450
   }
  },
  "nieuwendammerdijk-erkers-2": {
+  "sourceHash": "78e4897374ae1735",
+  "buildVersion": 2,
+  "bytes": 29672,
+  "triangles": 1166,
+  "lod1SourceHash": "295417c9fe4c4ef0",
   "lod2": {
-   "sourceHash": "653c710c76911092",
+   "sourceHash": "78e4897374ae1735",
    "buildVersion": 6,
-   "bytes": 11464,
+   "bytes": 11480,
    "triangles": 400,
-   "lod1SourceHash": "fcdfaed62dcd6de0",
+   "lod1SourceHash": "295417c9fe4c4ef0",
    "cap": 400
   }
  },
  "nieuwendammerdijk-erkers-3": {
+  "sourceHash": "37661de7e4ca684f",
+  "buildVersion": 2,
+  "bytes": 33128,
+  "triangles": 1191,
+  "lod1SourceHash": "d78a6388c7e67d7a",
   "lod2": {
-   "sourceHash": "33fd12a31f406468",
+   "sourceHash": "37661de7e4ca684f",
    "buildVersion": 6,
-   "bytes": 12624,
+   "bytes": 12640,
    "triangles": 400,
-   "lod1SourceHash": "f7ba93f9365cfb0b",
+   "lod1SourceHash": "d78a6388c7e67d7a",
    "cap": 400
   }
  },
  "nieuwendammerdijk-dijkeind-2": {
-  "sourceHash": "75302120ddcac70c",
+  "sourceHash": "d5d82ac86c8256d2",
   "buildVersion": 2,
-  "bytes": 45416,
-  "triangles": 1748,
-  "lod1SourceHash": "56a64c13e80f81e4",
+  "bytes": 48376,
+  "triangles": 1848,
+  "lod1SourceHash": "a43f84c8dedd0ac8",
   "lod2": {
-   "sourceHash": "75302120ddcac70c",
+   "sourceHash": "d5d82ac86c8256d2",
    "buildVersion": 6,
    "bytes": 16444,
    "triangles": 549,
-   "lod1SourceHash": "56a64c13e80f81e4",
+   "lod1SourceHash": "a43f84c8dedd0ac8",
    "cap": 550
   }
  },
  "nieuwendammerdijk-begin-noord-1": {
-  "sourceHash": "121f2deef8d69e36",
+  "sourceHash": "335c4e0ac006780d",
   "buildVersion": 2,
-  "bytes": 35852,
-  "triangles": 1281,
+  "bytes": 39196,
+  "triangles": 1425,
+  "lod1SourceHash": "5e2fa1314a371293",
   "lod2": {
-   "sourceHash": "121f2deef8d69e36",
+   "sourceHash": "335c4e0ac006780d",
    "buildVersion": 6,
-   "bytes": 15532,
+   "bytes": 15540,
    "triangles": 500,
+   "lod1SourceHash": "5e2fa1314a371293",
    "cap": 500
   }
  },
  "nieuwendammerdijk-begin-noord-2": {
+  "sourceHash": "4e422050df1db636",
+  "buildVersion": 2,
+  "bytes": 28684,
+  "triangles": 976,
+  "lod1SourceHash": "160922200cd7b1c5",
   "lod2": {
-   "sourceHash": "b2a3aec3a05fdb6a",
+   "sourceHash": "4e422050df1db636",
    "buildVersion": 6,
    "bytes": 12148,
    "triangles": 399,
+   "lod1SourceHash": "160922200cd7b1c5",
    "cap": 400
   }
  },
  "nieuwendammerdijk-begin-noord-3": {
-  "sourceHash": "fd527c967f0a0fdc",
+  "sourceHash": "7ba45ad5727a0e36",
   "buildVersion": 2,
-  "bytes": 38020,
-  "triangles": 1506,
+  "bytes": 42600,
+  "triangles": 1650,
+  "lod1SourceHash": "52569c89ab74a934",
   "lod2": {
-   "sourceHash": "fd527c967f0a0fdc",
+   "sourceHash": "7ba45ad5727a0e36",
    "buildVersion": 6,
-   "bytes": 16284,
+   "bytes": 16332,
    "triangles": 550,
+   "lod1SourceHash": "52569c89ab74a934",
    "cap": 550
   }
  },
  "nieuwendammerdijk-begin-zuid-1": {
-  "sourceHash": "2354309fd218e479",
+  "sourceHash": "76df54f1c64cf06d",
   "buildVersion": 2,
-  "bytes": 41120,
-  "triangles": 1731,
+  "bytes": 44644,
+  "triangles": 1899,
+  "lod1SourceHash": "8ddbe9743fffa38e",
   "lod2": {
-   "sourceHash": "2354309fd218e479",
+   "sourceHash": "76df54f1c64cf06d",
    "buildVersion": 6,
-   "bytes": 15164,
+   "bytes": 15152,
    "triangles": 500,
+   "lod1SourceHash": "8ddbe9743fffa38e",
    "cap": 500
   }
  },
  "nieuwendammerdijk-begin-zuid-2": {
-  "sourceHash": "7ce1a4a78e1b9539",
+  "sourceHash": "c40a28f1e42e1786",
   "buildVersion": 2,
-  "bytes": 31772,
-  "triangles": 1105,
+  "bytes": 34220,
+  "triangles": 1185,
+  "lod1SourceHash": "631c41ffa5431f30",
   "lod2": {
-   "sourceHash": "7ce1a4a78e1b9539",
+   "sourceHash": "c40a28f1e42e1786",
    "buildVersion": 6,
    "bytes": 13068,
    "triangles": 397,
+   "lod1SourceHash": "631c41ffa5431f30",
    "cap": 450
   }
  },
  "nieuwendammerdijk-begin-zuid-3": {
-  "sourceHash": "ce1a7e490a618262",
+  "sourceHash": "09e39530afc6618e",
   "buildVersion": 2,
-  "bytes": 35356,
-  "triangles": 1396,
+  "bytes": 39160,
+  "triangles": 1480,
+  "lod1SourceHash": "940ff15d4ba6ab7d",
   "lod2": {
-   "sourceHash": "ce1a7e490a618262",
+   "sourceHash": "09e39530afc6618e",
    "buildVersion": 6,
    "bytes": 13820,
    "triangles": 449,
+   "lod1SourceHash": "940ff15d4ba6ab7d",
    "cap": 450
   }
  },
@@ -15782,235 +15829,267 @@
    "buildVersion": 6,
    "bytes": 11784,
    "triangles": 389,
+   "lod1SourceHash": "bcb10a833323df19",
    "cap": 400
   }
  },
  "nieuwendammerdijk-begin-oost": {
-  "sourceHash": "38545656cfe2f639",
+  "sourceHash": "99f2434769b7b1fd",
   "buildVersion": 2,
-  "bytes": 43732,
-  "triangles": 1957,
+  "bytes": 49852,
+  "triangles": 2233,
+  "lod1SourceHash": "4946a6441ee53835",
   "lod2": {
-   "sourceHash": "38545656cfe2f639",
+   "sourceHash": "99f2434769b7b1fd",
    "buildVersion": 6,
    "bytes": 16844,
    "triangles": 600,
+   "lod1SourceHash": "4946a6441ee53835",
    "cap": 600
   }
  },
  "schellingwouderdijk-1": {
-  "sourceHash": "dd0794a00a7b9f65",
+  "sourceHash": "b84ad048e375fc67",
   "buildVersion": 2,
-  "bytes": 40172,
-  "triangles": 1668,
+  "bytes": 44524,
+  "triangles": 1900,
+  "lod1SourceHash": "a0b9f1aa7fde8a29",
   "lod2": {
-   "sourceHash": "dd0794a00a7b9f65",
+   "sourceHash": "b84ad048e375fc67",
    "buildVersion": 6,
    "bytes": 14856,
    "triangles": 500,
+   "lod1SourceHash": "a0b9f1aa7fde8a29",
    "cap": 500
   }
  },
  "schellingwouderdijk-2": {
-  "sourceHash": "527d9dfb6a57c385",
+  "sourceHash": "f5214e8b77ee319b",
   "buildVersion": 2,
-  "bytes": 36092,
-  "triangles": 1608,
+  "bytes": 41052,
+  "triangles": 1782,
+  "lod1SourceHash": "d6ae2772f440d872",
   "lod2": {
-   "sourceHash": "527d9dfb6a57c385",
+   "sourceHash": "f5214e8b77ee319b",
    "buildVersion": 6,
    "bytes": 13776,
    "triangles": 497,
+   "lod1SourceHash": "d6ae2772f440d872",
    "cap": 500
   }
  },
  "schellingwouderdijk-3": {
-  "sourceHash": "1efd1b2f08f48b1d",
+  "sourceHash": "94f616937524329d",
   "buildVersion": 2,
-  "bytes": 27644,
-  "triangles": 1082,
+  "bytes": 30428,
+  "triangles": 1196,
+  "lod1SourceHash": "c157804dd99e289e",
   "lod2": {
-   "sourceHash": "1efd1b2f08f48b1d",
+   "sourceHash": "94f616937524329d",
    "buildVersion": 6,
    "bytes": 14320,
    "triangles": 500,
+   "lod1SourceHash": "c157804dd99e289e",
    "cap": 500
   }
  },
  "schellingwouderdijk-5": {
-  "sourceHash": "219a6fa262511bf2",
+  "sourceHash": "83bff9e1caf154b9",
   "buildVersion": 2,
-  "bytes": 32008,
-  "triangles": 1249,
+  "bytes": 36536,
+  "triangles": 1387,
+  "lod1SourceHash": "225a091e66d520dd",
   "lod2": {
-   "sourceHash": "219a6fa262511bf2",
+   "sourceHash": "83bff9e1caf154b9",
    "buildVersion": 6,
-   "bytes": 15028,
-   "triangles": 500,
+   "bytes": 15012,
+   "triangles": 499,
+   "lod1SourceHash": "225a091e66d520dd",
    "cap": 500
   }
  },
  "schellingwouderdijk-6": {
-  "sourceHash": "252d307c6138f7d4",
+  "sourceHash": "3b245e720e0de93d",
   "buildVersion": 2,
-  "bytes": 34024,
-  "triangles": 1239,
+  "bytes": 38400,
+  "triangles": 1373,
+  "lod1SourceHash": "5ec01e440be5998c",
   "lod2": {
-   "sourceHash": "252d307c6138f7d4",
+   "sourceHash": "3b245e720e0de93d",
    "buildVersion": 6,
-   "bytes": 14448,
+   "bytes": 14452,
    "triangles": 498,
+   "lod1SourceHash": "5ec01e440be5998c",
    "cap": 500
   }
  },
  "schellingwouderdijk-7": {
-  "sourceHash": "0d72b09fc1a6d935",
+  "sourceHash": "bac28af17cbe4d09",
   "buildVersion": 2,
-  "bytes": 35884,
-  "triangles": 1633,
+  "bytes": 41200,
+  "triangles": 1823,
+  "lod1SourceHash": "42c0e3dcc436e2bb",
   "lod2": {
-   "sourceHash": "0d72b09fc1a6d935",
+   "sourceHash": "bac28af17cbe4d09",
    "buildVersion": 6,
-   "bytes": 14592,
+   "bytes": 14588,
    "triangles": 500,
+   "lod1SourceHash": "42c0e3dcc436e2bb",
    "cap": 500
   }
  },
  "schellingwouderdijk-4": {
-  "sourceHash": "a9b9bbbeda3f3b0c",
+  "sourceHash": "abc8fe0779c6a815",
   "buildVersion": 2,
-  "bytes": 35832,
-  "triangles": 1360,
+  "bytes": 40484,
+  "triangles": 1536,
+  "lod1SourceHash": "2310ffde7a746a62",
   "lod2": {
-   "sourceHash": "a9b9bbbeda3f3b0c",
+   "sourceHash": "abc8fe0779c6a815",
    "buildVersion": 6,
-   "bytes": 14448,
-   "triangles": 499,
+   "bytes": 14468,
+   "triangles": 500,
+   "lod1SourceHash": "2310ffde7a746a62",
    "cap": 500
   }
  },
  "schellingwouderdijk-8": {
-  "sourceHash": "a8e88ea1a51f4ab4",
+  "sourceHash": "f32ea8002d092b10",
   "buildVersion": 2,
-  "bytes": 39028,
-  "triangles": 1551,
+  "bytes": 43564,
+  "triangles": 1701,
+  "lod1SourceHash": "19663bbe43fa6312",
   "lod2": {
-   "sourceHash": "a8e88ea1a51f4ab4",
+   "sourceHash": "f32ea8002d092b10",
    "buildVersion": 6,
-   "bytes": 14472,
+   "bytes": 14460,
    "triangles": 496,
+   "lod1SourceHash": "19663bbe43fa6312",
    "cap": 500
   }
  },
  "schellingwouderdijk-9": {
   "lod2": {
-   "sourceHash": "91da93f907c5b2d2",
+   "sourceHash": "d2144b9fd623645c",
    "buildVersion": 6,
-   "bytes": 9676,
-   "triangles": 239,
-   "lod1SourceHash": "edf05677f1d6c111",
+   "bytes": 9620,
+   "triangles": 237,
+   "lod1SourceHash": "20f92ab6a2575186",
    "cap": 500
   }
  },
  "schellingwouderdijk-10": {
-  "sourceHash": "3ca703b014d05cdd",
+  "sourceHash": "2ade3310ca3122d1",
   "buildVersion": 2,
-  "bytes": 31496,
-  "triangles": 1513,
+  "bytes": 35808,
+  "triangles": 1633,
+  "lod1SourceHash": "699ae0cb78f241d2",
   "lod2": {
-   "sourceHash": "3ca703b014d05cdd",
+   "sourceHash": "2ade3310ca3122d1",
    "buildVersion": 6,
-   "bytes": 13096,
+   "bytes": 13100,
    "triangles": 500,
+   "lod1SourceHash": "699ae0cb78f241d2",
    "cap": 500
   }
  },
  "schellingwouderdijk-11": {
-  "sourceHash": "37b46ddba6a56285",
+  "sourceHash": "5f1ddadeb45ba88d",
   "buildVersion": 2,
-  "bytes": 38236,
-  "triangles": 1649,
+  "bytes": 42888,
+  "triangles": 1815,
+  "lod1SourceHash": "1cb63cbe77ec754f",
   "lod2": {
-   "sourceHash": "37b46ddba6a56285",
+   "sourceHash": "5f1ddadeb45ba88d",
    "buildVersion": 6,
    "bytes": 13068,
    "triangles": 495,
+   "lod1SourceHash": "1cb63cbe77ec754f",
    "cap": 500
   }
  },
  "schellingwouderdijk-12": {
-  "sourceHash": "850826e8832ed888",
+  "sourceHash": "7cac2f8d5cd3f609",
   "buildVersion": 2,
-  "bytes": 29348,
-  "triangles": 1148,
+  "bytes": 33276,
+  "triangles": 1236,
+  "lod1SourceHash": "907a484df60603d1",
   "lod2": {
-   "sourceHash": "850826e8832ed888",
+   "sourceHash": "7cac2f8d5cd3f609",
    "buildVersion": 6,
    "bytes": 13872,
    "triangles": 500,
+   "lod1SourceHash": "907a484df60603d1",
    "cap": 500
   }
  },
  "schellingwouderdijk-13": {
-  "sourceHash": "2c573c466fe60357",
+  "sourceHash": "f4ccf13255de064b",
   "buildVersion": 2,
-  "bytes": 39384,
-  "triangles": 1671,
-  "lod1SourceHash": "997846d87c7f53cf",
+  "bytes": 43520,
+  "triangles": 1855,
+  "lod1SourceHash": "d2bf7ceec65c2480",
   "lod2": {
-   "sourceHash": "2c573c466fe60357",
+   "sourceHash": "f4ccf13255de064b",
    "buildVersion": 6,
    "bytes": 14436,
    "triangles": 500,
-   "lod1SourceHash": "997846d87c7f53cf",
+   "lod1SourceHash": "d2bf7ceec65c2480",
    "cap": 500
   }
  },
  "schellingwouderdijk-14": {
-  "sourceHash": "0ae7d08d4308fe7c",
+  "sourceHash": "b1cc191a92cbdd83",
   "buildVersion": 2,
-  "bytes": 30912,
-  "triangles": 1192,
+  "bytes": 35444,
+  "triangles": 1320,
+  "lod1SourceHash": "86f7d1a0b78444f7",
   "lod2": {
-   "sourceHash": "0ae7d08d4308fe7c",
+   "sourceHash": "b1cc191a92cbdd83",
    "buildVersion": 6,
    "bytes": 15084,
    "triangles": 500,
+   "lod1SourceHash": "86f7d1a0b78444f7",
    "cap": 500
   }
  },
  "schellingwouderdijk-15": {
-  "sourceHash": "a43cc53b237736f5",
+  "sourceHash": "98227197bcf68734",
   "buildVersion": 2,
-  "bytes": 31624,
-  "triangles": 1125,
+  "bytes": 35876,
+  "triangles": 1237,
+  "lod1SourceHash": "4ba2339fcd8ee9b1",
   "lod2": {
-   "sourceHash": "a43cc53b237736f5",
+   "sourceHash": "98227197bcf68734",
    "buildVersion": 6,
-   "bytes": 14428,
+   "bytes": 14804,
    "triangles": 500,
+   "lod1SourceHash": "4ba2339fcd8ee9b1",
    "cap": 500
   }
  },
  "schellingwouderdijk-16": {
-  "sourceHash": "ab4797cfbacaf4f4",
+  "sourceHash": "5e1ec97181640e04",
   "buildVersion": 2,
-  "bytes": 34316,
-  "triangles": 1131,
+  "bytes": 38564,
+  "triangles": 1247,
+  "lod1SourceHash": "e56873fad0683366",
   "lod2": {
-   "sourceHash": "ab4797cfbacaf4f4",
+   "sourceHash": "5e1ec97181640e04",
    "buildVersion": 6,
    "bytes": 16168,
    "triangles": 499,
+   "lod1SourceHash": "e56873fad0683366",
    "cap": 500
   }
  },
  "schellingwouderdijk-17": {
   "lod2": {
-   "sourceHash": "e53bcdae499df71d",
+   "sourceHash": "1abe5f4357024a17",
    "buildVersion": 6,
    "bytes": 9744,
    "triangles": 255,
+   "lod1SourceHash": "f20eb2fa2c7a8836",
    "cap": 500
   }
  },
@@ -20651,15 +20730,17 @@
   }
  },
  "nieuwendammerdijk-437": {
-  "sourceHash": "f81449e86f00405a",
+  "sourceHash": "a34032b07a97502e",
   "buildVersion": 2,
-  "bytes": 40580,
-  "triangles": 1597,
+  "bytes": 41692,
+  "triangles": 1673,
+  "lod1SourceHash": "e4d760cea963ce88",
   "lod2": {
-   "sourceHash": "f81449e86f00405a",
+   "sourceHash": "a34032b07a97502e",
    "buildVersion": 6,
-   "bytes": 20116,
-   "triangles": 807
+   "bytes": 20156,
+   "triangles": 809,
+   "lod1SourceHash": "e4d760cea963ce88"
   }
  },
  "montessori-lyceum-hobbemakade": {
@@ -26381,6 +26462,19 @@
    "buildVersion": 6,
    "bytes": 12656,
    "triangles": 315
+  }
+ },
+ "marnixstraat-291-295": {
+  "sourceHash": "ff01a82a8638e4f9",
+  "buildVersion": 2,
+  "bytes": 35912,
+  "triangles": 1378,
+  "lod2": {
+   "sourceHash": "ff01a82a8638e4f9",
+   "buildVersion": 6,
+   "bytes": 10532,
+   "triangles": 320,
+   "cap": 320
   }
  }
 }

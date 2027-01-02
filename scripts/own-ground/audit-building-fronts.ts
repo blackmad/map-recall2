@@ -4,6 +4,7 @@ import { gunzipSync } from 'node:zlib';
 import { join, dirname } from 'node:path';
 import { GroundStore, toLocal, fromLocal } from '../../src/canalRecall/ownGround/groundStore.ts';
 import { footprintBase, frontBase, drapeFoot, type Vec2 } from '../../src/canalRecall/ownGround/placement.ts';
+import { LOW_FLOOR, packSide } from '../../src/canalRecall/look/lowFloor.ts';
 import { FRONT_SPOTS, LOW_SPOTS } from '../../src/canalRecall/ownGround/frontRegressions.ts';
 
 const HELP = `audit-building-fronts — ground above the building base along open walls (lane F4)
@@ -16,6 +17,7 @@ under the footprint) and the new one (placement.ts frontBase). A wall is buried 
 ${'0.3'} m over the base; a building counts when at least 2 m of its open walls are. Also reports the plinth the new rule
 shows (base above the draped wall foot) and the named fronts (frontRegressions.ts).
 --named: only the buildings within 200 m of the named fronts (seconds, not minutes; the check:ground-spots pin).
+--low-sides: writes src/canalRecall/look/lowFloor.data.ts, the walls that stand a storey or more over their ground (look/lowFloor.ts).
 --check: exit 1 when a named front stays buried under the new rule, a named low building is lifted, or (whole city) the count rises above FRONTS_CEILING.`;
 if (process.argv.includes('--help')) { console.log(HELP); process.exit(0); }
 const arg = (n: string) => { const i = process.argv.indexOf(`--${n}`); return i >= 0 ? process.argv[i + 1] : undefined; };
@@ -68,6 +70,11 @@ const ground = (x: number, y: number) => (store.reliefCovered(x, y) && store.has
 
 type Row = { id: string; height: number; lng: number; lat: number; oldBase: number; newBase: number; openM: number; buriedOldM: number; buriedNewM: number; maxOld: number; maxNew: number; plinthMax: number };
 const rows: Row[] = [];
+/** A house: tall enough to live in, and no shed. */
+const HOUSE = { heightM: 4.5, areaM2: 30 };
+const lowSides = new Map<string, Map<number, number>>();
+/** The same walls one by one, for the hand-built rows (scripts/landmarks/low-floor-rows.ts): middle, bearing, width, and the ground's highest point along it (game metres). */
+const lowWalls: { id: string; at: [number, number]; bearing: number; width: number; ground: number }[] = [];
 let covered = 0;
 buildings.forEach((b, i) => {
   if (NAMED && !nearSpot(b)) return;
@@ -83,12 +90,13 @@ buildings.forEach((b, i) => {
     if (len < 0.5) continue;
     const ux = (q[0] - p[0]) / len, uy = (q[1] - p[1]) / len, nx = uy * out, ny = -ux * out;
     const n = Math.max(1, Math.round(len / STEP_M));
+    let open = 0, least = Infinity;
     for (let s = 0; s < n; s++) {
       const t = (s + 0.5) / n, wx = p[0] + (q[0] - p[0]) * t, wy = p[1] + (q[1] - p[1]) * t, x = wx + nx * OUT_M, y = wy + ny * OUT_M;
       if (insideOther(x, y, i)) continue;
       const g = ground(x, y); if (!Number.isFinite(g)) continue;
       const m = len / n;
-      openM += m;
+      openM += m; open++; least = Math.min(least, fb.base - g);
       const eo = g - lo.base, en = g - fb.base;
       maxOld = Math.max(maxOld, eo); maxNew = Math.max(maxNew, en);
       if (eo > BURIED_M) buriedOldM += m;
@@ -96,12 +104,26 @@ buildings.forEach((b, i) => {
       // The new rule's plinth: base over the draped foot at this wall point (what shows below the ground floor).
       plinthMax = Math.max(plinthMax, fb.base - Math.max(g, drapeFoot(wx, wy, fb.base, ground)));
     }
+    // A low side: a storey or more over its ground all along, most of it open.
+    if (b.height >= HOUSE.heightM && Math.abs(area) / 2 >= HOUSE.areaM2 && len >= LOW_FLOOR.minWallM && open >= n * 0.6 && least >= LOW_FLOOR.minDropM && b.id.startsWith('0363100012')) {
+      const side = Math.round(((Math.atan2(nx, ny) * 180 / Math.PI) + 360) % 360 / 10) % 36, own = lowSides.get(b.id) ?? new Map<number, number>();
+      own.set(side, Math.min(own.get(side) ?? Infinity, least)); lowSides.set(b.id, own);
+      const mid = fromLocal((p[0] + q[0]) / 2, (p[1] + q[1]) / 2);
+      lowWalls.push({ id: b.id, at: [+mid[0].toFixed(6), +mid[1].toFixed(6)], bearing: +((Math.atan2(nx, ny) * 180 / Math.PI + 360) % 360).toFixed(1), width: +len.toFixed(2), ground: +(fb.base - least).toFixed(2) });
+    }
   }
   if (!openM) return;
   const [lng, lat] = fromLocal(b.ring[0][0], b.ring[0][1]);
   rows.push({ id: b.id, height: b.height, lng: +lng.toFixed(6), lat: +lat.toFixed(6), oldBase: +lo.base.toFixed(2), newBase: +fb.base.toFixed(2), openM: Math.round(openM), buriedOldM: Math.round(buriedOldM), buriedNewM: Math.round(buriedNewM), maxOld: +maxOld.toFixed(2), maxNew: +maxNew.toFixed(2), plinthMax: +plinthMax.toFixed(2) });
 });
 
+if (process.argv.includes('--low-sides')) {
+  const key = (id: string) => Number(id.slice(10));
+  const list = [...lowSides].sort((a, b) => key(a[0]) - key(b[0])).map(([id, s]) => `${key(id).toString(36)}:${[...s].sort((a, b) => a[0] - b[0]).map(([d, m]) => packSide(d * 10, m)).join('')}`);
+  writeFileSync('src/canalRecall/look/lowFloor.data.ts', `// Written by scripts/own-ground/audit-building-fronts.ts --low-sides from the ground relief (AHN, CC0) and BAG outlines (CC0). Do not edit.\n/** \`pand:sides\`, both in base 36 (look/lowFloor.ts packSide): the walls of ${list.length} houses that stand ${LOW_FLOOR.minDropM} m or more over their ground. */\nexport const LOW_SIDES = '${list.join(' ')}';\n`);
+  mkdirSync('artifacts/low-floors', { recursive: true }); writeFileSync('artifacts/low-floors/walls.json', JSON.stringify(lowWalls));
+  console.log(`low sides: ${list.length} houses, ${[...lowSides.values()].reduce((n, s) => n + s.size, 0)} walls`);
+}
 const buriedOld = rows.filter(r => r.buriedOldM >= BURIED_WALL_M), buriedNew = rows.filter(r => r.buriedNewM >= BURIED_WALL_M);
 const hist = (f: (r: Row) => number, edges: number[]) => edges.map((e, k) => ({ from: e, to: edges[k + 1] ?? null, n: rows.filter(r => f(r) >= e && (edges[k + 1] === undefined || f(r) < edges[k + 1])).length }));
 const top = (list: Row[], key: keyof Row) => [...list].sort((a, b) => (b[key] as number) - (a[key] as number)).slice(0, 20);

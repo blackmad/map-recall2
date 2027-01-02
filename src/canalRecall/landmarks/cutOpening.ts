@@ -127,3 +127,21 @@ function clipZ(poly: P3[], z: number, keep: 1 | -1): P3[] {
   }
   return out;
 }
+
+/** A triangle whose corners are number lists (the position from number `at`), split at every point that lies inside one of its edges, so both sides
+ *  of the edge have the same corners. `wants` names the edges that matter. Points off the edge by more than `slack` are not on it. */
+export function splitAtPoints(tri: number[][], at: number, points: readonly P3[], wants: (a: number[], b: number[]) => boolean, slack = 1e-3): number[][][] {
+  for (let i = 0; i < 3; i++) {
+    const a = tri[i], b = tri[(i + 1) % 3], c = tri[(i + 2) % 3];
+    if (!wants(a, b)) continue;
+    const d = [0, 1, 2].map(k => b[at + k] - a[at + k]), l = Math.hypot(...d);
+    if (l < 4 * slack) continue;
+    for (const p of points) {
+      const e = [0, 1, 2].map(k => p[k] - a[at + k]), t = (e[0] * d[0] + e[1] * d[1] + e[2] * d[2]) / (l * l);
+      if (t * l < 2 * slack || (1 - t) * l < 2 * slack || Math.hypot(...[0, 1, 2].map(k => e[k] - d[k] * t)) > slack) continue;
+      const v = a.map((n, k) => (k >= at && k < at + 3 ? p[k - at] : n + (b[k] - n) * t));
+      return [...splitAtPoints([a, v, c], at, points, wants, slack), ...splitAtPoints([v, b, c], at, points, wants, slack)];
+    }
+  }
+  return [tri];
+}

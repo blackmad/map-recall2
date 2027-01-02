@@ -23,6 +23,32 @@ export interface StaleRelief {
   levelNAP?: number;
   /** The survey left the ground under a building out: set it as well (only with `levelNAP`, and never over water). */
   covered?: true;
+  /**
+   * The edge of a retaining wall: the field's smoothing turns a wall 1 m high into a bank 5 m wide, so the samples inside the ring take
+   * `levelNAP` after the smoothing. Publish with `splice-ground-tile.ts --sharp` (no rebuild needed).
+   */
+  sharp?: true;
+}
+
+/** Sets the samples of a height grid (row 0 south, cell centres) inside the `sharp` rings; `origin` its south-west corner in RD. Returns how many. */
+export function applySharpRelief(data: Float32Array, width: number, height: number, origin: readonly [number, number], stepM: number, rings: readonly StaleRelief[] = STALE_RELIEF): number {
+  let set = 0;
+  for (const s of rings) {
+    if (!s.sharp || s.levelNAP === undefined) continue;
+    const xs = s.rd.map(p => p[0]), ys = s.rd.map(p => p[1]);
+    const i0 = Math.max(0, Math.floor((Math.min(...xs) - origin[0]) / stepM)), i1 = Math.min(width - 1, Math.ceil((Math.max(...xs) - origin[0]) / stepM));
+    const j0 = Math.max(0, Math.floor((Math.min(...ys) - origin[1]) / stepM)), j1 = Math.min(height - 1, Math.ceil((Math.max(...ys) - origin[1]) / stepM));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const x = origin[0] + (i + 0.5) * stepM, y = origin[1] + (j + 0.5) * stepM;
+      let yes = false;
+      for (let a = 0, b = s.rd.length - 1; a < s.rd.length; b = a++) {
+        const [xi, yi] = s.rd[a], [xj, yj] = s.rd[b];
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) yes = !yes;
+      }
+      if (yes) { data[j * width + i] = s.levelNAP; set++; }
+    }
+  }
+  return set;
 }
 
 export const STALE_RELIEF: readonly StaleRelief[] = [
@@ -69,5 +95,20 @@ export const STALE_RELIEF: readonly StaleRelief[] = [
     evidence: 'as volewijkshof-shops',
     levelNAP: 0.82, covered: true,
     rd: [[122884.2, 489273.7], [122895.5, 489292.0], [122898.0, 489291.6], [122904.7, 489288.1], [122892.1, 489267.2], [122882.9, 489265.7]],
+  },
+  {
+    // David, 2 Jan 2027, on his photo of these houses: "Do we model the elevation in the city well enough that this house displays correctly from behind"
+    id: 'marnixstraat-291-pavement',
+    label: 'Marnixstraat 291-293, the raised pavement up to its railing',
+    evidence: 'AHN dtm_05m has the pavement at 1.4 to 1.5 m NAP up to a wall with an iron railing and the yard behind it at 0.1 to 0.5; the 2 m field laid a bank 5 m wide through both. Gemeente Amsterdam panoramas TMX7316010203-001540_pano_0000_000209 and _000210 show the wall. The wall itself is part of the landmark model marnixstraat-291-295; the ring runs 0.6 m past it, so the pavement does not sink towards it',
+    levelNAP: 1.4, sharp: true,
+    rd: [[120234.1, 487514.4], [120232.5, 487509.9], [120231.1, 487506], [120229.4, 487501.4], [120222.5, 487502.5], [120227.5, 487515.6]],
+  },
+  {
+    id: 'marnixstraat-291-yard',
+    label: 'Marnixstraat 291-293, the sunken yard between the railing and the fronts',
+    evidence: 'as marnixstraat-291-pavement: 0.1 to 0.2 m NAP before 291, 0.5 before 293, one level between them',
+    levelNAP: 0.28, sharp: true,
+    rd: [[120234.1, 487514.4], [120232.5, 487509.9], [120231.1, 487506], [120229.4, 487501.4], [120232.3, 487502.7], [120235.8, 487512.6]],
   },
 ];

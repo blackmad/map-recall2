@@ -1,0 +1,10 @@
+{"setInOnly": true, "walls": [
+  {"at":[4.9358424,52.3914848],"bearing":96.2,"width":3.4,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012075798, placed by rule under the windows above","rows":[{"sill":0.69,"h":1.2,"w":1,"n":1,"at":[0]}]},
+  {"at":[4.9360453,52.3914849],"bearing":7.6,"width":6.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012110755, placed by rule under the windows above","rows":[{"sill":1.06,"h":1.2,"w":1,"n":2,"at":[-1.5,1.5]}]},
+  {"at":[4.9358034,52.3915012],"bearing":5.1,"width":3.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012075798, placed by rule under the windows above","rows":[{"sill":0.48,"h":1.2,"w":1,"n":1,"at":[0.9]}]},
+  {"at":[4.935556,52.3915016],"bearing":10.4,"width":3.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012156917, placed by rule under the windows above","rows":[{"sill":1.06,"h":1.2,"w":1,"n":1,"at":[0.9]}]},
+  {"at":[4.9356106,52.3914971],"bearing":7.6,"width":3.2,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012161444, placed by rule under the windows above","rows":[{"sill":0.97,"h":1.2,"w":1,"n":1,"at":[-0.6]}]},
+  {"at":[4.9356496,52.3914943],"bearing":4.4,"width":2,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012161444, placed by rule under the windows above","rows":[{"sill":0.79,"h":1.2,"w":1,"n":1,"at":[0.1]}]},
+  {"at":[4.935727,52.3914862],"bearing":9.2,"width":2,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012153293, placed by rule under the windows above","rows":[{"sill":0.71,"h":1.2,"w":1,"n":1,"at":[0]}]},
+  {"at":[4.9356979,52.3914887],"bearing":7.3,"width":2.6,"photo":"none: rule low-floor-rows.ts","note":"the lower floor at the back of pand 0363100012153293, placed by rule under the windows above","rows":[{"sill":0.74,"h":1.2,"w":1,"n":1,"at":[0]}]}
+]}
