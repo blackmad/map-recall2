@@ -1,0 +1,32 @@
+{
+ "pic": "2027-01-01-ruysdael-quay-corner-after",
+ "sha": "806a90d0b230e86c",
+ "at": "52.35910,4.88693,125",
+ "photo": "2024, 8 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "side-street balcony house (0-14 % from the left)",
+   "what": "two narrow brown doors on the ground floor are plain flat shapes level with the wall, each split by a pale vertical stripe (photo does not show it)",
+   "answer": "known: the older block face ruysdaelkade-3-13, on the to-do list"
+  },
+  {
+   "kind": "detail",
+   "where": "side-street balcony house (0-14 % from the left)",
+   "what": "dark red door at the far left is a flat shape without depth (photo does not show it)",
+   "answer": "known: the older block face ruysdaelkade-3-13, on the to-do list"
+  },
+  {
+   "kind": "off centre",
+   "where": "corner house no. 15, quay face (23-58 % from the left)",
+   "what": "20 % of the front is wall left of the windows, 4 % right; the photo has them centred",
+   "answer": "not a fault: the corner strip of brick is there in the photo too, left of the first white strip"
+  },
+  {
+   "kind": "detail",
+   "where": "next balcony house with ivy (76-91 % from the left)",
+   "what": "roof edge and white trim step where it meets the dark brick house to the right (photo does not show it)",
+   "answer": "not a fault: the two houses differ in height; the straight photos give gutters at 16.4 and 16.9 m"
+  }
+ ]
+}
