@@ -205,12 +205,15 @@ export class House {
 }
 export {archedLight, archPoints, dormer, stripes, cornice, course, rect};
 
+/** `blue` is a brick for dark bands until a design tints it blue: then it is painted wood, and bricks would show on a door frame. Blue brick says so in `slots`. */
+const bluish = (hex: string) => { const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); return b > r * 1.12 && b >= g; };
+
 /** The design as one mesh: the front at +z, its middle at x 0, the pavement at y 0. */
 export function unitOf(d: Design, ground: string, mirror = false, tint?: string): {mesh: MeshBuilder; nominal: {L0: number; W0: number; E0: number}; /** the side where its porch runs on into the house next door: 1 is right, seen from the street */ half?: 1 | -1; /** for frontFaults.ts: every opening and every front door as [from, to, foot, top], from its middle and the pavement */ openings: Box[]; entrances: Box[]} {
   const D = d.deep ?? 11, l = d.left ?? 0, r = l + d.W, base = d.base ?? 0, mesh = new MeshBuilder(), v = new T.Vector3(), s = mirror ? -1 : 1;
   const colour = (c: Col) => (c === WALL && tint) || d.tints?.[c] || TINTS[c];
   const add = (g0: T.BufferGeometry, c: Col) => {
-    const g = g0.index ? g0.toNonIndexed() : g0, at = g.getAttribute('position'), slot = d.slots?.[c] ?? SLOTS[c], hex = colour(c);
+    const g = g0.index ? g0.toNonIndexed() : g0, at = g.getAttribute('position'), hex = colour(c), slot = d.slots?.[c] ?? (c === 'blue' && hex && bluish(hex) ? 'paint' : SLOTS[c]);
     if (!slot || !hex) throw new Error(`${d.id}: no material for ${c}`);
     const pt = (i: number): V3 => { v.fromBufferAttribute(at, i); return [s * (v.x - (l + r) / 2), v.y - base, v.z + D / 2]; };
     for (let i = 0; i < at.count; i += 3) { const [a, b, q] = [pt(i), pt(i + 1), pt(i + 2)]; if (mirror) mesh.tri({slot, tint: hex, measured: true}, a, q, b); else mesh.tri({slot, tint: hex, measured: true}, a, b, q); }
