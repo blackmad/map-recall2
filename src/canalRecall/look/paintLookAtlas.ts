@@ -195,7 +195,9 @@ export async function paintLookArrays(look: Look, size = CELL_PX, options: { slo
     const painted = bayTextures(bayVariant(entry), brick, bayLook);
     const layer = entry.layer;
     for (const [source, isMask] of [[painted.colour, false], [painted.mask, true]] as const) {
-      ctx.clearRect(0, 0, size, size); ctx.drawImage(drawable ? await drawable(source) : source, 0, 0, size, size);
+      const drawn = drawable ? await drawable(source) : source;
+      ctx.clearRect(0, 0, size, size); ctx.drawImage(drawn, 0, 0, size, size);
+      if ('close' in drawn) drawn.close();
       const pixels = ctx.getImageData(0, 0, size, size).data;
       for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
         const from = ((size - 1 - y) * size + x) * 4, at = layer * px + y * size + x;
@@ -203,14 +205,15 @@ export async function paintLookArrays(look: Look, size = CELL_PX, options: { slo
         else { colour[at * 4] = pixels[from]; colour[at * 4 + 1] = pixels[from + 1]; colour[at * 4 + 2] = pixels[from + 2]; colour[at * 4 + 3] = 255; }
       }
     }
+    // Its pixels now live in `colour`/`mask`: free its two canvases (1.3 MB) here, not all 190 pairs at the end. The one
+    // bay that two cells share is drawn twice for it.
+    releaseBayTextures();
     // Lane retail-ground (`?retailGround=1`): the measured shopfront's glass is meant dark and warm (bayTextures.ts puiAt);
     // the grey lift would undo it, so shop cells keep their glass. Flag off: the lift as before.
     const shopGlass = retailGroundOn() && (SHOP_KINDS as readonly string[]).includes(entry.kind) ? 0 : undefined;
     calmBayLayers(colour.subarray(layer * px * 4, (layer + 1) * px * 4), mask.subarray(layer * px * 2, (layer + 1) * px * 2), 1, bayLook, size, shopGlass);
     await yieldBudget();
   }
-  // The canvases' pixels now live in `colour`/`mask`; the cache would keep them for the session.
-  releaseBayTextures();
   return { colour, mask, size, layers, total };
 }
 
