@@ -11,7 +11,7 @@
 // subsystem starts reaching into a neighbour's state.
 
 import type {
-  Camera, Hud, InputManager, LoadingScreen, OsmLoader, ParticleSystem, Renderer, Track, VectorMap,
+  Camera, Hud, InputManager, OsmLoader, ParticleSystem, Renderer, Track, VectorMap,
 } from './collaborators';
 import type { StreetKnowledgeEntry } from './extracts';
 import type {
@@ -477,7 +477,6 @@ export interface PresentationHost extends GameCoreHost {
   track: Track;
   hud: Hud;
   particles: ParticleSystem;
-  loadingScreen: LoadingScreen;
   recall: RecallStore | null;
 
   loadingMessage: string;
@@ -490,6 +489,11 @@ export interface PresentationHost extends GameCoreHost {
   _revealDissolve?: { at: number; capped: boolean } | null;
   /** The loading quip's clock for the current load (presentationRuntime._loadQuipNow, loadQuips.ts). */
   _loadQuip?: { token: unknown; startedAt: number; offset: number } | null;
+  /** The row the loading screen is building, one per load (loadRow.ts). */
+  _loadRow?: import('./loadRow').LoadRowState | null;
+  _loadRowStill?: boolean;
+  /** `loadingMessage` says what went wrong; game-route.js sets both. */
+  _loadFailed?: boolean;
   /** The quip on screen now, for probes. */
   _loadingQuipText?: string;
   /** True while a start hold waits: the loading frame ticks the held world (presentationRuntime._tickHeldWorld). */

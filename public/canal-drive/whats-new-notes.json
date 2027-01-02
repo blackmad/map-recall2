@@ -34,6 +34,74 @@
   },
   {
     "date": "2027-01-02",
+    "title": "A canal row goes up while you wait",
+    "text": "The loading screen is now a building site. Piles go into the mud, a canal house rises on each set, and a cyclist shows how far along you are. Every ride brings a fact about the city, and each one was checked on a page of the museum, palace or garden it is about, or another public source.",
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-loading-row-phone-before.jpg",
+        "alt": "A plain cream screen with one thin orange bar.",
+        "caption": "On a phone — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-phone-after.jpg",
+        "alt": "Four drawn canal houses on wooden piles, a cyclist on the quay, a blue sign that says Jordaan and a yellow card with a fact.",
+        "caption": "On a phone — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-computer-before.jpg",
+        "alt": "A plain cream screen with one thin orange bar.",
+        "caption": "On a computer — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-row-computer-after.jpg",
+        "alt": "A long row of drawn canal houses under a blue sky, a cyclist at its end, and a yellow card with a fact.",
+        "caption": "On a computer — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "43 houses on the Johannes Vermeerstraat",
+    "text": "This street in the museum quarter now follows its street photos, corners included. Look for the brown and white house fronts with stone balconies, the double doors under stone arches, the round window and stone arcade at number 15, and the corner villa with its oval windows and black roof. Elsewhere in the city, the white stones at both ends of a brick arch no longer stick out of the wall, as on the row with the stoops on the Plantage Muidergracht.",
+    "where": [
+      4.8841,
+      52.3562
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-vermeer-stone-balconies-before.jpg",
+        "alt": "Plain brick houses, each much like the next.",
+        "caption": "Johannes Vermeerstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-stone-balconies-after.jpg",
+        "alt": "A long front of brick with pale stone bands and diamonds, stone balconies and tall glazed doors.",
+        "caption": "Johannes Vermeerstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-arched-doors-before.jpg",
+        "alt": "Plain brick houses with single doors.",
+        "caption": "Johannes Vermeerstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-arched-doors-after.jpg",
+        "alt": "Brown brick houses with pairs of wooden doors under stone arches and black balconies.",
+        "caption": "Johannes Vermeerstraat — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-corner-villa-before.jpg",
+        "alt": "A plain brick corner block.",
+        "caption": "Johannes Vermeerstraat — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-vermeer-corner-villa-after.jpg",
+        "alt": "A brown brick villa with two oval windows, a round window in the garden wall and a dark garage door.",
+        "caption": "Johannes Vermeerstraat — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "63 more buildings on the Jacob van Lennepkade",
     "text": "The even side of this canal now follows its street photos too, from number 76 to the far western end. Look for the long yellow block with its wavy balconies, the flats with cream panels between their windows, and the tower at the western end. Six corner houses that had a blank brick wall on the side street now have their windows, doors and balconies there as well.",
     "where": [
@@ -72,6 +140,53 @@
         "caption": "Jacob van Lennepkade — After"
       }
     ]
+  },
+  {
+   "date": "2027-01-02",
+   "title": "No more gaps under the steps of canal houses",
+   "text": "The landing in front of many canal house doors stood over an open gap. Nearly all of them are closed in real life, so 287 now stand on a stone front, each with what its street photos show: a pair of black cellar doors, scrolled iron over glass, a barred window, or plain stone.",
+   "where": [
+    4.8899,
+    52.3656
+   ],
+   "images": [
+    {
+     "src": "whats-new/2027-01-02-herengracht-458-steps-before.jpg",
+     "alt": "Steps up to a black front door, with an open gap and a strip of grass under the landing.",
+     "caption": "Herengracht 458 — Before",
+     "guard": {
+      "target": [
+       0.4,
+       0.42,
+       0.165,
+       0.18
+      ]
+     }
+    },
+    {
+     "src": "whats-new/2027-01-02-herengracht-458-steps-after.jpg",
+     "alt": "The same steps on a closed stone front with a black double door of scrolled iron.",
+     "caption": "Herengracht 458 — After"
+    },
+    {
+     "src": "whats-new/2027-01-02-keizersgracht-395-steps-before.jpg",
+     "alt": "A row of brick houses whose steps stand over dark gaps.",
+     "caption": "Keizersgracht 395 — Before",
+     "guard": {
+      "target": [
+       0.455,
+       0.37,
+       0.09,
+       0.22
+      ]
+     }
+    },
+    {
+     "src": "whats-new/2027-01-02-keizersgracht-395-steps-after.jpg",
+     "alt": "The same row with a cellar door in the stone under each landing.",
+     "caption": "Keizersgracht 395 — After"
+    }
+   ]
   },
   {
    "date": "2027-01-02",

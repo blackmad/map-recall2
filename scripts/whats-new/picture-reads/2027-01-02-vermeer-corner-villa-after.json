@@ -1,0 +1,44 @@
+{
+ "pic": "2027-01-02-vermeer-corner-villa-after",
+ "sha": "3fc99a23292bc877",
+ "at": "52.35514,4.88399,29",
+ "photo": "2025, 5 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "villa-side (26-57 % from the left)",
+   "what": "entrance is a flat orange door almost level with the wall; photo has a deep, shadowed porch",
+   "answer": "fixed: the door stands a metre back in its porch"
+  },
+  {
+   "kind": "detail",
+   "where": "villa-side (26-57 % from the left)",
+   "what": "entrance door sits level with the wall, little depth",
+   "answer": "fixed: as the one above"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "villa-corner (57-65 % from the left)",
+   "what": "the projecting corner bay with wide wrap-around windows on the upper floors is missing; game has a flat wall with one window per floor",
+   "answer": "fixed: the windows round the corner are drawn on both floors, with the dark boards between them"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "garden-wall-with-garage (57-81 % from the left)",
+   "what": "garage door is a plain flat dark rectangle; photo has a panelled double door",
+   "answer": "fixed: two leaves with panels"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "garden-wall-with-garage (57-81 % from the left)",
+   "what": "small hatch under the round window is missing",
+   "answer": "fixed"
+  },
+  {
+   "kind": "object",
+   "where": "picture",
+   "what": "street lamp head hanging in the tree crown with no post or arm visible (x 19%, y 21%)",
+   "answer": "not a fault: the post stands behind the tree"
+  }
+ ]
+}

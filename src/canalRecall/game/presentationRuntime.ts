@@ -9,7 +9,7 @@
 // instance. The interface merged into the class below is what types it.
 
 import { hasWorldCamera } from '../engine/worldViewApi';
-import { holdProgress } from './loadProgress';
+import { HOLD_FROM, holdProgress } from './loadProgress';
 import { clearCanvas2d } from '../clearCanvas2d';
 import { fpsLabelCapsFromQuery, type FpsLabelCaps } from '../engine/fpsCamera';
 import { hidesOffView } from './offView';
@@ -43,6 +43,9 @@ import { finishStory } from './finishStory';
 import { missionBrief } from './missionBrief';
 import { introFrame, introOverview, introPlan, playerZoom } from './introFlight';
 import { loadQuipAlpha, loadQuipKey, loadQuipOffset } from './loadQuips';
+import { neighborhoodAt } from './landmarkData';
+import { nextLoadFact } from './loadFacts';
+import { drawLoadRow, startLoadRow, stepLoadRow } from './loadRow';
 import { introHoldCapMs, revealDissolveAlpha, startHoldCapMs, startHoldEnabled, startHoldMessageKey, startHoldTickDue, startHoldTicks } from '../engine/startHold';
 import { boatZoomScale, ferryZoomScale, transitZoomScale, vehicleZoomScale } from './vehicleZoomScale';
 import { drawVehicleGlyph, glyphLengthPx, glyphTransform } from './vehicleGlyph';
@@ -87,7 +90,7 @@ import { easeSightline, landmarkSightline, relativeTo, NO_SIGHTLINE, type Sightl
 import { nearestRouteIndex, RADAR_RADIUS_M, radarLocal, radarRadiusForSpeed, RadarMap } from './radar';
 import { gameWorldToLngLat, type GameLoaderFrame } from '../ownMap/frame';
 import { revealOnEnter, utilityBlockedByCards, utilityVisibility } from './utilityTuck';
-import { CATALOGS, t as tr, type MessageKey } from '../../i18n/index.ts';
+import { CATALOGS, language, t as tr, type MessageKey } from '../../i18n/index.ts';
 import { placeName } from './landmarkNamesNl.ts';
 import { kindLabel } from '../cardKindLabel.ts';
 import { extendShareTrail } from '../shareCard';
@@ -329,6 +332,28 @@ export class GamePresentationRuntime {
     return { text, alpha: loadQuipAlpha(elapsed) };
   }
 
+  /** The canal row built while the game loads (loadRow.ts), with one fact for the whole load. */
+  _drawLoadingScreen(ctx: CanvasRenderingContext2D, progress: number, say: { text: string; alpha: number } | null = null): void {
+    const now = performance.now();
+    if (!this._loadRow) {
+      let store: Storage | null = null;
+      try { store = window.localStorage; } catch { /* storage unavailable */ }
+      // The facts are about Amsterdam; another city builds its row without one.
+      this._loadRow = startLoadRow((this.cityId || 'amsterdam') === 'amsterdam' ? nextLoadFact(store)[language()] : '', progress, now);
+      this._loadRowStill = !!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      // Canvas text never asks for a web font by itself.
+      for (const face of ['600 20px Cabin', '500 condensed 40px Cabin', '700 condensed 20px Cabin']) void document.fonts?.load(face).catch(() => {});
+    }
+    const row = this._loadRow;
+    // The bike stands at the start once the race is set up (HOLD_FROM); before that `player` is the last ride's.
+    const here = !row.place && !row.stale && progress >= HOLD_FROM && this.player ? neighborhoodAt((this as unknown as LandmarkHost).neighborhoods ?? [], this.player.x, this.player.y)?.name : '';
+    stepLoadRow(row, progress, now, here || '');
+    const { safeTop = 0, safeBottom = 0 } = this.viewport ?? {};
+    drawLoadRow(ctx, { width: CANVAS_W, height: CANVAS_H, safeTop, safeBottom }, row, {
+      title: tr('ride.load.didYouKnow'), credit: tr('ride.load.credit'), say, failure: this._loadFailed ? this.loadingMessage : null,
+    }, this._loadRowStill);
+  }
+
   _tickHeldWorld(): void {
     if (!this._startHoldTicking) return;
     const view = this.vectorMap as unknown as { settleTick?(): void } | null;
@@ -351,7 +376,7 @@ export class GamePresentationRuntime {
     if (alpha <= 0) { this._revealDissolve = null; return; }
     ctx.save();
     ctx.globalAlpha = alpha;
-    this.loadingScreen.draw(ctx, this.loadingMessage, 1);
+    this._drawLoadingScreen(ctx, 1);
     ctx.restore();
   }
 
@@ -1095,6 +1120,8 @@ export class GamePresentationRuntime {
       }
     }
 
+    // The next load builds a new row, with the next fact.
+    if (this.state !== GameState.LOADING && !this._revealDissolve) this._loadRow = null;
     if (this.state === GameState.MENU) { this._renderMenu(); return; }
     if (this.state === GameState.MAP_SELECT) {
       // Paper, like the setup it sits between; it flashed black before.
@@ -1103,8 +1130,7 @@ export class GamePresentationRuntime {
       return;
     }
     if (this.state === GameState.LOADING) {
-      const quip = this._loadQuipNow();
-      this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress, quip);
+      this._drawLoadingScreen(ctx, this.loadingProgress, this._loadQuipNow());
       this._tickHeldWorld();
       return;
     }

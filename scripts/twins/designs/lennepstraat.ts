@@ -4,6 +4,7 @@
  * over the windows (arches, three white stones, keystones, brick hoods, pointed arches) and the pavement storey: a porch up a flight of
  * steps over a white foot, or a white timber front that once was a shop and now has a home behind it.
  */
+import {FLUSH} from '../flush.ts';
 import {ARCH, FRAME, IRON, LEAF, PLINTH, rect, SASH, SILL, WALL, WHITE, type Col, type Design, type House, type Pt} from '../house.ts';
 import {bracket} from './nicolaas-maes.ts';
 import {beam, dormer} from './plantage-muidergracht.ts';
@@ -19,7 +20,7 @@ export const quad = (h: House, ring: Pt[], out: number, c: Col) => h.p.slab(ring
 /* ---- what stands over a window ---- */
 type Mark = (h: House, t: number, w: number, y: number) => void;
 /** Three white stones: a keystone, and a slanted block at both ends of the arch. */
-export const stones: Mark = (h, t, w, y) => { quad(h, [[t - 0.09, y + 0.05], [t + 0.09, y + 0.05], [t + 0.15, y + 0.42], [t - 0.15, y + 0.42]], 0.06, BAND); for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.13, y + 0.04], [x + s * 0.05, y + 0.04], [x + s * 0.17, y + 0.33], [x - s * 0.06, y + 0.36]]; quad(h, s > 0 ? q : q.reverse(), 0.045, BAND); } };
+export const stones: Mark = (h, t, w, y) => { quad(h, [[t - 0.09, y + 0.05], [t + 0.09, y + 0.05], [t + 0.15, y + 0.42], [t - 0.15, y + 0.42]], 0.06, BAND); for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.13, y + 0.04], [x + s * 0.05, y + 0.04], [x + s * 0.17, y + 0.33], [x - s * 0.06, y + 0.36]]; quad(h, s > 0 ? q : q.reverse(), FLUSH, BAND); } };
 /** A keystone with a carved head. */
 const keyed: Mark = (h, t, _w, y) => { quad(h, [[t - 0.1, y + 0.06], [t + 0.1, y + 0.06], [t + 0.15, y + 0.5], [t - 0.15, y + 0.5]], 0.07, BAND); h.box(t - 0.07, t + 0.07, y + 0.22, y + 0.38, 0.1, BAND); };
 /** Pale blocks between the bricks of the arch. */
@@ -89,7 +90,7 @@ export const timber = (h: House, o: Timber) => { const p = h.p, l = o.l ?? h.l, 
 export const skirt = (h: House, y: number, cuts: Pt[], c: Col = PLINTH) => { let a = h.l; for (const [q, n] of [...[...cuts].sort((u, v) => u[0] - v[0]), [h.r, h.r] as Pt]) { if (q - a > 0.04) h.box(a, q, -0.5, y, 0.05, c); a = n; } };
 
 /* ---- two houses with white stones and a porch over a white foot ---- */
-const spring = (h: House, y: number, cuts: Pt[]) => { let a = h.l - 0.2; for (const [q, n] of [...[...cuts].sort((u, v) => u[0] - v[0]), [h.r + 0.2, h.r + 0.2] as Pt]) { const l = Math.max(h.l, a), r = Math.min(h.r, q); if (r - l > 0.1) quad(h, [[l, y - 0.1], [r, y - 0.1], [r, y + 0.03], [Math.max(l, Math.min(r, q - 0.16)), y + 0.13], [Math.min(r, Math.max(l, a + 0.16)), y + 0.13], [l, y + 0.03]], 0.045, BAND); a = n; } };
+const spring = (h: House, y: number, cuts: Pt[]) => { let a = h.l - 0.2; for (const [q, n] of [...[...cuts].sort((u, v) => u[0] - v[0]), [h.r + 0.2, h.r + 0.2] as Pt]) { const l = Math.max(h.l, a), r = Math.min(h.r, q); if (r - l > 0.1) quad(h, [[l, y - 0.1], [r, y - 0.1], [r, y + 0.03], [Math.max(l, Math.min(r, q - 0.16)), y + 0.13], [Math.min(r, Math.max(l, a + 0.16)), y + 0.13], [l, y + 0.03]], FLUSH, BAND); a = n; } };
 const white = [
   front({id: 'stones-left', from: '161493', W: 5.56, left: 0.72, base: 0.85, brick: '#574a43', ts: [1.82, 3.4, 4.97], w: 1.1, rows: [[5.75, 7.87], [8.72, 10.8]], bare: true, mark: stones, eaves: {foot: 11.55, e: 12.2, out: 0.45}, top: [3.42, 0.95, 13.5, 'flat'], ties: undefined,
     more: h => { h.box(h.l, 1.15, 11.1, 11.24, 0.04, BAND); h.box(5.65, h.r, 11.1, 11.24, 0.04, BAND); h.pipe(6.12); },
@@ -225,7 +226,7 @@ const shell = (h: House, t: number, w: number, y: number, keys = 1, H = 0.5) => 
   for (let i = 1; i < 8; i++) { const a = Math.PI * i / 8, c = Math.cos(a), v = Math.sin(a); h.p.face([[t + c * R * 0.3 - v * 0.012, y + 0.03 + v * H * 0.3], [t + c * R * 0.88 - v * 0.022, y + v * H * 0.88], [t + c * R * 0.88 + v * 0.022, y + v * H * 0.88], [t + c * R * 0.3 + v * 0.012, y + 0.03 + v * H * 0.3]].reverse() as Pt[], [], 0.055, LINE); }
   for (const a of keys === 3 ? [0.25, 0.5, 0.75] : [0.5]) { const c = Math.cos(Math.PI * a), v = Math.sin(Math.PI * a), g = (k: number, q: number): Pt => [t + c * (R + k) + v * q, y + v * (H + k) - c * q]; h.p.slab([g(-0.02, 0.08), g(0.34, 0.13), g(0.34, -0.13), g(-0.02, -0.08)], 0, 0.08, WHITE); } };
 /** White stones that spread over an opening like a fan. */
-const rays = (h: House, t: number, w: number, y: number) => { for (let i = -3; i <= 3; i++) { const u = i / 3, x = t + u * (w / 2 - 0.03), X = t + u * (w / 2 + 0.3), d = 0.52 - 0.16 * u * u; h.p.slab([[x - 0.045, y], [x + 0.045, y], [X + 0.075, y + d], [X - 0.075, y + d]], 0, 0.045, WHITE); } };
+const rays = (h: House, t: number, w: number, y: number) => { for (let i = -3; i <= 3; i++) { const u = i / 3, x = t + u * (w / 2 - 0.03), X = t + u * (w / 2 + 0.3), d = 0.52 - 0.16 * u * u; h.p.slab([[x - 0.045, y], [x + 0.045, y], [X + 0.075, y + d], [X - 0.075, y + d]], 0, FLUSH, WHITE); } };
 const fans = (o: {id: string; from: string; W: number; left: number; ts: number[]; porch: Pt; leaf: string; brick: string}): Design => { const L = o.left, R = L + o.W, [A, M, Z] = o.ts, w = 1.0, rows: S[] = [[5.38, 7.12], [8.35, 10.17], [11.4, 13.12]], piers = (h: House, ts: number[], y: number, H: number, out: number, c: Col, k: number) => { for (const t of ts) for (const s of [-1, 1]) { const x = t + s * (w / 2 + 0.04), a = Math.min(x, x + s * k), z = Math.max(x, x + s * k); h.box(Math.max(L, a), Math.min(R, z), y, y + H, out, c); } };
   return front({id: o.id, from: o.from, W: o.W, left: L, base: 0.35, brick: o.brick, tints: {bronze: o.leaf, white: '#8b8d90'}, ts: o.ts, w, rows, bare: true, post: true, e: 14.3, ties: [[L + 0.2, (A + M) / 2, (M + Z) / 2, R - 0.2], [7.6, 10.62, 13.55]],
     more: h => { rows.forEach(([y0, y1], i) => { for (const t of o.ts) shell(h, t, w, y1 + 0.04, t === M ? 3 : 1); h.stripes(o.ts, 1.16, [y1 - 0.02], 0.17, WHITE); piers(h, o.ts, y0 + 0.86, 0.15, 0.045, WHITE, 0.24); piers(h, o.ts, y0 - 0.02, 0.15, 0.045, WHITE, 0.24); if (!i) { h.box(L, R, 5.06, 5.2, 0.1, WHITE); h.box(L, R, 4.98, 5.06, 0.05, WHITE); } }); },

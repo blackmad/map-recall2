@@ -197,12 +197,11 @@ export function buildSingel162182(_w: number, _d: number, b: BuildingTools) {
   // ---- 176: near-black brick, the frieze with its pediment -----------------------------------------------------------------
   const b176 = [1.21, 2.81, 4.33];
   // the ground storey is clad in pale stone to 2.5 m: a street door in the first bay, a window in the second, and the stoop's
-  // landing at 2.05 before the bel-etage door in the third, its flight down north along the front over a grilled window
+  // landing at 2.05 before the bel-etage door in the third, its flight down north along the front; the grilled window stands in the landing's own front (stoop-fronts-data.ts)
   // (recording_2025-06-16_03-46-32_01394/01395, June 2025)
   const f176 = front('w01-125', L176, [[2.5, C.pale], [99, C.s176]], [
     {s: 1.21, w: 0.9, y: [0.05, 2.3], o: DOOR()},
     {s: 2.81, w: 1.0, y: [0.5, 2.3], o: SASH(2, 2)},
-    {s: 4.33, w: 0.9, y: [0.3, 1.7], o: SASH(2, 2)},
     ...cells(b176.slice(0, 2), 1.2, [pair(3.69, 6.16)], SASH(2, 3)),
     {s: 4.33, w: 1.05, y: [2.1, 4.55], o: DOOR()},
     {s: 4.33, w: 1.1, y: [4.64, 6.16], o: SASH(2, 2)},
