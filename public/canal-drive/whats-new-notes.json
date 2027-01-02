@@ -3,6 +3,74 @@
   "notes": [
   {
     "date": "2027-01-02",
+    "title": "The loading screen is painted now",
+    "text": "The canal row is built from brick, glass and wood, behind scaffolding, with its reflection in the water. The boxes are gone. The fact is lettered on the quay wall, and a boat brings the name of the neighbourhood you start in. The cyclist still shows how far along the ride is.",
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-loading-painted-phone-before.jpg",
+        "alt": "A row of flat drawn canal houses with a blue sign and a yellow card.",
+        "caption": "On a phone — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-painted-phone-after.jpg",
+        "alt": "Painted brick canal houses by a tree and a cyclist, a fact lettered on the brick quay, and a green boat named Jordaan.",
+        "caption": "On a phone — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-painted-computer-before.jpg",
+        "alt": "A long row of flat drawn canal houses with a blue sign and a yellow card.",
+        "caption": "On a computer — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-loading-painted-computer-after.jpg",
+        "alt": "A long row of painted brick canal houses with trees, scaffolding and reflections, and a fact lettered on the quay.",
+        "caption": "On a computer — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
+    "title": "Trees as tall as they are on the street",
+    "text": "We held our trees beside street photos, and many were too short. About 77,000 trees now stand taller. On a computer their crowns are full to the top instead of ending in a few thin twigs, and young trees have caught up with the years they grew since the city was measured from the air.",
+    "where": [
+      4.890828,
+      52.371397
+    ],
+    "images": [
+      {
+        "src": "whats-new/2027-01-02-taller-trees-voorburgwal-computer-before.jpg",
+        "alt": "Small trees in the green strip in front of the houses.",
+        "caption": "Nieuwezijds Voorburgwal, computer — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-taller-trees-voorburgwal-computer-after.jpg",
+        "alt": "The same trees stand taller and fuller in front of the houses.",
+        "caption": "Nieuwezijds Voorburgwal, computer — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-taller-trees-voorburgwal-phone-before.jpg",
+        "alt": "Small trees in the green strip in front of the houses.",
+        "caption": "Nieuwezijds Voorburgwal, phone — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-taller-trees-voorburgwal-phone-after.jpg",
+        "alt": "The same trees stand taller and fuller in front of the houses.",
+        "caption": "Nieuwezijds Voorburgwal, phone — After"
+      },
+      {
+        "src": "whats-new/2027-01-02-taller-trees-geldersekade-computer-before.jpg",
+        "alt": "Elms along the canal with thin, pointed tops.",
+        "caption": "Geldersekade, computer — Before"
+      },
+      {
+        "src": "whats-new/2027-01-02-taller-trees-geldersekade-computer-after.jpg",
+        "alt": "The same elms with full, taller crowns.",
+        "caption": "Geldersekade, computer — After"
+      }
+    ]
+  },
+  {
+    "date": "2027-01-02",
     "title": "30 houses on the Roemer Visscherstraat",
     "text": "The houses around the seven country houses now follow their street photos. Look for the wooden chalet gables, the long iron balconies, the striped brick, and the corner villa with its white veranda and turret, which is drawn on both its streets. Seven older houses on the Cornelis Anthoniszstraat, the Da Costastraat and in the Frederik Hendrikbuurt were drawn twice in the same place; they are now drawn once.",
     "where": [

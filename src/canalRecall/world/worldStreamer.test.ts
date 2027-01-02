@@ -127,7 +127,9 @@ for (const debug of [true, false]) test(`world-v1 tiles through the worker proto
       assert.equal(b.features.length, a.features.length, `${t} count`);
       a.features.forEach((f, i) => {
         const g = b.features[i];
-        assert.ok(sameValue(g.geometry, f.geometry) && sameValue(g.properties, f.properties), `${t}#${i} raw`);
+        // Outlines come through a worker as plain numbers (packedGeometry.ts); what is read of them is the same.
+        const outline = { type: g.geometry.type, coordinates: g.geometry.coordinates };
+        assert.ok(sameValue(outline, f.geometry) && sameValue(g.properties, f.properties), `${t}#${i} raw`);
         assert.ok(sameValue(b.styled.get(g)!.properties, a.styled.get(f)!.properties), `${t}#${i} styled`);
         if (!debug) assert.equal(b.styled.get(g), g, 'runtime: own styled copy');
         n++;

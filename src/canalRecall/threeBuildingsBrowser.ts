@@ -37,6 +37,7 @@ import { HIGH_FACADE_ANISOTROPY, pageCoarsePointer, pageTextureParams, pageTextu
 import { withMonumentGable } from './monumentGables.js';
 import { withRegisterFacts, registerFactsEnabled, registerFactsFromExtract } from './facade/registerRecipe.js';
 import { withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher } from './houseSpec/decorate.js';
+import { plainFeatures } from './world/packedGeometry.js';
 import { withRowFront, rowFrontOn, loadRowFrontRecords } from './houseLine/rowFront.js';
 import { withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments } from './designUnits/draw.js';
 import { terraceRowsOn } from './terraceRows.js';
@@ -82,6 +83,7 @@ import { crispLetterBytes, crispLetterMap, crispLettersLevel, crispPageCount } f
 import { loadLookAtlas, lookAtlasStamp, readCachedLookAtlas, storeCachedLookAtlas } from './look/lookAtlas.js';
 import { SwapSlots, clearSlot, paintSlot } from './swapComplement.js';
 import { buildingCell, cellKeyOf, cellOf } from './world/cellGrid.js';
+import { plainHousesM } from './engine/phoneSimpler.js';
 import { CoarseTileIndex, coarseBoxOf, coarseKey, coarseSplitEnabled, tileBoxOf } from './coarseSplit.js';
 import { isAerialView } from './rendererShared/aerialView.js';
 import { shellLayerHash } from './world/shellLayers.js';
@@ -2508,7 +2510,11 @@ export class ThreeBuildings {
       this.inflightOptions.set(key, options);
       this.busy.set(w, key);
       if (finished) pool.post(w, { key, gen, finished, houses, appearanceRevision: options.appearanceRevision, hostOpeningRevision: options.hostOpeningRevision, surveyedEnvelopeRevision: options.surveyedEnvelopeRevision, tiles: settings.tiles, tileMin: settings.tileMin }, [finished.buffer as ArrayBuffer]);
-      else pool.post(w, { key, gen, ...options, features: source, ...settings, ...(sign ? { sign, houses, neighbours, parts } : {}) });
+      else {
+        // Outlines held as plain numbers go out as GeoJSON; a house that is in both lists stays one house there.
+        const seen = new Map<unknown, unknown>(), plain = (list: readonly Feature[]) => plainFeatures(list, seen);
+        pool.post(w, { key, gen, ...options, ...(options.contextFeatures ? { contextFeatures: plain(options.contextFeatures) } : {}), features: plain(source), ...settings, ...(sign ? { sign, houses, neighbours, parts } : {}) });
+      }
       return;
     }
     this.gens.set(key, (this.gens.get(key) ?? 0) + 1);
@@ -3478,6 +3484,8 @@ export class ThreeBuildings {
     });
   }
 
+  /** Cells past this come as the far prisms, without window patterns (engine/phoneSimpler.ts); null: as far as the tiles reach. */
+  private readonly plainHousesM = isTouchPointer() ? plainHousesM() : null;
   private readonly offscreenCulledCoarse = new Set<string>();
   private readonly offscreenCulledCoarseTiles = new Set<string>();
 
@@ -3514,7 +3522,10 @@ export class ThreeBuildings {
       if (!box) continue;
       const w = box[0] - padLng, s = box[1] - padLat, e = box[2] + padLng, n = box[3] + padLat;
       const nx = Math.max(w, Math.min(e, refLng)), ny = Math.max(s, Math.min(n, refLat));
-      if (Math.hypot((nx - refLng) * kx, (ny - refLat) * ky) <= 260) continue;
+      const away = Math.hypot((nx - refLng) * kx, (ny - refLat) * ky);
+      // Not among the culled ones: the far prisms of that cell stand in (farShellHost coarseDrawn).
+      if (this.plainHousesM !== null && key.startsWith(COARSE_PREFIX) && away > this.plainHousesM) { groups.delete(key); continue; }
+      if (away <= 260) continue;
       let keep = false;
       for (const cx of [w, e]) {
         for (const cy of [s, n]) {
