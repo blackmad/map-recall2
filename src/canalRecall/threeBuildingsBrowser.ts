@@ -355,6 +355,7 @@ export function lookupRetailChainLook(id: string, pand?: string | null): (Effect
 }
 
 export { setModelFronts, modelFrontsOn } from './modelFronts.js';
+export { crookedOn, setModelled, withModelled } from './crooked/modelled.js';
 export { setRetailBays } from './retailBays/table.js';
 export { retailBaysOn } from './retailBays/flag.js';
 export { decorateRoof, exceptLandmarks, decorateKitRoof, decorateFront, decorateShopfront, setShopfronts, setShopTemplates, withoutStaleLabels, shopStaleOn, retailGroundOn, setShopAnchors, shopRunOn, setGroundFloors, groundFloorOn, KIT_HIDE_IDS, withMonumentGable, withRegisterFacts, registerFactsEnabled, registerFactsFromExtract, withHouseSpec, withHouseSpecCrown, houseSpecsEnabled, houseSpecEnricher, stoopWorldOverlay, withRowFront, rowFrontOn, loadRowFrontRecords, withDesignUnits, withDesignUnitRoof, designUnitsOn, loadDesignSegments };

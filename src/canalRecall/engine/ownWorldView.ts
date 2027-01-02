@@ -970,8 +970,10 @@ export class OwnWorldView implements WorldViewOracles {
     const du = api.designUnitsOn?.() && api.withDesignUnits ? api.withDesignUnits : (f: any) => f;
     const duRoof = api.designUnitsOn?.() && api.withDesignUnitRoof ? api.withDesignUnitRoof : (f: any) => f;
     const decorate = api.decorateRoof ? (f: any) => api.decorateRoof(duRoof(rowFront(crown(named(Facades.decorateFacade(spec(registered(du(f))))))))) : (f: any) => Facades.decorateFacade(spec(registered(du(f))));
+    // Old houses out of true (`?crooked=1`, crooked/modelled.ts): houses with a hand-made model stay straight.
+    const straight = api.crookedOn?.() && api.withModelled ? api.withModelled : (f: any) => f;
     const base = api.exceptLandmarks ? api.exceptLandmarks(decorate, landmarks, listed) : decorate;
-    city.setFeatureDecorator(api.decorateKitRoof ? (f: any) => api.decorateShopfront(api.decorateFront(api.decorateKitRoof(base(f)))) : base);
+    city.setFeatureDecorator(api.decorateKitRoof ? (f: any) => api.decorateShopfront(api.decorateFront(api.decorateKitRoof(base(straight(f))))) : (f: any) => base(straight(f)));
   }
 
   /** Shopfronts, monument gables and landmark building ids, fetched once each (as vector-map.js does); each re-decorates. */
@@ -985,6 +987,7 @@ export class OwnWorldView implements WorldViewOracles {
       ...(api?.retailGroundOn?.() && api.setShopTemplates ? [Promise.all([json('shop-templates.json'), api.groundFloorOn?.() && api.setGroundFloors ? json('ground-floors.json') : null]).then(([data, gf]) => { if (gf) api.setGroundFloors(gf); if (data) { api.setShopTemplates(data); this.decorateCity(); if (data.stale && api.shopStaleOn?.()) this.pushPois(); } })] : []),
       // Lane shop-interiors (`?modelFronts=1`, modelFronts.ts): the boards over bespoke models, installed before the templates stamp them.
       ...(api?.modelFrontsOn?.() && api.setModelFronts ? [json('model-fronts.json').then(data => { if (data) { api.setModelFronts(data); this.decorateCity(); } })] : []),
+      ...(api?.crookedOn?.() && api.setModelled ? [fetch('./models/covers.json').then(r => r.ok ? r.json() : null).catch(() => null).then(data => { if (data) { api.setModelled(data); this.decorateCity(); } })] : []),
       // Live retail in custom buildings (`?retailBays=1`, retailBays/): the open bays, installed before the templates stamp them.
       ...(api?.retailBaysOn?.() && api.setRetailBays ? [json('retail-bays.json').then(data => { if (data) { api.setRetailBays(data); this.decorateCity(); } })] : []),
       // Shop anchors (lane shop-band-ground, `?shopRun=1`, shopRun.ts): fetched only with the flag on.

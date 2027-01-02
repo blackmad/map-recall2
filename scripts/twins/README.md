@@ -36,6 +36,8 @@ storey is left out of the comparison, because shops change; a gable or dormer ma
   (with its windows, if the design states them).
 - `npm run types:bundle` after that: the game reads the types from packs, one per 700 m square (`src/canalRecall/buildingTypes/packs.ts`),
   not from the single files. `check:type-packs` in the gate says when it was forgotten.
+- Before drawing, check that the house has no model yet: `public/canal-drive/models/covers.json` lists the pands of every landmark and street
+  face. `place.ts` refuses such a house and `designs.test.ts` fails on it: both models would be drawn, one inside the other.
 - `designs.test.ts`: every house placed once, no front that can be looked through.
 
 - `frontFaults.test.ts` (in `test:building-types`, so in the gate) measures every front as a rider sees it, and the joints between the

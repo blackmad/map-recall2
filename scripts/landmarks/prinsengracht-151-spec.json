@@ -1,0 +1,48 @@
+{
+ "id": "prinsengracht-151",
+ "name": "Prinsengracht 151",
+ "heightMetres": 14.9,
+ "galleryView": {
+  "yawDeg": -60,
+  "pitchDeg": 10
+ },
+ "bagYear": 1980,
+ "northOffsetDegrees": -0.4,
+ "surveyedSource": "Vertex average of the BAG 0363100012167720 ring (RD, PDOK BAG WFS, CC0) in native east/south metres above the street, 0.6 m NAP (scripts/landmarks/prinsengracht-151-footprints.json). Street, eaves and ridges from the AHN surface and terrain models (PDOK WCS, CC0). Front measured on Gemeente Amsterdam panoramas (CC BY 4.0), listed in scripts/landmarks/prinsengracht-151-inventory.json.",
+ "identity": {
+  "addresses": "Prinsengracht 151",
+  "architect": "flats behind the kept front: Sjoerd Soeters, about 1980",
+  "bouwjaar": 1760
+ },
+ "streetNAP": 0.6,
+ "partyWallBearings": [
+  28,
+  118,
+  208
+ ],
+ "materialOverrides": {
+  "brick": "#e2bcb3",
+  "stone": "#e9e6dd",
+  "frame": "#efede6",
+  "greyBrick": "#5f4f47",
+  "ochre": "#d2a544",
+  "slate": "#77797a",
+  "concrete": "#a5a59e",
+  "copper": "#44494b",
+  "bronze": "#3d4143",
+  "pink": "#c9c3ba",
+  "glass": "#5d6f7a"
+ },
+ "attribution": {
+  "title": "Prinsengracht 151, front of the former Louise nursery school",
+  "author": "Map Recall",
+  "sourceUrl": "https://data.amsterdam.nl/",
+  "licence": "CC BY 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "modifications": "Original texture-free flat-colour geometry on the BAG footprint (CC0) with AHN heights (CC0): the pink plaster front with its diamond-leaded windows, open arch and gateway, and the stone balustrade, read for proportion and tone from Gemeente Amsterdam panoramas (CC BY 4.0). No pixels or meshes imported."
+ },
+ "zeroAt": [
+  4.886815,
+  52.378399
+ ]
+}
