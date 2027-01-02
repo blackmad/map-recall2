@@ -7,7 +7,7 @@ import { metresPerDegreeLng } from '../osm/roadProjection.ts';
 import { STREET_CRUISE_FRACTION } from '../streetFollow.ts';
 import { type FrameLike, type HostLike, measureParts } from './parts.ts';
 import { hitchRecorder } from '../engine/hitchRecorder.ts';
-import { WEAR_FROM_S, Wear } from './wear.ts';
+import { WEAR_FROM_S, Wear, cityText } from './wear.ts';
 import { WHY_MAX, whyStalled } from './why.ts';
 import { RideWatch } from './watch.ts';
 import { Ballast, ballastAsked } from './ballast.ts';
@@ -135,6 +135,7 @@ function run(state: TestState, variant: string): void {
     // From before it sets off, so that a program first drawn on the ride is told from those of the start.
     const watch = new RideWatch();
     watch.start(g.vectorMap?.host?.renderer?.getContext());
+    const city = () => cityText(g.vectorMap?._threeBuildings?.chunks, g.vectorMap?._sharedFrame?.renderer?.info?.render?.triangles);
     const wear = targetRideS >= WEAR_FROM_S ? new Wear() : null;
     const intervals: number[] = [], houses = HOUSES.some(v => v.id === variant) || flags.has('finishedHouses') ? [] as (number | null)[] : null;
     const look = houses && setInterval(() => { const map = g.vectorMap?._threeBuildings; if (over) clearInterval(look!); else if (map && clock() >= setOff) houses.push(nearestBare(degrees(p), map)); }, 1000);
@@ -144,7 +145,7 @@ function run(state: TestState, variant: string): void {
     const drawn = () => {
       const now = clock();
       if (now < setOff || measuring) return;
-      if (prev) { intervals.push(now - prev); watch.drawn(now, now - prev); wear?.drawn(now, now - prev, hitchRecorder() ?? undefined); } else watch.calls.take(now);
+      if (prev) { intervals.push(now - prev); watch.drawn(now, now - prev); wear?.drawn(now, now - prev, hitchRecorder() ?? undefined, city); } else watch.calls.take(now);
       prev = now;
       if (now - setOff > targetRideS * 1000) end();
     };
