@@ -1,0 +1,20 @@
+{
+ "pic": "2027-01-02-lennepkade-cream-after",
+ "sha": "289cc427147c6652",
+ "at": "52.36451,4.86918,44",
+ "photo": "2025, 6 m away",
+ "faults": [
+  {
+   "kind": "detail",
+   "where": "loggia-and-panel-bay (29-47 % from the left)",
+   "what": "roof edge steps down at the joint with the next front (photo does not show it)",
+   "answer": "not a fault: the roof is stepped on purpose; each block is a storey step lower on one side in its own photo. The brick was too red beside this street photo, which the reader did not name: fixed"
+  },
+  {
+   "kind": "off centre",
+   "where": "second-block (47-57 % from the left)",
+   "what": "6 % of the front is wall left of the windows, 22 % right",
+   "answer": "not a fault: a front seen at a slant; its windows stand as in its own photo"
+  }
+ ]
+}

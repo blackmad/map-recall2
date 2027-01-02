@@ -31,12 +31,14 @@ import {bilderdijk} from './bilderdijk.ts';
 import {lennepkade} from './lennepkade.ts';
 import {lennepkade2} from './lennepkade-2.ts';
 import {lennepkade3} from './lennepkade-3.ts';
+import {lennepkade4} from './lennepkade-4.ts';
+import {lennepkade5} from './lennepkade-5.ts';
 import {dacostaRow} from './dacosta-row.ts';
 import {unitOf, type Design} from '../house.ts';
 import {pairOfLines, unitOfLine, type LineHouse} from '../line.ts';
 
 /** Every design, by the street of its first house. */
-export const designs: Design[] = [...blasiusstraat, ...huidekoperstraat, ...west1920s, ...rows1885, ...rows1920to1939, ...rows1875to1934, ...admiraalMarnix, ...dike, ...churchillLaan, ...vrijheidslaan, ...nicolaasMaes, ...sarphatipark, ...valeriusstraat, ...plantageMuidergracht, ...plantageMuidergracht2, ...plantage, ...ruysdaelkade, ...lennepstraat, ...dacosta, ...dacostaEnds, ...dacostaNeighbours, ...bilderdijk, ...dacostaRow, ...lennepkade, ...lennepkade2, ...lennepkade3];
+export const designs: Design[] = [...blasiusstraat, ...huidekoperstraat, ...west1920s, ...rows1885, ...rows1920to1939, ...rows1875to1934, ...admiraalMarnix, ...dike, ...churchillLaan, ...vrijheidslaan, ...nicolaasMaes, ...sarphatipark, ...valeriusstraat, ...plantageMuidergracht, ...plantageMuidergracht2, ...plantage, ...ruysdaelkade, ...lennepstraat, ...dacosta, ...dacostaEnds, ...dacostaNeighbours, ...bilderdijk, ...dacostaRow, ...lennepkade, ...lennepkade2, ...lennepkade3, ...lennepkade4, ...lennepkade5];
 /** Houses written as one line of the row kits. */
 export const lines: LineHouse[] = [...nassaukade, ...nassaukade2, ...frederikHendrik, ...weteringschans, ...vondelstraat, ...cornelisAnthonisz, ...cornelisAnthonisz2, ...cornelisCorners];
 

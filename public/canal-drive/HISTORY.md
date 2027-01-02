@@ -1,5 +1,15 @@
 # Canal Recall — what is built
 
+## The even side of the Jacob van Lennepkade, 63 buildings (2027-01-02)
+
+- Numbers 76 to 428, 42 designs in `lennepkade-4.ts` and `lennepkade-5.ts`: houses of the 1910s in pale stone and brick, the long yellow block with wavy balconies, tall houses of the 1890s with half gables, and flats of the 1970s and 1980s.
+- Corner houses showed a blank brick wall on the side street, because a front photo never shows it. Six on this canal now have every street wall drawn from its own straight photo (`outline`): the tower at number 428 and the house beside it, the yellow flats, the cream panel flats, and two of the first round on the other side (`curly-balcony-wide-window`, `red-pointed-dormer`).
+- `higher` (`lennepkade-4.ts`) raises a part of such a wall above the roof line: a tower, or a wing that stands a storey higher.
+- Yellow brick taken from a sunny photo came out orange in the game. `LOAM`, the yellow flats and the flats with cream panels are greyer now than the photo's own colour.
+- `blue` is a brick until a design tints it blue; painted doors and frames in it showed a brick pattern on 29 designs of this canal, on both sides. `unitOf` now makes a bluish `blue` paint, unless the design's `slots` say brick.
+- `scripts/twins/corners.ts` lists the placed houses whose wall on a side street nobody drew.
+- Left out: 151346, 151264, 062705 (folded fronts, passages under the flats), 155890 and 236442.
+
 ## The Jacob van Lennepkade, 113 buildings on both sides of the canal (2027-01-02)
 
 - Numbers 2 to 73, 105 to 237 and 249 to 309, 86 designs in `lennepkade.ts`, `lennepkade-2.ts` and `lennepkade-3.ts`, each held beside its street photo. The quay was picked from a list of every building on a street with who draws it, which showed about 190 plain houses here where the work list named 40.
@@ -7,7 +17,7 @@
 - Ten houses have no panorama of their own. A flat photo of everything between two neighbours (the project's `twins/tools/span.mts`) showed them: the second white block with its red and yellow door, the three painted houses beside number 117, and the round-shouldered gable at number 69.
 - `second` on `House` now also takes a list, for a wall in three or more bricks beside each other (`four-bricks-block`, numbers 237 to 247). `fronts` on `Design` says how many house fronts stand in one building, where its width doesn't tell.
 - The windows of a brick dormer that stands on the wall lie 5 cm deep, not 16: the slates start at the wall's face and showed across the lower part of a deeper pane.
-- Left out: the even side from 76 to 428, the corners 090216, 167031, 157674, 163389 and 101853, and 236389, 164094, 160345, 156699, 159311 and 146021.
+- Left out: the corners 090216, 167031, 157674, 163389 and 101853, and 236389, 164094, 160345, 156699, 159311 and 146021.
 
 ## The Bilderdijkkade and the ends of the Da Costa streets, 92 houses (2027-01-02)
 
