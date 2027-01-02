@@ -1,5 +1,13 @@
 # Canal Recall — what is built
 
+## Trees as tall as they are on the street (2027-01-02)
+
+- David: "are our trees too short? Should we try to scale them by age". Somewhat: with the drawn height marked on summer street photos, 20 trees were half a metre to a metre short on average, a few 3 to 4 m. (A crown's near edge reads about a metre too high on such a photo; that is taken off.)
+- **Crown tops.** The crowns grown in the browser for computers were set 1 high by their top twig, so their top tenth was 0.2 as wide as the widest part; on street photos it is 0.44. `grownTrees.ts` now stretches the crown, from its foot up, until it is full at 97 % (`fullHeight`, `raised`). The foot stays, so nothing hangs lower over a rider. The models phones use were full already.
+- **Trees the laser saw more than 3 m under their class** (32,000): a third up the class, not at its lowest height. Trees planted since the survey stay at the lowest.
+- **Trees with no class and nothing seen by the laser** (8,249): 7 m, not 4.5 m. Their species' usual height would be too much: most of the 14 read on photos were young trees of 5 to 9 m. A species that stays lower keeps its own height.
+- **Age** helps only for small trees planted since 2000: up to 1 m more for 2000 to 2009, up to 2.3 m from 2010 on, nothing from 10.5 m up. As the only source it is poor: species and age together miss the city's height class by 2.6 m on average, and only 610 of the 8,249 have a planting year.
+- 77,572 trees of 311,544 are drawn taller, 27,031 of them by more than a metre, none shorter. The city's list of today has the same class as ours for all but 13 trees.
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 
 - David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.
