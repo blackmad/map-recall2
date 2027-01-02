@@ -7,10 +7,6 @@
 - A packed outline answers through its class, which a message to a worker drops without an error: `plainFeatures` unpacks what goes to a worker. Each bundle has a class of its own, so a packed outline is known by its mark, not by `instanceof`.
 - "5 million small objects" in older notes counted some 2.9 million entries that are probably numbers Chromium boxes and Safari does not. 2.35 million arrays and objects is the better figure.
 
-## The phone test can add a million small objects (2027-01-02)
-
-- The page keeps some 2.35 million arrays and objects for the whole ride, and a full memory clean-up in Safari's engine walks each: about 25 ms a million in Bun in the cloud, stops of 50 to 70 ms at 2.4 million, which is what David's iPhone shows. Before the city's tables are rewritten as flat number arrays, the phone should say what a million costs there: `sides=|ballast=1|ballastFlat=1` rides with a million more objects, and with the same memory in one flat array (`phoneTest/ballast.ts`). Only the test's ride reads the switches.
-
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 
 - David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.
@@ -29,6 +25,10 @@
 - `place.ts` now refuses a house that `models/covers.json` gives to a hand-made model or a street face, and `designs.test.ts` fails on one in `rows.ts`.
 - Brick read from the straight photos came out too red again. The tints here are a third closer to grey than the photo; the 2025 street photo of the same spot decided.
 - Left out: 164845, 156785, 236479, 153783, 156643 and 136985 (blurred, or behind trees).
+
+## The phone test can add a million small objects (2027-01-02)
+
+- The page keeps some 2.35 million arrays and objects for the whole ride, and a full memory clean-up in Safari's engine walks each: about 25 ms a million in Bun in the cloud, stops of 50 to 70 ms at 2.4 million, which is what David's iPhone shows. Before the city's tables are rewritten as flat number arrays, the phone should say what a million costs there: `sides=|ballast=1|ballastFlat=1` rides with a million more objects, and with the same memory in one flat array (`phoneTest/ballast.ts`). Only the test's ride reads the switches.
 
 ## The phone test takes a comparison from its address (2027-01-02)
 
