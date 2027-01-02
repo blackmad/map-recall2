@@ -39,7 +39,7 @@ test('a file is used only for the very chunk it was made of; anything else is bu
   assert.throws(() => splitChunks(whole.slice(0, -1)), /cut short/);
   assert.throws(() => splitChunks(new Uint8Array(20)), /not a file/);
   const files: Record<string, Uint8Array> = { 'h/index.json': utf({ version: 2, files: { 'houses/1/1': 'x.bin', 'houses/2/1': 'gone.bin' } }), 'h/x.bin': whole };
-  const came: string[] = [], got: string[] = [], houses = new FinishedHouses({ root: 'h' }, k => came.push(k), async u => { got.push(u); if (!files[u]) throw new Error(u); return files[u]; });
+  const came: string[] = [], got: string[] = [], houses = new FinishedHouses({ root: 'h' }, k => came.push(k), async u => { got.push(u); if (!files[u]) throw new Error(u); return files[u]; }, 0);
   const settle = () => new Promise(r => setTimeout(r, 5));
   assert.equal(houses.ask('near:1/1', () => 's'), 'loading');
   await settle();
@@ -59,9 +59,22 @@ test('a file is used only for the very chunk it was made of; anything else is bu
   assert.deepEqual(houses.ask('extras:1/1', () => 't'), new Uint8Array(0), 'the others of its file are still good');
 });
 
+test('a chunk that does not fit waits for its neighbours, and is built when they do not come', async () => {
+  const files: Record<string, Uint8Array> = { 'h/index.json': utf({ version: 2, files: { 'houses/1/1': 'x.bin' } }), 'h/x.bin': joinChunks([{ key: 'near:1/1', sign: 's', bytes: Uint8Array.of(7) }, { key: 'extras:1/1', sign: 't', bytes: Uint8Array.of(8) }]) };
+  const came: string[] = [], houses = new FinishedHouses({ root: 'h' }, k => came.push(k), async u => files[u], 40), wait = (ms: number) => new Promise(r => setTimeout(r, ms));
+  for (let i = 0; i < 2; i++) { houses.ask('near:1/1', () => 's'); await wait(5); }
+  came.length = 0;
+  assert.deepEqual([houses.ask('near:1/1', () => 'early'), houses.ask('extras:1/1', () => 'other'), houses.stats.otherSign], ['loading', 'loading', 0]);
+  assert.deepEqual(houses.ask('near:1/1', () => 's'), Uint8Array.of(7), 'its neighbours came');
+  await wait(60);
+  assert.deepEqual(came, ['extras:1/1'], 'asked again when the time is up, and only what still waits');
+  assert.equal(houses.ask('extras:1/1', () => 'other'), null);
+  assert.equal(houses.stats.otherSign, 1);
+});
+
 test('landmark parts fit while some of their buildings are still to come, not with one the file does not know', async () => {
   const files: Record<string, Uint8Array> = { 'h/index.json': utf({ version: 2, files: { 'wide/1/1': 'k.bin' } }), 'h/k.bin': joinChunks([{ key: 'kit:1/1', sign: 's', bytes: Uint8Array.of(5), parts: [11, 12, 13] }]) };
-  const houses = new FinishedHouses({ root: 'h' }, () => {}, async u => files[u]), ask = (parts: number[]) => houses.ask('kit:1/1', () => 's', () => parts);
+  const houses = new FinishedHouses({ root: 'h' }, () => {}, async u => files[u], 0), ask = (parts: number[]) => houses.ask('kit:1/1', () => 's', () => parts);
   for (let i = 0; i < 2; i++) { assert.equal(ask([12]), 'loading'); await new Promise(r => setTimeout(r, 5)); }
   assert.deepEqual([ask([12]), ask([13, 11, 12]), ask([12, 14])], [Uint8Array.of(5), Uint8Array.of(5), null]);
 });

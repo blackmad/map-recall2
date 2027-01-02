@@ -93,6 +93,12 @@ export function houseSign(job: SignedJob): string {
 const MAGIC = 0x31504346; // "FCP1"
 /** Files kept at hand once they came: some of their chunks are asked for later. At most some 5 MB. */
 const KEPT = 16;
+/**
+ * How long a chunk that does not fit its file waits before it is built. Mostly its last neighbours are still on their way:
+ * on the live site 9 of 11 such chunks fitted within 2.6 s, after they had been built for nothing (2 Jan 2027). The page asks
+ * again by itself when a neighbour comes, and detail is asked for some 7 s before the rider is there.
+ */
+const MISFIT_MS = 4000;
 /** One file of chunks, each packed by itself. */
 export function joinChunks(chunks: readonly { key: string; sign: string; bytes: Uint8Array; parts?: number[] }[]): Uint8Array {
   const head: FileHead = {}; let size = 0;
@@ -122,7 +128,7 @@ export class FinishedHouses {
   /** Chunks whose bytes could not be read, or that hold something the page knows otherwise. */
   private readonly refused = new Set<string>();
   /** `came`: something that was waited for is there, or never will be. */
-  constructor(private readonly at: { root: string; own?: string }, private readonly came: (key: string) => void, private readonly get: (url: string) => Promise<Uint8Array> = fetchBytes) {}
+  constructor(private readonly at: { root: string; own?: string }, private readonly came: (key: string) => void, private readonly get: (url: string) => Promise<Uint8Array> = fetchBytes, private readonly misfitMs = MISFIT_MS) {}
 
   /** The chunk's bytes when there are any of this very sign (none at all: nothing to draw); `loading`: ask again after `came`; null: build it. */
   ask(key: string, sign: () => string, parts?: () => readonly number[]): Uint8Array | 'loading' | null {
@@ -135,10 +141,23 @@ export class FinishedHouses {
     if ('failed' in held) { this.stats.failed++; held.failed.delete(key); if (!held.failed.size) this.files.delete(name); return null; }
     const entry = held.head[key];
     if (!entry) { this.stats.noFile++; return null; }
-    if (entry[0] !== sign() || (parts && !parts().every(m => entry[3]?.includes(m)))) { this.stats.otherSign++; return null; }
+    if (entry[0] !== sign() || (parts && !parts().every(m => entry[3]?.includes(m)))) {
+      if (this.tooEarly(key)) return 'loading';
+      this.stats.otherSign++; return null;
+    }
+    this.misfits.delete(key);
     this.files.delete(name); if (!isFarKey(key)) this.files.set(name, held);
     this.stats.used++;
     return held.bytes.slice(entry[1], entry[1] + entry[2]); // a copy: it goes to the worker for good
+  }
+  /** When a chunk was first asked for that is not what its file was made of. */
+  private readonly misfits = new Map<string, number>();
+  private tooEarly(key: string): boolean {
+    const first = this.misfits.get(key), now = performance.now();
+    if (first !== undefined) return now - first < this.misfitMs;
+    this.misfits.set(key, now);
+    if (this.misfitMs > 0) setTimeout(() => { if (this.misfits.has(key)) this.came(key); }, this.misfitMs);
+    return this.misfitMs > 0;
   }
   private fetch(name: string, file: string, key: string): void {
     const waiting = new Set([key]), far = isFarKey(key);
