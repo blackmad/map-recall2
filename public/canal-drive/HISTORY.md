@@ -1,5 +1,12 @@
 # Canal Recall — what is built
 
+## Three city tables are number lists instead of small objects (2027-01-02)
+
+- A full memory clean-up in Safari walks every array and object the page keeps and nothing inside a number list. Outlines of buildings on the page (`world/packedGeometry.ts`), corners of street pieces (`routing/packedPoints.ts`) and the row houses' records (`houseLine/rowFront.ts`, kept as text) are number lists or text now. The old shape is made only for the house or street that is asked for, and the last few hundred are remembered. `?flatTables=0` is the old way.
+- Measured in the cloud, one page a side: these three tables hold about 500,000 fewer arrays and objects, of some 2.35 million. In Bun, which runs Safari's engine, the 45,000 outlines cost about 8 ms less of a clean-up, the records 2 and the corners of the 73,456 street pieces 3 to 4. Keeping only the 8,800 pieces within 2 km would take off 3 ms more, but some 30 places read the whole list: not done. No iPhone has ridden with it yet.
+- A packed outline answers through its class, which a message to a worker drops without an error: `plainFeatures` unpacks what goes to a worker. Each bundle has a class of its own, so a packed outline is known by its mark, not by `instanceof`.
+- "5 million small objects" in older notes counted some 2.9 million entries that are probably numbers Chromium boxes and Safari does not. 2.35 million arrays and objects is the better figure.
+
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 
 - David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.

@@ -167,6 +167,8 @@ class RoadNetwork {
     this.trackBounds = null;
     // Open waterways are rendered live at screen resolution by Renderer so
     // zooming never magnifies a cached bitmap.
+    // The corners as plain numbers from here on: fewer objects, so Safari's memory clean-ups stop the ride for less long (packedPoints.ts).
+    if (GRAPH.packStreetPoints && GRAPH.flatTablesOn()) GRAPH.packStreetPoints(segments);
   }
 
   /** Move the ride's ends on the same network: a review ride re-picks its
