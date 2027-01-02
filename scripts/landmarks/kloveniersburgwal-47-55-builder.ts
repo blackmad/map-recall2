@@ -154,7 +154,6 @@ export function buildKloveniersburgwal4755(_w: number, _d: number, b: BuildingTo
         // its grilles under the south bay (recording_2025-07-03_03-29-47_03188, July 2025)
         bands: [[1.35, C.base], [99, C.k55]],
         wins: [
-          {s: 33.55, w: 0.7, y: [0.2, 1.0], o: SASH(2, 2)},
           {s: 36.2, w: 0.9, y: [0.3, 1.2], o: {...SASH(4, 1), frame: C.dark}},
           {s: 37.95, w: 1.4, y: [0.05, 1.3], o: DOOR(C.dark, undefined, 2)},
           {s: 33.8, w: 1.0, y: [1.45, 3.55], o: DOOR(C.dark)},

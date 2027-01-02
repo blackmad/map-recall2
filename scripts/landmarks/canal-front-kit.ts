@@ -2,6 +2,7 @@ import * as T from 'three';
 import polygonClipping, {type Polygon as PcPolygon} from 'polygon-clipping';
 import type {BuildingTools} from './cultural-builders';
 import {poly, put, slab, type Frame} from './nearbar-kit';
+import {nextStoopFront, stoopFrontWall, type StoopOpening} from './stoop-fronts';
 import {balustrade as balustradeLayout} from '../../src/canalRecall/landmarks/balustrade';
 import {paneGrid} from '../../src/canalRecall/landmarks/paneGrid';
 
@@ -136,14 +137,14 @@ export function stoopSteps(top: number, f: StoopFlight, run = 0.28): {t: number;
   return Array.from({length: f.n}, (_, i) => ({t: f.t + f.dir * run * (i + 0.5), top: +(top - rise * (i + 1)).toFixed(4), run}));
 }
 /**
- * Raised stoop (stoep): a landing from t0 to t1 at height `top`, `depth` deep, on stone cheeks; flights descending
+ * Raised stoop (stoep): a landing from t0 to t1 at height `top`, `depth` deep, on a closed stone front; flights descending
  * sideways along the front; an iron railing (or a stone parapet) along the landing front and each flight.
  */
-export function stoop(b: BuildingTools, F: Frame, o: {t0: number; t1: number; top: number; depth: number; flights: StoopFlight[]; stone: Col; rail: Col; parapet?: boolean; posts?: number[]; postCol?: Col}) {
+export function stoop(b: BuildingTools, F: Frame, o: {t0: number; t1: number; top: number; depth: number; flights: StoopFlight[]; stone: Col; rail: Col; parapet?: boolean; posts?: number[]; postCol?: Col; /** what stands in the front under the landing, instead of the list in stoop-fronts-data.ts */ under?: readonly StoopOpening[]}) {
   const {t0, t1, top, depth} = o;
   slab(b, F, (t0 + t1) / 2, top - 0.22, t1 - t0, 0.22, depth, o.stone, 0);
-  // the landing stands on two stone cheeks; the cellar door between them stays visible
-  for (const t of [t0 + 0.2, t1 - 0.2]) slab(b, F, t, 0, 0.4, top - 0.22, depth - 0.15, o.stone, 0);
+  // the landing stands on a stone front with its cellar door or light, as the photos show it (stoop-fronts-data.ts)
+  stoopFrontWall(b, F, {t0, t1, top: top - 0.22, face: depth - 0.15, stone: o.stone}, o.under ?? nextStoopFront());
   const railY = top + 0.9;
   if (o.parapet) slab(b, F, (t0 + t1) / 2, top, t1 - t0, 0.75, 0.22, o.stone, depth - 0.22);
   else {
