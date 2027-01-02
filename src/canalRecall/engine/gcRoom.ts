@@ -12,8 +12,7 @@
 export interface GcRoom { page: number; worker: number }
 export const GC_ROOM: GcRoom = { page: 256, worker: 32 };
 /** Beyond this the address space of a phone's page, or the room in garbage, would count. */
-export const MAX_MB = 1024;
-const WASM_PAGES_A_MB = 16;
+const MAX_MB = 1024, WASM_PAGES_A_MB = 16;
 
 export function gcRoomAsked(search: string): GcRoom | null {
   const v = new URLSearchParams(search).get('gcRoom');
