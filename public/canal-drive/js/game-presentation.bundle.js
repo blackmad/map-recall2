@@ -1076,6 +1076,8 @@
     "ride.load.line.sluices": "Opening the sluices\u2026",
     "ride.load.line.windmills": "Building windmills\u2026",
     "ride.load.ready": "Ready!",
+    "ride.load.didYouKnow": "Did you know?",
+    "ride.load.credit": "Map data \xA9 OpenStreetMap contributors",
     "ride.load.findingWay": "Finding your way\u2026",
     "ride.error.noStartPoint": "No reachable starting point is available for this destination.",
     "ride.error.transitAnchors": "Transit stop anchors failed to load for {city}.",
@@ -1994,6 +1996,8 @@
     "ride.load.line.sluices": "De sluizen openen\u2026",
     "ride.load.line.windmills": "Molens bouwen\u2026",
     "ride.load.ready": "Klaar!",
+    "ride.load.didYouKnow": "Wist je dat?",
+    "ride.load.credit": "Kaartgegevens \xA9 OpenStreetMap-bijdragers",
     "ride.load.findingWay": "Je route wordt gezocht\u2026",
     "ride.error.noStartPoint": "Er is geen bereikbaar startpunt voor deze bestemming.",
     "ride.error.transitAnchors": "De halten voor de OV-route in {city} zijn niet geladen.",
@@ -3215,6 +3219,781 @@
     return Math.floor(r * LOAD_QUIP_KEYS.length);
   }
 
+  // src/canalRecall/answerPath.ts
+  function normaliseAnswer(value) {
+    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  }
+
+  // src/canalRecall/game/recallRules.ts
+  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
+  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
+  function hudWithholdsRouteName(input2) {
+    if (input2.promptName) return true;
+    if (input2.teaches) return false;
+    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
+    if (!input2.roadName || input2.roadName === input2.currentName) return false;
+    return !input2.revealed && !input2.learned;
+  }
+  function routePlaqueName(input2) {
+    const answerHidden = hudWithholdsRouteName(input2);
+    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
+  }
+
+  // src/canalRecall/game/landmarkData.ts
+  function pointInPolygon(x, y, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const a = ring[i], b = ring[j];
+      if (a.y > y !== b.y > y && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
+    }
+    return inside;
+  }
+  function neighborhoodAt(neighborhoods, x, y) {
+    return neighborhoods.find((hood) => hood.rings.some((ring) => pointInPolygon(x, y, ring))) || null;
+  }
+  function isWorthACard(landmark) {
+    return !!(landmark.detail || landmark.longDetail || landmark.imageUrl || landmark.wikipediaUrl);
+  }
+
+  // src/canalRecall/game/loadFacts.ts
+  var LOAD_FACTS = [
+    {
+      id: "bikes",
+      en: "At least 10,000 bikes are pulled out of Amsterdam\u2019s canals every year.",
+      nl: "Elk jaar worden er minstens 10.000 fietsen uit de Amsterdamse grachten gehaald.",
+      sources: ["https://guinnessworldrecords.com/world-records/637317-most-bicycles-recovered-from-waterways-city", "https://www.nhnieuws.nl/nieuws/321686/fietsvissers-halen-amsterdamse-grachten-leeg-10-tot-15-duizend-fietsen-per-jaar-komen-eruit/"]
+    },
+    {
+      id: "palacePoles",
+      en: "The Royal Palace on Dam Square stands on 13,659 wooden poles.",
+      nl: "Het Koninklijk Paleis op de Dam staat op 13.659 houten palen.",
+      sources: ["https://www.paleisamsterdam.nl/en/discover-palace/new-town-hall-amsterdam"]
+    },
+    {
+      id: "stationIslands",
+      en: "Central Station stands on three islands that were made for it in the water.",
+      nl: "Het Centraal Station staat op drie eilanden die er speciaal voor in het water zijn gemaakt.",
+      sources: ["https://www.iamsterdam.com/en/whats-on/calendar/attractions-and-sights/sights/amsterdam-central-station"]
+    },
+    {
+      id: "nightWatch",
+      en: "In 1715 pieces were cut off Rembrandt\u2019s Night Watch to fit it between two doors. They were never found.",
+      nl: "In 1715 werden er stukken van de Nachtwacht gesneden, zodat hij tussen twee deuren paste. Ze zijn nooit gevonden.",
+      sources: ["https://www.rijksmuseum.nl/en/stories/10-things/story/10-things-about-rembrandt-s-night-watch", "https://www.rijksmuseum.nl/en/stories/operation-night-watch/story/missing-pieces"]
+    },
+    {
+      id: "catBoat",
+      en: "One boat on the Singel canal is a home for stray cats.",
+      nl: "Op het Singel ligt een boot waar zwerfkatten worden opgevangen.",
+      sources: ["https://www.iamsterdam.com/en/see-and-do/things-to-do/attractions-and-sights/overview-of-attractions/de-poezenboot"]
+    },
+    {
+      id: "airport",
+      en: "Amsterdam\u2019s airport lies on the bottom of a drained lake, about four metres below sea level.",
+      nl: "Schiphol ligt op de bodem van een drooggelegd meer, ongeveer vier meter onder zeeniveau.",
+      sources: ["https://www.schiphol.nl/en/blog/10-fascinating-historical-facts-about-schiphol"]
+    },
+    {
+      id: "bikeGarage",
+      en: "In front of Central Station, 7,000 bikes can be parked under the water.",
+      nl: "Voor het Centraal Station kun je 7.000 fietsen onder water parkeren.",
+      sources: ["https://bicyclenetwork.com.au/newsroom/2023/01/31/amsterdams-underwater-bike-garage-opens-with-7000-spaces/", "https://www.iamexpat.nl/lifestyle/lifestyle-news/end-era-underwater-bike-parking-replaces-fietsflat-amsterdam-centraal"]
+    },
+    {
+      id: "oldChurch",
+      en: "The city\u2019s oldest building is a church, the Oude Kerk. Around 60,000 people were buried in it.",
+      nl: "Het oudste gebouw van de stad is een kerk, de Oude Kerk. Er zijn zo\u2019n 60.000 mensen begraven.",
+      sources: ["https://www.oudekerk.nl/en/about-the-oude-kerk"]
+    },
+    {
+      id: "cycad",
+      en: "One of the plants in the Hortus, the city\u2019s botanical garden, is 300 years old.",
+      nl: "Een van de planten in de Hortus, de botanische tuin van de stad, is 300 jaar oud.",
+      sources: ["https://www.dehortus.nl/en/garden-and-greenhouses/cycads/"]
+    },
+    {
+      id: "nemo",
+      en: "NEMO, the green science museum, stands on top of a road tunnel. Its curve follows the tunnel\u2019s.",
+      nl: "NEMO, het groene wetenschapsmuseum, staat boven op een verkeerstunnel en volgt de bocht ervan.",
+      sources: ["https://www.nemosciencemuseum.nl/en/about-nemo/organization/nemosciencemuseum/building/"]
+    },
+    {
+      id: "forest",
+      en: "The Amsterdamse Bos is a planted forest. It gave work to more than 20,000 unemployed men in the 1930s.",
+      nl: "Het Amsterdamse Bos is aangeplant. Meer dan 20.000 werklozen vonden er in de jaren dertig werk.",
+      sources: ["https://www.amsterdamsebos.nl/english/history"]
+    },
+    {
+      id: "arena",
+      en: "Ajax\u2019s football stadium stores electricity in 148 batteries made for electric cars.",
+      nl: "Het stadion van Ajax bewaart stroom in 148 accu\u2019s voor elektrische auto\u2019s.",
+      sources: ["https://johancruijffarena.nl/en/news/duurzaam/mega-batterij"]
+    },
+    {
+      id: "townHall",
+      en: "The Royal Palace was built as Amsterdam\u2019s city hall. A king took it over in 1808.",
+      nl: "Het Koninklijk Paleis is gebouwd als stadhuis van Amsterdam. In 1808 nam een koning het over.",
+      sources: ["https://royal-house.nl/topics/royal-palace-amsterdam/history"]
+    },
+    {
+      id: "smallHouse",
+      en: "The house at Oude Hoogstraat 22 is only 2.02 metres wide and 6 metres deep.",
+      nl: "Het huis op Oude Hoogstraat 22 is maar 2,02 meter breed en 6 meter diep.",
+      sources: ["https://www.iamsterdam.com/en/see-and-do/things-to-do/attractions-and-sights/architecture/weird-wonderful-houses"]
+    },
+    {
+      id: "microbes",
+      en: "Amsterdam has a museum about microbes, Micropia. It was the first in the world.",
+      nl: "Amsterdam heeft een museum over microben, Micropia. Het was het eerste ter wereld.",
+      sources: ["https://www.artis.nl/en/over-artis/history-of-artis"]
+    }
+  ];
+  var LOAD_FACT_STORAGE_KEY = "canal-recall-load-fact";
+  function nextLoadFact(store, random = Math.random()) {
+    const n = LOAD_FACTS.length;
+    let last = Number.NaN;
+    try {
+      last = Number.parseInt(store?.getItem(LOAD_FACT_STORAGE_KEY) ?? "", 10);
+    } catch {
+    }
+    const i = last >= 0 && last < n ? (last + 1) % n : Math.min(n - 1, Math.floor(Math.max(0, random) * n));
+    try {
+      store?.setItem(LOAD_FACT_STORAGE_KEY, String(i));
+    } catch {
+    }
+    return LOAD_FACTS[i];
+  }
+
+  // src/canalRecall/look/palette.ts
+  var PHOTO_WALL_CELL_MEAN = 225;
+  var LOOK_VARIANTS = {
+    photo: { wallPull: 0.7, glassLift: 0.5, liftBrick: true, litWallGain: 255 / PHOTO_WALL_CELL_MEAN }
+  };
+  var MEASURED_SLATE = ["#76808f", "#606b79", "#8c939c"];
+  var ROOF_TONES = {
+    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE }
+  };
+  var ROOF_SLOT_TONES = {
+    "gravel": { hex: "#9e9281", luma: [112, 156], cell: "flat" },
+    "bitumen-dark": { hex: "#56585e", luma: [62, 96], cell: "flat" },
+    "bitumen-light": { hex: "#a99b84", luma: [150, 182], cell: "flat" },
+    "white-membrane": { hex: "#d9d9d3", luma: [196, 228], cell: "flat" },
+    "pantile-red": { hex: "#b5543a", luma: [84, 124], cell: "tile" },
+    "pantile-dark": { hex: "#6a5248", luma: [64, 98], cell: "tile" },
+    "slate": { hex: "#76808f", luma: [62, 140], cell: "slate" },
+    "zinc": { hex: "#9aa1a6", luma: [138, 176], cell: "slate" },
+    "sedum": { hex: "#7a8350", luma: [96, 132], cell: "flat" },
+    "solar": { hex: "#2e3a52", luma: [44, 70], cell: "flat" },
+    "terrace": { hex: "#a38d74", luma: [124, 162], cell: "flat" },
+    "glass": { hex: "#8fa3ad", luma: [130, 170], cell: "flat" }
+  };
+  var FLAT_ROOF_TONES = { gravel: ROOF_SLOT_TONES.gravel.hex, membrane: ROOF_SLOT_TONES["white-membrane"].hex, bitumen: ROOF_SLOT_TONES["bitumen-dark"].hex, pebble: ROOF_SLOT_TONES["bitumen-light"].hex };
+  var FLAT_ROOF_GREYS = [FLAT_ROOF_TONES.gravel, FLAT_ROOF_TONES.membrane, FLAT_ROOF_TONES.bitumen, FLAT_ROOF_TONES.pebble];
+  var CITY_ROOF = { tile: ROOF_TONES.photo.tile, slate: ROOF_TONES.photo.slate, flat: FLAT_ROOF_GREYS };
+  var PERIOD_WALLS = {
+    photo: {
+      canal: ["#7a3b2c", "#7a3b2c", "#6b3428", "#8c4632", "#9a5846", "#b05a40", "#4a2e26", "#2e2a27", "#3e4a40", "#5d605a", "#e4ddcd"],
+      c19: ["#b05a40", "#b05a40", "#bd6a45", "#a24d38", "#c58b5e", "#d3b184", "#e2d5ba", "#e2d5ba", "#d9c5a4", "#9a5846"],
+      school: ["#8c4a38", "#7a4535", "#9a5240", "#6e3d33", "#a85a3c", "#5e3a32", "#b0603f"],
+      modern: ["#c9b79a", "#b9ad9a", "#a8a49c", "#d3c6ad", "#8f8a82", "#bfb3a0", "#9c7a62", "#b05a40"]
+    }
+  };
+  var PERIOD_PRIORS = {
+    canal: { label: "canal-house centre (before 1860)", wall: PERIOD_WALLS.photo.canal[0], roof: ROOF_TONES.photo.tile[0] },
+    c19: { label: "19th-century ring (1860-1914)", wall: PERIOD_WALLS.photo.c19[0], roof: ROOF_TONES.photo.tile[1] },
+    school: { label: "Amsterdamse School (1915-1944)", wall: PERIOD_WALLS.photo.school[0], roof: ROOF_TONES.photo.slate[0] },
+    modern: { label: "post-war and contemporary (1945+)", wall: PERIOD_WALLS.photo.modern[0], roof: FLAT_ROOF_GREYS[0] }
+  };
+  var BRICK_CELL_MEAN = PHOTO_WALL_CELL_MEAN / 255;
+  var GLASS_TINT_CELL_W = 32;
+  var GLASS_TINT_CELL_H = 64;
+  var PANE_LUMA = [157.19, 92.83, 69.17];
+  var STREAK_LUMA = 240.95;
+  var STREAK_ALPHA = 0.16;
+  var PANE_SCALE = 255 / (PANE_LUMA[0] + (STREAK_LUMA - PANE_LUMA[0]) * STREAK_ALPHA);
+  function glassTintCellValue(x, y) {
+    const t2 = y / (GLASS_TINT_CELL_H - 1);
+    const base = t2 < 0.5 ? PANE_LUMA[0] + (PANE_LUMA[1] - PANE_LUMA[0]) * (t2 / 0.5) : PANE_LUMA[1] + (PANE_LUMA[2] - PANE_LUMA[1]) * ((t2 - 0.5) / 0.5);
+    const left = 5 - 15 * y / 35, right = 17 - 15 * y / 35, streak = y < 35 && x + 0.5 >= left && x + 0.5 < right;
+    return Math.min(255, Math.round((streak ? base + (STREAK_LUMA - base) * STREAK_ALPHA : base) * PANE_SCALE));
+  }
+  var GLASS_TINT_CELL_MEAN = (() => {
+    let sum = 0;
+    for (let y = 0; y < GLASS_TINT_CELL_H; y++) for (let x = 0; x < GLASS_TINT_CELL_W; x++) sum += glassTintCellValue(x, y);
+    return sum / (GLASS_TINT_CELL_W * GLASS_TINT_CELL_H);
+  })();
+  var STONE_CELL_MEAN = 228 / 255;
+  var STREET_GROUND = {
+    // Was [72, 74, 78]: under the rig it drew at luma 67 in sun and 59 in shade, "near-black" (user live play
+    // 2026-10-14). Lifted to a sunlit-grey 88 (just under the klinker carriageway's 91, still cooler than it); with
+    // ownGround/groundLight.ts it draws 88 in sun and 78 in cast shadow, above LOOK's road floor of 65–75.
+    asphalt: { base: [86, 88, 93] },
+    cycle: { base: [150, 66, 58] },
+    // Was [128, 82, 66]: as saturated as the cycle red, so a brick quay read as one wide cycle path from the boat
+    // (user 2026-10-14, Houtmankade). Brick-brown, less saturated; herringbone in mixed tones (ownGround/streetTextures.ts).
+    klinker: { base: [122, 90, 80], joint: "#4b3d38" },
+    pavement: { base: [174, 162, 152], joint: "#7f756b" },
+    kerb: "#b3b1aa",
+    paint: "#f2f0ea",
+    rail: "#6c6e72",
+    bollard: "#5a2a26"
+  };
+  var HIGHLIGHT_CORAL = "#ff8033";
+  var GROUND_TONES = {
+    land: { base: [168, 158, 142], joint: "#857b6d" },
+    paving: { base: [184, 174, 158], joint: "#8f8577" },
+    square: { base: [190, 179, 161], joint: "#958a7c" },
+    // Klinker warm grey-rose, asphalt darker and cooler than it ("so much grey": they shared one band).
+    klinker: { base: [158, 124, 114], joint: "#7a6660" },
+    asphalt: [68, 72, 80],
+    cycle: [156, 76, 66],
+    gravel: [180, 166, 136],
+    park: [96, 140, 70],
+    wood: [70, 112, 58],
+    parking: [102, 102, 105],
+    kerb: "#aaa498",
+    water: "#46707c",
+    // Parks (parks-v1, ownGround/parks.ts, 2026-10-13): mown lawn fresher than the park fill under it, planting beds
+    // as soil with green dabs, shrub planting darker and clumped, bark mulch, play sand, shell/half-paved paths lighter
+    // than street gravel, park asphalt lighter than the road's, ponds the canal tone (a greener one read as a shadow).
+    lawn: [110, 154, 74],
+    bed: { soil: [98, 80, 60], leaf: [84, 122, 58] },
+    shrub: { base: [56, 92, 46], leaf: [76, 116, 56] },
+    bark: [118, 84, 58],
+    sand: [212, 194, 150],
+    parkGravel: [198, 184, 152],
+    parkPath: [110, 110, 112],
+    pond: "#46707c",
+    // Bare unpaved ground (open-ground-v1, lane open-ground-look 2026-11-10): BGT onverhard / half verhard earth. The PDOK
+    // 8 cm orthophoto's dehazed sunlit medians (scripts/own-ground/measure-open-ground-tones.ts) are 136,124,115 (luma 126)
+    // at the lane's spots and 192,185,170 (luma 185, the early-spring flight's dry raised lots in -11_5 / 10_-6) where most
+    // of it lies: as light as the paving-grey land. Drawn at the warm hue between them and luma ~147, with grit dabs at the
+    // land's tone, so it reads as earth, not as rideable paving, beside the courtyard-green meadow (luma 124).
+    bare: { base: [160, 144, 122], grit: [186, 174, 156] }
+  };
+
+  // src/canalRecall/hudTheme.ts
+  var enamelTheme = {
+    // The deep blue of the city's street signs, read off two photographs (2026-12-24): #1b2673 to #1e2b77 where nothing
+    // is reflected. The cobalt used before (#0b3a8c to #1450b8) was the sky in the enamel.
+    enamel: "#1d2877",
+    enamelBright: "#2a378f",
+    enamelDeep: "#151d59",
+    night: "#071430",
+    ink: "#ffffff",
+    inkMuted: "rgba(255,255,255,0.72)",
+    inkDim: "rgba(255,255,255,0.86)",
+    line: "rgba(255,255,255,0.28)",
+    /** Rivet / gold accent (plaque corners, selected hairline). */
+    rivet: "#c4a35a",
+    rivetDeep: "#8a7040",
+    /** Copper stamp (Start / Confirm). */
+    copper: "#b87333",
+    copperHi: "#d9a05b",
+    copperDeep: "#8a5524",
+    copperMid: "#c9844a",
+    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif',
+    /**
+     * Street signs only. Theirs is an open humanist face much like Gill Sans; Cabin is the free one closest to it, set
+     * narrower (`condensed`) and a little apart, in capitals, at a regular weight.
+     */
+    fontSign: '"Cabin", "Gill Sans", "Gill Sans Nova", "Barlow Condensed", sans-serif'
+  };
+  var daylightTheme = {
+    paper: "#f4efe5",
+    paperRaised: "#fbf8f2",
+    paperSunk: "#ebe4d6",
+    ink: "#1f1c17",
+    /** 6.3:1 on paper — secondary copy. */
+    inkMuted: "#5f584d",
+    line: "rgba(31,28,23,0.14)",
+    lineStrong: "rgba(31,28,23,0.26)",
+    fill: "rgba(31,28,23,0.045)",
+    fillHover: "rgba(31,28,23,0.085)",
+    accent: "#b4682c",
+    /** Copper dark enough for text on paper (≈6:1). */
+    accentInk: "#8a4a18",
+    accentSoft: "rgba(180,104,44,0.13)",
+    scrim: "rgba(28,24,18,0.38)",
+    danger: "#a8321f"
+  };
+  var paperTheme = {
+    paper: enamelTheme.enamel,
+    paperRaised: enamelTheme.enamelBright,
+    paperMuted: enamelTheme.enamelDeep,
+    ink: enamelTheme.ink,
+    inkMuted: enamelTheme.inkMuted,
+    line: enamelTheme.line,
+    moss: enamelTheme.enamelBright,
+    mossDark: enamelTheme.enamelDeep,
+    mossSoft: "rgba(20,80,184,0.28)",
+    terracotta: enamelTheme.copper,
+    ochre: enamelTheme.rivet
+  };
+  var plateTheme = {
+    /** The round direction signs, a lighter blue than the street-name plates, as on the street. */
+    blue: "#0a4da2",
+    /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
+    red: "#b23a3a",
+    yellow: "#ffe27a",
+    black: "#111111",
+    /** What the plates are lettered in, for a canvas font string. */
+    font: enamelTheme.fontSign
+  };
+  var hudSurface = {
+    /** Always-on readouts sitting directly on the map. */
+    card: "rgba(255,255,255,0.94)",
+    /** Cards you stop and read: the trivia card, the postcard. */
+    cardSolid: "#ffffff",
+    /** Hairline border. */
+    border: "rgba(31,28,23,0.14)",
+    borderStrong: "rgba(180,104,44,0.6)",
+    /** Drop shadow under a card that floats over the map. */
+    shadow: "rgba(31,28,23,0.22)",
+    /** The thumbstick, which sits over the map and must not hide it. */
+    control: "rgba(251,248,242,0.72)",
+    controlPressed: daylightTheme.accent,
+    controlInk: "rgba(31,28,23,0.62)",
+    /** Thumbstick knob at rest. */
+    controlKnob: "rgba(31,28,23,0.2)",
+    /** Type on the paper plate. */
+    ink: daylightTheme.ink,
+    inkMuted: daylightTheme.inkMuted,
+    accent: daylightTheme.accentInk,
+    /** The destination's one accent in the world: the finish arrow and pin wear the landmark highlight's coral
+     *  (look/highlight.ts, LOOK §Highlight), so "go there" on the HUD and the lit building on the map match. */
+    arrow: HIGHLIGHT_CORAL,
+    fontPlaque: enamelTheme.fontPlaque,
+    /** A loaded face first: canvas ignores `ui-monospace`, so HUD numerals fell
+     *  through to Courier/Menlo. index.html loads JetBrains Mono. */
+    fontMono: '"JetBrains Mono", Menlo, Consolas, monospace',
+    fontUi: 'system-ui, -apple-system, "Segoe UI", sans-serif'
+  };
+
+  // src/canalRecall/enamelSign.ts
+  function enamelSignFont(size, family = enamelTheme.fontSign) {
+    return `500 condensed ${size}px ${family}`;
+  }
+  function enamelSignLayout(measure, opts) {
+    const { x, top: top2, height } = opts;
+    const family = opts.family ?? enamelTheme.fontSign;
+    const padX = Math.round(height * 0.38);
+    const maxFont = Math.round(height * 0.68);
+    const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
+    let text = String(opts.text || "").toLocaleUpperCase("nl");
+    const room = Math.max(10, opts.maxWidth - padX * 2);
+    let size = maxFont;
+    while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
+    if (measure(text, enamelSignFont(size, family)) > room) {
+      let cut2 = text;
+      while (cut2.length > 1 && measure(`${cut2}\u2026`, enamelSignFont(size, family)) > room) cut2 = cut2.slice(0, -1);
+      text = `${cut2.trimEnd()}\u2026`;
+    }
+    const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
+    return {
+      x,
+      y: top2,
+      width,
+      height,
+      // Capitals are 0.7 of the type size.
+      baseline: Math.round(top2 + height / 2 + size * 0.35),
+      fontSize: size,
+      text,
+      radius: Math.max(3, Math.round(height * 0.17))
+    };
+  }
+  function roundedPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rr);
+    ctx.arcTo(x + w, y + h, x, y + h, rr);
+    ctx.arcTo(x, y + h, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+  function drawEnamelSign(ctx, layout, family = enamelTheme.fontSign) {
+    const { x, y, width: w, height: h, radius } = layout;
+    ctx.save();
+    ctx.shadowColor = "rgba(31,28,23,0.4)";
+    ctx.shadowBlur = Math.max(2, h * 0.14);
+    ctx.shadowOffsetY = Math.max(1, h * 0.06);
+    ctx.fillStyle = enamelTheme.enamel;
+    roundedPath(ctx, x, y, w, h, radius);
+    ctx.fill();
+    ctx.shadowColor = "transparent";
+    const gloss = ctx.createLinearGradient(0, y, 0, y + h);
+    gloss.addColorStop(0, "rgba(255,255,255,0.06)");
+    gloss.addColorStop(0.55, "rgba(255,255,255,0)");
+    ctx.fillStyle = gloss;
+    ctx.fill();
+    const edge = ctx.createLinearGradient(0, y, 0, y + h);
+    edge.addColorStop(0, "rgba(255,255,255,0.3)");
+    edge.addColorStop(0.4, "rgba(255,255,255,0)");
+    edge.addColorStop(0.8, "rgba(0,0,0,0)");
+    edge.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.strokeStyle = edge;
+    ctx.lineWidth = 1;
+    roundedPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, radius - 0.5);
+    ctx.stroke();
+    ctx.fillStyle = enamelTheme.ink;
+    ctx.font = enamelSignFont(layout.fontSize, family);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillText(layout.text, x + w / 2, layout.baseline);
+    ctx.restore();
+  }
+
+  // src/canalRecall/game/loadRow.ts
+  var EASE_MS = 220;
+  var MAX_STEP_MS = 90;
+  var CREEP_TO = 0.45;
+  var CREEP_MS = 4500;
+  function startLoadRow(fact, progress, now) {
+    return { shown: 0, clock: 0, at: now, stale: progress > 0.5, fact, place: "", placeAt: 0 };
+  }
+  function stepLoadRow(state, progress, now, place = "") {
+    const dt = Math.min(MAX_STEP_MS, Math.max(0, now - state.at));
+    state.at = now;
+    state.clock += dt;
+    if (state.stale && progress < 0.5) state.stale = false;
+    const real = state.stale || !Number.isFinite(progress) ? 0 : Math.min(1, Math.max(0, progress));
+    const target = Math.max(real, CREEP_TO * (1 - Math.exp(-state.clock / CREEP_MS)));
+    if (target > state.shown) state.shown += (target - state.shown) * (1 - Math.exp(-dt / EASE_MS));
+    if (place && !state.place) {
+      state.place = place;
+      state.placeAt = state.clock;
+    }
+  }
+  var GABLES = ["step", "bell", "neck", "cornice", "spout"];
+  var WIDTHS = [96, 112, 88, 118, 100, 92, 124, 90, 108, 98];
+  var HEIGHTS = [235, 228, 200, 250, 300, 225, 290, 210, 295, 245];
+  var WALLS = [
+    ["#a8432f", "#8d3425"],
+    ["#3c4a52", "#2c373e"],
+    ["#d8b27a", "#bd9560"],
+    ["#7b3a2c", "#652d21"],
+    ["#e9e0cc", "#cfc4ab"],
+    ["#4d6b57", "#3c5645"],
+    ["#c26a3c", "#a5562d"]
+  ];
+  var DOORS = ["#1f5b3a", "#1d2877", "#b23a3a"];
+  var TRIM = "#fffdf4";
+  var GLASS = "#31506a";
+  var TALLEST = 300 + 100 * 0.62 * 1.1;
+  var factFont = (size) => `600 ${size}px ${enamelTheme.fontSign}`;
+  var titleFont = (size) => `700 condensed ${size}px ${enamelTheme.fontSign}`;
+  function balancedLines(text, maxWidth, width) {
+    const breakAt = (limit) => {
+      const out = [];
+      let line2 = "";
+      for (const word of text.split(/\s+/).filter(Boolean)) {
+        const next = line2 ? `${line2} ${word}` : word;
+        if (line2 && width(next) > limit) {
+          out.push(line2);
+          line2 = word;
+        } else line2 = next;
+      }
+      if (line2) out.push(line2);
+      return out;
+    };
+    const best = breakAt(maxWidth);
+    let low = maxWidth / 2, high = maxWidth;
+    for (let i = 0; i < 7; i++) {
+      const mid = (low + high) / 2;
+      const lines = breakAt(mid);
+      if (lines.length <= best.length && lines.every((line2) => width(line2) <= mid)) high = mid;
+      else low = mid;
+    }
+    return breakAt(high);
+  }
+  function loadRowLayout(size, fact, title, measure) {
+    const W = size.width, H = size.height, top2 = size.safeTop ?? 0, bottom = size.safeBottom ?? 0;
+    const narrow = W < 700, low = H < 480;
+    const text = narrow ? 20 : low ? 18 : Math.round(Math.min(36, Math.max(25, W / 64))), titleSize = Math.round(text * 0.8), line2 = Math.round(text * 1.26);
+    const pad = narrow || low ? 14 : 20;
+    const maxCard = Math.min(W - (narrow ? 24 : 80), text * 36);
+    const width = (t2) => measure(t2, factFont(text));
+    const lines = balancedLines(fact, maxCard - pad * 2, width);
+    const cardW = narrow ? maxCard : Math.ceil(Math.max(measure(title, titleFont(titleSize)), ...lines.map(width)) + pad * 2);
+    const cardH = fact ? Math.round(pad * 1.7 + titleSize * 1.3 + lines.length * line2) : 0;
+    const creditY = H - bottom - (low ? 7 : 12), saySize = narrow || low ? 15 : 18;
+    const sayY = creditY - (low ? 17 : 24);
+    const cardY = sayY - saySize - (low ? 8 : 14) - cardH;
+    const signH = low ? 34 : narrow ? 46 : 62;
+    const signY = top2 + (low ? 10 : narrow ? 16 : 28);
+    const pile = Math.min(130, Math.max(28, (cardY - signY) * 0.17));
+    const quay = low ? 16 : 30;
+    const quayY = Math.round(cardY - (narrow && !low ? 34 : 12) - pile - quay);
+    const skyTop = low ? top2 + 12 : signY + signH + 14;
+    const scale = Math.max(0.3, Math.min(1.9, (quayY - skyTop) / TALLEST));
+    const count = Math.max(3, Math.round(W / (103 * scale)));
+    const widths = Array.from({ length: count }, (_, i) => WIDTHS[i % WIDTHS.length]);
+    const fit = W / widths.reduce((a, b) => a + b, 0);
+    let x = 0;
+    const houses = widths.map((w, index2) => {
+      const house = { index: index2, x, width: w * fit, height: HEIGHTS[index2 % HEIGHTS.length] * scale };
+      x += house.width;
+      return house;
+    });
+    return {
+      width: W,
+      height: H,
+      scale,
+      houses,
+      quayY,
+      mudY: quayY + quay,
+      sandY: quayY + quay + pile,
+      card: { x: Math.round((W - cardW) / 2), y: cardY, width: cardW, height: cardH, title: titleSize, text, line: line2, pad },
+      lines,
+      sign: { x: narrow ? 14 : 36, y: signY, height: signH, maxWidth: W - (narrow ? 28 : 72) },
+      sayY,
+      saySize,
+      creditY
+    };
+  }
+  var clamp012 = (v) => Math.min(1, Math.max(0, v));
+  var settle = (v) => {
+    const t2 = clamp012(v) - 1;
+    return 1 + 2.7 * t2 ** 3 + 1.7 * t2 ** 2;
+  };
+  function buildStage(shown, house, count, pile = 0) {
+    const at = shown * (count + 0.5) - house;
+    const k = clamp012(at * 1.7 - pile * 0.25) * 4;
+    return { pile: k >= 4 ? 1 : (Math.floor(k) + 1 - (1 - k % 1) ** 3) / 4, house: clamp012(at * 1.3 - 0.75) };
+  }
+  function gablePath(ctx, kind, w, h) {
+    const at = (points) => points.forEach(([x, y]) => ctx.lineTo(x * w, -y * h));
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    if (kind === "step") at([[0, 0.28], [0.14, 0.28], [0.14, 0.52], [0.28, 0.52], [0.28, 0.78], [0.4, 0.78], [0.4, 1], [0.6, 1], [0.6, 0.78], [0.72, 0.78], [0.72, 0.52], [0.86, 0.52], [0.86, 0.28], [1, 0.28]]);
+    else if (kind === "bell") {
+      ctx.bezierCurveTo(w * 0.02, -h * 0.35, w * 0.27, -h * 0.3, w * 0.27, -h * 0.8);
+      ctx.quadraticCurveTo(w * 0.5, -h * 1.15, w * 0.73, -h * 0.8);
+      ctx.bezierCurveTo(w * 0.73, -h * 0.3, w * 0.98, -h * 0.35, w, 0);
+    } else if (kind === "neck") at([[0.24, 0], [0.24, 0.82], [0.2, 0.82], [0.5, 1.08], [0.8, 0.82], [0.76, 0.82], [0.76, 0]]);
+    else if (kind === "spout") at([[0.38, 0.86], [0.38, 1], [0.62, 1], [0.62, 0.86]]);
+    ctx.lineTo(w, 0);
+    ctx.closePath();
+  }
+  function drawHouse(ctx, house, s) {
+    const { index: i, width: w, height: h } = house;
+    const [wall, foot] = WALLS[i % WALLS.length], gable = GABLES[i % GABLES.length], gh = w * 0.62;
+    const box2 = (x, y, bw, bh, colour) => {
+      ctx.fillStyle = colour;
+      ctx.fillRect(x, y, bw, bh);
+    };
+    if (gable === "cornice") box2(-2 * s, -gh * 0.16, w + 4 * s, gh * 0.16 + 1, TRIM);
+    else {
+      gablePath(ctx, gable, w, gh);
+      ctx.fillStyle = wall;
+      ctx.strokeStyle = TRIM;
+      ctx.lineWidth = 5 * s;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+      ctx.fill();
+    }
+    box2(0, 0, w - s, h, wall);
+    box2(0, h - 52 * s, w - s, 52 * s, foot);
+    if (gable !== "cornice") {
+      box2(w * 0.41 - 2 * s, -gh * 0.62 - 2 * s, w * 0.18 + 4 * s, gh * 0.34 + 4 * s, TRIM);
+      box2(w * 0.41, -gh * 0.62, w * 0.18, gh * 0.34, "#2b2622");
+      box2(w * 0.5 - 2 * s, -gh * 0.78, 4 * s, gh * 0.12, "#2b2622");
+    }
+    const across = w > 100 * s ? 3 : 2, floors = Math.max(2, Math.round((h / s - 60) / 66));
+    const cell = w / (across + 0.9), storey = (h - 72 * s) / floors, ww = cell * 0.66, wh = storey * 0.7;
+    for (let r = 0; r < floors; r++) for (let k = 0; k < across; k++) {
+      const x = (w - across * cell) / 2 + k * cell + cell * 0.17, y = 16 * s + r * storey;
+      box2(x - 3 * s, y - 3 * s, ww + 6 * s, wh + 6 * s, TRIM);
+      box2(x, y, ww, wh, (i * 7 + r * 3 + k) % 5 === 0 ? "#ffd772" : GLASS);
+      box2(x + ww / 2 - 1.2 * s, y, 2.4 * s, wh, TRIM);
+      box2(x, y + wh * 0.4 - 1.2 * s, ww, 2.4 * s, TRIM);
+    }
+    const door = i % 2 ? w * 0.14 : w * 0.62, shop = i % 2 ? w * 0.5 : w * 0.12;
+    box2(door - 3 * s, h - 49 * s, w * 0.24 + 6 * s, 49 * s, TRIM);
+    box2(door, h - 46 * s, w * 0.24, 46 * s, DOORS[i % DOORS.length]);
+    box2(shop - 2 * s, h - 45 * s, w * 0.34 + 4 * s, 30 * s, TRIM);
+    box2(shop, h - 43 * s, w * 0.34, 26 * s, GLASS);
+  }
+  function drawCyclist(ctx, turn) {
+    const line2 = (colour, width, ...points) => {
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.moveTo(points[0], points[1]);
+      for (let i = 2; i < points.length; i += 2) ctx.lineTo(points[i], points[i + 1]);
+      ctx.stroke();
+    };
+    const disc = (x, y, r) => {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+    };
+    const leg = (angle, colour) => {
+      const fx = 2 + Math.cos(angle) * 8, fy = -15 + Math.sin(angle) * 8;
+      line2(colour, 6.5, -8, -42, (fx - 8) / 2 + 9, (fy - 42) / 2 - 4, fx, fy, fx + 5, fy);
+    };
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    leg(turn + Math.PI, "#141c55");
+    for (const x of [-21, 23]) {
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 3.4;
+      disc(x, -15, 14);
+      ctx.stroke();
+      for (let k = 0; k < 3; k++) {
+        const a = turn + k * Math.PI / 3, dx = Math.cos(a) * 13, dy = Math.sin(a) * 13;
+        line2("rgba(17,17,17,0.45)", 1.2, x - dx, -15 - dy, x + dx, -15 + dy);
+      }
+    }
+    line2("#111", 3.4, -21, -15, -10, -38, 14, -38, 2, -15, -21, -15);
+    line2("#111", 3.4, 2, -15, -10, -38);
+    line2("#111", 3.4, 23, -15, 12, -47, 20, -47);
+    leg(turn, "#1d2877");
+    line2("#b23a3a", 10, -8, -43, -3, -64);
+    line2("#b23a3a", 5.5, -2, -62, 8, -53, 18, -48);
+    ctx.fillStyle = "#f0b48a";
+    disc(2, -77, 8.5);
+    ctx.fill();
+    ctx.fillStyle = "#5a3320";
+    ctx.beginPath();
+    ctx.arc(1, -79, 9, Math.PI * 0.95, Math.PI * 1.95);
+    ctx.closePath();
+    ctx.fill();
+  }
+  function drawCloud(ctx, x, y, s) {
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    for (const [cx, cy, r] of [[22, -18, 20], [52, -30, 30], [88, -20, 24], [112, -14, 14]]) {
+      ctx.moveTo(x + (cx + r) * s, y + cy * s);
+      ctx.arc(x + cx * s, y + cy * s, r * s, 0, Math.PI * 2);
+    }
+    ctx.rect(x + 20 * s, y - 20 * s, 92 * s, 20 * s);
+    ctx.fill();
+  }
+  function roundedRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  function drawCard(ctx, L2, title, failure) {
+    const c = L2.card;
+    ctx.save();
+    ctx.shadowColor = "rgba(31,20,8,0.35)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 4;
+    roundedRect(ctx, c.x, c.y, c.width, c.height, 5);
+    ctx.fillStyle = failure ? "#fff" : plateTheme.yellow;
+    ctx.fill();
+    ctx.restore();
+    ctx.fillStyle = plateTheme.black;
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    let y = c.y + c.pad * 0.8 + c.title;
+    if (title) {
+      ctx.font = titleFont(c.title);
+      ctx.fillText(title, c.x + c.pad, y);
+    }
+    y += c.title * 0.3;
+    ctx.font = factFont(c.text);
+    for (const line2 of L2.lines) {
+      y += c.line;
+      ctx.fillText(line2, c.x + c.pad, title ? y : y - c.title * 0.65);
+    }
+  }
+  function drawLoadRow(ctx, size, state, words2, still = false) {
+    const measure = (text, font) => {
+      ctx.font = font;
+      return ctx.measureText(text).width;
+    };
+    ctx.save();
+    const title = words2.failure || !state.fact ? "" : words2.title;
+    const L2 = loadRowLayout(size, words2.failure || state.fact, title, measure);
+    const { width: W, height: H, scale: s, quayY, mudY, sandY } = L2, n = L2.houses.length;
+    const fill2 = (x, y, w, h, colour) => {
+      ctx.fillStyle = colour;
+      ctx.fillRect(x, y, w, h);
+    };
+    fill2(0, 0, W, quayY, "#6fc0ee");
+    const sunR = Math.max(16, 46 * Math.min(1, s)), skyY = L2.sign.y + L2.sign.height / 2;
+    ctx.fillStyle = plateTheme.yellow;
+    ctx.beginPath();
+    ctx.arc(W - sunR * 2.1, skyY + sunR * 0.35, sunR, 0, Math.PI * 2);
+    ctx.fill();
+    const drift = still ? 0 : state.clock / 90, cs = Math.max(0.5, Math.min(1.1, s));
+    drawCloud(ctx, W * (W < 700 ? 0.38 : 0.5) + drift, skyY + 22 * cs, cs);
+    drawCloud(ctx, W * 0.26 + drift * 0.7, skyY + 74 * cs, cs * 0.8);
+    fill2(0, mudY, W, sandY - mudY, "#5b4433");
+    fill2(0, sandY, W, H - sandY, "#d9b36c");
+    for (let x = 0; x < W; x += 64) {
+      fill2(x + 7, mudY + 9, 34, 5, "#6d5340");
+      fill2(x + 30, sandY + 10, 15, 4, "#c69d55");
+    }
+    const pileW = Math.max(5, 12 * Math.min(1, s)), deep = sandY - mudY + 8;
+    const built = L2.houses.map((house) => buildStage(state.shown, house.index, n));
+    for (const house of L2.houses) for (let k = 0; k < 3; k++) {
+      const { pile } = buildStage(state.shown, house.index, n, k);
+      if (pile <= 0) continue;
+      const y = mudY - (1 - pile) * (deep + (mudY - quayY));
+      const x = house.x + house.width * (0.2 + k * 0.3) - pileW / 2;
+      fill2(x, y, pileW, deep, "#8a5a32");
+      fill2(x, y, pileW * 0.3, deep, "#a06c40");
+    }
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, W, quayY);
+    ctx.clip();
+    for (const house of L2.houses) {
+      const up = built[house.index].house;
+      if (up <= 0) continue;
+      const rise = still ? up >= 0.5 ? 1 : 0 : settle(up);
+      ctx.save();
+      ctx.translate(house.x, quayY - house.height + (1 - rise) * (house.height + house.width * 0.8));
+      drawHouse(ctx, house, s);
+      ctx.restore();
+    }
+    ctx.restore();
+    const quay = mudY - quayY;
+    fill2(0, quayY, W, quay, "#a8654a");
+    for (let row = 0; row < 3; row++) {
+      const y = quayY + quay * row / 3;
+      fill2(0, y, W, 1.5, "#8d4f38");
+      for (let x = row % 2 ? 0 : 14; x < W; x += 28) fill2(x, y, 1.5, quay / 3, "#8d4f38");
+    }
+    fill2(0, quayY - 3, W, 6, "#e8e0d0");
+    const rs = Math.max(0.55, Math.min(1.15, s * 1.05)), rideX = state.shown * (W - 76 * rs) + 32 * rs;
+    ctx.save();
+    ctx.translate(rideX, quayY - 2);
+    ctx.scale(rs, rs);
+    drawCyclist(ctx, rideX / rs / 15);
+    ctx.restore();
+    if (state.place) {
+      const drop = still ? 1 : settle((state.clock - state.placeAt) / 380);
+      const sign = enamelSignLayout(measure, { x: L2.sign.x, top: L2.sign.y, height: L2.sign.height, maxWidth: L2.sign.maxWidth, text: state.place });
+      ctx.save();
+      ctx.translate(0, (drop - 1) * (L2.sign.y + L2.sign.height + 12));
+      drawEnamelSign(ctx, sign);
+      ctx.restore();
+    }
+    const c = L2.card;
+    if (c.height) drawCard(ctx, L2, title, !!words2.failure);
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#33210f";
+    if (words2.say && !words2.failure) {
+      ctx.globalAlpha = clamp012(words2.say.alpha);
+      ctx.font = factFont(L2.saySize);
+      ctx.fillText(words2.say.text, W / 2, L2.sayY);
+      ctx.globalAlpha = 1;
+    }
+    ctx.font = `500 12px ${enamelTheme.fontSign}`;
+    ctx.fillText(words2.credit, W / 2, L2.creditY);
+    ctx.restore();
+    return L2;
+  }
+
   // src/canalRecall/engine/startHold.ts
   var START_HOLD_CAP_MS = 1e4;
   var START_HOLD_INTRO_MIN_MS = 1800;
@@ -3847,42 +4626,6 @@
       if (polygon) footprints.set(id, polygon);
     }
     return new Set(dedupeLabelCandidates(candidates, footprints).dropped.map((d) => d.dropped.id));
-  }
-
-  // src/canalRecall/answerPath.ts
-  function normaliseAnswer(value) {
-    return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
-  }
-
-  // src/canalRecall/game/recallRules.ts
-  var MAX_HEADING_OFF_ROAD = Math.PI / 4;
-  var ROUTE_QUIZ_TURN_RADIANS = Math.PI / 6;
-  function hudWithholdsRouteName(input2) {
-    if (input2.promptName) return true;
-    if (input2.teaches) return false;
-    if (input2.candidateName && input2.candidateName !== input2.currentName) return true;
-    if (!input2.roadName || input2.roadName === input2.currentName) return false;
-    return !input2.revealed && !input2.learned;
-  }
-  function routePlaqueName(input2) {
-    const answerHidden = hudWithholdsRouteName(input2);
-    return { routeName: answerHidden ? "" : input2.shownName || input2.roadName, answerHidden };
-  }
-
-  // src/canalRecall/game/landmarkData.ts
-  function pointInPolygon(x, y, ring) {
-    let inside = false;
-    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
-      const a = ring[i], b = ring[j];
-      if (a.y > y !== b.y > y && x < (b.x - a.x) * (y - a.y) / (b.y - a.y) + a.x) inside = !inside;
-    }
-    return inside;
-  }
-  function neighborhoodAt(neighborhoods, x, y) {
-    return neighborhoods.find((hood) => hood.rings.some((ring) => pointInPolygon(x, y, ring))) || null;
-  }
-  function isWorthACard(landmark) {
-    return !!(landmark.detail || landmark.longDetail || landmark.imageUrl || landmark.wikipediaUrl);
   }
 
   // src/canalRecall/game/freeRideWater.ts
@@ -4523,212 +5266,6 @@
   function collectionEnabled(search) {
     return freeRideCollectionEnabled(search);
   }
-
-  // src/canalRecall/look/palette.ts
-  var PHOTO_WALL_CELL_MEAN = 225;
-  var LOOK_VARIANTS = {
-    photo: { wallPull: 0.7, glassLift: 0.5, liftBrick: true, litWallGain: 255 / PHOTO_WALL_CELL_MEAN }
-  };
-  var MEASURED_SLATE = ["#76808f", "#606b79", "#8c939c"];
-  var ROOF_TONES = {
-    photo: { tile: ["#b5543a", "#a8482f", "#c0603f", "#9c4a35"], slate: MEASURED_SLATE }
-  };
-  var ROOF_SLOT_TONES = {
-    "gravel": { hex: "#9e9281", luma: [112, 156], cell: "flat" },
-    "bitumen-dark": { hex: "#56585e", luma: [62, 96], cell: "flat" },
-    "bitumen-light": { hex: "#a99b84", luma: [150, 182], cell: "flat" },
-    "white-membrane": { hex: "#d9d9d3", luma: [196, 228], cell: "flat" },
-    "pantile-red": { hex: "#b5543a", luma: [84, 124], cell: "tile" },
-    "pantile-dark": { hex: "#6a5248", luma: [64, 98], cell: "tile" },
-    "slate": { hex: "#76808f", luma: [62, 140], cell: "slate" },
-    "zinc": { hex: "#9aa1a6", luma: [138, 176], cell: "slate" },
-    "sedum": { hex: "#7a8350", luma: [96, 132], cell: "flat" },
-    "solar": { hex: "#2e3a52", luma: [44, 70], cell: "flat" },
-    "terrace": { hex: "#a38d74", luma: [124, 162], cell: "flat" },
-    "glass": { hex: "#8fa3ad", luma: [130, 170], cell: "flat" }
-  };
-  var FLAT_ROOF_TONES = { gravel: ROOF_SLOT_TONES.gravel.hex, membrane: ROOF_SLOT_TONES["white-membrane"].hex, bitumen: ROOF_SLOT_TONES["bitumen-dark"].hex, pebble: ROOF_SLOT_TONES["bitumen-light"].hex };
-  var FLAT_ROOF_GREYS = [FLAT_ROOF_TONES.gravel, FLAT_ROOF_TONES.membrane, FLAT_ROOF_TONES.bitumen, FLAT_ROOF_TONES.pebble];
-  var CITY_ROOF = { tile: ROOF_TONES.photo.tile, slate: ROOF_TONES.photo.slate, flat: FLAT_ROOF_GREYS };
-  var PERIOD_WALLS = {
-    photo: {
-      canal: ["#7a3b2c", "#7a3b2c", "#6b3428", "#8c4632", "#9a5846", "#b05a40", "#4a2e26", "#2e2a27", "#3e4a40", "#5d605a", "#e4ddcd"],
-      c19: ["#b05a40", "#b05a40", "#bd6a45", "#a24d38", "#c58b5e", "#d3b184", "#e2d5ba", "#e2d5ba", "#d9c5a4", "#9a5846"],
-      school: ["#8c4a38", "#7a4535", "#9a5240", "#6e3d33", "#a85a3c", "#5e3a32", "#b0603f"],
-      modern: ["#c9b79a", "#b9ad9a", "#a8a49c", "#d3c6ad", "#8f8a82", "#bfb3a0", "#9c7a62", "#b05a40"]
-    }
-  };
-  var PERIOD_PRIORS = {
-    canal: { label: "canal-house centre (before 1860)", wall: PERIOD_WALLS.photo.canal[0], roof: ROOF_TONES.photo.tile[0] },
-    c19: { label: "19th-century ring (1860-1914)", wall: PERIOD_WALLS.photo.c19[0], roof: ROOF_TONES.photo.tile[1] },
-    school: { label: "Amsterdamse School (1915-1944)", wall: PERIOD_WALLS.photo.school[0], roof: ROOF_TONES.photo.slate[0] },
-    modern: { label: "post-war and contemporary (1945+)", wall: PERIOD_WALLS.photo.modern[0], roof: FLAT_ROOF_GREYS[0] }
-  };
-  var BRICK_CELL_MEAN = PHOTO_WALL_CELL_MEAN / 255;
-  var GLASS_TINT_CELL_W = 32;
-  var GLASS_TINT_CELL_H = 64;
-  var PANE_LUMA = [157.19, 92.83, 69.17];
-  var STREAK_LUMA = 240.95;
-  var STREAK_ALPHA = 0.16;
-  var PANE_SCALE = 255 / (PANE_LUMA[0] + (STREAK_LUMA - PANE_LUMA[0]) * STREAK_ALPHA);
-  function glassTintCellValue(x, y) {
-    const t2 = y / (GLASS_TINT_CELL_H - 1);
-    const base = t2 < 0.5 ? PANE_LUMA[0] + (PANE_LUMA[1] - PANE_LUMA[0]) * (t2 / 0.5) : PANE_LUMA[1] + (PANE_LUMA[2] - PANE_LUMA[1]) * ((t2 - 0.5) / 0.5);
-    const left = 5 - 15 * y / 35, right = 17 - 15 * y / 35, streak = y < 35 && x + 0.5 >= left && x + 0.5 < right;
-    return Math.min(255, Math.round((streak ? base + (STREAK_LUMA - base) * STREAK_ALPHA : base) * PANE_SCALE));
-  }
-  var GLASS_TINT_CELL_MEAN = (() => {
-    let sum = 0;
-    for (let y = 0; y < GLASS_TINT_CELL_H; y++) for (let x = 0; x < GLASS_TINT_CELL_W; x++) sum += glassTintCellValue(x, y);
-    return sum / (GLASS_TINT_CELL_W * GLASS_TINT_CELL_H);
-  })();
-  var STONE_CELL_MEAN = 228 / 255;
-  var STREET_GROUND = {
-    // Was [72, 74, 78]: under the rig it drew at luma 67 in sun and 59 in shade, "near-black" (user live play
-    // 2026-10-14). Lifted to a sunlit-grey 88 (just under the klinker carriageway's 91, still cooler than it); with
-    // ownGround/groundLight.ts it draws 88 in sun and 78 in cast shadow, above LOOK's road floor of 65–75.
-    asphalt: { base: [86, 88, 93] },
-    cycle: { base: [150, 66, 58] },
-    // Was [128, 82, 66]: as saturated as the cycle red, so a brick quay read as one wide cycle path from the boat
-    // (user 2026-10-14, Houtmankade). Brick-brown, less saturated; herringbone in mixed tones (ownGround/streetTextures.ts).
-    klinker: { base: [122, 90, 80], joint: "#4b3d38" },
-    pavement: { base: [174, 162, 152], joint: "#7f756b" },
-    kerb: "#b3b1aa",
-    paint: "#f2f0ea",
-    rail: "#6c6e72",
-    bollard: "#5a2a26"
-  };
-  var HIGHLIGHT_CORAL = "#ff8033";
-  var GROUND_TONES = {
-    land: { base: [168, 158, 142], joint: "#857b6d" },
-    paving: { base: [184, 174, 158], joint: "#8f8577" },
-    square: { base: [190, 179, 161], joint: "#958a7c" },
-    // Klinker warm grey-rose, asphalt darker and cooler than it ("so much grey": they shared one band).
-    klinker: { base: [158, 124, 114], joint: "#7a6660" },
-    asphalt: [68, 72, 80],
-    cycle: [156, 76, 66],
-    gravel: [180, 166, 136],
-    park: [96, 140, 70],
-    wood: [70, 112, 58],
-    parking: [102, 102, 105],
-    kerb: "#aaa498",
-    water: "#46707c",
-    // Parks (parks-v1, ownGround/parks.ts, 2026-10-13): mown lawn fresher than the park fill under it, planting beds
-    // as soil with green dabs, shrub planting darker and clumped, bark mulch, play sand, shell/half-paved paths lighter
-    // than street gravel, park asphalt lighter than the road's, ponds the canal tone (a greener one read as a shadow).
-    lawn: [110, 154, 74],
-    bed: { soil: [98, 80, 60], leaf: [84, 122, 58] },
-    shrub: { base: [56, 92, 46], leaf: [76, 116, 56] },
-    bark: [118, 84, 58],
-    sand: [212, 194, 150],
-    parkGravel: [198, 184, 152],
-    parkPath: [110, 110, 112],
-    pond: "#46707c",
-    // Bare unpaved ground (open-ground-v1, lane open-ground-look 2026-11-10): BGT onverhard / half verhard earth. The PDOK
-    // 8 cm orthophoto's dehazed sunlit medians (scripts/own-ground/measure-open-ground-tones.ts) are 136,124,115 (luma 126)
-    // at the lane's spots and 192,185,170 (luma 185, the early-spring flight's dry raised lots in -11_5 / 10_-6) where most
-    // of it lies: as light as the paving-grey land. Drawn at the warm hue between them and luma ~147, with grit dabs at the
-    // land's tone, so it reads as earth, not as rideable paving, beside the courtyard-green meadow (luma 124).
-    bare: { base: [160, 144, 122], grit: [186, 174, 156] }
-  };
-
-  // src/canalRecall/hudTheme.ts
-  var enamelTheme = {
-    // The deep blue of the city's street signs, read off two photographs (2026-12-24): #1b2673 to #1e2b77 where nothing
-    // is reflected. The cobalt used before (#0b3a8c to #1450b8) was the sky in the enamel.
-    enamel: "#1d2877",
-    enamelBright: "#2a378f",
-    enamelDeep: "#151d59",
-    night: "#071430",
-    ink: "#ffffff",
-    inkMuted: "rgba(255,255,255,0.72)",
-    inkDim: "rgba(255,255,255,0.86)",
-    line: "rgba(255,255,255,0.28)",
-    /** Rivet / gold accent (plaque corners, selected hairline). */
-    rivet: "#c4a35a",
-    rivetDeep: "#8a7040",
-    /** Copper stamp (Start / Confirm). */
-    copper: "#b87333",
-    copperHi: "#d9a05b",
-    copperDeep: "#8a5524",
-    copperMid: "#c9844a",
-    fontPlaque: '"Barlow Condensed", "Arial Narrow", "Helvetica Neue Condensed", sans-serif',
-    /**
-     * Street signs only. Theirs is an open humanist face much like Gill Sans; Cabin is the free one closest to it, set
-     * narrower (`condensed`) and a little apart, in capitals, at a regular weight.
-     */
-    fontSign: '"Cabin", "Gill Sans", "Gill Sans Nova", "Barlow Condensed", sans-serif'
-  };
-  var daylightTheme = {
-    paper: "#f4efe5",
-    paperRaised: "#fbf8f2",
-    paperSunk: "#ebe4d6",
-    ink: "#1f1c17",
-    /** 6.3:1 on paper — secondary copy. */
-    inkMuted: "#5f584d",
-    line: "rgba(31,28,23,0.14)",
-    lineStrong: "rgba(31,28,23,0.26)",
-    fill: "rgba(31,28,23,0.045)",
-    fillHover: "rgba(31,28,23,0.085)",
-    accent: "#b4682c",
-    /** Copper dark enough for text on paper (≈6:1). */
-    accentInk: "#8a4a18",
-    accentSoft: "rgba(180,104,44,0.13)",
-    scrim: "rgba(28,24,18,0.38)",
-    danger: "#a8321f"
-  };
-  var paperTheme = {
-    paper: enamelTheme.enamel,
-    paperRaised: enamelTheme.enamelBright,
-    paperMuted: enamelTheme.enamelDeep,
-    ink: enamelTheme.ink,
-    inkMuted: enamelTheme.inkMuted,
-    line: enamelTheme.line,
-    moss: enamelTheme.enamelBright,
-    mossDark: enamelTheme.enamelDeep,
-    mossSoft: "rgba(20,80,184,0.28)",
-    terracotta: enamelTheme.copper,
-    ochre: enamelTheme.rivet
-  };
-  var plateTheme = {
-    /** The round direction signs, a lighter blue than the street-name plates, as on the street. */
-    blue: "#0a4da2",
-    /** Where you are going, on white. Softer than the signs' own red, which David found too stark (2026-12-27); as readable, 5.9:1. */
-    red: "#b23a3a",
-    yellow: "#ffe27a",
-    black: "#111111",
-    /** What the plates are lettered in, for a canvas font string. */
-    font: enamelTheme.fontSign
-  };
-  var hudSurface = {
-    /** Always-on readouts sitting directly on the map. */
-    card: "rgba(255,255,255,0.94)",
-    /** Cards you stop and read: the trivia card, the postcard. */
-    cardSolid: "#ffffff",
-    /** Hairline border. */
-    border: "rgba(31,28,23,0.14)",
-    borderStrong: "rgba(180,104,44,0.6)",
-    /** Drop shadow under a card that floats over the map. */
-    shadow: "rgba(31,28,23,0.22)",
-    /** The thumbstick, which sits over the map and must not hide it. */
-    control: "rgba(251,248,242,0.72)",
-    controlPressed: daylightTheme.accent,
-    controlInk: "rgba(31,28,23,0.62)",
-    /** Thumbstick knob at rest. */
-    controlKnob: "rgba(31,28,23,0.2)",
-    /** Type on the paper plate. */
-    ink: daylightTheme.ink,
-    inkMuted: daylightTheme.inkMuted,
-    accent: daylightTheme.accentInk,
-    /** The destination's one accent in the world: the finish arrow and pin wear the landmark highlight's coral
-     *  (look/highlight.ts, LOOK §Highlight), so "go there" on the HUD and the lit building on the map match. */
-    arrow: HIGHLIGHT_CORAL,
-    fontPlaque: enamelTheme.fontPlaque,
-    /** A loaded face first: canvas ignores `ui-monospace`, so HUD numerals fell
-     *  through to Courier/Menlo. index.html loads JetBrains Mono. */
-    fontMono: '"JetBrains Mono", Menlo, Consolas, monospace',
-    fontUi: 'system-ui, -apple-system, "Segoe UI", sans-serif'
-  };
 
   // src/canalRecall/game/freeRideCollectionDraw.ts
   function drawDiscoveryToken(ctx, x, y, size, alpha) {
@@ -7136,80 +7673,6 @@
     };
   }
 
-  // src/canalRecall/enamelSign.ts
-  function enamelSignFont(size, family = enamelTheme.fontSign) {
-    return `500 condensed ${size}px ${family}`;
-  }
-  function enamelSignLayout(measure, opts) {
-    const { x, top: top2, height } = opts;
-    const family = opts.family ?? enamelTheme.fontSign;
-    const padX = Math.round(height * 0.38);
-    const maxFont = Math.round(height * 0.68);
-    const minFont = Math.min(maxFont, opts.minFontSize ?? Math.round(height * 0.5));
-    let text = String(opts.text || "").toLocaleUpperCase("nl");
-    const room = Math.max(10, opts.maxWidth - padX * 2);
-    let size = maxFont;
-    while (size > minFont && measure(text, enamelSignFont(size, family)) > room) size -= 1;
-    if (measure(text, enamelSignFont(size, family)) > room) {
-      let cut2 = text;
-      while (cut2.length > 1 && measure(`${cut2}\u2026`, enamelSignFont(size, family)) > room) cut2 = cut2.slice(0, -1);
-      text = `${cut2.trimEnd()}\u2026`;
-    }
-    const width = Math.min(opts.maxWidth, Math.ceil(measure(text, enamelSignFont(size, family)) + padX * 2));
-    return {
-      x,
-      y: top2,
-      width,
-      height,
-      // Capitals are 0.7 of the type size.
-      baseline: Math.round(top2 + height / 2 + size * 0.35),
-      fontSize: size,
-      text,
-      radius: Math.max(3, Math.round(height * 0.17))
-    };
-  }
-  function roundedPath(ctx, x, y, w, h, r) {
-    const rr = Math.min(r, w / 2, h / 2);
-    ctx.beginPath();
-    ctx.moveTo(x + rr, y);
-    ctx.arcTo(x + w, y, x + w, y + h, rr);
-    ctx.arcTo(x + w, y + h, x, y + h, rr);
-    ctx.arcTo(x, y + h, x, y, rr);
-    ctx.arcTo(x, y, x + w, y, rr);
-    ctx.closePath();
-  }
-  function drawEnamelSign(ctx, layout, family = enamelTheme.fontSign) {
-    const { x, y, width: w, height: h, radius } = layout;
-    ctx.save();
-    ctx.shadowColor = "rgba(31,28,23,0.4)";
-    ctx.shadowBlur = Math.max(2, h * 0.14);
-    ctx.shadowOffsetY = Math.max(1, h * 0.06);
-    ctx.fillStyle = enamelTheme.enamel;
-    roundedPath(ctx, x, y, w, h, radius);
-    ctx.fill();
-    ctx.shadowColor = "transparent";
-    const gloss = ctx.createLinearGradient(0, y, 0, y + h);
-    gloss.addColorStop(0, "rgba(255,255,255,0.06)");
-    gloss.addColorStop(0.55, "rgba(255,255,255,0)");
-    ctx.fillStyle = gloss;
-    ctx.fill();
-    const edge = ctx.createLinearGradient(0, y, 0, y + h);
-    edge.addColorStop(0, "rgba(255,255,255,0.3)");
-    edge.addColorStop(0.4, "rgba(255,255,255,0)");
-    edge.addColorStop(0.8, "rgba(0,0,0,0)");
-    edge.addColorStop(1, "rgba(0,0,0,0.35)");
-    ctx.strokeStyle = edge;
-    ctx.lineWidth = 1;
-    roundedPath(ctx, x + 0.5, y + 0.5, w - 1, h - 1, radius - 0.5);
-    ctx.stroke();
-    ctx.fillStyle = enamelTheme.ink;
-    ctx.font = enamelSignFont(layout.fontSize, family);
-    ctx.textAlign = "center";
-    ctx.textBaseline = "alphabetic";
-    ctx.fillText(layout.text, x + w / 2, layout.baseline);
-    ctx.restore();
-  }
-
   // src/canalRecall/game/wordRider.ts
   var SEEN_M = 20;
   var EYE_M = 20;
@@ -9541,7 +10004,7 @@
   var HANDOVER_NOTICE_HOLD_S = 1;
   var HANDOVER_NOTICE_FADE_S = 0.8;
   var HANDOVER_NOTICE_DURATION_S = HANDOVER_NOTICE_HOLD_S + HANDOVER_NOTICE_FADE_S;
-  function clamp012(value) {
+  function clamp013(value) {
     return value <= 0 ? 0 : value >= 1 ? 1 : value;
   }
   function isHandoverCameraActive(handover) {
@@ -9550,7 +10013,7 @@
   function handoverNoticeState(handover) {
     if (!handover || handover.elapsed >= handover.noticeDuration) return null;
     const hold = Math.max(0, handover.noticeDuration - HANDOVER_NOTICE_FADE_S);
-    const alpha = handover.elapsed <= hold ? 1 : clamp012(1 - (handover.elapsed - hold) / Math.max(1e-6, handover.noticeDuration - hold));
+    const alpha = handover.elapsed <= hold ? 1 : clamp013(1 - (handover.elapsed - hold) / Math.max(1e-6, handover.noticeDuration - hold));
     if (alpha <= 0) return null;
     const title = handover.pierName ? `Docked at ${handover.pierName}` : handover.vessel === "boat" ? "Landed ashore" : "Ferry docked";
     return {
@@ -10579,9 +11042,9 @@
   var BEND_DEG = 35;
   var CLOSE_IN_TAU_S = 1.6;
   var CLOSE_OUT_TAU_S = 0.55;
-  var clamp013 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
+  var clamp014 = (v) => v < 0 ? 0 : v > 1 ? 1 : v;
   var smooth3 = (t2) => {
-    const x = clamp013(t2);
+    const x = clamp014(t2);
     return x * x * (3 - 2 * x);
   };
   function closenessTarget(speedFraction, bendAheadM) {
@@ -10590,11 +11053,11 @@
     return speed * bend;
   }
   function stepCloseness(current2, target, dtS, reducedMotion = false) {
-    if (!Number.isFinite(current2)) return clamp013(target);
-    if (reducedMotion || !(dtS > 0)) return clamp013(target);
+    if (!Number.isFinite(current2)) return clamp014(target);
+    if (reducedMotion || !(dtS > 0)) return clamp014(target);
     const tau = target < current2 ? CLOSE_OUT_TAU_S : CLOSE_IN_TAU_S;
     const next = current2 + (target - current2) * (1 - Math.exp(-Math.min(dtS, 0.25) / tau));
-    return Math.abs(target - next) < 1e-3 ? clamp013(target) : clamp013(next);
+    return Math.abs(target - next) < 1e-3 ? clamp014(target) : clamp014(next);
   }
   function bendAhead(path, at, pxPerM, hint2 = 0, lookM = 90, stepM = 8) {
     const n = path?.length ?? 0;
@@ -10928,6 +11391,31 @@
       this._loadingQuipText = text;
       return { text, alpha: loadQuipAlpha(elapsed) };
     }
+    /** The canal row built while the game loads (loadRow.ts), with one fact for the whole load. */
+    _drawLoadingScreen(ctx, progress, say = null) {
+      const now = performance.now();
+      if (!this._loadRow) {
+        let store = null;
+        try {
+          store = window.localStorage;
+        } catch {
+        }
+        this._loadRow = startLoadRow((this.cityId || "amsterdam") === "amsterdam" ? nextLoadFact(store)[language()] : "", progress, now);
+        this._loadRowStill = !!window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
+        for (const face of ["600 20px Cabin", "500 condensed 40px Cabin", "700 condensed 20px Cabin"]) void document.fonts?.load(face).catch(() => {
+        });
+      }
+      const row = this._loadRow;
+      const here = !row.place && !row.stale && progress >= HOLD_FROM && this.player ? neighborhoodAt(this.neighborhoods ?? [], this.player.x, this.player.y)?.name : "";
+      stepLoadRow(row, progress, now, here || "");
+      const { safeTop = 0, safeBottom = 0 } = this.viewport ?? {};
+      drawLoadRow(ctx, { width: CANVAS_W, height: CANVAS_H, safeTop, safeBottom }, row, {
+        title: t("ride.load.didYouKnow"),
+        credit: t("ride.load.credit"),
+        say,
+        failure: this._loadFailed ? this.loadingMessage : null
+      }, this._loadRowStill);
+    }
     _tickHeldWorld() {
       if (!this._startHoldTicking) return;
       const view = this.vectorMap;
@@ -10960,7 +11448,7 @@
       }
       ctx.save();
       ctx.globalAlpha = alpha;
-      this.loadingScreen.draw(ctx, this.loadingMessage, 1);
+      this._drawLoadingScreen(ctx, 1);
       ctx.restore();
     }
     /** The zoom to save as the player's: the flight's landing zoom while one owns the camera (introFlight.ts playerZoom). */
@@ -11361,12 +11849,12 @@
         line2 = near ? t("ferry.steerIn", { name: this._placeNameNow(near.name, t("ferry.pier")), metres: Math.max(1, Math.round(near.distance / PIXELS_PER_METER)) }) : isCanalBoat ? t("ferry.anyDock") : t("ferry.dockAt", { name: this._placeNameNow(player.ferryDestinations || t("ferry.otherSide"), t("ferry.otherSide")) });
       }
       const surface = window.CanalRecallUi.hudSurface;
-      const titleFont = `700 18px ${surface.fontPlaque}`, lineFont = `500 14px ${surface.fontUi}`;
+      const titleFont2 = `700 18px ${surface.fontPlaque}`, lineFont = `500 14px ${surface.fontUi}`;
       ctx.save();
       ctx.globalAlpha = alpha;
       ctx.textAlign = "left";
       ctx.textBaseline = "alphabetic";
-      ctx.font = titleFont;
+      ctx.font = titleFont2;
       const titleWidth = ctx.measureText(title).width;
       ctx.font = lineFont;
       const room = CANVAS_W - 24 - 28;
@@ -11377,7 +11865,7 @@
       this.hud.paperCard(ctx, { x, y: top2, width, height }, { solid: true, radius: 10 });
       this._ferryNoticeBottom = top2 + height;
       ctx.fillStyle = surface.ink;
-      ctx.font = titleFont;
+      ctx.font = titleFont2;
       ctx.fillText(title, x + 14, top2 + 25, width - 28);
       ctx.font = lineFont;
       ctx.fillStyle = surface.inkMuted;
@@ -11624,6 +12112,7 @@
           prevDom.tucked = tucked;
         }
       }
+      if (this.state !== GameState.LOADING && !this._revealDissolve) this._loadRow = null;
       if (this.state === GameState.MENU) {
         this._renderMenu();
         return;
@@ -11634,8 +12123,7 @@
         return;
       }
       if (this.state === GameState.LOADING) {
-        const quip = this._loadQuipNow();
-        this.loadingScreen.draw(ctx, this.loadingMessage, this.loadingProgress, quip);
+        this._drawLoadingScreen(ctx, this.loadingProgress, this._loadQuipNow());
         this._tickHeldWorld();
         return;
       }

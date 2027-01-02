@@ -71,7 +71,7 @@ export function buildPrinsengracht677693(_w: number, _d: number, b: BuildingTool
         sill(t, f, [c[0], c[2]], w, [5.15, 8.18, 10.95, 13.4]); sill(t, f, [m], W, [10.7, 13.2]); for (const s of [c[0], c[2]]) slab(t, f.f, s, 2.17, w + 0.14, 0.12, 0.12, C.stone, 0);
         for (const e of [-1, 1]) slab(t, f.f, m + e * (W / 2 + 0.09), g.y(8.1), 0.18, 1.95, 0.1, C.stone, 0); slab(t, f.f, m, g.y(10.0), W + 0.5, 0.16, 0.16, C.stone, 0);
         // the stone doorcase, and over it the framed window with its scrolls and crest
-        doorcase(t, f, m, 1.35, 1.75, 3.7, 4.95, 1); slab(t, f.f, m, 0.05, 2.6, 1.6, 1.1, C.hard, 0);
+        doorcase(t, f, m, 1.35, 1.75, 3.7, 4.95, 1);
         for (const e of [-1, 1]) { const x = m + e * 0.78; slab(t, f.f, x, g.y(4.85), 0.24, 2.3, 0.12, C.stone, 0); lumps(t, f.f, x + e * 0.22, g.y(5.2), 0.06, [[0, 0, 0.24, 1, 1, 0.5], [-e * 0.05, 0.42, 0.15, 1, 1.4, 0.5]], C.stone); }
         slab(t, f.f, m, g.y(7.12), 2.0, 0.16, 0.26, C.stone, 0); poly(t, f.f, m, g.y(7.28), dome(0.9, 0.5, 12), 0.16, C.stone, 0); lumps(t, f.f, m, g.y(7.45), 0.16, [[0, 0, 0.17, 1, 1, 0.5], [-0.3, -0.04, 0.12, 1, 1, 0.5], [0.3, -0.04, 0.12, 1, 1, 0.5]], C.stone);
         letters(t, f.f, 'GELDER', c[0] + 0.1, g.y(7.52), 0.03, 0.042, 0.02, C.gilt); letters(t, f.f, 'LAND', c[2] - 0.05, g.y(7.52), 0.03, 0.042, 0.02, C.gilt);

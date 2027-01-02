@@ -2,6 +2,7 @@
  * A house of about 1870 to 1910 as one line of the row kits (scripts/landmarks/amsterdam-1890-row.ts), made into one mesh for building
  * types: the pieces of the streets already built, for a house anywhere. Heights and places are read off its straightened photo.
  */
+import {FLUSH} from './flush.ts';
 import * as T from 'three';
 import type {BuildingTools} from '../landmarks/cultural-builders';
 import {all, cornice, loose, stripes, whiteBalcony, type Line, type Piece} from '../landmarks/amsterdam-1870-row';
@@ -19,9 +20,9 @@ const SLOTS: Partial<Record<Col, Slot>> = {brick: 'brick', greyBrick: 'brick', g
 const TINTS: Partial<Record<Col, string>> = {brick: '#7d5548', greyBrick: '#654a42', gold: '#8a5c48', blue: '#454c4c', red: '#8f1f2b', ochre: '#dfdbcd', white: '#d5cfbf', concrete: '#6d7478', dark: '#1f2422', green: '#2b2f2e', frame: '#e2dfd4', bronze: '#33302d', stone: '#a5a49c', slate: '#53565a', copper: '#5d5d5e', pink: '#8f8b80', canopyGlass: '#aab0ae', voidLining: '#2a2c2c', glass: '#46545c'};
 
 /** White stones in the course over a window: one in the middle and one at each end, leaning outward. */
-export const wedges = (ts: number[], heads: number[], w: number, h = 0.36, c: Col = TRIM): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 0, 1]) { const x = t + s * w * 0.5; p.slab([[x - 0.08, y + 0.05], [x + 0.08, y + 0.05], [x + 0.11 + s * 0.09, y + 0.05 + h], [x - 0.11 + s * 0.09, y + 0.05 + h]], 0, 0.045, c); } };
+export const wedges = (ts: number[], heads: number[], w: number, h = 0.36, c: Col = TRIM): Piece => p => { for (const y of heads) for (const t of ts) for (const s of [-1, 0, 1]) { const x = t + s * w * 0.5; p.slab([[x - 0.08, y + 0.05], [x + 0.08, y + 0.05], [x + 0.11 + s * 0.09, y + 0.05 + h], [x - 0.11 + s * 0.09, y + 0.05 + h]], 0, s ? FLUSH : 0.045, c); } };
 /** White ends and a key on the arch over a window. */
-export const keys = (ts: number[], heads: number[], w: number, rise = 0.24, c: Col = TRIM): Piece => p => { for (const y of heads) for (const t of ts) { p.slab([[t - 0.09, y + rise], [t + 0.09, y + rise], [t + 0.12, y + rise + 0.3], [t - 0.12, y + rise + 0.3]], 0, 0.08, c); for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.06, y + 0.04], [x + s * 0.15, y - 0.06], [x + s * 0.23, y + 0.24], [x + s * 0.05, y + 0.3]]; p.slab(s > 0 ? q : q.reverse(), 0, 0.045, c); } } };
+export const keys = (ts: number[], heads: number[], w: number, rise = 0.24, c: Col = TRIM): Piece => p => { for (const y of heads) for (const t of ts) { p.slab([[t - 0.09, y + rise], [t + 0.09, y + rise], [t + 0.12, y + rise + 0.3], [t - 0.12, y + rise + 0.3]], 0, 0.08, c); for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.06, y + 0.04], [x + s * 0.15, y - 0.06], [x + s * 0.23, y + 0.24], [x + s * 0.05, y + 0.3]]; p.slab(s > 0 ? q : q.reverse(), 0, FLUSH, c); } } };
 /** How deep the doors stand behind the wall in an arched porch. */
 const PORCH_D = 0.45;
 /** Two front doors side by side in one arched porch: middle, width, top. The opening is real (`opens` keeps the wall out of it): doors painted on the wall looked flat (David, 1 January 2027). `floor`: how high they stand over the pavement. */

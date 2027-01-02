@@ -3,6 +3,7 @@
  * Amsterdam, CC BY 4.0). Balconies before the middle window again, now under brick hoist towers, stepped gables and a pierced parapet;
  * and older fronts: one in two colours of brick, one painted grey, two under deep white gutters.
  */
+import {FLUSH} from '../flush.ts';
 import {ARCH, type House, LEAF, PLINTH, rect, SILL, WALL, WHITE, type Col, type Design, type Pt} from '../house.ts';
 import {eaves, lilies, near, quad, skirt, stones, timber, type S} from './lennepstraat.ts';
 import {balcony, BAND, deepDoors, ears, gableOn, gutter, hoist, house, light, lights, pairDoors, QUAY, shut, steps, teeth, TILE} from './dacosta.ts';
@@ -12,7 +13,7 @@ const TILE2: Col = 'blue';
 /** A stone at the crown of an arch. */
 export const key = (h: House, t: number, y: number, o: {H?: number; c?: Col} = {}) => { const H = o.H ?? 0.32; quad(h, [[t - 0.08, y], [t + 0.08, y], [t + 0.12, y + H], [t - 0.12, y + H]], 0.05, o.c ?? BAND); };
 /** A slanted stone at both ends of an arch. */
-export const quads = (h: House, t: number, w: number, y: number, c: Col = BAND) => { for (const s of [-1, 1]) { const x = t + s * (w / 2 + 0.02), q: Pt[] = [[x - s * 0.02, y], [x + s * 0.17, y], [x + s * 0.24, y + 0.36], [x + s * 0.02, y + 0.36]]; quad(h, s > 0 ? q : q.reverse(), 0.045, c); } };
+export const quads = (h: House, t: number, w: number, y: number, c: Col = BAND) => { for (const s of [-1, 1]) { const x = t + s * (w / 2 + 0.02), q: Pt[] = [[x - s * 0.02, y], [x + s * 0.17, y], [x + s * 0.24, y + 0.36], [x + s * 0.02, y + 0.36]]; quad(h, s > 0 ? q : q.reverse(), FLUSH, c); } };
 /** The little yellow star in the tiles over a window. */
 export const star = (h: House, t: number, y: number) => { for (const [u, v] of [[0, 0.09], [0, -0.09], [0.09, 0], [-0.09, 0]]) h.p.face([[t + u - 0.045, y + v], [t + u, y + v - 0.045], [t + u + 0.045, y + v], [t + u, y + v + 0.045]], [], 0.03, BAND); };
 /** A filled low arch over a pair of doors or a window that has none of its own. */

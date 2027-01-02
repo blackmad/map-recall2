@@ -75,7 +75,7 @@ The classic canvas files still describe the structure:
 | `js/osm-loader.js` | Fetch/simplify OSM roads; lat/lng → world pixels |
 | `js/road-network.js` | Spatial grid; nearest-road, surface and street-name queries |
 | `js/map-picker.js` | Leaflet picker for route origin/destination |
-| `js/loading-screen.js` | Loading progress |
+| `src/canalRecall/game/loadRow.ts`, `loadFacts.ts` | The loading screen: a canal row built as the game loads, with one checked fact |
 | `js/vector-map.js` | Vector basemap rendering |
 | `js/ferry-travel.js` | Ferry crossings (companion to the typed `ferry-network` bundle) |
 

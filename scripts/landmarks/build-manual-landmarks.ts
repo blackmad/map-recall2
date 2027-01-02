@@ -815,6 +815,7 @@ import {buildNieuweKerk} from './nieuwe-kerk-builder';
 import {buildConcertgebouw} from './concertgebouw-builder';
 import {buildStadhuis} from './stadhuis-builder';
 import {lod1SourcePath} from './lod1-sources';
+import {beginStoops, endStoops} from './stoop-fronts';
 import {DRESSED_DOORS, dressFlatDoors, panelHex} from './dressFlatDoors';
 import {SET_IN_BITS, SET_IN_IDS, SET_IN_FLAT_LOD1_IDS, setInPartsGated} from './set-in-parts';
 import {buildHeinekenExperience} from './heineken-builder';
@@ -1680,6 +1681,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  triReport(id);
  // The raised panels of a door leaf (canal-house.ts leafDoor) in the lighter shade dressFlatDoors.ts gives its own; listed models only, others unchanged.
  if(snap&&DRESSED_DOORS[id]){const over=MANUAL_LANDMARKS.find(s=>s.id===id)!.materialOverrides;for(const p of parts)if(p.g.userData.leafPanel&&!p.hex){p.hex=panelHex(over?.[p.c]??palette[p.c]);p.named='leafpaint';}}
+ for(const p of parts)if(p.g.userData.paint&&!p.hex){p.hex=p.g.userData.paint;p.named='leafpaint';} // stoop-fronts.ts
  if(snap)dropNeedles(id);
  if(snap)snapPartOpenings(id);
  // The short side of a step in the front that the builder never drew (close-slits.ts, closed-slits.json; none: unchanged).
@@ -1698,7 +1700,7 @@ async function save(id:string,dest=path.join(out,`${id}.glb`),snap=true,setIn=tr
  if(snap){const doors=addPhotoDoors(process.cwd(),spec as never,parts);if(doors){const {at,...counts}=doors;console.log(id,'doors',JSON.stringify(counts));if(process.env.DOORS_AT)fs.appendFileSync(process.env.DOORS_AT,JSON.stringify({id,at})+'\n');}}
  // Doorways the builder left as one flat dark patch get their leaves, handles and glass (dressFlatDoors.ts; listed ids only, others unchanged).
  if(snap&&DRESSED_DOORS[id]){
-  const own=parts.filter(p=>!p.label).map(p=>{const hex=p.hex??spec.materialOverrides?.[p.c]??palette[p.c],tag=slotTagFor(id,p.c);return {g:p.g,hex,name:p.named??p.c,unlit:p.unlit,slot:p.named==='door'?'door':p.hex?undefined:(tag?tagExtras(inferredSlotExtras(p.c,hex),tag):inferredSlotExtras(p.c,hex)).materialSlot};});
+  const own=parts.filter(p=>!p.label).map(p=>{const hex=p.hex??spec.materialOverrides?.[p.c]??palette[p.c],tag=slotTagFor(id,p.c);return {g:p.g,hex,name:p.named??p.c,unlit:p.unlit,slot:p.named==='door'?'door':p.g.userData.paint?'glass':p.hex?undefined:(tag?tagExtras(inferredSlotExtras(p.c,hex),tag):inferredSlotExtras(p.c,hex)).materialSlot};});
   const dressed=dressFlatDoors(id,own);
   for(const d of dressed)parts.push(d.kind==='glass'?{g:d.g,c:'glass'}:{g:d.g,c:'dark',hex:d.kind==='metal'?'#b7b2a4':d.kind==='rail'?'#5d6467':d.kind==='bar'?d.leaf:panelHex(d.leaf),named:'leafpaint'}); // plain paint: a panel is part of its leaf, not an opening of its own in a wall, nor lettering (`decal-`, check:shop-signs)
   console.log(id,'dressed doors',dressed.length,'pieces');
@@ -1808,7 +1810,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
   assertInventoryForExport(id);
   if(skipReady(id)){skipped.push(id);continue;}
   built.push(id);
-  parts=[];
+  parts=[];beginStoops(id);
   // Open retail bays (hand-block-kit retailBay(), live retail plan 2026-12-17): the collector starts empty for each model.
   takeRetailBays();
   // nearbar-kit's sink is module state: a builder that sets it and returns without setSink(0) (artis-aquarium, american-hotel)
@@ -3435,6 +3437,7 @@ for(const spec of MANUAL_LANDMARKS.filter(model => !selectedIds.length || select
     external=true;
   }
   if(external){built.pop();externals.push(id);console.log(id,'no in-driver builder; GLB kept from its own pipeline');continue;}
+  endStoops();
   // A builder that cut open retail bays declares them beside its model (scripts/landmarks/<id>-retail-bays.json, read by scripts/retail-bays/build.ts).
   {const bays=takeRetailBays();if(bays.length)writeRetailBaySidecar(process.cwd(),spec as never,bays,c=>(spec as {materialOverrides?:Record<string,string>}).materialOverrides?.[c]??palette[c as Colour]);}
   // Where its flowers stand (plant-marks.ts): the game plants them.

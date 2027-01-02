@@ -67,7 +67,7 @@ export function buildKeizersgracht431453(_w: number, _d: number, b: BuildingTool
         ...cells(c.slice(0, 2), 1.35, [pair(0.8, 2.4)], SHOP(2))],
       shell: {ridge: 19.4, eaves: 19.3, run: 3, rear: 16}, cornice: {y: [17.75, 18.95, 19.5], proj: 0.6, dentils: 0.45, consoles: [0.35, 0.85, 3.0, 3.4, 6.1, 6.5, 8.7, 9.2]},
       extra: (t, f) => { longBand(t, f, 0, f.len, 2.9, 3.12, 0.1, C.hard); for (const s of c) for (const y of [8.38, 11.98, 14.88]) slab(t, f.f, s, y, 1.6, 0.12, 0.1, C.hard, 0);
-        for (const s of [1.65, 7.9]) drawHoistBeam(t, f, s, 17.35, {c: C.dark, hookC: C.dark, reach: 1.0, out: 0.05, hook: {}}); anchors(t, f, [3.2, 6.3, 9.15].flatMap(s => [[s, 11.7], [s, 14.5], [s, 17.1]] as [number, number][]), C.iron);
+        for (const s of [1.65, 7.9]) drawHoistBeam(t, f, s, 17.35, {c: C.iron, hookC: C.iron, reach: 1.0, out: 0.05, hook: {}}); anchors(t, f, [3.2, 6.3, 9.15].flatMap(s => [[s, 11.7], [s, 14.5], [s, 17.1]] as [number, number][]), C.iron);
         ringSlab(t, f.f, 7.9, 6.35, 0.36, 0.42, 0.04, C.iron, -0.14, 8);
         stoop(t, f.f, {t0: 6.9, t1: 8.95, top: 2.68, depth: 1.2, flights: [{t: 6.9, dir: -1, n: 9}], stone: C.hard, rail: C.iron}); }});
   }

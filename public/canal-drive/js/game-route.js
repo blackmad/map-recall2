@@ -1837,8 +1837,10 @@ class GameRouteRuntime {
     const stale = () => load !== this._loadToken;
     if (window.CanalRecallAnalytics) window.CanalRecallAnalytics.rideStart(this); // consent-free counters (src/canalRecall/analytics)
     // A failure on the reused network still shows its message before setup.
+    this._loadFailed = false;
     const fail = (message, delayMs = 2500) => {
       this.loadingMessage = message;
+      this._loadFailed = true; // the loading screen shows the message in place of its fact (game/loadRow.ts)
       this.state = GameState.LOADING;
       setTimeout(() => !stale() && this._returnToRouteSetup(this.loadingMessage), delayMs);
     };
@@ -1909,6 +1911,7 @@ class GameRouteRuntime {
 
         if (ways.length === 0) {
           this.loadingMessage = routeText('ride.load.noNamed', { noun: routeNoun(profile, true) });
+          this._loadFailed = true;
           setTimeout(() => !stale() && this._returnToRouteSetup(this.loadingMessage), 2500);
           return;
         }
@@ -1933,6 +1936,7 @@ class GameRouteRuntime {
 
         if (segments.length === 0) {
           this.loadingMessage = routeText('ride.error.network');
+          this._loadFailed = true;
           setTimeout(() => !stale() && this._returnToRouteSetup(this.loadingMessage), 2500);
           return;
         }
