@@ -29,14 +29,14 @@ export function restText(hitches: readonly Hitch[], rows: readonly Pick<RafRow, 
 
 /** A pause: what a rider feels, ms (model.ts counts the same). */
 const PAUSE = 100;
-/** Every pause of 100 ms or more in the order of the ride: `pauses 2: 3.4s 457 compile 1 program; 12.0s 243 frame world sync`, seconds into the ride, its length in ms, what ran. watch.ts tells more of each. */
-export function pausesText(hitches: readonly Hitch[]): string {
+/** Every pause of 100 ms or more in the order of the ride: `pauses 2: 3.4s 457 compile 1 program; 12.0s 243 frame world sync`, seconds since `from` (clock ms; the recorder's own count starts wrong once its ring is full, after about two minutes), its length in ms, what ran. watch.ts tells more of each. */
+export function pausesText(hitches: readonly Hitch[], from = 0): string {
   const long = hitches.filter(h => h.ms >= PAUSE).sort((a, b) => a.endT - b.endT);
   if (!long.length) return 'pauses 0';
   return `pauses ${long.length}: ${long.map(h => {
     const { arrival, submit, frame, unnamed, idle } = h.parts, held = Object.values(arrival).reduce((a, b) => a + b, 0) + submit + frame + (unnamed ?? 0);
     const what = h.class === 'unknown' || h.class === 'gpu present' ? (held > idle ? 'busy' : 'waited') : h.cause.replace('beforeRender · ', '').slice(0, 24);
-    return `${h.atS.toFixed(1)}s ${Math.round(h.ms)} ${what}`;
+    return `${((h.endT - from) / 1000).toFixed(1)}s ${Math.round(h.ms)} ${what}`;
   }).join('; ')}`;
 }
 
@@ -58,10 +58,10 @@ export function whyText(summary: Pick<HitchSummary, 'byClass' | 'causes' | 'byKi
 }
 
 /** The line for the last `seconds` of this page; undefined without the recorder or if it cannot be read. */
-export function whyStalled(seconds: number, cleaned = ''): string | undefined {
+export function whyStalled(seconds: number, from: number, cleaned = ''): string | undefined {
   try {
     const evidence = evidenceOf(snapshotDecoded(hitchRecorder()!.snapshot(seconds)));
     const summary = classifyHitches(evidence);
-    return whyText(summary, evidence.rafs, restText(summary.hitchList, evidence.rafs), [pausesText(summary.hitchList), cleaned].filter(Boolean).join(' | '));
+    return whyText(summary, evidence.rafs, restText(summary.hitchList, evidence.rafs), [pausesText(summary.hitchList, from), cleaned].filter(Boolean).join(' | '));
   } catch { return undefined; }
 }

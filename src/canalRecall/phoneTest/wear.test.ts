@@ -19,6 +19,11 @@ test('frames that a cap leaves out count as work, not as frames', () => {
   assert.match(w.text(), /: 6\.0\/1[89]\/30\/0\.0$/);
   assert.equal(new Wear().text(), '');
 });
+test('three minutes are six pieces, the last one too', () => {
+  const w = new Wear(1000);
+  for (let now = 1000; now <= 181_000 + 23; now += 23) w.drawn(now, 23, undefined);
+  assert.equal(w.text().split(': ')[1].split(' ').length, 6);
+});
 test('a piece says how much city stood there', () => {
   const city = () => cityText(new Map([['near:1/2', 0], ['near:1/3', 0], ['coarse:1/1', 0], ['rooms:1/2', 0]]), 950_400), w = new Wear();
   for (let now = 1000; now < 32_000; now += 20) w.drawn(now, 20, undefined, city);

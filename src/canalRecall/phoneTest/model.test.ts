@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { pausesText, restText, whyText } from './why.ts';
 import { classifyHitches } from '../engine/hitchClassify.ts';
-import { planTry, tryVerdict, roomVerdict, heldTo30, withoutHeldRide, startAsked, housesText, nearestBare, atRiderSpeed, type Figures, type Outcome, frameFigures, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
+import { planTry, tryVerdict, roomVerdict, heldTo30, withoutHeldRide, startAsked, housesText, nearestBare, atRiderSpeed, type Figures, type Outcome, frameFigures, loadedCode, newTest, nextRide, parseState, planRides, rail, railAt, rideQuery, searchVerdict, settleUnfinished, trailText, TRAIL_MAX, variantOf, verdict, withOutcome } from './model.ts';
 import { deviceLabel, documentId, rideFields, sendResults, sends } from './send.ts';
 
 const figures = (over: Partial<Figures> = {}): Figures => ({ loadS: 20, rodeS: 60, fps: 58, medianMs: 16.7, p95Ms: 20, pauses: 0, longestMs: 60, dprStart: 2, dprEnd: 2, tier: 'mid', ...over });
@@ -134,6 +134,16 @@ test('a test made when the page said that nothing is sent stays on the phone', a
   assert.equal(await sendResults(parseState(JSON.stringify(old))!, '', '', () => assert.fail('sent')), 0);
 });
 
+test('a result names the scripts that made the ride, a crashed one too', () => {
+  const scripts = ['https://rideamsterdam.nl/js/three-h3c276bcf45.bundle.js?v=3c276bcf45', 'https://rideamsterdam.nl/js/three-buildings-hb29904282e.bundle.js?v=b29904282e', 'https://rideamsterdam.nl/js/engine-h3b422dc86d.bundle.js'].map(src => ({ src }));
+  const code = loadedCode(scripts), s = two();
+  assert.equal(code, '3b422dc86d.b29904282e'); assert.equal(loadedCode([{ src: 'http://localhost/js/engine.bundle.js?v=1' }]), '');
+  const sent = rideFields({ ...s, results: [{ ...s.results[0], code }] }, 0, 'iOS', 'bbbdf54');
+  assert.deepEqual(sent.version, { stringValue: 'bbbdf54 3b422dc86d.b29904282e' }); assert.doesNotMatch(JSON.stringify(sent.result), /b29904282e/);
+  const died = settleUnfinished({ v: 1, kind: 'quick', plan: ['now'], results: [], startedAt: 1, beat: { at: 1, phase: 'riding', s: 9, code } });
+  assert.equal(died.results[0].code, code);
+});
+
 test('what is sent, and the id: the day and a number under 1,000', () => {
   assert.deepEqual(rideFields(two(), 0, 'iOS', 'abc'), {
     v: { integerValue: '1' }, test: { integerValue: '1766690000000' }, ride: { integerValue: '0' }, of: { integerValue: '2' }, variant: { stringValue: 'now' },
@@ -180,6 +190,7 @@ test('every pause is told in the order of the ride, before anything that may be 
   const at = (endT: number, ms: number, cls: string, cause: string, idle = 0) => ({ atS: endT / 1000, endT, ms, class: cls, cause, parts: { arrival: {}, submit: 5, frame: 10, unnamed: null, idle } }) as unknown as Parameters<typeof pausesText>[0][number];
   const hitches = [at(12000, 243, 'frame', 'frame beforeRender · engine-overview'), at(3400, 457, 'compile', 'compile 1 program'), at(5000, 60, 'frame', 'frame world sync'), at(20000, 421, 'gpu present', 'gpu present stamp gap 421 ms', 400)];
   const text = pausesText(hitches);
+  assert.match(pausesText(hitches, 3000), /^pauses 3: 0\.4s 457 .* 17\.0s 421 waited$/);
   assert.equal(text, 'pauses 3: 3.4s 457 compile 1 program; 12.0s 243 frame engine-overview; 20.0s 421 waited');
   assert.equal(pausesText([hitches[2]]), 'pauses 0');
   assert.match(whyText({ byClass: [], causes: [], byKindAll: {} }, [], '', text), /^pauses 3: /);

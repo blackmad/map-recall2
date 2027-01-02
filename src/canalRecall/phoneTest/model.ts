@@ -175,7 +175,7 @@ export function rideQuery(variantId: string): string {
   return new URLSearchParams({ ride: 'free', travel: 'car', phoneTest: v.id, ...view, ...v.flags }).toString();
 }
 
-export interface Beat { at: number; phase: 'loading' | 'riding'; step?: string; s: number; trail?: string }
+export interface Beat { at: number; phase: 'loading' | 'riding'; step?: string; s: number; trail?: string; code?: string }
 
 /** What the page held at one beat: seconds since it opened, blocks of houses, three.js shapes and pictures. */
 export interface Held { s: number; blocks?: number; shapes?: number; pictures?: number }
@@ -213,7 +213,8 @@ export interface Figures {
   /** Every hitch and what was in it (watch.ts hitchesText); sent in documents of its own. */
   each?: string;
 }
-export type Outcome = { variant: string } & (
+/** `code`: the scripts that made the ride (`loadedCode`). */
+export type Outcome = { variant: string; code?: string } & (
   | { kind: 'done'; figures: Figures }
   | { kind: 'crashed'; phase: Beat['phase']; s: number; step?: string; trail?: string }
   | { kind: 'interrupted' }
@@ -248,6 +249,16 @@ export function parseState(raw: string | null): TestState | null {
   } catch { return null; }
 }
 
+/**
+ * The marks of the game's two large scripts as this page asked for them, `3b422dc86d.b29904282e`: made from their content
+ * when the site is built, and kept under that name for good. The version beside it is read from the site when the result is
+ * sent, so a tab left open sent the newer version of the site for a ride on its old code (2 Jan 2027).
+ */
+export function loadedCode(scripts: Iterable<{ src: string }>): string {
+  const all = [...scripts].map(s => s.src), mark = (name: string) => all.map(src => new RegExp(`/${name}-h([0-9a-f]{10})\\.bundle\\.js`).exec(src)?.[1]).find(Boolean);
+  return ['engine', 'three-buildings'].map(mark).filter(Boolean).join('.');
+}
+
 export function withOutcome(s: TestState, o: Outcome): TestState {
   return { v: 1, kind: s.kind, plan: s.plan, results: [...s.results, o], startedAt: s.startedAt, ...(s.tells && { tells: s.tells }), ...(s.sent && { sent: s.sent }) };
 }
@@ -260,7 +271,7 @@ export function withOutcome(s: TestState, o: Outcome): TestState {
 export function settleUnfinished(s: TestState): TestState {
   const variant = nextRide(s);
   if (!s.beat || !variant) return s;
-  if (!s.left) return withOutcome(s, { variant, kind: 'crashed', phase: s.beat.phase, s: s.beat.s, step: s.beat.step, ...(s.beat.trail && { trail: s.beat.trail }) });
+  if (!s.left) return withOutcome(s, { variant, kind: 'crashed', phase: s.beat.phase, s: s.beat.s, step: s.beat.step, ...(s.beat.trail && { trail: s.beat.trail }), ...(s.beat.code && { code: s.beat.code }) });
   if ((s.retries ?? 0) >= 1) return withOutcome(s, { variant, kind: 'interrupted' });
   return { ...s, beat: undefined, left: undefined, retries: (s.retries ?? 0) + 1 };
 }

@@ -11,7 +11,7 @@ import { WEAR_FROM_S, Wear, cityText } from './wear.ts';
 import { WHY_MAX, whyStalled } from './why.ts';
 import { RideWatch } from './watch.ts';
 import { Ballast, ballastAsked } from './ballast.ts';
-import { BEAT_MS, type Beat, type Held, RIDE_S, HOUSES, type HousesLike, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, housesText, nearestBare, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
+import { BEAT_MS, type Beat, type Held, RIDE_S, HOUSES, type HousesLike, STATE_KEY, type TestState, type XY, atRiderSpeed, frameFigures, housesText, loadedCode, nearestBare, nextRide, parseState, rail, railAt, settleUnfinished, trailText, variantOf, withOutcome, type Outcome } from './model.ts';
 
 /** Westermarkt, Leidseplein, Rembrandtplein, Waterlooplein, Nieuwmarkt, Centraal, Dam, Westermarkt: squares, canals and shopping streets. */
 const WAYPOINTS: ReadonlyArray<readonly [lat: number, lng: number]> = [
@@ -52,7 +52,7 @@ function run(state: TestState, variant: string): void {
   keepSaves();
   const t0 = performance.now(), clock = () => performance.now();
   let phase: Beat['phase'] = 'loading', over = false, gone = false, setOff = 0, startedAt = 0, hidden = document.hidden;
-  const held: Held[] = [];
+  const held: Held[] = [], code = () => loadedCode(document.scripts) || undefined;
   const extra = ballastAsked(location.search), ballast = extra && new Ballast(extra);
   if (ballast) (w as { __phoneTestBallast?: Ballast }).__phoneTestBallast = ballast; // kept until the page goes
   const beat = () => {
@@ -60,10 +60,10 @@ function run(state: TestState, variant: string): void {
     const steps = w.__canalRecallLoadSteps ?? [], step = steps.at(-1)?.[0], map = w.canalRecallGame?.vectorMap, gl = w.__canalPerf?.rendererInfo?.();
     held.push({ s: Math.round(clock() / 1000), blocks: map?._threeBuildings?.chunks?.size, shapes: gl?.geometries, pictures: gl?.textures });
     const trail = trailText(map?._ownGround?.startup?.finishedGround, steps, held);
-    state = { ...state, beat: { at: Date.now(), phase, step, s: Math.round((clock() - (phase === 'loading' ? 0 : setOff)) / 1000), trail }, left: document.hidden || undefined };
+    state = { ...state, beat: { at: Date.now(), phase, step, s: Math.round((clock() - (phase === 'loading' ? 0 : setOff)) / 1000), trail, code: code() }, left: document.hidden || undefined };
     write(state);
   };
-  const finish = (o: Outcome) => { if (over) return; over = true; clearInterval(timer); restoreSaves(); write(withOutcome(state, o)); back(); };
+  const finish = (o: Outcome) => { if (over) return; over = true; clearInterval(timer); restoreSaves(); write(withOutcome(state, { ...o, code: code() })); back(); };
   const timer = setInterval(() => {
     beat();
     if (phase === 'loading') ballast?.add(100_000);
@@ -136,7 +136,7 @@ function run(state: TestState, variant: string): void {
     const watch = new RideWatch();
     watch.start(g.vectorMap?.host?.renderer?.getContext());
     const city = () => cityText(g.vectorMap?._threeBuildings?.chunks, g.vectorMap?._sharedFrame?.renderer?.info?.render?.triangles);
-    const wear = targetRideS >= WEAR_FROM_S ? new Wear() : null;
+    const wear = targetRideS >= WEAR_FROM_S ? new Wear(setOff) : null;
     const intervals: number[] = [], houses = HOUSES.some(v => v.id === variant) || flags.has('finishedHouses') ? [] as (number | null)[] : null;
     const look = houses && setInterval(() => { const map = g.vectorMap?._threeBuildings; if (over) clearInterval(look!); else if (map && clock() >= setOff) houses.push(nearestBare(degrees(p), map)); }, 1000);
     let prev = 0;
@@ -158,7 +158,7 @@ function run(state: TestState, variant: string): void {
       const s = snap(), seconds = Math.max(1, (clock() - setOff) / 1000);
       const done = (why?: string) => finish(hidden ? { variant, kind: 'interrupted' } : { variant, kind: 'done', figures: { loadS, ...frameFigures(intervals), dprStart: first?.dpr ?? null, dprEnd: s?.dpr ?? null, tier: s?.tier ?? null, ...(why && { why }), ...(!variantOf(variant)?.parts && { each: watch.text(setOff) || 'no hitch' }) } });
       const world = g.vectorMap;
-      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { const why = whyStalled(seconds, watch.cleanUpText(setOff)); done([wear?.text(), houses && housesText(houses, world?._threeBuildings?.finishedHouses, flags.get('finishedHouses') === 'all'), why].filter(Boolean).join(' | ').slice(0, WHY_MAX) || undefined); return; }
+      if (!variantOf(variant)?.parts || !world?.host || !world._sharedFrame) { const why = whyStalled(seconds, setOff, watch.cleanUpText(setOff)); done([wear?.text(), houses && housesText(houses, world?._threeBuildings?.finishedHouses, flags.get('finishedHouses') === 'all'), why].filter(Boolean).join(' | ').slice(0, WHY_MAX) || undefined); return; }
       if (measuring) return;
       measuring = true;
       say('Speed test: standing still to measure');
