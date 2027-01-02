@@ -358,7 +358,7 @@ export function wayBarrierBlocker(
  * football lines in the street paint, plaza walls and site fences in the furniture. A `touch` / LOD 1 cell draws the
  * fills only (as the parks drop their furniture far away).
  */
-export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod: 0 | 1, bound?: DrapeBound, clip?: BarrierClip): { layers: Partial<Record<'turf' | 'clay' | 'paint' | 'furniture', MeshArrays>>; stats: GroundExtrasStats } {
+export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod: 0 | 1, bound?: DrapeBound, clip?: BarrierClip, /** The lines at the coarse drape too (a `touch` cell). */ objects = lod === 0): { layers: Partial<Record<'turf' | 'clay' | 'paint' | 'furniture', MeshArrays>>; stats: GroundExtrasStats } {
   const fine = lod === 0;
   const layers: Partial<Record<'turf' | 'clay' | 'paint' | 'furniture', MeshArrays>> = {};
   const get = (k: 'turf' | 'clay' | 'paint' | 'furniture', colours = false) => (layers[k] ??= emptyMesh(colours));
@@ -376,7 +376,7 @@ export function buildGroundExtras(cell: GroundExtrasCell, height: HeightFn, lod:
       stats.marked++;
     }
   }
-  if (fine) for (const l of cell.lines) {
+  if (objects) for (const l of cell.lines) {
     const pts = decodeLine(l.g);
     const furniture = get('furniture', true);
     const blocked = clip ? (x: number, y: number) => clip.blocked(x, y, l.k) : null;

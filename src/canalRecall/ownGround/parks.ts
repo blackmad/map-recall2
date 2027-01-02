@@ -599,12 +599,12 @@ const GREEN: ReadonlySet<string> = new Set(['lawn', 'bed', 'shrub', 'bark', 'san
  * The park meshes of one cell. `height` is the land surface the other flat
  * layers drape on (groundCell `onLand`); `lod` 1 (far ring) keeps surfaces
  * (coarser) and hedges, drops benches, lamps, fences and the playground kit.
- * `touch` (a `touch` detail cell, CANAL-RECALL-7) drape the surfaces as `lod` 1
- * does and drop the same objects while keeping the cell's LOD 0 semantics.
+ * `touch` (a `touch` detail cell, CANAL-RECALL-7) drapes the surfaces as `lod` 1
+ * does but keeps the objects: a phone's rider may stand in such a cell.
  */
 export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWater: (x: number, y: number) => boolean = () => false, touch = false, bound?: DrapeBound, trial: { benchClear?: boolean; paths?: readonly PathAcross[]; /** What the green lies on, where not on `height` (the park's own paths stay on that). */ green?: HeightFn; greyCycle?: GreyCycle } = {}): { layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>>; stats: ParkBuildStats } {
   const layers: Partial<Record<ParkLayer | SharedLayer, MeshArrays>> = {};
-  const fine = lod === 0 && !touch;
+  const fine = lod === 0 && !touch, objects = lod === 0;
   const get = (l: ParkLayer | SharedLayer, colours = false) => (layers[l] ??= emptyMesh(colours));
   const stats: ParkBuildStats = { surfaces: 0, pondsInWater: 0, hedgeM: 0, fenceM: 0, wallM: 0, benches: 0, lamps: 0, play: 0, generated: 0, dropWays: cell.dropWays.length };
   for (const s of cell.surfaces) {
@@ -631,15 +631,15 @@ export function buildParks(cell: ParksCell, height: HeightFn, lod: 0 | 1, isWate
   for (let li = 0; li < cell.lines.length; li++) {
     if (dupLines?.has(li)) continue;
     const l = cell.lines[li], line = lines[li].pts;
-    if (l.k !== 'hedge' && !fine) continue;
+    if (l.k !== 'hedge' && !objects) continue;
     for (const run of trial.paths?.length ? openForPaths(line, near(line), height, l.k === 'wall' ? PARK_WALL_H : 1.2) : [line]) {
       if (l.k === 'hedge') stats.hedgeM += strip(hedge, run, height, 0.8, 1.1, C.hedge, C.hedgeTop);
       else if (l.k === 'fence') stats.fenceM += fence(get('furniture', true), run, height);
       else stats.wallM += strip(get('furniture', true), run, height, 0.3, PARK_WALL_H, C.wall, C.wallCap);
     }
   }
-  // Benches, lamps and play pieces: objects on the ground, not the ground (a `touch` cell leaves them out).
-  if (fine) {
+  // Benches, lamps and play pieces: objects on the ground, not the ground (the far ring leaves them out).
+  if (objects) {
     const f = get('furniture', true);
     // benchClear: benches mapped on a wall, fence or hedge stand clear of it, backs to it (benchClearance.ts).
     const cleared = trial.benchClear ? benchesClear(cell, lines) : null;
