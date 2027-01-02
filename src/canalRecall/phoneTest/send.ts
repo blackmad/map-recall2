@@ -29,7 +29,7 @@ const EACH_CHARS = 540, EACH_PARTS = 3, MOST_RIDES = 20;
 export function rideFields(s: TestState, n: number, device: string, version: string): Fields;
 export function rideFields(s: TestState, n: number, device: string, version: string, part: number): Fields | null;
 export function rideFields(s: TestState, n: number, device: string, version: string, part = 0): Fields | null {
-  const { variant, ...whole0 } = s.results[n];
+  const { variant, code, ...whole0 } = s.results[n];
   let result: object = whole0;
   const each = whole0.kind === 'done' ? whole0.figures.each : undefined;
   if (each !== undefined && whole0.kind === 'done') { const { each: _, ...figures } = whole0.figures; result = { ...whole0, figures }; }
@@ -40,7 +40,7 @@ export function rideFields(s: TestState, n: number, device: string, version: str
     result = { of: n, part, each: piece };
   }
   const text = (v: string, most: number) => ({ stringValue: v.slice(0, most) }), whole = (v: number) => ({ integerValue: String(Math.round(v)) });
-  return { v: whole(1), test: whole(s.startedAt), ride: whole(ride), of: whole(part ? MOST_RIDES : s.plan.length), variant: text(variant, 20), result: text(JSON.stringify(result), 600), device: text(device, 120), version: text(version, 40) };
+  return { v: whole(1), test: whole(s.startedAt), ride: whole(ride), of: whole(part ? MOST_RIDES : s.plan.length), variant: text(variant, 20), result: text(JSON.stringify(result), 600), device: text(device, 120), version: text([version, code].filter(Boolean).join(' '), 40) };
 }
 
 export const documentId = (now: number, random: number): string => `${Math.floor(now / DAY_MS)}-${Math.floor(random * 1000)}`;
