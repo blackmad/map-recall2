@@ -28,16 +28,16 @@ test('each load takes the next fact, and all come up before one returns', () => 
   assert.ok(nextLoadFact(null, 0.999999));
 });
 
-test('on every screen the longest fact, the sign and the houses fit, and nothing overlaps', () => {
+test('on every screen the longest fact and the houses fit, and nothing overlaps', () => {
   const longest = LOAD_FACTS.flatMap(f => [f.en, f.nl]).reduce((a, b) => (b.length > a.length ? b : a));
   for (const screen of SCREENS) {
     const L = loadRowLayout(screen, longest, 'Did you know?', measure), at = `${screen.width}x${screen.height}`;
-    assert.ok(L.card.x >= 0 && L.card.x + L.card.width <= screen.width, `${at}: card inside`);
-    assert.ok(L.sandY < L.card.y && L.card.y + L.card.height < L.sayY - L.saySize && L.sayY < L.creditY - 12, `${at}: card, line, credit in order`);
+    assert.ok(L.fact.width <= screen.width - 30, `${at}: words inside`);
+    assert.ok(L.streetY < L.quayY && L.quayY + 9 < L.fact.y && L.fact.bottom < L.sayY - L.saySize && L.sayY < L.waterY && L.waterY < L.creditY - 12, `${at}: street, wall, words, water, credit in order`);
     assert.ok(L.creditY <= screen.height - (screen.safeBottom ?? 0), `${at}: credit above the home bar`);
     const last = L.houses[L.houses.length - 1];
     assert.ok(Math.abs(last.x + last.width - screen.width) < 0.01, `${at}: the row fills the quay`);
-    for (const h of L.houses) assert.ok(L.quayY - h.height - h.width * 0.62 * 1.1 > -30, `${at}: house ${h.index} under the sky`);
+    for (const h of L.houses) assert.ok(L.streetY - h.height - h.width * 0.62 * 1.1 > -30, `${at}: house ${h.index} under the sky`);
     assert.ok(L.quayY > screen.height * 0.3, `${at}: the row is the picture`);
   }
 });
