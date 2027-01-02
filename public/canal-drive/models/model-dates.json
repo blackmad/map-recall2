@@ -831,6 +831,21 @@
       "version": "763300b92b3ae50c",
       "dateSource": "asset-update"
     },
+    "anjeliersstraat-155": {
+      "updatedAt": "2027-01-02T11:50:48.824Z",
+      "version": "594be66dae2b245c",
+      "dateSource": "asset-update"
+    },
+    "anjeliersstraat-155.lod1": {
+      "updatedAt": "2027-01-02T11:35:37.788Z",
+      "version": "2c9644c8e563caf7",
+      "dateSource": "asset-update"
+    },
+    "anjeliersstraat-155.lod2": {
+      "updatedAt": "2027-01-02T11:38:13.880Z",
+      "version": "c92e670bd49d396c",
+      "dateSource": "asset-update"
+    },
     "anne-frank-house": {
       "updatedAt": "2026-12-23T02:06:15.793Z",
       "version": "04e3eadc31233de8",
@@ -25359,6 +25374,21 @@
     "theo-thijssen-museum.lod2": {
       "updatedAt": "2026-12-22T20:35:09.374Z",
       "version": "2555c83721c3070b",
+      "dateSource": "asset-update"
+    },
+    "theo-thijssen-school": {
+      "updatedAt": "2027-01-02T11:50:24.932Z",
+      "version": "dcb96bdd7d582bcf",
+      "dateSource": "asset-update"
+    },
+    "theo-thijssen-school.lod1": {
+      "updatedAt": "2027-01-02T11:35:37.668Z",
+      "version": "ae5a3784698cbfde",
+      "dateSource": "asset-update"
+    },
+    "theo-thijssen-school.lod2": {
+      "updatedAt": "2027-01-02T11:35:39.100Z",
+      "version": "fc631e577f2d8d85",
       "dateSource": "asset-update"
     },
     "theo-thijssen-standbeeld": {
