@@ -5,7 +5,9 @@
 - Numbers 76 to 428, 42 designs in `lennepkade-4.ts` and `lennepkade-5.ts`: houses of the 1910s in pale stone and brick, the long yellow block with wavy balconies, tall houses of the 1890s with half gables, and flats of the 1970s and 1980s.
 - Corner houses showed a blank brick wall on the side street, because a front photo never shows it. Six on this canal now have every street wall drawn from its own straight photo (`outline`): the tower at number 428 and the house beside it, the yellow flats, the cream panel flats, and two of the first round on the other side (`curly-balcony-wide-window`, `red-pointed-dormer`).
 - `higher` (`lennepkade-4.ts`) raises a part of such a wall above the roof line: a tower, or a wing that stands a storey higher.
-- Yellow brick taken from a sunny photo came out orange in the game. `LOAM` and the yellow flats are greyer now than the photo's own colour.
+- Yellow brick taken from a sunny photo came out orange in the game. `LOAM`, the yellow flats and the flats with cream panels are greyer now than the photo's own colour.
+- `blue` is a brick until a design tints it blue; painted doors and frames in it showed a brick pattern on 29 designs of this canal, on both sides. `unitOf` now makes a bluish `blue` paint, unless the design's `slots` say brick.
+- `scripts/twins/corners.ts` lists the placed houses whose wall on a side street nobody drew.
 - Left out: 151346, 151264, 062705 (folded fronts, passages under the flats), 155890 and 236442.
 
 ## The Jacob van Lennepkade, 113 buildings on both sides of the canal (2027-01-02)
