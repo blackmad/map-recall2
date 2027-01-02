@@ -1,0 +1,38 @@
+{
+ "pic": "2027-01-02-dacosta-quay-after",
+ "sha": "78af42608e2c2523",
+ "at": "52.36895,4.87230,182",
+ "photo": "2025, 2 m away",
+ "faults": [
+  {
+   "kind": "broken or missing",
+   "where": "far-tall-office (31-34 % from the left)",
+   "what": "tall block is tan with wide pale glass bands; the photo shows a grey-white office block with a regular window grid",
+   "answer": "known: an older office block further on, not part of this change; its brick is a shade too yellow"
+  },
+  {
+   "kind": "broken or missing",
+   "where": "brick-house-two-balcony-columns (45-62 % from the left)",
+   "what": "the arched porches on the ground floor have no door: the recess is closed with plain brickwork",
+   "answer": "not a fault: the brick side of a deep porch seen at a slant; the door stands further in"
+  },
+  {
+   "kind": "detail",
+   "where": "brick-house-two-balcony-columns (45-62 % from the left)",
+   "what": "arched porches near the bushes have no window or door; their back is a blank brick wall (not pale)",
+   "answer": "not a fault: the brick side of a deep porch seen at a slant; the door stands further in"
+  },
+  {
+   "kind": "detail",
+   "where": "near-house-door-118 (62-100 % from the left)",
+   "what": "front door under the arch is a flat black double shape with a pale centre post, almost no depth apart from the arch; the photo has one panelled door set back in a white frame",
+   "answer": "not a fault: the straight photo of this house shows two black doors with a white post between them, 60 cm back under the arch"
+  },
+  {
+   "kind": "detail",
+   "where": "near-house-door-118 (62-100 % from the left)",
+   "what": "a short pale bar (letter slot) on each black door leaf (photo does not show it)",
+   "answer": "not a fault: the straight photo of this house shows two black doors with a white post between them, 60 cm back under the arch"
+  }
+ ]
+}

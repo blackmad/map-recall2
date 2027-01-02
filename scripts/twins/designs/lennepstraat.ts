@@ -13,13 +13,13 @@ const LINE: Col = 'pink', BAND: Col = 'gold', FOOT: Col = 'white', LEAD: Col = '
 const TINTS: Design['tints'] = {ochre: '#dcd7c9', white: '#d8d3c5', stone: '#8d8a84', concrete: '#6c6b6c', bronze: '#1f2124', frame: '#dedace', dark: '#25282a', green: '#2a2f31', slate: '#505153', gold: '#d8d4c8', pink: '#a9a596', copper: '#777c82', red: '#aeb0aa'};
 const shade = (hex: string, f: number) => `#${[1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('')}`;
 /** What stands out from the wall is nearer to the camera, and lies too high on the straight photo: a gutter by about 5 %. */
-const near = (y: number, k = 0.95) => 2.5 + (y - 2.5) * k;
-const quad = (h: House, ring: Pt[], out: number, c: Col) => h.p.slab(ring, 0, out, c);
+export const near = (y: number, k = 0.95) => 2.5 + (y - 2.5) * k;
+export const quad = (h: House, ring: Pt[], out: number, c: Col) => h.p.slab(ring, 0, out, c);
 
 /* ---- what stands over a window ---- */
 type Mark = (h: House, t: number, w: number, y: number) => void;
 /** Three white stones: a keystone, and a slanted block at both ends of the arch. */
-const stones: Mark = (h, t, w, y) => { quad(h, [[t - 0.09, y + 0.05], [t + 0.09, y + 0.05], [t + 0.15, y + 0.42], [t - 0.15, y + 0.42]], 0.06, BAND); for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.13, y + 0.04], [x + s * 0.05, y + 0.04], [x + s * 0.17, y + 0.33], [x - s * 0.06, y + 0.36]]; quad(h, s > 0 ? q : q.reverse(), 0.045, BAND); } };
+export const stones: Mark = (h, t, w, y) => { quad(h, [[t - 0.09, y + 0.05], [t + 0.09, y + 0.05], [t + 0.15, y + 0.42], [t - 0.15, y + 0.42]], 0.06, BAND); for (const s of [-1, 1]) { const x = t + s * w / 2, q: Pt[] = [[x - s * 0.13, y + 0.04], [x + s * 0.05, y + 0.04], [x + s * 0.17, y + 0.33], [x - s * 0.06, y + 0.36]]; quad(h, s > 0 ? q : q.reverse(), 0.045, BAND); } };
 /** A keystone with a carved head. */
 const keyed: Mark = (h, t, _w, y) => { quad(h, [[t - 0.1, y + 0.06], [t + 0.1, y + 0.06], [t + 0.15, y + 0.5], [t - 0.15, y + 0.5]], 0.07, BAND); h.box(t - 0.07, t + 0.07, y + 0.22, y + 0.38, 0.1, BAND); };
 /** Pale blocks between the bricks of the arch. */
@@ -28,13 +28,13 @@ const chequer: Mark = (h, t, w, y) => { for (const u of [-0.54, -0.2, 0.2, 0.54]
 const hooded: Mark = (h, t, w, y) => { const a = t - w / 2 - 0.1, W = w + 0.2, n = 5, at = (u: number, v: number): Pt => [a + W * u, y + 0.3 + 0.13 * (1 - (2 * u - 1) ** 2) + v]; for (let i = 0; i < n; i++) h.p.slab([at(i / n, 0.1), at((i + 1) / n, 0.1), at((i + 1) / n, 0.18), at(i / n, 0.18)], 0, 0.12, ARCH); for (let i = 0; i < 9; i++) { const [x, v] = at((i + 0.5) / 9, 0); h.p.face(rect(x - 0.035, x + 0.035, v - 0.02, v + 0.1), [], 0.08, ARCH); } };
 
 /** Wall anchors: a dark lily. */
-const lilies = (h: House, xs: number[], ys: number[], c: Col = IRON) => { for (const y of ys) for (const x of xs) h.p.face([[x, y - 0.22], [x + 0.05, y - 0.1], [x + 0.03, y], [x + 0.1, y + 0.08], [x + 0.08, y + 0.18], [x, y + 0.12], [x - 0.08, y + 0.18], [x - 0.1, y + 0.08], [x - 0.03, y], [x - 0.05, y - 0.1]], [], 0.035, c); };
+export const lilies = (h: House, xs: number[], ys: number[], c: Col = IRON) => { for (const y of ys) for (const x of xs) h.p.face([[x, y - 0.22], [x + 0.05, y - 0.1], [x + 0.03, y], [x + 0.1, y + 0.08], [x + 0.08, y + 0.18], [x, y + 0.12], [x - 0.08, y + 0.18], [x - 0.1, y + 0.08], [x - 0.03, y], [x - 0.05, y - 0.1]], [], 0.035, c); };
 /** Wall anchors: a clover of four. */
 const clovers = (h: House, xs: number[], ys: number[]) => { for (const y of ys) for (const x of xs) for (const [u, v] of [[-0.09, 0], [0.09, 0], [0, 0.09], [0, -0.09]]) h.p.face([[x + u - 0.065, y + v], [x + u, y + v - 0.065], [x + u + 0.065, y + v], [x + u, y + v + 0.065]], [], 0.035, IRON); };
 
 /* ---- the gutter ---- */
-interface Eaves {/** the foot of the board and the top of the gutter, on the photo */ foot: number; e: number; out?: number; /** brackets, and whether they are the big carved ones */ at?: number[]; big?: boolean; /** what is on the board between them, at these middles */ on?: number[]; art?: 'swag' | 'diamond' | 'panel'; /** teeth along its lower edge */ zigzag?: boolean; /** a part of the front only */ l?: number; r?: number; step?: number}
-const eaves = (h: House, o: Eaves) => { const p = h.p, l = o.l ?? h.l, r = o.r ?? h.r, E = near(o.e), D = (o.out ?? 0.55) + (o.step ?? 0), H = Math.min(0.62, (E - o.foot) * 0.55), m = E - H, S = o.step ?? 0;
+export interface Eaves {/** the foot of the board and the top of the gutter, on the photo */ foot: number; e: number; out?: number; /** brackets, and whether they are the big carved ones */ at?: number[]; big?: boolean; /** what is on the board between them, at these middles */ on?: number[]; art?: 'swag' | 'diamond' | 'panel'; /** teeth along its lower edge */ zigzag?: boolean; /** a part of the front only */ l?: number; r?: number; step?: number}
+export const eaves = (h: House, o: Eaves) => { const p = h.p, l = o.l ?? h.l, r = o.r ?? h.r, E = near(o.e), D = (o.out ?? 0.55) + (o.step ?? 0), H = Math.min(0.62, (E - o.foot) * 0.55), m = E - H, S = o.step ?? 0;
   p.box(l, r, o.foot, m + 0.05, 0, 0.06 + S, WHITE); p.box(l, r, o.foot, o.foot + 0.1, 0, 0.12 + S, WHITE); p.run([[0.05, m], [0.14 + S, m], [0.2 + S, m + H * 0.2], [D * 0.6, m + H * 0.3], [D * 0.62, m + H * 0.5], [D * 0.9, m + H * 0.62], [D * 0.93, E - 0.05], [D, E], [0, E]], l, r, WHITE); p.box(l, r, m + H * 0.27, m + H * 0.3, 0.1, D * 0.6 + 0.01, LINE);
   for (const t of o.at ?? []) { const q = o.big ? 0.13 : 0.08, k = m + H * 0.28 - o.foot, y = o.foot - (o.big ? 0.12 : 0); p.run([[0.05, y], [0.16, y], [0.22, y + 0.16], [0.18, y + k * 0.42], [D * 0.42, y + k * 0.7], [D * 0.55, m + H * 0.28], [0.05, m + H * 0.28]], t - q, t + q, WHITE); }
   const a = o.foot + 0.16, z = m - 0.04, c = (a + z) / 2, f = 0.075 + S; for (const t of o.on ?? []) {
@@ -44,13 +44,13 @@ const eaves = (h: House, o: Eaves) => { const p = h.p, l = o.l ?? h.l, r = o.r ?
   if (o.zigzag) { const n = Math.round((r - l) / 0.17); for (let i = 0; i < n; i++) { const x = l + (r - l) * i / n, w = (r - l) / n; p.slab([[x + w / 2, o.foot - 0.13], [x + w, o.foot + 0.01], [x, o.foot + 0.01]], 0, 0.1, WHITE); } } };
 
 /* ---- the front over the pavement storey ---- */
-type S = [foot: number, head: number];
-interface Front {id: string; from: string; W: number; left: number; base: number; brick: string; arch?: string; tints?: Design['tints'];
+export type S = [foot: number, head: number];
+export interface Front {id: string; from: string; W: number; left: number; base: number; brick: string; arch?: string; tints?: Design['tints'];
   ts: number[]; w: number; /** the storeys over the pavement one */ rows: S[]; rise?: number; flat?: boolean; /** square heads without an arch of their own */ bare?: boolean; mark?: Mark; post?: boolean; dark?: boolean; rails?: boolean; fill?: Col;
   eaves: Eaves | ((h: House) => void); /** the roof edge on the photo, where `eaves` draws several parts */ e?: number; ties?: [number[], number[], Col?]; clover?: boolean;
   /** the hoist dormer: middle, width, its very top on the photo, and its roof */ top?: [number, number, number, ('point' | 'flat' | 'wide' | 'broad')?];
   more?: (h: House) => void; home: (h: House) => void}
-const front = (o: Front): Design => { const e = typeof o.eaves === 'function' ? o.e! : near(o.eaves.e);
+export const front = (o: Front): Design => { const e = typeof o.eaves === 'function' ? o.e! : near(o.eaves.e);
   return {id: `lennep-${o.id}`, from: `0363100012${o.from}`, W: o.W, left: o.left, base: o.base, e, deep: 11, roof: [0.3, 1.1], slots: {white: 'paint', gold: 'stone', copper: 'paint', red: 'paint'}, tints: {...TINTS, brick: o.brick, greyBrick: o.arch ?? shade(o.brick, 0.84), ...o.tints},
     draw: h => { for (const [y0, y1] of o.rows) { const rise = o.flat || o.bare ? 0 : o.rise ?? 0.1; h.win(o.ts, o.w, y0, y1 - rise, {rise, gap: 0.01, th: 0.3, fill: o.fill ?? WHITE, flat: o.flat, bare: o.bare, post: o.post, dark: o.dark, rail: o.rails}); for (const t of o.ts) { o.mark?.(h, t, o.w, y1); h.box(t - o.w / 2 - 0.08, t + o.w / 2 + 0.08, y0 - 0.1, y0, 0.12, WHITE); } }
       if (o.ties) (o.clover ? clovers : lilies)(h, ...o.ties); o.more?.(h); if (typeof o.eaves === 'function') o.eaves(h); else eaves(h, o.eaves);
@@ -59,13 +59,13 @@ const front = (o: Front): Design => { const e = typeof o.eaves === 'function' ? 
 
 /* ---- the pavement storeys ---- */
 /** A porch over a flight of steps: its opening from the pavement up, white or brick sides, and its doors at the back, [from, to] each. */
-const stoop = (h: House, a: number, z: number, base: number, floor: number, top: number, leaves: Pt[], o: {col?: Col; D?: number; rise?: number; leaf?: Col; light?: number} = {}) => { const p = h.p, D = o.D ?? 1.3, R = o.rise ?? 0.12, m = (a + z) / 2, n = Math.max(1, Math.round((floor - base) / 0.19)), leaf = o.leaf ?? LEAF, y = Math.min(top - R - 0.12, floor + 2.5), d = y - (o.light ?? 0.45);
+export const stoop = (h: House, a: number, z: number, base: number, floor: number, top: number, leaves: Pt[], o: {col?: Col; D?: number; rise?: number; leaf?: Col; light?: number} = {}) => { const p = h.p, D = o.D ?? 1.3, R = o.rise ?? 0.12, m = (a + z) / 2, n = Math.max(1, Math.round((floor - base) / 0.19)), leaf = o.leaf ?? LEAF, y = Math.min(top - R - 0.12, floor + 2.5), d = y - (o.light ?? 0.45);
   h.entrances.push([a, z, base, top]); const N = R > 0.4 ? 10 : 4, arc = Array.from({length: N + 1}, (_, i): Pt => { const c = Math.cos(Math.PI * i / N); return [m + c * (z - a) / 2, top - R + R * (N > 4 ? Math.sin(Math.PI * i / N) : 1 - c * c)]; }); h.recess([[a, base], [z, base], ...arc], D, o.col ?? FOOT);
   for (let i = 0; i < n; i++) p.box(a, z, base, base + (floor - base) * (i + 1) / n, -D, 0.04 - Math.min(0.24, (D - 0.35) / n) * i, SILL);
   p.face(rect(a + 0.01, z - 0.01, floor, top - R), [], -D + 0.01, PLINTH); p.box(a - 0.02, z + 0.02, -0.5, base, 0, 0.05, SILL);
   for (const [l, r] of leaves) { p.box(l - 0.07, r + 0.07, floor, y + 0.07, -D, -D + 0.05, WHITE); p.box(l, r, floor, d, -D, -D + 0.1, leaf); for (const [u, v] of [[0.14, 0.8], [0.95, d - floor - 0.14]]) p.box(l + 0.1, r - 0.1, floor + u, floor + v, -D + 0.1, -D + 0.13, leaf); p.face(rect(l + 0.2, r - 0.2, floor + 1.15, d - 0.3), [], -D + 0.135, 'glass'); p.face(rect(l + 0.05, r - 0.05, d + 0.06, y), [], -D + 0.06, 'glass'); } };
 /** The white plastered foot of a house, with its belt, and the cellar windows in it. */
-const plaster = (h: House, belt: number, base: number, ts: number[], w: number, [y0, y1]: S, doors: Pt[], o: {posts?: boolean; bars?: boolean; grooves?: boolean; c?: Col} = {}) => { const cuts: Pt[] = [...doors, [h.r, h.r] as Pt].sort((u, v) => u[0] - v[0]); let a = h.l; h.zones.push([belt, o.c ?? FOOT]); for (const [q, n] of cuts) { if (q - a > 0.06) { h.box(a, q, belt - 0.11, belt + 0.02, 0.09, FOOT); h.box(a, q, -0.5, base + 0.16, 0.04, PLINTH); } a = n; }
+export const plaster = (h: House, belt: number, base: number, ts: number[], w: number, [y0, y1]: S, doors: Pt[], o: {posts?: boolean; bars?: boolean; grooves?: boolean; c?: Col} = {}) => { const cuts: Pt[] = [...doors, [h.r, h.r] as Pt].sort((u, v) => u[0] - v[0]); let a = h.l; h.zones.push([belt, o.c ?? FOOT]); for (const [q, n] of cuts) { if (q - a > 0.06) { h.box(a, q, belt - 0.11, belt + 0.02, 0.09, FOOT); h.box(a, q, -0.5, base + 0.16, 0.04, PLINTH); } a = n; }
   for (const t of ts) { h.casement(t - w / 2, t + w / 2, y0, y1, {posts: o.posts === false ? [] : [t], f: 0.07, frame: WHITE}); if (o.bars) for (let i = 1; i < 8; i++) h.box(t - w / 2 + w * i / 8 - 0.012, t - w / 2 + w * i / 8 + 0.012, y0, y1, 0.02, IRON, -0.02); }
   if (o.grooves) for (const y of [belt - 0.5]) { let a = h.l; for (const [q, n] of cuts) { if (q - a > 0.1) h.p.face(rect(a, q, y, y + 0.03), [], 0.008, LINE); a = n; } } };
 /** Windows of the pavement storey. */
@@ -73,8 +73,8 @@ const low = (h: House, ts: number[], w: number, [y0, y1]: S, o: {rise?: number; 
 /** The brick arch over a porch. */
 const over = (h: House, a: number, z: number, y: number) => { const n = 6, m = (a + z) / 2, W = z - a, at = (u: number, v: number): Pt => [m + W * (u - 0.5) * (1 + v * 0.1), y - 0.12 + 0.12 * (1 - (2 * u - 1) ** 2) + v]; for (let i = 0; i < n; i++) h.p.face([at(i / n, 0), at((i + 1) / n, 0), at((i + 1) / n, 0.3), at(i / n, 0.3)], [], 0.014, ARCH); };
 /** A white timber front of a former shop: posts under a lid, doors with a light over them, [from, to, top of the leaf, top of the light, foot of the light where a white board lies between], and its window. */
-interface Timber {top: number; base: number; posts: number[]; /** width of a post */ pw?: number; doors: [number, number, number, number, number?][]; arch?: boolean; win: [number, number, number, number]; cols?: number; /** lights over the bar */ tops?: number; bar?: number; round?: number; /** the head of the posts, under the lid */ head?: number; teeth?: boolean; lead?: boolean; consoles?: boolean; net?: boolean; curtains?: boolean; studs?: boolean; l?: number; r?: number; plinth?: number; frame?: Col; /** the glass is kept out of sight by a white film */ film?: boolean; /** what is under its window is drawn apart */ open?: boolean}
-const timber = (h: House, o: Timber) => { const p = h.p, l = o.l ?? h.l, r = o.r ?? h.r, w = o.pw ?? 0.26, head = o.head ?? o.top - 0.55, B = o.base;
+export interface Timber {top: number; base: number; posts: number[]; /** width of a post */ pw?: number; doors: [number, number, number, number, number?][]; arch?: boolean; win: [number, number, number, number]; cols?: number; /** lights over the bar */ tops?: number; bar?: number; round?: number; /** the head of the posts, under the lid */ head?: number; teeth?: boolean; lead?: boolean; consoles?: boolean; net?: boolean; curtains?: boolean; studs?: boolean; l?: number; r?: number; plinth?: number; frame?: Col; /** the glass is kept out of sight by a white film */ film?: boolean; /** what is under its window is drawn apart */ open?: boolean}
+export const timber = (h: House, o: Timber) => { const p = h.p, l = o.l ?? h.l, r = o.r ?? h.r, w = o.pw ?? 0.26, head = o.head ?? o.top - 0.55, B = o.base;
   if (o.l === undefined && o.r === undefined) h.zones.push([o.top - 0.05, WHITE]);
   h.box(l, r, head, o.top - 0.24, 0.1, WHITE); p.run([[0, o.top - 0.26], [0.16, o.top - 0.26], [0.2, o.top - 0.14], [0.38, o.top - 0.1], [0.4, o.top], [0, o.top + 0.02]], l, r, WHITE); h.box(l, r, head, head + 0.05, 0.14, WHITE); h.box(l, r, o.top - 0.3, o.top - 0.26, 0.13, LINE);
   if (o.lead) p.run([[0, o.top], [0.44, o.top - 0.02], [0.44, o.top + 0.03], [0, o.top + 0.24]], l, r, LEAD);
@@ -86,7 +86,7 @@ const timber = (h: House, o: Timber) => { const p = h.p, l = o.l ?? h.l, r = o.r
   h.pane(a, z, y0, y1, {cols: o.cols ?? 1, tops: o.tops, bar: o.bar, arch: o.round, frame: o.frame ?? WHITE}); const t0 = o.bar ?? y1 - (o.round ?? 0.1) - 0.05, W = z - a;
   if (o.film) p.face(rect(a + 0.08, z - 0.08, y0 + 0.05, t0), [], -0.195, NET); if (o.curtains) for (const [q, n] of [[a + 0.09, a + W * 0.28], [z - W * 0.28, z - 0.09]] as Pt[]) { p.face(rect(q, n, y0 + 0.08, t0), [], -0.195, 'canopyGlass'); for (let i = 1; i < 4; i++) { const x = q + (n - q) * i / 4; p.face(rect(x - 0.01, x + 0.01, y0 + 0.08, t0), [], -0.19, LINE); } } };
 /** A dark stone foot along the wall, but for these openings. */
-const skirt = (h: House, y: number, cuts: Pt[], c: Col = PLINTH) => { let a = h.l; for (const [q, n] of [...[...cuts].sort((u, v) => u[0] - v[0]), [h.r, h.r] as Pt]) { if (q - a > 0.04) h.box(a, q, -0.5, y, 0.05, c); a = n; } };
+export const skirt = (h: House, y: number, cuts: Pt[], c: Col = PLINTH) => { let a = h.l; for (const [q, n] of [...[...cuts].sort((u, v) => u[0] - v[0]), [h.r, h.r] as Pt]) { if (q - a > 0.04) h.box(a, q, -0.5, y, 0.05, c); a = n; } };
 
 /* ---- two houses with white stones and a porch over a white foot ---- */
 const spring = (h: House, y: number, cuts: Pt[]) => { let a = h.l - 0.2; for (const [q, n] of [...[...cuts].sort((u, v) => u[0] - v[0]), [h.r + 0.2, h.r + 0.2] as Pt]) { const l = Math.max(h.l, a), r = Math.min(h.r, q); if (r - l > 0.1) quad(h, [[l, y - 0.1], [r, y - 0.1], [r, y + 0.03], [Math.max(l, Math.min(r, q - 0.16)), y + 0.13], [Math.min(r, Math.max(l, a + 0.16)), y + 0.13], [l, y + 0.03]], 0.045, BAND); a = n; } };
