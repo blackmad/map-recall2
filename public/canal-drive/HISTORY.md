@@ -32,6 +32,13 @@
 - A house no longer slides up whole. It is laid course by course behind a scaffold. The cutaway with piles in the mud gave its place to the wall, so the piles are driven in the open lot.
 - Cost, in a cloud browser: loads take as long as with the flat row (phone 18.9 s both, three pairs; computer 21.6 s both, two pairs). Painting takes 33 to 47 ms on the first frame, then about 0.5 ms a frame. The pieces hold about 6 MB on a phone and up to 11 MB on a computer, and `releaseLoadRow` gives it back when the ride starts.
 
+## Painting the walls holds one picture at a time (2027-01-02)
+
+- On a first visit after a deploy the phone paints the 190 wall bays in a worker. It kept all of them, two pictures of 520 x 310 pixels each, until the last was copied. `paintLookArrays` now frees each pair as soon as its pixels are in the texture array, and closes the worker's bitmaps.
+- On Safari's engine (WebKitGTK, one page with only this worker): highest 709 and 724 MB before, 247 and 267 after, and what stays behind when the worker has ended 425 and 433 against 147 and 142. The painted pixels are the same to the last byte. In whole first rides the loading peak was 1,937 and 2,013 MB before, 1,721 and 1,813 after: about 200 less, two rides a side.
+- Later visits read the painted pictures from the browser's own store, so they gain nothing. Nor does the ride itself.
+- Tried and set aside (branch `claude/small-ground-reader`): a 41 KB ground worker that only reads ready-made cells while the large one rests. Ending the ground worker in a ride frees 110 MB, but the small one unpacks the same cells and makes the same garbage: 1,283 against 1,284 and 1,253 against 1,302 MB, within chance.
+
 ## Two buildings from David's walk: Prinsengracht 85-133 and 151 (2027-01-02)
 
 - David, 2 Jan, with a photo taken across the Prinsengracht: "Pink one. Clock one". Neither was a model: the clock one was drawn as two nameless brick houses, the pink one as a brown brick house.
